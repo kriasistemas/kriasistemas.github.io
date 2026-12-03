@@ -87,6 +87,14 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1p
 @media(max-width:900px){.app{grid-template-columns:1fr}nav{height:auto;position:sticky;top:0;z-index:20;display:flex;overflow-x:auto;padding:8px;gap:4px}nav .brand{display:none}nav a{flex:none;padding:8px 12px;font-size:14px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}.pass{grid-template-columns:1fr}.pass .b{border-left:0;border-top:2px dashed var(--line);flex-direction:row;justify-content:space-between}}
 @media print{nav,.top .row,.noprint{display:none!important}#modal{position:static;background:none;padding:0}#modal .box{box-shadow:none;width:100%}body>*:not(#modal){display:none}}
+.rngbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line,#d9dee5);border-radius:10px;background:var(--card,#fff);color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}.rngbtn::before{content:"";width:18px;height:18px;flex:none;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}.rngbtn.act{outline:2px solid #d96e38;outline-offset:1px}
+#rng{position:fixed;inset:0;z-index:80;background:#0006;display:none;align-items:center;justify-content:center;padding:12px}#rng.on{display:flex}
+#rng .bx{background:var(--card,#fff);color:var(--ink,#1a1a2e);border-radius:18px;box-shadow:0 20px 60px #0005;padding:16px;width:min(720px,100%);max-height:94vh;overflow:auto}
+#rng .hd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}#rng .hd button{border:1.5px solid var(--line,#d9dee5);background:transparent;border-radius:12px;padding:8px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer}#rng .hd button.on{border-color:#d96e38;background:#d96e3814}#rng .hd small{display:block;opacity:.65;font-size:12px}#rng .hd b{font-size:17px}
+#rng .ms{display:grid;grid-template-columns:1fr 1fr;gap:22px}#rng .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:700;text-transform:capitalize}#rng .nv{border:0;background:transparent;font-size:22px;width:40px;height:40px;border-radius:50%;cursor:pointer;color:inherit}#rng .nv:hover{background:#0000000f}#rng .nv[hidden]{visibility:hidden;display:block}
+#rng .gd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px}#rng .wd{font-size:12px;opacity:.55;padding:4px 0}#rng .d{border:0;background:transparent;height:40px;font:inherit;font-size:15px;color:inherit;cursor:pointer;border-radius:0}#rng .d:hover:not(:disabled){outline:1.5px solid #d96e38;border-radius:50%}#rng .d:disabled{opacity:.3;cursor:default}#rng .d.in{background:#d96e3822}#rng .d.s,#rng .d.e{background:#d96e38;color:#fff;font-weight:700}#rng .d.s{border-radius:50% 0 0 50%}#rng .d.e{border-radius:0 50% 50% 0}#rng .d.s.e{border-radius:50%}#rng .d.t{font-weight:700;text-decoration:underline}
+#rng .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}#rng .ft .bt{display:flex;gap:8px}#rng .ft button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:42px}#rng .ok{background:#d96e38;color:#fff}#rng .gh{background:#0000000d;color:inherit}
+@media(max-width:640px){#rng .ms{grid-template-columns:1fr}#rng .m2{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -342,7 +350,7 @@ function cotForm(q){
   open(`<h2>${D.id?'Editar':'Nova'} cotação #${D.num}</h2><form id="f" class="form" style="margin-top:14px">
   <label class="full">Cliente*<div class="row" style="margin-top:4px"><select name="clienteId" required class="sp"><option value="">Selecione…</option>${S.clientes.map(c=>`<option value="${c.id}" ${c.id===D.clienteId?'selected':''}>${esc(c.nome)}</option>`).join('')}</select><button type="button" class="btn2" data-act="novoCliRapido">+ Novo</button></div></label>
   <label>Destino*<input name="destino" required value="${esc(D.destino)}" list="dests"></label>
-  <label>Ida<input name="ida" type="date" value="${D.ida}"></label><label>Volta<input name="volta" type="date" value="${D.volta}"></label>
+  <label>Ida<input name="ida" type="hidden" value="${D.ida||''}"><button type="button" class="rngbtn" data-rng="ida">${D.ida?fd(D.ida):'Escolher data'}</button></label><label>Volta<input name="volta" type="hidden" value="${D.volta||''}"><button type="button" class="rngbtn" data-rng="volta">${D.volta?fd(D.volta):'Escolher data'}</button></label>
   <label>Adultos<input name="adt" type="number" min="0" value="${D.adt}"></label><label>Crianças<input name="chd" type="number" min="0" value="${D.chd}"></label>
   <label>Válida até<input name="valid" type="date" value="${D.valid}"></label>
   <label>Vendedor(a)<select name="vendedor">${S.cfg.vendedores.map(v=>`<option value="${v.id}" ${v.id===D.vendedor?'selected':''}>${esc(v.nome)}</option>`).join('')}</select></label>
@@ -574,6 +582,37 @@ document.addEventListener('change',e=>{if(e.target.name==='wamodo'){S.cfg.waModo
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 window.addEventListener('hashchange',route);
 route();
+
+/* ---------- CALENDÁRIO IDA E VOLTA (estilo passagem aérea) ---------- */
+{const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const pad=n=>String(n).padStart(2,'0'),isoD=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`,hoje=HOJE;
+let R={f:null,ida:'',volta:'',step:'ida',y:0,m:0,hov:''};
+const box=document.createElement('div');box.id='rng';box.setAttribute('role','dialog');box.setAttribute('aria-label','Escolher datas de ida e volta');document.body.appendChild(box);
+const noites=()=>R.ida&&R.volta?Math.round((new Date(R.volta+'T12:00')-new Date(R.ida+'T12:00'))/864e5):0;
+function mes(y,m,first){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDay(),fim=R.volta||(R.step==='volta'&&R.hov>R.ida?R.hov:'');
+ let h=`<div><div class="mh"><button type="button" class="nv" data-rn="-1" ${first?'':'hidden'} aria-label="Mês anterior">‹</button><span>${MES[m]} ${y}</span><button type="button" class="nv" data-rn="1" ${first?'data-one="1"':''} aria-label="Próximo mês">›</button></div><div class="gd">${['D','S','T','Q','Q','S','S'].map(x=>`<span class="wd">${x}</span>`).join('')}`;
+ for(let i=0;i<st;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const k=isoD(y,m,d);let c='d';if(k===R.ida)c+=' s';if(k===fim)c+=' e';if(R.ida&&fim&&k>R.ida&&k<fim)c+=' in';if(k===hoje)c+=' t';
+  const off=k<hoje||(R.step==='volta'&&R.ida&&k<R.ida);h+=`<button type="button" class="${c}" data-rd="${k}" ${off?'disabled':''}>${d}</button>`}
+ return h+'</div></div>'}
+function draw(){const y2=R.m===11?R.y+1:R.y,m2=(R.m+1)%12;
+ box.innerHTML=`<div class="bx"><div class="hd"><button type="button" data-rs="ida" class="${R.step==='ida'?'on':''}"><small>Ida</small><b>${R.ida?fd(R.ida):'Escolha a data'}</b></button><button type="button" data-rs="volta" class="${R.step==='volta'?'on':''}"><small>Volta</small><b>${R.volta?fd(R.volta):R.step==='volta'?'Escolha a volta':'—'}</b></button></div>
+ <div class="ms">${mes(R.y,R.m,1)}<div class="m2">${mes(y2,m2,0)}</div></div>
+ <div class="ft"><span class="small">${R.step==='ida'?'Toque na data de ida':noites()?`${noites()} ${noites()===1?'noite':'noites'}`:'Agora toque na data de volta'}</span><div class="bt"><button type="button" class="gh" data-ra="so">Só ida</button><button type="button" class="gh" data-ra="x">Cancelar</button><button type="button" class="ok" data-ra="ok" ${R.ida?'':'disabled'}>Confirmar</button></div></div></div>`;
+ box.querySelectorAll('.m2 .nv').forEach(b=>{if(b.dataset.rn==='-1')b.hidden=true});
+ if(matchMedia('(min-width:641px)').matches){const n1=box.querySelector('.ms>div:first-child .nv[data-rn="1"]');if(n1)n1.hidden=true}}
+function abrir(f,step){R.f=f;R.ida=f.querySelector('[name=ida]').value;R.volta=f.querySelector('[name=volta]').value;R.step=step==='volta'&&R.ida?'volta':'ida';R.hov='';
+ const base=(R.step==='volta'?R.ida:R.ida||hoje);const b=new Date(base+'T12:00');R.y=b.getFullYear();R.m=b.getMonth();draw();box.classList.add('on')}
+function aplicar(){const f=R.f;f.querySelector('[name=ida]').value=R.ida;f.querySelector('[name=volta]').value=R.volta;
+ f.querySelector('[data-rng=ida]').textContent=R.ida?fd(R.ida):'Escolher data';f.querySelector('[data-rng=volta]').textContent=R.volta?fd(R.volta):'Só ida';box.classList.remove('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rng]');if(b){e.preventDefault();abrir(b.closest('form')||document,b.dataset.rng)}});
+box.addEventListener('click',e=>{if(e.target===box){box.classList.remove('on');return}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.rd){const k=d.rd;if(R.step==='ida'||(R.ida&&k<R.ida)){R.ida=k;if(R.volta&&R.volta<=k)R.volta='';R.volta='';R.step='volta';draw()}else{R.volta=k;draw();setTimeout(aplicar,250)}}
+ if(d.rn){const n=+d.rn;R.m+=n;if(R.m<0){R.m=11;R.y--}if(R.m>11){R.m=0;R.y++}draw()}
+ if(d.rs){R.step=d.rs==='volta'&&R.ida?'volta':'ida';draw()}
+ if(d.ra==='x')box.classList.remove('on');if(d.ra==='so'&&R.ida){R.volta='';aplicar()}if(d.ra==='ok'&&R.ida)aplicar()});
+box.addEventListener('mouseover',e=>{const t=e.target.closest('[data-rd]');if(t&&R.step==='volta'&&!R.volta&&R.ida&&t.dataset.rd!==R.hov){R.hov=t.dataset.rd;box.querySelectorAll('[data-rd]').forEach(x=>{const k=x.dataset.rd;x.classList.toggle('in',k>R.ida&&k<R.hov);x.classList.toggle('e',k===R.hov&&k>R.ida)})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')){box.classList.remove('on');e.stopPropagation()}},true);}
 }
 </script>
 </body>
