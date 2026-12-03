@@ -78,6 +78,7 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1p
 #modal{position:fixed;inset:0;background:rgba(5,20,18,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:50;overflow:auto}
 #modal.on{display:flex}
 #modal .box{background:var(--card);border-radius:16px;width:min(860px,100%);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#wabar{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:#0f3d33;color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px #0004;z-index:61;max-width:min(680px,94vw);transition:transform .25s}#wabar.on{transform:translate(-50%,0)}#wabar b{display:block}#wabar .s{font-size:14px;opacity:.85}#wabar button{background:#25d366;color:#06281f;border:0;border-radius:10px;padding:8px 12px;font-weight:700;white-space:nowrap;cursor:pointer}#wabar .x{background:transparent;color:#fff;font-size:20px;padding:4px 8px}.wamodo{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wamodo label{display:flex;flex-direction:row;align-items:center;gap:6px;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}.wamodo input{width:auto;min-height:0;margin:0}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:60}
 #toast.on{opacity:1}
 .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--nav)}.login .card{width:min(400px,100%);text-align:center}.login img{width:170px;border-radius:12px;margin-bottom:10px}.app.out{grid-template-columns:1fr}.app.out nav{display:none}.app.out main{padding:0;max-width:none}
@@ -190,6 +191,9 @@ const open=h=>{$('#mbox').innerHTML=h;$('#modal').classList.add('on');$('#modal'
 const close=()=>{$('#modal').classList.remove('on');D=null};
 const fone=f=>{let d=String(f||'').replace(/\D/g,'');if(d&&!d.startsWith('55'))d='55'+d;return d};
 const waURL=(f,t)=>`https://wa.me/${fone(f)}?text=${encodeURIComponent(t)}`;
+const waModo=()=>(S&&S.cfg&&S.cfg.waModo)||'copiar';
+const noPC=()=>matchMedia('(min-width:900px) and (pointer:fine)').matches;
+function waBar(nome,tel){let b=document.getElementById('wabar');if(!b){b=document.createElement('div');b.id='wabar';document.body.appendChild(b)}const tf=tel.replace(/^55/,'').replace(/^(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3');b.innerHTML=`<div style="flex:1"><b>✓ Mensagem para ${esc(nome)} copiada</b><span class="s">Vá na aba do WhatsApp, abra a conversa e cole com Ctrl+V · <span style=\"white-space:nowrap\">${esc(tf)}</span></span></div><button type="button" id="wbTel">Copiar telefone</button><button type="button" class="x" id="wbX" aria-label="Fechar">×</button>`;b.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('on'),9000);document.getElementById('wbX').onclick=()=>b.classList.remove('on');document.getElementById('wbTel').onclick=async()=>{try{await navigator.clipboard.writeText(tf);toast('Telefone copiado')}catch(e){toast('Não foi possível copiar aqui')}}}
 const fill=(t,v)=>t.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
 const vars=(c,x={})=>({nome:(c.nome||'').split(' ')[0],agencia:S.cfg.nome,pix:S.cfg.pix,passaporte:fd(c.passVal),...x});
 const waBtn=(cid,txt,lbl='WhatsApp',cls='')=>{const c=cli(cid);return c.fone?`<a class="btn wa sm ${cls}" target="_blank" rel="noopener" href="${esc(waURL(c.fone,txt))}" data-log="${esc(cid)}" data-msg="${esc(txt.slice(0,140))}">${ICON.wa} ${lbl}</a>`:'<span class="tag r">sem telefone</span>'};
@@ -311,7 +315,7 @@ function verCli(id){const c=S.clientes.find(x=>x.id===id);if(!c)return;
   <div class="card" style="margin-top:14px;background:var(--pri2)"><h3>Conversar no WhatsApp</h3><p class="small muted" style="margin:4px 0 10px">Escolha um modelo ou escreva livre. O botão abre o WhatsApp da agência (celular ou WhatsApp Web) com a mensagem pronta.</p>
    <div class="form"><label>Modelo<select id="mSel"><option value="">Mensagem livre</option>${opts}</select></label></div>
    <textarea id="mTxt" style="margin-top:10px">Olá, ${esc(c.nome.split(' ')[0])}! </textarea>
-   <div class="row" style="margin-top:8px"><a id="mGo" class="btn wa" target="_blank" rel="noopener" data-log="${id}">${ICON.wa} Abrir no WhatsApp</a></div></div>
+   <div class="row" style="margin-top:8px"><a id="mGo" class="btn wa" target="_blank" rel="noopener" data-log="${id}">${ICON.wa} Enviar no WhatsApp</a></div></div>
   <h3 style="margin:16px 0 8px">Cotações</h3>${qs.length?`<div class="list">${qs.map(q=>`<div class="it" data-act="verCot" data-id="${q.id}" style="cursor:pointer"><div class="sp"><b>#${q.num} ${esc(q.destino)}</b> <span class="m">${fd(q.ida)}</span></div><span class="tag">${q.status}</span><b class="num">${brl(totC(q).v)}</b></div>`).join('')}</div>`:'<div class="small muted">Nenhuma</div>'}
   <h3 style="margin:16px 0 8px">Viagens compradas</h3>${vs.length?`<div class="list">${vs.map(v=>`<div class="it" data-act="verVenda" data-id="${v.id}" style="cursor:pointer"><div class="sp"><b>${esc(v.destino)}</b> <span class="m">${fd(v.ida)} → ${fd(v.volta)}</span></div><span class="tag">${v.status}</span><b class="num">${brl(v.total)}</b></div>`).join('')}</div>`:'<div class="small muted">Nenhuma</div>'}
   <h3 style="margin:16px 0 8px">Histórico de mensagens</h3>${(c.hist||[]).length?`<div class="list">${c.hist.slice().reverse().slice(0,15).map(h=>`<div class="small"><span class="muted">${esc(h.d)} · ${esc(h.u)}</span><br>${esc(h.t)}</div>`).join('')}</div>`:'<div class="small muted">Nenhuma mensagem enviada pelo sistema ainda</div>'}`);
@@ -491,11 +495,11 @@ function lancForm(){open(`<h2>Novo lançamento</h2><form id="f" class="form" sty
 
 /* ---------- WHATSAPP ---------- */
 V.whatsapp=()=>{const A=acoes();
-  return top('Central WhatsApp','Gratuito: cada botão abre o WhatsApp da agência com a mensagem pronta')+
-  `<div class="card" style="background:var(--pri2);margin-bottom:14px"><b>Como funciona sem custo:</b> <span class="small">a agência usa o WhatsApp Business no celular e conecta o mesmo número no WhatsApp Web do computador da funcionária (até 4 aparelhos ao mesmo tempo). O sistema monta a mensagem com os dados do cliente e o botão abre a conversa pronta, é só apertar enviar. Tudo fica registrado no histórico do cliente.</span></div>
+  return top('Central WhatsApp','Gratuito: cada botão já entrega a mensagem pronta para o WhatsApp da agência')+
+  `<div class="card" style="background:var(--pri2);margin-bottom:14px"><b>Como funciona sem custo:</b> <span class="small">a agência usa o WhatsApp Business no celular e conecta o mesmo número no WhatsApp Web ou no app WhatsApp do computador (até 4 aparelhos ao mesmo tempo). No computador, o botão verde já copia a mensagem pronta: é só ir na aba do WhatsApp que fica sempre aberta, abrir a conversa e colar (Ctrl+V). No celular, o botão abre a conversa direto. Tudo fica registrado no histórico do cliente.</span><div class="small" style="margin-top:12px"><b>No computador, o botão do WhatsApp deve:</b></div><div class="wamodo">${[['copiar','Copiar a mensagem (mais rápido)'],['app','Abrir no app WhatsApp do computador'],['aba','Abrir o WhatsApp Web em outra aba']].map(([k,l])=>`<label><input type="radio" name="wamodo" value="${k}" ${waModo()===k?'checked':''}> ${l}</label>`).join('')}</div></div>
   <div class="grid g2"><div class="card"><h2 style="margin-bottom:10px">Mensagens sugeridas para hoje (${A.length})</h2>${acaoList(A)}</div>
   <div class="card"><div class="row" style="margin-bottom:10px"><h2 class="sp">Modelos de mensagem</h2><button class="btn2 sm" data-act="novoMod">+ Modelo</button></div><p class="small muted">Variáveis: {nome} {destino} {ida} {volta} {valor} {parcela} {vencimento} {pix} {agencia} {passaporte}</p><div class="list">${S.modelos.map(m=>`<div class="it"><div class="sp"><div class="t">${esc(m.nome)}</div><div class="m">${esc(m.txt.slice(0,90))}…</div></div><button class="btn3 sm" data-act="editMod" data-id="${m.id}">Editar</button></div>`).join('')}</div></div>
-  <div class="card"><h2 style="margin-bottom:10px">Envio rápido</h2><div class="form"><label class="full">Cliente<select id="qC">${S.clientes.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select></label><label class="full">Modelo<select id="qM">${S.modelos.map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('')}</select></label></div><textarea id="qT" style="margin-top:10px"></textarea><a id="qGo" class="btn wa" target="_blank" rel="noopener" style="margin-top:8px">${ICON.wa} Abrir no WhatsApp</a></div>
+  <div class="card"><h2 style="margin-bottom:10px">Envio rápido</h2><div class="form"><label class="full">Cliente<select id="qC">${S.clientes.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select></label><label class="full">Modelo<select id="qM">${S.modelos.map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('')}</select></label></div><textarea id="qT" style="margin-top:10px"></textarea><a id="qGo" class="btn wa" target="_blank" rel="noopener" style="margin-top:8px">${ICON.wa} Enviar no WhatsApp</a></div>
   <div class="card"><h2 style="margin-bottom:10px">Últimas mensagens enviadas</h2>${(()=>{const H=S.clientes.flatMap(c=>(c.hist||[]).map(h=>({...h,c:c.nome}))).sort((a,b)=>a.ts<b.ts?1:-1).slice(0,10);return H.length?`<div class="list">${H.map(h=>`<div class="small"><b>${esc(h.c)}</b> <span class="muted">${esc(h.d)} · ${esc(h.u)}</span><br>${esc(h.t)}</div>`).join('')}</div>`:'<div class="empty">Nenhuma ainda</div>'})()}</div></div>`;
 };
 after.whatsapp=()=>{const C=$('#qC'),M=$('#qM'),T=$('#qT'),G=$('#qGo');if(!C)return;
@@ -557,10 +561,16 @@ const act={
 };
 document.addEventListener('click',e=>{
   const lg=e.target.closest('a[data-log]');
-  if(lg){const c=S.clientes.find(x=>x.id===lg.dataset.log);if(c){c.hist=c.hist||[];c.hist.push({ts:Date.now(),d:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),u:U?U.nome:'',t:lg.dataset.msg||''});save()}return}
+  if(lg){const c=S.clientes.find(x=>x.id===lg.dataset.log);if(c){c.hist=c.hist||[];c.hist.push({ts:Date.now(),d:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),u:U?U.nome:'',t:lg.dataset.msg||''});save()}
+ if(noPC()&&lg.href.startsWith('https://wa.me/')){const u=new URL(lg.href),tel=u.pathname.slice(1),txt=u.searchParams.get('text')||'',md=waModo(),nome=c?c.nome:'o cliente';
+  if(md==='app'){e.preventDefault();location.href=`whatsapp://send?phone=${tel}&text=${encodeURIComponent(txt)}`}
+  else if(md==='aba'){e.preventDefault();window.open(`https://web.whatsapp.com/send?phone=${tel}&text=${encodeURIComponent(txt)}`,'whatsapp-eluz')}
+  else{e.preventDefault();navigator.clipboard.writeText(txt).then(()=>{if($('#modal').classList.contains('on'))close();waBar(nome,tel)},()=>toast('Não foi possível copiar aqui'))}}
+ return}
   const el=e.target.closest('[data-act]');if(!el)return;const f=act[el.dataset.act];if(f){e.preventDefault();f(el.dataset)}
 });
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+document.addEventListener('change',e=>{if(e.target.name==='wamodo'){S.cfg.waModo=e.target.value;save();toast('Preferência salva')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 window.addEventListener('hashchange',route);
 route();
