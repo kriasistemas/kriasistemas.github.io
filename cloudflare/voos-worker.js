@@ -1,4 +1,4 @@
-const PERMITIDOS = ['https://kriasistemas.github.io'];
+const PERMITIDOS = ['https://kriasistemas.github.io', 'https://eluz-sistema.pages.dev'];
 const HORAS = { manha: '5,11', tarde: '12,17', noite: '18,23' };
 
 export default {
