@@ -96,6 +96,11 @@ h2{font-size:19px;margin:0 0 12px;font-weight:600}
 .stp .n{width:36px;height:36px;border-radius:50%;background:var(--aq2);display:grid;place-items:center;font-weight:700}
 .stp.dn .n{background:var(--ok);color:#fff}
 .stp a{color:var(--aq);font-size:14px;font-weight:500}
+.mc{display:grid;gap:8px}.est{font-size:19px;font-weight:700;line-height:1.2}
+.kv{display:grid;gap:1px}.kv span,.tot span{font-size:13px;color:var(--mut)}.kv b{font-weight:500}.kv a{color:var(--ink);font-size:16px;font-weight:400;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tot{display:flex;justify-content:space-between;gap:12px;background:var(--aq2);border-radius:14px;padding:10px 14px}.tot b{display:block;font-size:20px}.tot small{display:block;font-size:13px;font-weight:500;color:var(--mut)}.mc .chip{justify-self:start}
+.btn.big{width:100%;min-height:52px;font-size:17px;margin-top:4px}.btn:disabled{opacity:.45;cursor:default}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}.pay button{border:2px solid var(--line);background:var(--bg);border-radius:14px;min-height:56px;font-weight:600;font-size:16px}.pay button.on{border-color:var(--aq);background:var(--aq2)}
 /* stacked */
 .stk{display:flex;height:54px;border-radius:14px;overflow:hidden;margin:8px 0 12px}
 .stk span{display:grid;place-items:center;color:#fff;font-weight:600;font-size:14px;min-width:0;overflow:hidden;white-space:nowrap}
@@ -259,15 +264,20 @@ V.cargas=()=>`<div class="ttl"><div><h1>Cargas de hoje</h1><p class="sub">Pedido
 
 let rotaMot='Maracanaú';
 V.motorista=()=>{const ps=rotaPeds(rotaMot).filter(p=>p.st>=1);
- return `<div class="ttl"><div><h1>Tela do motorista</h1><p class="sub">O motorista vê só a rota dele, na ordem das paradas</p></div>${perfil==='Motorista'?'':`<label style="min-width:200px">Rota<select id="rm">${ROTAS.map(o=>`<option ${o===rotaMot?'selected':''}>${o}</option>`).join('')}</select></label>`}</div>
- <div class="phone" style="margin-top:22px"><div class="ph"><span style="opacity:.8">Antônio · ${new Date(2026,11,1).toLocaleDateString('pt-BR')}</span><b>Rota ${rotaMot}</b>${ps.filter(p=>p.st===3).length} de ${ps.length} paradas · ${nf(ps.reduce((s,p)=>s+p.q+p.b,0))} garrafões</div>
- ${ps.length?ps.map((p,i)=>{const r=rv(p.r);return `<div class="stp ${p.st===3?'dn':''}"><span class="n">${p.st===3?'✓':i+1}</span><div><b style="font-weight:600">${esc(r.n)}</b><div class="mut">${esc(r.end)} · ${esc(r.ref)}</div>
- <div style="margin:6px 0"><span class="chip">${p.q+p.b} cheios</span> <span class="chip warn">recolher ${p.q+(r.vas>r.lim?r.vas-r.lim:0)} vazios</span></div><div class="mut">${r.prazo?`Prazo ${r.prazo} dias`:`Receber ${brl(p.q*p.pu)}`}</div>
- ${p.st===3?`<span class="chip ok" style="margin-top:8px">Entregue · ${esc(p.rec||'')}</span>`:`<div style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.end)}" target="_blank" rel="noopener">Abrir no mapa</a><button class="btn sm" data-en="${p.id}">Registrar entrega</button></div>`}</div></div>`}).join(''):'<p class="mut" style="padding:18px">Nenhuma carga separada para esta rota ainda.</p>'}</div>`};
-function entrega(p){const r=rv(p.r);
- modal(r.n,`<form id="ef" class="f"><label>Cheios entregues<input type="number" id="e1" value="${p.q+p.b}"></label><label>Vazios recolhidos<input type="number" id="e2" value="${p.q+(r.vas>r.lim?r.vas-r.lim:0)}"></label>
- <label>Valor recebido (R$)<input type="number" id="e3" value="${r.prazo?0:(p.q*p.pu).toFixed(2)}"></label><label>Quem recebeu<input id="e4" value="${esc(r.resp)}" required></label><button class="btn" style="grid-column:1/-1">Confirmar entrega</button></form>`);
- $('#ef').onsubmit=e=>{e.preventDefault();const c=+$('#e1').value||0,v=+$('#e2').value||0;r.vas=Math.max(0,r.vas+c-v);p.st=3;p.rec=$('#e4').value;p.vaz=v;p.din=+$('#e3').value||0;r.sem=0;r.ult=p.q;r.mes+=c;$('#dlg').close();toast(`Entregue · ${r.n} fica com ${r.vas} vasilhames`);go()}}
+ return `<div class="ttl"><div><h1>Tela do motorista</h1><p class="sub">Só o que o motorista precisa: cliente, endereço, pedido e recebimento</p></div>${perfil==='Motorista'?'':`<label style="min-width:200px">Rota<select id="rm">${ROTAS.map(o=>`<option ${o===rotaMot?'selected':''}>${o}</option>`).join('')}</select></label>`}</div>
+ <div class="phone" style="margin-top:22px"><div class="ph"><span style="opacity:.8">Antônio · ${new Date(2026,11,1).toLocaleDateString('pt-BR')}</span><b>Rota ${rotaMot}</b>${ps.filter(p=>p.st===3).length} de ${ps.length} entregas feitas</div>
+ ${ps.length?ps.map((p,i)=>{const r=rv(p.r),tot=p.q*p.pu;return `<div class="stp ${p.st===3?'dn':''}"><span class="n">${p.st===3?'✓':i+1}</span><div class="mc">
+ <b class="est">${esc(r.n)}</b>
+ <div class="kv"><span>Cliente</span><b>${esc(r.resp)}</b></div>
+ <div class="kv"><span>Endereço</span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.end)}" target="_blank" rel="noopener">${esc(r.end)}</a></div>
+ <div class="tot"><div><span>Pedido</span><b>${p.q} garrafões${p.b?` <small>+${p.b} bônus</small>`:''}</b></div><div style="text-align:right"><span>Total</span><b class="num">${brl(tot)}</b></div></div>
+ ${p.st===3?`<div class="chip ok" style="margin-top:10px">Recebido · ${esc(p.pag||'')}</div>`:`<button class="btn big" data-en="${p.id}">Confirmar recebimento</button>`}</div></div>`}).join(''):'<p class="mut" style="padding:18px">Nenhuma carga separada para esta rota ainda.</p>'}</div>`};
+function entrega(p){const r=rv(p.r),tot=p.q*p.pu;let pg='';
+ modal(r.n,`<div class="tot" style="margin:0 0 16px"><div><span>Pedido</span><b>${p.q} garrafões${p.b?` <small>+${p.b} bônus</small>`:''}</b></div><div style="text-align:right"><span>Total</span><b class="num">${brl(tot)}</b></div></div>
+ <p style="margin:0 0 8px;font-weight:600">Como o cliente pagou?</p><div class="pay">${['Dinheiro','Pix','Crédito'].map(m=>`<button type="button" data-pg="${m}">${m}</button>`).join('')}</div>
+ <button class="btn big" id="okr" disabled>Confirmar recebimento</button>`);
+ $('#dbd').querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{pg=x.dataset.pg;$('#dbd').querySelectorAll('[data-pg]').forEach(y=>y.classList.toggle('on',y===x));$('#okr').disabled=false});
+ $('#okr').onclick=()=>{if(!pg)return;const c=p.q+p.b;r.vas=Math.max(0,r.vas+c-p.q);p.st=3;p.pag=pg;p.vaz=p.q;p.din=tot;r.sem=0;r.ult=p.q;r.mes+=c;$('#dlg').close();toast(`Recebido · ${brl(tot)} no ${pg}`);go()}}
 
 V.revendedores=()=>`<div class="ttl"><div><h1>Revendedores</h1><p class="sub">${R.length} pontos de venda${perfil==='Vendedor'?' · carteira do Carlos':''}</p></div><input id="rq" placeholder="Buscar nome ou rota" style="max-width:280px"></div>
  <div class="grid g3" id="rg" style="margin-top:20px">${R.filter(r=>perfil!=='Vendedor'||r.vend==='Carlos').map(r=>`<div class="card rc" data-s="${esc((r.n+' '+r.rota).toLowerCase())}"><div class="hd"><span class="ini">${ini(r.n)}</span><div><b style="font-weight:600">${esc(r.n)}</b><div class="mut">${r.t} · ${r.rota} · ${r.dia}</div></div></div>
@@ -363,7 +373,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#sair2')){e.preventDe
  if(d.lc){const ps=rotaPeds(d.lc).filter(p=>p.st<2);const t=`LISTA DE CARGA — ROTA ${d.lc.toUpperCase()}\n\n${ps.map((p,i)=>`${i+1}. ${rv(p.r).n}: ${p.q+p.b} garrafões${p.b?` (${p.b} bônus)`:''}`).join('\n')}\n\nTOTAL: ${ps.reduce((s,p)=>s+p.q+p.b,0)} cheios`;modal('Lista de carga',`<pre>${esc(t)}</pre><button class="btn" id="cpl">Copiar lista</button>`);$('#cpl').onclick=()=>copy(t,'Lista copiada')}
  if(d.sai){const ps=rotaPeds(d.sai).filter(p=>p.st<2),t=ps.reduce((s,p)=>s+p.q+p.b,0);ps.forEach(p=>p.st=2);EST.cheios-=t;toast(`Caminhão ${d.sai} saiu com ${t} garrafões`);go()}
  if(d.vt){const ps=rotaPeds(d.vt).filter(p=>p.st===3),vz=ps.reduce((s,p)=>s+(p.vaz||0),0),din=ps.reduce((s,p)=>s+(p.din||0),0);
-  modal('Volta do caminhão · '+d.vt,`<div class="li"><span>Entregas feitas</span><b>${ps.length}</b></div><div class="li"><span>Vazios recolhidos</span><b>${vz}</b></div><div class="li"><span>Dinheiro recebido</span><b>${brl(din)}</b></div><button class="btn" id="okv" style="margin-top:12px;width:100%">Conferido</button>`);
+  const pm=m=>ps.filter(p=>p.pag===m).reduce((s,p)=>s+(p.din||0),0);modal('Volta do caminhão · '+d.vt,`<div class="li"><span>Entregas feitas</span><b>${ps.length}</b></div><div class="li"><span>Vazios recolhidos</span><b>${vz}</b></div>${['Dinheiro','Pix','Crédito'].map(m=>`<div class="li"><span>${m}</span><b class="num">${brl(pm(m))}</b></div>`).join('')}<div class="li"><b>Total recebido</b><b class="num">${brl(din)}</b></div><button class="btn" id="okv" style="margin-top:12px;width:100%">Conferido</button>`);
   $('#okv').onclick=()=>{EST.vazios+=vz;ps.forEach(p=>p.vaz=0);$('#dlg').close();toast('Volta conferida · estoque atualizado');go()}}
  if(d.en)entrega(PD.find(x=>x.id==d.en));
  if(d.cb){const t=TIT[d.cb],r=rv(t.r),msg=`Olá, ${r.resp.split(' ')[0]}! Lembrete: o ${t.doc} de ${brl(t.v)} ${t.d>0?`venceu há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}. Posso mandar a segunda via ou o Pix?`;modal('Cobrança · '+r.n,`<pre>${esc(msg)}</pre><button class="btn" id="cpc">Copiar mensagem</button>`);$('#cpc').onclick=()=>copy(msg,'Mensagem copiada')}
