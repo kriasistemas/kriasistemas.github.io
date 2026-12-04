@@ -832,10 +832,12 @@ async function buscarReal(){VB.carregando=true;VB.res=[];VB.etapa=1;VB.ida1=null
   const o=aero(VB.org),d=aero(VB.dst);
   VB.res=marcar(escolher3(j.voos).map(v=>({...ciaDe(v),cod:'',org:VB.org,dst:VB.dst,orgN:o?o[1]:VB.org,dstN:d?d[1]:VB.dst,ida:pernaReal(v),volta:null,bag:'Bagagem conforme a tarifa escolhida',tarifa:v.preco,adt:VB.adt,chd:VB.chd,token:v.token,real:1})));
   VB.msg=VB.res.length?(VB.volta?'Preço total de ida e volta. Escolha a ida e depois a volta.':''):'Nenhum voo encontrado nessas datas e horários.'}
- catch(e){VB.msg='Erro na busca: '+e.message}VB.carregando=false;drawVB()}
+ catch(e){VB.msg=msgErroVoo(e.message);VB.link=linkGF()}VB.carregando=false;drawVB()}
 async function buscarVolta(i){const ida=VB.res[i];VB.ida1=ida;VB.carregando=true;VB.res=[];VB.etapa=2;drawVB();
  try{const j=await chamarApi({token:ida.token});VB.res=marcar(escolher3(j.voos).map(v=>({...ida,volta:pernaReal(v),tarifa:v.preco,cia:[...new Set([ida.cia,ciaDe(v).cia])].join(' / ')})));VB.msg=VB.res.length?'Agora escolha a volta. O preço já é o total da ida e volta.':'Nenhuma volta encontrada nesse horário.'}
- catch(e){VB.msg='Erro na busca: '+e.message}VB.carregando=false;drawVB()}
+ catch(e){VB.msg=msgErroVoo(e.message);VB.link=linkGF()}VB.carregando=false;drawVB()}
+function msgErroVoo(m){return /run out|searches|limit|plan/i.test(m)?'Acabaram as buscas grátis deste mês. Use o link do Google Flights abaixo ou cote na consolidadora; no mês que vem volta sozinho.':'Erro na busca: '+m}
+const linkGF=()=>`https://www.google.com/travel/flights?hl=pt-BR&curr=BRL&q=${encodeURIComponent(`voos de ${VB.org} para ${VB.dst} em ${VB.ida}${VB.volta?' volta '+VB.volta:''} ${VB.adt} adultos`)}`;
 
 if(!S.cfg.voosApi){S.cfg.voosApi='https://kria-voos.kriasistemas.workers.dev/';save()}
 window.addEventListener('hashchange',route);
