@@ -118,8 +118,9 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 <div class="top">
   <div class="logo">PJ <b>CLUB</b></div>
   <div class="switch">
-    <button id="swC" class="on" onclick="mode('client')">App do cliente</button>
-    <button id="swA" onclick="mode('admin')">Painel dos donos</button>
+    <button id="swC" class="on" onclick="mode('client')">Cliente</button>
+    <button id="swA" onclick="mode('admin')">Recepção</button>
+    <button id="swO" onclick="mode('owner')">Dono</button>
   </div>
 </div>
 
@@ -139,26 +140,25 @@ td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
 <!-- ================= ADMIN ================= -->
 <main id="admin" class="hide">
   <div class="row between wrap" style="margin-bottom:6px">
-    <div><div style="font-size:20px;font-weight:800">Olá, diretoria 👋</div><div class="muted small" id="aSub"></div></div>
-    <select id="role" style="width:auto;border-radius:999px;padding:8px 12px;font-size:13px" onchange="toast('Exemplo: cada perfil vê só o que pode — dono vê tudo, gerente vê a unidade, profissional vê a própria agenda e comissão.')">
-      <option>Acesso: Dono (todas as unidades)</option><option>Acesso: Gerente de unidade</option><option>Acesso: Recepção</option><option>Acesso: Profissional</option>
-    </select>
+    <div><div style="font-size:20px;font-weight:800">Recepção · gerente da loja</div><div class="muted small" id="aSub"></div></div>
   </div>
   <div class="tabs" id="atabs">
-    <button class="on" data-t="geral">Visão geral</button>
-    <button data-t="agenda">Agenda</button>
-    <button data-t="equipe">Equipe e comissões</button>
+    <button class="on" data-t="agenda">Agenda</button>
+    <button data-t="profissionais">Profissionais</button>
+    <button data-t="equipe">Comissões</button>
     <button data-t="clientes">Clientes</button>
     <button data-t="clube">Clube PJ</button>
   </div>
   <div class="filters" id="aFilters">
-    <div class="scrollx" id="fPer"></div>
     <select id="fUnit"></select>
     <select id="fBrand"></select>
+    <div class="scrollx" id="fPer"></div>
   </div>
   <section id="aBody"></section>
   <div class="foot">Protótipo com dados de exemplo · Desenvolvido por Kria Sistemas</div>
 </main>
+<main id="owner" class="hide" style="max-width:1180px;margin:0 auto;padding:14px 14px 60px"><section id="oBody"></section>
+  <div class="foot">Protótipo com dados de exemplo · Desenvolvido por Kria Sistemas</div></main>
 
 <div class="toast" id="toast"></div>
 
@@ -246,7 +246,7 @@ for(let d=-100;d<=14;d++){
   }
 }
 const CBYID={};Object.values(CLIENTS).flat().forEach(c=>CBYID[c.id]=c);
-const PBYID={};PROS.forEach(p=>{PBYID[p.id]=p;p.rating=(4.7+rnd()*.3).toFixed(1)});
+const PBYID={};PROS.forEach(p=>{PBYID[p.id]=p;p.rating=(4.7+rnd()*.3).toFixed(1);p.comm=BRANDS[p.brand].comm;p.role=p.brand==='hair'?'Cabeleireira':p.brand==='kids'?'Especialista kids':'Barbeiro';p.phone='85 9'+Math.floor(8000+rnd()*1999)+'-'+Math.floor(1000+rnd()*8999);p.days=rnd()<.5?'Seg a Sáb':'Ter a Dom';p.active=true});
 
 /* ============ MODO ============ */
 function mode(m){
@@ -254,9 +254,10 @@ function mode(m){
   document.getElementById('cnav').classList.toggle('hide',m!=='client');
   document.getElementById('sumbar').classList.toggle('hide',m!=='client'||!sumVisible);
   document.getElementById('admin').classList.toggle('hide',m!=='admin');
-  swC.classList.toggle('on',m==='client');swA.classList.toggle('on',m==='admin');
-  document.documentElement.style.setProperty('--acc',m==='admin'?'#d4a64a':BRANDS[B.brand||'barber'].color);
-  if(m==='admin')renderAdmin();window.scrollTo(0,0);
+  document.getElementById('owner').classList.toggle('hide',m!=='owner');
+  swC.classList.toggle('on',m==='client');swA.classList.toggle('on',m==='admin');swO.classList.toggle('on',m==='owner');
+  document.documentElement.style.setProperty('--acc',m==='client'?BRANDS[B.brand||'barber'].color:'#d4a64a');
+  if(m==='admin')renderAdmin();if(m==='owner')renderOwner();window.scrollTo(0,0);
 }
 
 /* ============ APP DO CLIENTE ============ */
@@ -280,7 +281,7 @@ function freeAt(proId,d,start,dur){
   const end=start+dur;
   return !APPTS.some(a=>a.pro===proId&&a.d===d&&a.status!=='cancelado'&&a.start<end&&start<a.end);
 }
-function prosFor(){return PROS.filter(p=>p.brand===B.brand&&p.unit===B.unit)}
+function prosFor(){return PROS.filter(p=>p.active!==false&&p.brand===B.brand&&p.unit===B.unit)}
 function slotsFor(d){
   const date=addDays(TODAY,d);const [op,cl]=hours(date);const dur=totDur();const out=[];
   const list=B.pro==='any'?prosFor():[PBYID[B.pro]];
@@ -352,7 +353,7 @@ function renderBook(){
       <button class="btn ghost" onclick="toast('Evento adicionado ao calendário do celular')">📅 Adicionar ao meu calendário</button>
       <button class="btn ghost" onclick="Object.assign(B,{step:0,brand:null,unit:null,svcs:[],pro:null,day:0,time:null});renderBook()">Fazer outro agendamento</button>
     </div>
-    <div class="card small" style="margin-top:14px">💡 <b>Veja o outro lado:</b> toque em <b>“Painel dos donos” → Agenda</b> e o seu horário aparece lá na hora, marcado como novo.</div>`;
+    <div class="card small" style="margin-top:14px">💡 <b>Veja o outro lado:</b> toque em <b>“Recepção” → Agenda</b> e o seu horário aparece lá na hora, marcado como novo.</div>`;
   }
   el.innerHTML=h;showSum(sumVisible);
 }
@@ -377,7 +378,7 @@ function confirmar(){
   const svcs=B.svcs.map(id=>svcById(id).name);
   const ap={id:aid++,d:B.day,start:B.time,dur,end:B.time+dur,pro:proId,unit:B.unit,brand:B.brand,svc:svcs.join(' + '),price:totPrice(),client:cl.id,status:'confirmado',pay:'Pix',origin:'App',novo:true};
   APPTS.push(ap);
-  MINE.push({...ap,svcs,proName:PBYID[proId].name,kid:B.kid});
+  MINE.push({...ap,svcs,proName:PBYID[proId].name,kid:B.kid});F.unit=B.unit;F.agDay=B.day;
   go(6);
 }
 function waLink(a){
@@ -403,27 +404,28 @@ function renderClub(){
   <ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul><button class="btn" style="background:${BRANDS[p.brand].color}" onclick="toast('Aqui abre o pagamento recorrente (cartão ou Pix automático)')">Assinar</button></div>`).join('')}`;
 }
 
-/* ============ PAINEL DOS DONOS ============ */
-const F={per:'mes',unit:'all',brand:'all',tab:'geral',agDay:0};
+/* ============ RECEPÇÃO (gerente de cada loja) ============ */
+const F={per:'mes',unit:'igb',brand:'all',tab:'agenda',agDay:0};
 const PERS=[['hoje','Hoje'],['7d','7 dias'],['mes','Este mês'],['mesant','Mês passado']];
-function range(){
-  const y=TODAY.getFullYear(),m=TODAY.getMonth(),dd=TODAY.getDate();
-  if(F.per==='hoje')return{a:0,b:0,pa:-7,pb:-7,lab:'hoje',plab:'mesmo dia da semana passada'};
-  if(F.per==='7d')return{a:-6,b:0,pa:-13,pb:-7,lab:'últimos 7 dias',plab:'7 dias anteriores'};
-  if(F.per==='mes'){const ps=new Date(y,m-1,1);const pe=new Date(y,m-1,Math.min(dd,new Date(y,m,0).getDate()));return{a:offOf(new Date(y,m,1)),b:0,pa:offOf(ps),pb:offOf(pe),lab:MESF[m]+' até hoje',plab:'mesmo período de '+MESF[(m+11)%12]}}
+function range(per){
+  per=per||F.per;const y=TODAY.getFullYear(),m=TODAY.getMonth(),dd=TODAY.getDate();
+  if(per==='hoje')return{a:0,b:0,pa:-7,pb:-7,lab:'hoje',plab:'mesmo dia da semana passada'};
+  if(per==='7d')return{a:-6,b:0,pa:-13,pb:-7,lab:'últimos 7 dias',plab:'7 dias anteriores'};
+  if(per==='mes'){const ps=new Date(y,m-1,1);const pe=new Date(y,m-1,Math.min(dd,new Date(y,m,0).getDate()));return{a:offOf(new Date(y,m,1)),b:0,pa:offOf(ps),pb:offOf(pe),lab:MESF[m]+' até hoje',plab:'mesmo período de '+MESF[(m+11)%12]}}
   const s=new Date(y,m-1,1),e=new Date(y,m,0),ps=new Date(y,m-2,1),pe=new Date(y,m-1,0);
   return{a:offOf(s),b:offOf(e),pa:offOf(ps),pb:offOf(pe),lab:MESF[s.getMonth()],plab:MESF[ps.getMonth()]};
 }
-const inF=a=>(F.unit==='all'||a.unit===F.unit)&&(F.brand==='all'||a.brand===F.brand);
-const prosF=()=>PROS.filter(p=>(F.unit==='all'||p.unit===F.unit)&&(F.brand==='all'||p.brand===F.brand));
-function stats(a,b){
-  const L=APPTS.filter(x=>x.d>=a&&x.d<=b&&inF(x));
+const inF=a=>a.unit===F.unit&&(F.brand==='all'||a.brand===F.brand);
+const prosF=()=>PROS.filter(p=>p.active!==false&&p.unit===F.unit&&(F.brand==='all'||p.brand===F.brand));
+function stats(a,b,unit=F.unit,brand=F.brand){
+  const ok=x=>(unit==='all'||x.unit===unit)&&(brand==='all'||x.brand===brand);
+  const L=APPTS.filter(x=>x.d>=a&&x.d<=b&&ok(x));
   const done=L.filter(x=>x.status==='concluido'||x.status==='atendimento');
   const paid=done.filter(x=>x.pay!=='Assinatura');
   const fat=paid.reduce((s,x)=>s+x.price,0);
   const faltas=L.filter(x=>x.status==='faltou');
   const prev=L.filter(x=>x.status==='confirmado');
-  let avail=0;const pros=prosF();
+  let avail=0;const pros=PROS.filter(p=>p.active!==false&&ok(p));
   for(let d=a;d<=Math.min(b,0);d++){const dt=addDays(TODAY,d);const [op,cl]=hours(dt);let span=cl-op;if(d===0)span=Math.max(0,Math.min(cl,NOWMIN)-op);avail+=span*pros.length}
   const busy=L.filter(x=>x.d<=0&&x.status!=='cancelado'&&(x.d<0||x.start<NOWMIN)).reduce((s,x)=>s+x.dur,0);
   return{L,done,paid,fat,n:done.length,ticket:paid.length?fat/paid.length:0,faltas:faltas.length,faltaVal:faltas.reduce((s,x)=>s+x.price,0),occ:avail?busy/avail:0,previsto:prev.reduce((s,x)=>s+x.price,0),nPrev:prev.length};
@@ -432,71 +434,111 @@ const dl=(c,p,inv)=>{if(!p)return'';const v=(c-p)/p*100;const good=inv?v<=0:v>=0
 
 function setupFilters(){
   fPer.innerHTML=PERS.map(p=>`<button class="chip ${F.per===p[0]?'on':''}" onclick="F.per='${p[0]}';renderAdmin()">${p[1]}</button>`).join('');
-  fUnit.innerHTML=`<option value="all">Todas as unidades</option>`+UNITS.map(u=>`<option value="${u.id}" ${F.unit===u.id?'selected':''}>${u.name}</option>`).join('');
-  fBrand.innerHTML=`<option value="all">Barber + Hair + Kids</option>`+Object.entries(BRANDS).map(([k,b])=>`<option value="${k}" ${F.brand===k?'selected':''}>${b.name}</option>`).join('');
-  fPer.classList.toggle('hide',F.tab==='agenda'||F.tab==='clube');
+  fUnit.innerHTML=UNITS.map(u=>`<option value="${u.id}" ${F.unit===u.id?'selected':''}>Loja: ${u.name}</option>`).join('');
+  const ub=UNITS.find(u=>u.id===F.unit).brands;if(F.brand!=='all'&&!ub.includes(F.brand))F.brand='all';
+  fBrand.innerHTML=`<option value="all">Todos os espaços</option>`+ub.map(k=>`<option value="${k}" ${F.brand===k?'selected':''}>${BRANDS[k].name}</option>`).join('');
+  fPer.classList.toggle('hide',!['equipe','clientes'].includes(F.tab));
+  fBrand.classList.toggle('hide',F.tab==='clube');
 }
 fUnit.onchange=e=>{F.unit=e.target.value;renderAdmin()};fBrand.onchange=e=>{F.brand=e.target.value;renderAdmin()};
 document.querySelectorAll('#atabs button').forEach(b=>b.onclick=()=>{F.tab=b.dataset.t;document.querySelectorAll('#atabs button').forEach(x=>x.classList.toggle('on',x===b));renderAdmin()});
 
 function renderAdmin(){
-  const dt=TODAY;aSub.textContent=`${WDF[dt.getDay()]}, ${dt.getDate()} de ${MESF[dt.getMonth()]} · ${UNITS.length} unidades · ${PROS.length} profissionais`;
+  const dt=TODAY;const u=UNITS.find(x=>x.id===F.unit);
+  aSub.textContent=`${WDF[dt.getDay()]}, ${dt.getDate()} de ${MESF[dt.getMonth()]} · ${u.name} · ${PROS.filter(p=>p.unit===u.id&&p.active!==false).length} profissionais ativos`;
   setupFilters();
-  ({geral:aGeral,agenda:aAgenda,equipe:aEquipe,clientes:aClientes,clube:aClube})[F.tab]();
+  ({agenda:aAgenda,profissionais:aProfissionais,equipe:aEquipe,clientes:aClientes,clube:aClube})[F.tab]();
 }
 function hbars(rows,color){const max=Math.max(...rows.map(r=>r[1]),1);return rows.map(r=>`<div class="hbar"><div class="t"><span>${r[0]}</span><b>${r[2]||brl(r[1])}</b></div><div class="tr"><i style="width:${r[1]/max*100}%;background:${r[3]||color||'var(--barber)'}"></i></div></div>`).join('')}
 
-function aGeral(){
-  const r=range();const S=stats(r.a,r.b),P=stats(r.pa,r.pb);
-  const mrr=PLANS.filter(p=>F.brand==='all'||p.brand===F.brand).reduce((s,p)=>s+p.subs*p.price*(F.unit==='all'?1:F.unit==='igb'?.64:.36),0);
-  // série
-  let serie=[];
-  if(F.per==='hoje'){for(let h=10;h<22;h++){const v=S.paid.filter(x=>Math.floor(x.start/60)===h).reduce((s,x)=>s+x.price,0);serie.push([h+'h',v,h+'h: '+brl(v)])}}
-  else for(let d=r.a;d<=r.b;d++){const dt=addDays(TODAY,d);const v=S.paid.filter(x=>x.d===d).reduce((s,x)=>s+x.price,0);serie.push([(r.b-r.a>10?'':WD[dt.getDay()]+' ')+dt.getDate(),v,`${WD[dt.getDay()]} ${dt.getDate()}/${pad(dt.getMonth()+1)}: ${brl(v)}`,dt.getDay()===0])}
-  const mx=Math.max(...serie.map(s=>s[1]),1);
-  const byBrand=Object.entries(BRANDS).map(([k,b])=>[b.name,S.paid.filter(x=>x.brand===k).reduce((s,x)=>s+x.price,0),null,b.color]).filter(x=>F.brand==='all'||x[0]===BRANDS[F.brand].name);
-  const byUnit=UNITS.map(u=>[u.name,S.paid.filter(x=>x.unit===u.id).reduce((s,x)=>s+x.price,0)]).filter(x=>F.unit==='all'||x[0]===UNITS.find(u=>u.id===F.unit).name);
-  const svcMap={};S.paid.forEach(x=>{svcMap[x.svc]=svcMap[x.svc]||[0,0,x.brand];svcMap[x.svc][0]+=x.price;svcMap[x.svc][1]++});
-  const topSvc=Object.entries(svcMap).sort((a,b)=>b[1][0]-a[1][0]).slice(0,6).map(([k,v])=>[k,v[0],`${brl(v[0])} · ${v[1]}x`,BRANDS[v[2]].color]);
-  const payMap={};S.done.forEach(x=>payMap[x.pay]=(payMap[x.pay]||0)+1);
-  const payRows=Object.entries(payMap).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,(v/S.done.length*100).toFixed(0)+'%',k==='Assinatura'?'var(--blue)':'#a1a1aa']);
-  const oriMap={};S.L.filter(x=>x.status!=='cancelado').forEach(x=>oriMap[x.origin]=(oriMap[x.origin]||0)+1);const oriT=Object.values(oriMap).reduce((a,b)=>a+b,0)||1;
-  // insights
-  const wd=[0,0,0,0,0,0,0],wc=[0,0,0,0,0,0,0];stats(-55,0).paid.forEach(x=>{const k=addDays(TODAY,x.d).getDay();wd[k]+=x.price});for(let d=-55;d<=0;d++)wc[addDays(TODAY,d).getDay()]++;
-  const avgWd=wd.map((v,i)=>v/(wc[i]||1));const best=avgWd.indexOf(Math.max(...avgWd));const worst=avgWd.indexOf(Math.min(...avgWd.slice(1)));
-  const combos=[];UNITS.forEach(u=>u.brands.forEach(b=>{const ps=PROS.filter(p=>p.unit===u.id&&p.brand===b);let av=0,bz=0;for(let d=-27;d<0;d++){const [o,c]=hours(addDays(TODAY,d));av+=(c-o)*ps.length}APPTS.forEach(x=>{if(x.unit===u.id&&x.brand===b&&x.d>=-27&&x.d<0&&x.status!=='cancelado')bz+=x.dur});combos.push([u.name,BRANDS[b].name,bz/av])}));combos.sort((a,b)=>a[2]-b[2]);
-  const sumidos=Object.values(CLIENTS).flat().filter(c=>c.churn).length;
-
-  aBody.innerHTML=`
-  <div class="kpis">
-    <div class="card kpi"><div class="l">Faturamento · ${r.lab}</div><div class="v">${brl(S.fat)}</div>${dl(S.fat,P.fat)} <span class="xs dim">vs ${r.plab}</span></div>
-    <div class="card kpi"><div class="l">Atendimentos</div><div class="v">${num(S.n)}</div>${dl(S.n,P.n)}</div>
-    <div class="card kpi"><div class="l">Ticket médio</div><div class="v">${brl(S.ticket)}</div>${dl(S.ticket,P.ticket)}</div>
-    <div class="card kpi"><div class="l">Ocupação das cadeiras</div><div class="v">${(S.occ*100).toFixed(0)}%</div>${dl(S.occ,P.occ)}</div>
-    <div class="card kpi"><div class="l">Faltas (no-show)</div><div class="v">${S.faltas}</div><span class="xs" style="color:var(--bad)">${brl(S.faltaVal)} perdidos</span></div>
-    <div class="card kpi"><div class="l">Clube PJ · recorrente/mês</div><div class="v">${brl(mrr)}</div><span class="xs dim">${PLANS.reduce((s,p)=>s+p.subs,0)} assinantes</span></div>
-  </div>
-  ${F.per==='hoje'?`<div class="card row between wrap" style="margin-bottom:12px"><div><div class="muted small">Ainda previsto para hoje</div><div style="font-size:20px;font-weight:800">${brl(S.previsto)} <span class="muted small" style="font-weight:400">em ${S.nPrev} horários confirmados</span></div></div><div class="small muted">Atualizado às ${hm(NOWMIN)}</div></div>`:''}
-  <div class="grid2">
-    <div class="card"><h3>Faturamento ${F.per==='hoje'?'por hora':'por dia'}</h3>
-      <div class="bars">${serie.map(s=>`<div class="b"><span class="tip">${s[2]}</span><i style="height:${s[1]/mx*100}%;${s[3]?'background:#8a6d33':''}"></i><em>${s[0]}</em></div>`).join('')}</div>
-    </div>
-    <div class="card"><h3>💡 Leituras automáticas</h3>
-      <div class="ins"><span>📈</span><div><b>${WDF[best][0].toUpperCase()+WDF[best].slice(1)}</b> é o dia mais forte da rede (média de ${brl(avgWd[best])}/dia). ${WDF[worst][0].toUpperCase()+WDF[worst].slice(1)} é o mais fraco (${brl(avgWd[worst])}).</div></div>
-      <div class="ins"><span>🪑</span><div>Menor ocupação nos últimos 28 dias: <b>${combos[0][1]} – ${combos[0][0]}</b> (${(combos[0][2]*100).toFixed(0)}%). Vale uma promoção de ${WDF[worst]}.</div></div>
-      <div class="ins"><span>📲</span><div><b>${sumidos} clientes</b> não voltam há mais de 40 dias. Dá para chamar todos pelo WhatsApp na aba Clientes.</div></div>
-      <div class="ins"><span>⚠️</span><div>As faltas custaram <b>${brl(S.faltaVal)}</b> no período. Sugestão: pedir sinal via Pix para quem já faltou 2 vezes.</div></div>
-    </div>
-  </div>
-  <div class="grid2 eq" style="margin-top:12px">
-    <div class="card"><h3>Por espaço</h3>${hbars(byBrand)}<h3 style="margin-top:16px">Por unidade</h3>${hbars(byUnit,'#a1a1aa')}</div>
-    <div class="card"><h3>Serviços que mais faturam</h3>${hbars(topSvc)}</div>
-  </div>
-  <div class="grid2 eq" style="margin-top:12px">
-    <div class="card"><h3>Formas de pagamento (atendimentos)</h3>${hbars(payRows)}</div>
-    <div class="card"><h3>De onde vêm os agendamentos</h3>${hbars(Object.entries(oriMap).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,v,(v/oriT*100).toFixed(0)+'%',k==='App'?'var(--ok)':k==='WhatsApp'?'#25d366':'#a1a1aa']))}<p class="xs dim">Quanto mais pelo app, menos tempo da recepção no WhatsApp.</p></div>
+/* ---- Cadastro de profissionais ---- */
+const ROLES=['Barbeiro','Cabeleireira','Manicure','Esteticista','Especialista kids','Recepção'];
+let showForm=false;const FP={days:[0,1,1,1,1,1,1]};
+function aProfissionais(){
+  const u=UNITS.find(x=>x.id===F.unit);
+  const ps=PROS.filter(p=>p.unit===F.unit&&(F.brand==='all'||p.brand===F.brand));
+  const form=`<div class="card" style="margin-bottom:12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <label class="small muted">Nome<input id="pfN" placeholder="Nome do profissional"></label>
+    <label class="small muted">Espaço<select id="pfB">${u.brands.map(k=>`<option value="${k}">${BRANDS[k].name}</option>`).join('')}</select></label>
+    <label class="small muted">Função<select id="pfR">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select></label>
+    <label class="small muted">Comissão (%)<input id="pfC" type="number" value="40" min="0" max="100"></label>
+    <label class="small muted">WhatsApp<input id="pfW" inputmode="tel" placeholder="(85) 9 0000-0000"></label>
+    <div class="small muted">Dias de trabalho<div class="row wrap" style="gap:6px;margin-top:6px">${WD.map((w,i)=>`<button class="chip ${FP.days[i]?'on':''}" onclick="FP.days[${i}]=FP.days[${i}]?0:1;this.classList.toggle('on')">${w}</button>`).join('')}</div></div>
+    <button class="btn" onclick="salvarPro()" style="align-self:end">Salvar profissional</button>
   </div>`;
+  aBody.innerHTML=`<div class="row between wrap" style="margin-bottom:12px"><div class="muted small">${ps.filter(p=>p.active!==false).length} ativos · ${ps.filter(p=>p.active===false).length} afastados</div>
+    <button class="btn" style="width:auto;padding:10px 16px" onclick="showForm=!showForm;aProfissionais()">${showForm?'Fechar':'+ Cadastrar profissional'}</button></div>
+  ${showForm?form:''}
+  <div class="card tblwrap"><table><thead><tr><th>Profissional</th><th>Espaço</th><th>Função</th><th>Comissão</th><th>Dias</th><th>WhatsApp</th><th>Situação</th></tr></thead><tbody>
+  ${ps.map(p=>`<tr style="${p.active===false?'opacity:.45':''}"><td><div class="row"><div class="av" style="width:32px;height:32px;font-size:12px;background:${BRANDS[p.brand].color}">${initials(p.name)}</div><b>${p.name}</b>${p.novo?' <span class="tag" style="background:#4ade8033;color:var(--ok)">novo</span>':''}</div></td>
+  <td><span class="dot" style="background:${BRANDS[p.brand].color}"></span>${BRANDS[p.brand].short}</td><td>${p.role}</td><td>${Math.round(p.comm*100)}%</td><td>${p.days}</td><td>${p.phone}</td>
+  <td><button class="chip ${p.active!==false?'on':''}" onclick="PBYID['${p.id}'].active=PBYID['${p.id}'].active===false;renderAdmin()">${p.active!==false?'Ativo':'Afastado'}</button></td></tr>`).join('')}
+  </tbody></table><p class="xs dim" style="margin-top:10px">Quem é cadastrado aqui já aparece no app do cliente e na agenda. "Afastado" (férias, folga longa) some do app sem perder o histórico.</p></div>`;
 }
+function salvarPro(){
+  const n=pfN.value.trim();if(n.length<2){toast('Informe o nome');return}
+  const sel=WD.filter((w,i)=>FP.days[i]);
+  const p={id:'p'+PROS.length+'n',name:n,brand:pfB.value,unit:F.unit,role:pfR.value,comm:(+pfC.value||0)/100,phone:pfW.value||'—',days:sel.length===7?'Todos os dias':sel.join(', '),active:true,rating:'5.0',novo:true};
+  PROS.push(p);PBYID[p.id]=p;showForm=false;toast(n+' cadastrado(a) e já disponível no app');renderAdmin();
+}
+
+/* ============ PAINEL DO DONO (só financeiro) ============ */
+const O={per:'mes'};
+const COST={igb:54000,bsd:27000}; // custos fixos/mês (exemplo): aluguel, condomínio, recepção, energia, limpeza
+const INSUMOS=.07;const CLUBE_SHARE={igb:.64,bsd:.36};
+const clubeMes=()=>PLANS.reduce((s,p)=>s+p.subs*p.price,0);
+function fin(u,a,b){
+  const S=stats(a,b,u,'all');const pr=(b-a+1)/30;
+  const pessoas=new Set(S.done.map(x=>x.client)).size;
+  const clube=clubeMes()*CLUBE_SHARE[u]*pr;
+  const com=S.done.reduce((s,x)=>s+(x.pay==='Assinatura'?25:x.price*PBYID[x.pro].comm),0);
+  const ins=S.fat*INSUMOS,fixo=COST[u]*pr,receita=S.fat+clube,lucro=receita-com-ins-fixo;
+  const esp=UNITS.find(x=>x.id===u).brands.map(k=>[BRANDS[k].name,S.paid.filter(x=>x.brand===k).reduce((s,x)=>s+x.price,0),null,BRANDS[k].color]);
+  return{u,S,pessoas,clube,com,ins,fixo,receita,lucro,margem:receita?lucro/receita:0,esp};
+}
+const UCOL={igb:'#d4a64a',bsd:'#9aa4b2'};
+function renderOwner(){
+  const r=range(O.per);
+  const C=UNITS.map(u=>fin(u.id,r.a,r.b)),P=UNITS.map(u=>fin(u.id,r.pa,r.pb));
+  const sum=(arr,k)=>arr.reduce((s,x)=>s+x[k],0);
+  const tot={pessoas:sum(C,'pessoas'),receita:sum(C,'receita'),com:sum(C,'com'),lucro:sum(C,'lucro'),n:C.reduce((s,x)=>s+x.S.n,0)};
+  const ptot={pessoas:sum(P,'pessoas'),receita:sum(P,'receita'),com:sum(P,'com'),lucro:sum(P,'lucro')};
+  let serie=[];
+  if(O.per==='hoje'){for(let h=10;h<22;h++)serie.push([h+'h',C.map(c=>c.S.paid.filter(x=>Math.floor(x.start/60)===h).reduce((s,x)=>s+x.price,0)),h+'h']);}
+  else for(let d=r.a;d<=r.b;d++){const dt=addDays(TODAY,d);serie.push([(r.b-r.a>10?'':WD[dt.getDay()]+' ')+dt.getDate(),C.map(c=>c.S.paid.filter(x=>x.d===d).reduce((s,x)=>s+x.price,0)),`${WD[dt.getDay()]} ${dt.getDate()}/${pad(dt.getMonth()+1)}`])}
+  const mx=Math.max(...serie.map(s=>s[1][0]+s[1][1]),1);
+  const ln=(l,v,c,b)=>`<div class="line"><span class="${b?'':'muted'}">${l}</span><b style="${c?'color:'+c:''}">${v}</b></div>`;
+  oBody.innerHTML=`
+  <div class="row between wrap" style="margin-bottom:12px"><div><div style="font-size:20px;font-weight:800">Painel financeiro</div><div class="muted small">Visão do dono · somente leitura · ${r.lab}</div></div>
+  <div class="scrollx">${PERS.map(p=>`<button class="chip ${O.per===p[0]?'on':''}" onclick="O.per='${p[0]}';renderOwner()">${p[1]}</button>`).join('')}</div></div>
+  <div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+    <div class="card kpi"><div class="l">Pessoas atendidas</div><div class="v">${num(tot.pessoas)}</div>${dl(tot.pessoas,ptot.pessoas)} <span class="xs dim">${num(tot.n)} atendimentos</span></div>
+    <div class="card kpi"><div class="l">Faturamento total</div><div class="v">${brl(tot.receita)}</div>${dl(tot.receita,ptot.receita)} <span class="xs dim">vs ${r.plab}</span></div>
+    <div class="card kpi"><div class="l">Comissões pagas</div><div class="v">${brl(tot.com)}</div><span class="xs dim">${(tot.com/tot.receita*100||0).toFixed(0)}% do faturamento</span></div>
+    <div class="card kpi"><div class="l">Lucro</div><div class="v" style="color:${tot.lucro>=0?'var(--ok)':'var(--bad)'}">${brl(tot.lucro)}</div>${dl(tot.lucro,ptot.lucro)} <span class="xs dim">margem ${(tot.lucro/tot.receita*100||0).toFixed(0)}%</span></div>
+  </div>
+  <h3 style="font-size:15px;margin:6px 0 10px">Resultado por sede</h3>
+  <div class="grid2 eq">${C.map((c,i)=>{const u=UNITS.find(x=>x.id===c.u);return`<div class="card" style="border-top:3px solid ${UCOL[c.u]}">
+    <div class="row between"><b style="font-size:16px">📍 ${u.name}</b>${dl(c.lucro,P[i].lucro)}</div>
+    <div class="row" style="gap:18px;margin:10px 0 6px"><div><div class="xs muted">Pessoas</div><div style="font-size:20px;font-weight:800">${num(c.pessoas)}</div></div><div><div class="xs muted">Atendimentos</div><div style="font-size:20px;font-weight:800">${num(c.S.n)}</div></div><div><div class="xs muted">Ticket médio</div><div style="font-size:20px;font-weight:800">${brl(c.S.ticket)}</div></div></div>
+    ${ln('Serviços',brl(c.S.fat))}${ln('Clube PJ (assinaturas)',brl(c.clube))}${ln('Faturamento',brl(c.receita),'',1)}
+    ${ln('(−) Comissões',brl(c.com),'var(--bad)')}${ln('(−) Produtos e insumos',brl(c.ins),'var(--bad)')}${ln('(−) Custos fixos da loja',brl(c.fixo),'var(--bad)')}
+    <div class="line" style="font-size:16px"><b>Lucro</b><b style="color:${c.lucro>=0?'var(--ok)':'var(--bad)'}">${brl(c.lucro)} <span class="xs muted">(${(c.margem*100).toFixed(0)}%)</span></b></div>
+    <div style="margin-top:12px">${hbars(c.esp)}</div></div>`}).join('')}</div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><h3>Faturamento de serviços ${O.per==='hoje'?'por hora':'por dia'}</h3>
+      <div class="legend" style="margin-top:-4px">${UNITS.map(u=>`<span><i class="dot" style="background:${UCOL[u.id]}"></i>${u.name}</span>`).join('')}</div>
+      <div class="bars">${serie.map(s=>`<div class="b"><span class="tip">${s[2]}: ${UNITS.map((u,k)=>u.name.split(' ')[0]+' '+brl(s[1][k])).join(' · ')}</span><i style="height:${s[1][1]/mx*100}%;background:${UCOL.bsd};border-radius:4px 4px 0 0"></i><i style="height:${s[1][0]/mx*100}%;background:${UCOL.igb};border-radius:0"></i><em>${s[0]}</em></div>`).join('')}</div>
+    </div>
+    <div class="card"><h3>Comparativo das sedes</h3>
+      <div class="xs muted" style="margin-bottom:6px">Lucro</div>${hbars(C.map(c=>[UNITS.find(x=>x.id===c.u).name,Math.max(c.lucro,0),brl(c.lucro),UCOL[c.u]]))}
+      <div class="xs muted" style="margin:10px 0 6px">Comissões pagas</div>${hbars(C.map(c=>[UNITS.find(x=>x.id===c.u).name,c.com,null,UCOL[c.u]]))}
+      <div class="xs muted" style="margin:10px 0 6px">Pessoas atendidas</div>${hbars(C.map(c=>[UNITS.find(x=>x.id===c.u).name,c.pessoas,num(c.pessoas),UCOL[c.u]]))}
+    </div>
+  </div>
+  <p class="xs dim" style="margin-top:12px">Custos fixos e % de insumos são exemplos. No sistema real, cada sede tem seus custos cadastrados e o lucro é calculado sozinho.</p>`;
+}
+
 
 function aAgenda(){
   const d=F.agDay;const dt=addDays(TODAY,d);const [op,cl]=hours(dt);const PX=1.15;
@@ -524,6 +566,7 @@ function aAgenda(){
       </div></div>`}).join('')}
   </div>
   <p class="xs dim" style="margin-top:8px">Na versão final: arrastar para remarcar, encaixe, bloqueio de horário (almoço/folga) e check-in na chegada.</p>`;
+  h=`<div class="row between wrap" style="margin-bottom:10px"><div></div><button class="btn" style="width:auto;padding:10px 16px" onclick="toast('Abre o agendamento de balcão: cliente, serviço, profissional e horário')">+ Agendar no balcão</button></div>`+h;
   aBody.innerHTML=h;
 }
 
@@ -531,7 +574,7 @@ function aEquipe(){
   const r=range();const S=stats(r.a,r.b);
   const rows=prosF().map(p=>{const done=S.done.filter(x=>x.pro===p.id);const paid=done.filter(x=>x.pay!=='Assinatura');const fat=paid.reduce((s,x)=>s+x.price,0);
     const clubeVal=done.filter(x=>x.pay==='Assinatura').length*25;const fal=S.L.filter(x=>x.pro===p.id&&x.status==='faltou').length;
-    return{p,n:done.length,fat,ticket:paid.length?fat/paid.length:0,com:fat*BRANDS[p.brand].comm+clubeVal,fal}}).sort((a,b)=>b.fat-a.fat);
+    return{p,n:done.length,fat,ticket:paid.length?fat/paid.length:0,com:fat*p.comm+clubeVal,fal}}).sort((a,b)=>b.fat-a.fat);
   const tot=rows.reduce((s,x)=>s+x.com,0);
   aBody.innerHTML=`<div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
     <div class="card kpi"><div class="l">Comissões a pagar · ${r.lab}</div><div class="v">${brl(tot)}</div></div>
@@ -540,7 +583,7 @@ function aEquipe(){
   </div>
   <div class="card tblwrap"><h3>Ranking da equipe</h3><table><thead><tr><th>#</th><th>Profissional</th><th>Espaço</th><th>Atend.</th><th>Faturamento</th><th>Ticket</th><th>Faltas</th><th>⭐</th><th>Comissão</th></tr></thead><tbody>
   ${rows.map((x,i)=>`<tr><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td><b>${x.p.name}</b><div class="xs dim">${UNITS.find(u=>u.id===x.p.unit).name}</div></td><td><span class="dot" style="background:${BRANDS[x.p.brand].color}"></span>${BRANDS[x.p.brand].short}</td><td>${x.n}</td><td><b>${brl(x.fat)}</b></td><td>${brl(x.ticket)}</td><td>${x.fal}</td><td>${x.p.rating}</td><td style="color:var(--barber)"><b>${brl(x.com)}</b></td></tr>`).join('')}
-  </tbody></table><p class="xs dim" style="margin-top:10px">Regra de exemplo: 40% Barber/Hair, 35% Kids + R$ 25 por atendimento de assinante. Cada salão define a própria regra (por serviço, por profissional, com desconto de produto etc.).</p></div>`;
+  </tbody></table><p class="xs dim" style="margin-top:10px">Comissão definida no cadastro de cada profissional + R$ 25 por atendimento de assinante do Clube.</p></div>`;
 }
 
 function aClientes(){
