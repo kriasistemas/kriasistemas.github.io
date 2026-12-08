@@ -43,6 +43,9 @@ h2{font-size:19px;margin:0 0 12px;font-weight:600}
 .subt a.on{color:var(--ink);border-color:var(--aq)}
 .btn{border:0;background:var(--aq);color:#fff;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600}
 .btn.dk{background:var(--deep)}.btn.ghost{background:var(--aq2);color:var(--ink)}
+.btn.wa{background:#1fa855;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}@media(max-width:420px){.mb{grid-template-columns:minmax(0,1fr)}}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn.sm{min-height:36px;padding:6px 13px;font-size:14px;border-radius:10px}
 .card{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--sh)}
 .grid{display:grid;gap:16px}
@@ -214,6 +217,9 @@ const COMB={Maracanaú:1250,Caucaia:980,Messejana:720,Centro:530};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const modal=(t,h)=>{$('#dt').textContent=t;$('#dbd').innerHTML=h;$('#dlg').showModal()};
 $('#dx').onclick=()=>$('#dlg').close();
+const waUrl=(tel,msg)=>`https://wa.me/55${String(tel).replace(/\D/g,'')}${msg?`?text=${encodeURIComponent(msg)}`:''}`;
+const WAI='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>';
+const msgBtns=(id,lbl,tel,msg)=>`<div class="mb"><button class="btn ghost" id="${id}">${lbl}</button><a class="btn wa" href="${waUrl(tel,msg)}" target="_blank" rel="noopener">${WAI}Enviar no WhatsApp</a></div>`;
 const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Não foi possível copiar aqui'));
 const deve=r=>TIT.filter(t=>t.r===r.id&&!t.pg).reduce((s,t)=>s+t.v,0);
 const atraso=r=>Math.max(0,...TIT.filter(t=>t.r===r.id&&!t.pg).map(t=>t.d));
@@ -282,17 +288,17 @@ function entrega(p){const r=rv(p.r),tot=p.q*p.pu;let pg='';
  $('#dbd').querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{pg=x.dataset.pg;$('#dbd').querySelectorAll('[data-pg]').forEach(y=>y.classList.toggle('on',y===x));$('#okr').disabled=false});
  $('#okr').onclick=()=>{if(!pg)return;const c=p.q+p.b;r.vas=Math.max(0,r.vas+c-p.q);p.st=3;p.pag=pg;p.vaz=p.q;p.din=tot;r.sem=0;r.ult=p.q;r.mes+=c;$('#dlg').close();toast(`Recebido · ${brl(tot)} no ${pg}`);go()}}
 
-V.revendedores=()=>`<div class="ttl"><div><h1>Revendedores</h1><p class="sub">${R.length} pontos de venda${perfil==='Vendedor'?` · carteira de ${esc(vendAt)}`:''}</p></div><input id="rq" placeholder="Buscar nome ou rota" style="max-width:280px"></div>
+V.revendedores=()=>`<div class="ttl"><div><h1>Revendedores</h1><p class="sub">${R.filter(r=>perfil!=='Vendedor'||r.vend===vendAt).length} pontos de venda${perfil==='Vendedor'?` · carteira de ${esc(vendAt)}`:''}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="rq" placeholder="Buscar nome ou rota" style="max-width:260px"><button class="btn" id="nrv">Novo revendedor</button></div></div>
  <div class="grid g3" id="rg" style="margin-top:20px">${R.filter(r=>perfil!=='Vendedor'||r.vend===vendAt).map(r=>`<div class="card rc" data-s="${esc((r.n+' '+r.rota).toLowerCase())}"><div class="hd"><span class="ini">${ini(r.n)}</span><div><b style="font-weight:600">${esc(r.n)}</b><div class="mut">${r.t} · ${r.rota} · ${r.dia}</div></div></div>
  <div class="mut">Compra ${r.media} garrafões a cada ${r.ritmo} dias</div>
  <div><div style="display:flex;justify-content:space-between" class="mut"><span>Vasilhames</span><span>${r.vas} de ${r.lim}</span></div><div class="bar"><i class="${r.vas>r.lim?'over':''}" style="width:${Math.min(100,r.vas/r.lim*100)}%"></i></div></div>
- <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${deve(r)?`<span class="chip ${atraso(r)?'bad':''}">${brl(deve(r))} em aberto</span>`:'<span class="chip ok">Em dia</span>'}<button class="btn ghost sm" data-fi="${r.id}">Ficha</button></div></div>`).join('')}</div>`;
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${deve(r)?`<span class="chip ${atraso(r)?'bad':''}">${brl(deve(r))} em aberto</span>`:'<span class="chip ok">Em dia</span>'}<span style="display:flex;gap:6px"><a class="btn wa sm" href="${waUrl(r.tel)}" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp" aria-label="WhatsApp de ${esc(r.n)}">${WAI}</a><button class="btn ghost sm" data-fi="${r.id}">Ficha</button></span></div></div>`).join('')}</div>`;
 function ficha(r){const ts=TIT.filter(t=>t.r===r.id&&!t.pg);
  const msg=`Olá, ${r.resp.split(' ')[0]}! Segue o extrato do ${r.n}:\n${ts.length?ts.map(t=>`• ${t.doc}: ${brl(t.v)} — ${t.d>0?`vencido há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}`).join('\n'):'• Nenhuma conta em aberto'}\nVasilhames com vocês: ${r.vas}.`;
  modal(r.n,`<p class="mut" style="margin-top:0">${esc(r.resp)} · ${r.tel}<br>${esc(r.end)} · ${esc(r.ref)}</p>
  <div class="li"><span class="mut">Entrega</span><span>${r.dia}, ${r.hr}</span></div><div class="li"><span class="mut">Preço · prazo</span><span>${brl(r.preco)} · ${prazoTxt(r.prazo)}</span></div>
  <div class="li"><span class="mut">Limite de crédito</span><span>${brl0(r.cred)}</span></div><div class="li"><span class="mut">Vendedor</span>${perfil==='Vendedor'?`<span>${esc(r.vend)}</span>`:`<select id="fv" data-r="${r.id}" style="max-width:180px;min-height:38px;padding:6px 10px">${vAtivos().map(v=>`<option ${v.n===r.vend?'selected':''}>${esc(v.n)}</option>`).join('')}</select>`}</div>
- <h2 style="margin-top:16px">Extrato para o WhatsApp</h2><pre>${esc(msg)}</pre><button class="btn" id="cpx">Copiar extrato</button>`);$('#cpx').onclick=()=>copy(msg,'Extrato copiado')}
+ <h2 style="margin-top:16px">Extrato para o WhatsApp</h2><pre>${esc(msg)}</pre>${msgBtns('cpx','Copiar extrato',r.tel,msg)}<button class="btn ghost" id="edr" data-er="${r.id}" style="width:100%;margin-top:14px">Editar cadastro</button>`);$('#cpx').onclick=()=>copy(msg,'Extrato copiado')}
 
 V.parados=()=>{const l=R.filter(r=>parado(r)||menos(r));
  return `<div class="ttl"><div><h1>${l.length} revendedores saíram do ritmo</h1><p class="sub">O sistema aprende quanto e de quanto em quanto tempo cada um compra</p></div></div>
@@ -300,8 +306,27 @@ V.parados=()=>{const l=R.filter(r=>parado(r)||menos(r));
  <div style="font-size:30px;font-weight:700;line-height:1">${parado(r)?`${r.sem} dias`:`${r.ult} garrafões`}</div><div class="mut">${parado(r)?`sem comprar · o normal é a cada ${r.ritmo}`:`no último pedido · a média é ${r.media}`}</div>
  <button class="btn" data-zap="${r.id}">Chamar no WhatsApp</button></div>`).join('')}</div>
  <div class="card" style="margin-top:16px"><h2>Ritmo de todos</h2><div class="scroll"><table><thead><tr><th>Revendedor</th><th>Costuma</th><th>Sem comprar</th><th>Situação</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${r.media} / ${r.ritmo} dias</td><td class="num">${r.sem} dias</td><td>${parado(r)?'<span class="chip bad">Passou do dia</span>':menos(r)?'<span class="chip warn">Comprando menos</span>':'<span class="chip ok">No ritmo</span>'}</td></tr>`).join('')}</tbody></table></div></div>`};
+function formRev(id){const r=id==null?{n:'',t:'Depósito',resp:'',tel:'',end:'',ref:'',rota:ROTAS[0],dia:'Segunda',hr:'7h às 12h',preco:7.30,media:40,ritmo:7,lim:60,prazo:7,cred:1000,vend:perfil==='Vendedor'?vendAt:(vAtivos()[0]||{}).n}:rv(id);
+ const opt=(a,v)=>a.map(x=>`<option ${String(x)===String(v)?'selected':''}>${esc(x)}</option>`).join('');
+ modal(id==null?'Novo revendedor':'Cadastro · '+r.n,`<form id="rf" class="f">
+ <label style="grid-column:1/-1">Nome do estabelecimento<input id="r1" value="${esc(r.n)}" required></label>
+ <label>Tipo<select id="r2">${opt(['Depósito','Mercadinho','Ponto de venda','Conveniência'],r.t)}</select></label><label>Responsável<input id="r3" value="${esc(r.resp)}" required></label>
+ <label>Telefone / WhatsApp<input id="r4" value="${esc(r.tel)}" placeholder="(85) 9....-...." required></label><label>Vendedor<select id="r5" ${perfil==='Vendedor'?'disabled':''}>${opt(vAtivos().map(v=>v.n),r.vend)}</select></label>
+ <label style="grid-column:1/-1">Endereço de entrega<input id="r6" value="${esc(r.end)}" required></label>
+ <label style="grid-column:1/-1">Ponto de referência<input id="r7" value="${esc(r.ref)}"></label>
+ <label>Rota<select id="r8">${opt(ROTAS,r.rota)}</select></label><label>Dia de entrega<select id="r9">${opt(['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],r.dia)}</select></label>
+ <label>Horário de recebimento<input id="r10" value="${esc(r.hr)}"></label><label>Preço do garrafão (R$)<input id="r11" type="number" step="0.01" value="${r.preco}"></label>
+ <label>Compra normalmente (garrafões)<input id="r12" type="number" value="${r.media}"></label><label>A cada quantos dias<input id="r13" type="number" value="${r.ritmo}"></label>
+ <label>Vasilhames combinados<input id="r14" type="number" value="${r.lim}"></label><label>Prazo de pagamento<select id="r15">${[0,7,15,30].map(x=>`<option value="${x}" ${x===r.prazo?'selected':''}>${prazoTxt(x)}</option>`).join('')}</select></label>
+ <label>Limite de crédito (R$)<input id="r16" type="number" value="${r.cred}"></label>
+ <button class="btn" style="grid-column:1/-1">Salvar revendedor</button></form>`);
+ $('#rf').onsubmit=e=>{e.preventDefault();const g=i=>$('#r'+i).value.trim(),num=i=>+$('#r'+i).value||0;
+  const d={n:g(1),t:g(2),resp:g(3),tel:g(4),vend:perfil==='Vendedor'?vendAt:g(5),end:g(6),ref:g(7),rota:g(8),dia:g(9),hr:g(10),preco:num(11),media:num(12),ritmo:num(13)||7,lim:num(14),prazo:+$('#r15').value,cred:num(16)};
+  if(id==null){R.push({...d,id:Math.max(...R.map(x=>x.id))+1,ult:d.media,sem:0,vas:0,mes:0});toast(`${d.n} cadastrado · já pode fazer pedido`)}else{Object.assign(r,d);toast('Cadastro atualizado')}
+  $('#dlg').close();go()}}
+
 function zap(r){const msg=`Oi, ${r.resp.split(' ')[0]}! Tudo bem? Faz ${r.sem} dias que não passamos aí no ${r.n}. Posso mandar os ${r.media} garrafões no próximo caminhão de ${r.dia.toLowerCase()}? Se preferir, faça o pedido pelo nosso link.`;
- modal('Mensagem para '+r.n,`<pre>${esc(msg)}</pre><p class="mut">${r.tel}</p><button class="btn" id="cpz">Copiar mensagem</button>`);$('#cpz').onclick=()=>copy(msg,'Mensagem copiada')}
+ modal('Mensagem para '+r.n,`<pre>${esc(msg)}</pre><p class="mut">Para ${esc(r.resp)} · ${r.tel}</p>${msgBtns('cpz','Copiar mensagem',r.tel,msg)}`);$('#cpz').onclick=()=>copy(msg,'Mensagem copiada')}
 
 V.precos=()=>`<div class="ttl"><div><h1>Preços e prazos</h1><p class="sub">O preço certo entra sozinho no pedido, sem consultar planilha</p></div></div>
  <div class="grid g3" style="margin-top:20px"><div class="card"><h2>Faixas</h2><div class="li"><span>Até 99 garrafões</span><b>Preço do revendedor</b></div><div class="li"><span>100 ou mais</span><b>R$ 6,90</b></div><div class="li"><span>Pedido mínimo</span><b>20 garrafões</b></div></div>
@@ -394,7 +419,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#sair2')){e.preventDe
   const pm=m=>ps.filter(p=>p.pag===m).reduce((s,p)=>s+(p.din||0),0);modal('Volta do caminhão · '+d.vt,`<div class="li"><span>Entregas feitas</span><b>${ps.length}</b></div><div class="li"><span>Vazios recolhidos</span><b>${vz}</b></div>${['Dinheiro','Pix','Crédito'].map(m=>`<div class="li"><span>${m}</span><b class="num">${brl(pm(m))}</b></div>`).join('')}<div class="li"><b>Total recebido</b><b class="num">${brl(din)}</b></div><button class="btn" id="okv" style="margin-top:12px;width:100%">Conferido</button>`);
   $('#okv').onclick=()=>{EST.vazios+=vz;ps.forEach(p=>p.vaz=0);$('#dlg').close();toast('Volta conferida · estoque atualizado');go()}}
  if(d.en)entrega(PD.find(x=>x.id==d.en));
- if(d.cb){const t=TIT[d.cb],r=rv(t.r),msg=`Olá, ${r.resp.split(' ')[0]}! Lembrete: o ${t.doc} de ${brl(t.v)} ${t.d>0?`venceu há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}. Posso mandar a segunda via ou o Pix?`;modal('Cobrança · '+r.n,`<pre>${esc(msg)}</pre><button class="btn" id="cpc">Copiar mensagem</button>`);$('#cpc').onclick=()=>copy(msg,'Mensagem copiada')}
+ if(d.cb){const t=TIT[d.cb],r=rv(t.r),msg=`Olá, ${r.resp.split(' ')[0]}! Lembrete: o ${t.doc} de ${brl(t.v)} ${t.d>0?`venceu há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}. Posso mandar a segunda via ou o Pix?`;modal('Cobrança · '+r.n,`<pre>${esc(msg)}</pre>${msgBtns('cpc','Copiar mensagem',r.tel,msg)}`);$('#cpc').onclick=()=>copy(msg,'Mensagem copiada')}
  if(d.bx){TIT[d.bx].pg=1;toast('Pagamento registrado');go()}
  if(d.vis){VEND.find(x=>x.n===d.vis).vis++;toast('Visita registrada');go()}
  if(b.id==='cf'){modal('Carga da fábrica',`<form id="cff" class="f"><label>Cheios recebidos<input type="number" id="c1" value="600"></label><label>Vazios devolvidos<input type="number" id="c2" value="600"></label><button class="btn" style="grid-column:1/-1">Registrar</button></form>`);
@@ -403,7 +428,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#sair2')){e.preventDe
   $('#dff').onsubmit=ev=>{ev.preventDefault();const n=$('#d1').value.trim(),x=DESP.find(z=>z.d===n);if(x)x.v+=+$('#d2').value||0;else DESP.push({d:n,v:+$('#d2').value||0});DESP.sort((a,b)=>b.v-a.v);$('#dlg').close();toast('Despesa lançada');go()}}
  if(b.id==='pf'){const q=+$('#pq').value||0;if(q<20){toast('Pedido mínimo: 20 garrafões');return}const v=$('#pv').value;addPed(portalR,q,'Link',v);toast(`Pedido enviado! Já chegou para o vendedor ${v}.`);go()}
  if(b.id==='prp'){$('#pq').value=[...PD].reverse().find(p=>p.r===portalR).q;portCalc()}
- if(b.id==='nv')formVend(null);if(d.ev)formVend(+d.ev);
+ if(b.id==='nv')formVend(null);if(b.id==='nrv')formRev(null);if(d.er)formRev(+d.er);if(d.ev)formVend(+d.ev);
  if(b.id==='sair')sair();
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='nq')pedCalc();if(t.id==='pq')portCalc();
