@@ -47,6 +47,8 @@ h2{font-size:19px;margin:0 0 12px;font-weight:600}
 .mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}@media(max-width:420px){.mb{grid-template-columns:minmax(0,1fr)}}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .arw{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.arw button{min-width:56px;font-size:20px;line-height:1;padding:4px 14px}
+textarea{font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;resize:vertical;line-height:1.45;margin-bottom:6px}
+.ra{display:flex;gap:6px;flex:none}.ra .btn{min-width:40px;padding:6px 9px;font-size:16px}
 .btn.sm{min-height:36px;padding:6px 13px;font-size:14px;border-radius:10px}
 .card{background:var(--card);border-radius:18px;padding:18px;box-shadow:var(--sh)}
 .grid{display:grid;gap:16px}
@@ -184,7 +186,7 @@ const G=[
 {id:'rev',l:'Revendedores',s:[['revendedores','Cadastro'],['parados','Parados'],['precos','Preços e prazos'],['cadvend','Vendedores']]},
 {id:'vas',l:'Vasilhames',s:[['vasilhames','Vasilhames'],['estoque','Estoque']]},
 {id:'din',l:'Dinheiro',s:[['receber','A receber'],['financeiro','Lucro e despesas'],['vendedores','Vendedores e metas']]}];
-const PERF={Dono:['*','D'],'Escritório':[['painel','pedidos','portal','cargas','revendedores','parados','precos','cadvend','vasilhames','estoque','receber'],'E'],Vendedor:[['revendedores','parados','pedidos','vendedores'],'C'],Motorista:[['motorista'],'A'],Revendedor:[['portal'],'SJ']};
+const PERF={Dono:['*','D'],'Escritório':[['painel','pedidos','portal','cargas','revendedores','parados','precos','cadvend','vasilhames','estoque','receber'],'E'],Vendedor:[['painel','revendedores','parados','pedidos','vendedores'],'C'],Motorista:[['motorista'],'A'],Revendedor:[['portal'],'SJ']};
 let perfil='Dono';
 
 const CUSTO=4.10,CAP=400;
@@ -224,7 +226,13 @@ const modal=(t,h)=>{$('#dt').textContent=t;$('#dbd').innerHTML=h;$('#dlg').showM
 $('#dx').onclick=()=>$('#dlg').close();
 const waUrl=(tel,msg)=>`https://wa.me/55${String(tel).replace(/\D/g,'')}${msg?`?text=${encodeURIComponent(msg)}`:''}`;
 const WAI='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>';
-const msgBtns=(id,lbl,tel,msg)=>`<div class="mb"><button class="btn ghost" id="${id}">${lbl}</button><a class="btn wa" href="${waUrl(tel,msg)}" target="_blank" rel="noopener">${WAI}Enviar no WhatsApp</a></div>`;
+const msgBtns=(id,lbl,tel,msg)=>`<div class="mb"><button class="btn ghost" id="${id}">${lbl}</button><a class="btn wa" href="${waUrl(tel,msg)}" data-tel="${esc(tel)}" target="_blank" rel="noopener">${WAI}Enviar no WhatsApp</a></div>`;
+const msgBox=(id,lbl,tel,msg)=>`<label>Mensagem · pode editar antes de enviar<textarea id="msgt" rows="6">${esc(msg)}</textarea></label>${msgBtns(id,lbl,tel,msg)}`;
+function wireMsg(id,ok){const t=$('#msgt'),a=$('#dbd a.btn.wa');const tel=a.dataset.tel;t.oninput=()=>{a.href=waUrl(tel,t.value)};$('#'+id).onclick=()=>copy(t.value,ok)}
+const msgZap=r=>`Oi, ${r.resp.split(' ')[0]}! Tudo bem? Faz ${r.sem} dias que não passamos aí no ${r.n}. Posso mandar os ${r.media} garrafões no próximo caminhão de ${r.dia.toLowerCase()}? Se preferir, faça o pedido pelo nosso link.`;
+const msgCob=t=>{const r=rv(t.r);return `Olá, ${r.resp.split(' ')[0]}! Lembrete: o ${t.doc} de ${brl(t.v)} ${t.d>0?`venceu há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}. Posso mandar a segunda via ou o Pix?`};
+const CPI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>';
+const rowAct=(k,id,tel,msg)=>`<span class="ra"><button class="btn ghost sm" data-ed="${k}:${id}" title="Editar mensagem" aria-label="Editar mensagem">✎</button><button class="btn ghost sm" data-cp="${k}:${id}" title="Copiar mensagem" aria-label="Copiar mensagem">${CPI}</button><a class="btn wa sm" href="${waUrl(tel,msg)}" target="_blank" rel="noopener" title="Enviar no WhatsApp" aria-label="Enviar no WhatsApp">${WAI}</a></span>`;
 const copy=(t,m)=>navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast('Não foi possível copiar aqui'));
 const deve=r=>TIT.filter(t=>t.r===r.id&&!t.pg).reduce((s,t)=>s+t.v,0);
 const atraso=r=>Math.max(0,...TIT.filter(t=>t.r===r.id&&!t.pg).map(t=>t.d));
@@ -241,7 +249,17 @@ const tank=(v,max,lbl)=>`<div class="tank"><i style="height:${Math.min(100,v/max
 const ring=(pc)=>{const c=2*Math.PI*40;return `<svg class="ring" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--aq2)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--aq)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*Math.min(1,pc/100)} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${pc}%</text></svg>`};
 
 const V={};
-V.painel=()=>{
+function painelVend(){const cart=R.filter(r=>r.vend===vendAt),ids=cart.map(r=>r.id),v=VEND.find(x=>x.n===vendAt)||{meta:1,real:0,vis:0,com:0};
+ const par=cart.filter(r=>parado(r)||menos(r)),atr=TIT.filter(t=>!t.pg&&t.d>=0&&ids.includes(t.r)).sort((a,b)=>b.d-a.d),acima=cart.filter(r=>r.vas>r.lim),novos=PD.filter(p=>p.v===vendAt&&p.st===0).length;
+ return `<section class="hero" style="grid-template-columns:minmax(0,1fr)"><div><h1>Bom dia, ${esc(vendAt)}! ${par.length} ${par.length===1?'cliente':'clientes'} para chamar e ${atr.length} ${atr.length===1?'conta':'contas'} para cobrar</h1><p class="sub">Terça, 1º de dezembro · sua carteira</p>
+ <div class="stats"><div><b>${cart.length}</b><span>revendedores na carteira</span></div><div><b>${Math.round(v.real/(v.meta||1)*100)}%</b><span>da meta do mês</span></div><div><b>${brl0(v.real*v.com)}</b><span>de comissão</span></div><div><b>${novos}</b><span>${novos===1?'pedido novo':'pedidos novos'}</span></div></div></div></section>
+ <div class="grid g3" style="margin-top:22px">
+ <div class="card"><h2>Chamar hoje</h2>${par.map(r=>`<div class="li"><span><b style="font-weight:600">${esc(r.n)}</b><br><span class="mut">${parado(r)?`${r.sem} dias sem comprar (normal ${r.ritmo})`:`pediu ${r.ult}, costuma ${r.media}`}</span></span>${rowAct('z',r.id,r.tel,msgZap(r))}</div>`).join('')||'<p class="mut">Todos no ritmo.</p>'}</div>
+ <div class="card"><h2>Cobrar hoje</h2>${atr.map(t=>`<div class="li"><span>${esc(rv(t.r).n)}<br><span class="chip ${t.d?'bad':'warn'}">${brl(t.v)}</span> <span class="mut">${t.d?`há ${t.d} dias`:'vence hoje'}</span></span>${rowAct('c',TIT.indexOf(t),rv(t.r).tel,msgCob(t))}</div>`).join('')||'<p class="mut">Nada para cobrar hoje.</p>'}</div>
+ <div class="card"><h2>Recolher vasilhames</h2>${acima.map(r=>`<div class="li"><span>${esc(r.n)}<br><span class="mut">${r.vas-r.lim} acima do combinado</span></span><span class="chip bad">${r.vas}/${r.lim}</span></div>`).join('')||'<p class="mut">Todos dentro do combinado.</p>'}</div></div>
+ <p class="mut" style="margin-top:14px">✎ edita a mensagem antes de enviar · copiar para usar no WhatsApp do computador · botão verde abre direto no WhatsApp do revendedor.</p>`}
+
+V.painel=()=>{if(perfil==='Vendedor')return painelVend();
  const par=R.filter(r=>parado(r)||menos(r)),atr=TIT.filter(t=>!t.pg&&t.d>=0).sort((a,b)=>b.d-a.d),acima=R.filter(r=>r.vas>r.lim);
  const rec=TIT.filter(t=>!t.pg).reduce((s,t)=>s+t.v,0),lvl=Math.min(1,EST.cheios/EST.cap);
  const sai=ROTAS.some(o=>rotaPeds(o).some(p=>p.st===2)),ent=PD.some(p=>p.dia==='Hoje'&&p.st===3);
@@ -255,8 +273,8 @@ V.painel=()=>{
  <text x="80" y="186" text-anchor="middle" fill="#04506e" font-size="24" font-weight="700">${nf(EST.cheios)}</text><text x="80" y="204" text-anchor="middle" fill="#04506e" font-size="12" font-weight="500">cheios no galpão</text></svg></section>
  <div class="tl">${steps.map(([h,l,s])=>{let c='';if(s===1)c='d';else if(!cur){c='c';cur=true}return `<div class="${c}"><b>${h}</b><span>${l}</span></div>`}).join('')}</div>
  <div class="grid g3" style="margin-top:22px">
- <div class="card"><h2>Chamar hoje</h2>${par.map(r=>`<div class="li"><span><b style="font-weight:600">${esc(r.n)}</b><br><span class="mut">${parado(r)?`${r.sem} dias sem comprar (normal ${r.ritmo})`:`pediu ${r.ult}, costuma ${r.media}`}</span></span><button class="btn sm" data-zap="${r.id}">Chamar</button></div>`).join('')}</div>
- <div class="card"><h2>Cobrar hoje</h2>${atr.map(t=>`<div class="li"><span>${esc(rv(t.r).n)}<br><span class="mut">${t.d?`vencido há ${t.d} dias`:'vence hoje'}</span></span><span class="chip ${t.d?'bad':'warn'}">${brl(t.v)}</span></div>`).join('')}</div>
+ <div class="card"><h2>Chamar hoje</h2>${par.map(r=>`<div class="li"><span><b style="font-weight:600">${esc(r.n)}</b><br><span class="mut">${parado(r)?`${r.sem} dias sem comprar (normal ${r.ritmo})`:`pediu ${r.ult}, costuma ${r.media}`}</span></span>${rowAct('z',r.id,r.tel,msgZap(r))}</div>`).join('')||'<p class="mut">Ninguém fora do ritmo.</p>'}</div>
+ <div class="card"><h2>Cobrar hoje</h2>${atr.map(t=>`<div class="li"><span>${esc(rv(t.r).n)}<br><span class="chip ${t.d?'bad':'warn'}">${brl(t.v)}</span> <span class="mut">${t.d?`há ${t.d} dias`:'vence hoje'}</span></span>${rowAct('c',TIT.indexOf(t),rv(t.r).tel,msgCob(t))}</div>`).join('')||'<p class="mut">Nada para cobrar hoje.</p>'}</div>
  <div class="card"><h2>Recolher vasilhames</h2>${acima.map(r=>`<div class="li"><span>${esc(r.n)}<br><span class="mut">${r.vas-r.lim} acima do combinado</span></span><span class="chip bad">${r.vas}/${r.lim}</span></div>`).join('')||'<p class="mut">Todos dentro do combinado.</p>'}</div></div>
  <h2 style="margin:28px 0 12px">Caminhões de hoje</h2><div class="grid g4">${ROTAS.map(o=>{const ps=rotaPeds(o).filter(p=>p.st<3),t=ps.reduce((s,p)=>s+p.q+p.b,0),na=ps.some(p=>p.st===2);return `<div class="card truck">${tank(t,CAP,nf(t))}<div><b>${o}</b><div class="mut">${ps.length} ${ps.length===1?'entrega':'entregas'}</div><span class="chip ${na?'':'warn'}" style="margin-top:6px">${ps.length?na?'Na rua':'No galpão':'Sem carga'}</span></div></div>`}).join('')}</div>`};
 
@@ -303,7 +321,7 @@ function ficha(r){const ts=TIT.filter(t=>t.r===r.id&&!t.pg);
  modal(r.n,`<p class="mut" style="margin-top:0">${esc(r.resp)} · ${r.tel}<br>${esc(r.end)} · ${esc(r.ref)}</p>
  <div class="li"><span class="mut">Entrega</span><span>${r.dia}, ${r.hr}</span></div><div class="li"><span class="mut">Preço · prazo</span><span>${brl(r.preco)} · ${prazoTxt(r.prazo)}</span></div>
  <div class="li"><span class="mut">Limite de crédito</span><span>${brl0(r.cred)}</span></div>${ultVis(r)?`<div class="li" style="flex-wrap:wrap"><span class="mut">Última visita</span><span>${ultVis(r).d} · ${esc(ultVis(r).v)} ${resChip(ultVis(r).res)}</span></div>`:''}<div class="li"><span class="mut">Vendedor</span>${perfil==='Vendedor'?`<span>${esc(r.vend)}</span>`:`<select id="fv" data-r="${r.id}" style="max-width:180px;min-height:38px;padding:6px 10px">${vAtivos().map(v=>`<option ${v.n===r.vend?'selected':''}>${esc(v.n)}</option>`).join('')}</select>`}</div>
- <h2 style="margin-top:16px">Extrato para o WhatsApp</h2><pre>${esc(msg)}</pre>${msgBtns('cpx','Copiar extrato',r.tel,msg)}<button class="btn ghost" id="edr" data-er="${r.id}" style="width:100%;margin-top:14px">Editar cadastro</button>`);$('#cpx').onclick=()=>copy(msg,'Extrato copiado')}
+ <h2 style="margin-top:16px">Extrato para o WhatsApp</h2>${msgBox('cpx','Copiar extrato',r.tel,msg)}<button class="btn ghost" id="edr" data-er="${r.id}" style="width:100%;margin-top:14px">Editar cadastro</button>`);wireMsg('cpx','Extrato copiado')}
 
 V.parados=()=>{const l=R.filter(r=>parado(r)||menos(r));
  return `<div class="ttl"><div><h1>${l.length} revendedores saíram do ritmo</h1><p class="sub">O sistema aprende quanto e de quanto em quanto tempo cada um compra</p></div></div>
@@ -340,8 +358,9 @@ function formRev(id){const r=id==null?{n:'',t:'Depósito',resp:'',tel:'',end:'',
   if(id==null){R.push({...d,id:Math.max(...R.map(x=>x.id))+1,ult:d.media,sem:0,vas:0,mes:0});toast(`${d.n} cadastrado · já pode fazer pedido`)}else{Object.assign(r,d);toast('Cadastro atualizado')}
   $('#dlg').close();go()}}
 
-function zap(r){const msg=`Oi, ${r.resp.split(' ')[0]}! Tudo bem? Faz ${r.sem} dias que não passamos aí no ${r.n}. Posso mandar os ${r.media} garrafões no próximo caminhão de ${r.dia.toLowerCase()}? Se preferir, faça o pedido pelo nosso link.`;
- modal('Mensagem para '+r.n,`<pre>${esc(msg)}</pre><p class="mut">Para ${esc(r.resp)} · ${r.tel}</p>${msgBtns('cpz','Copiar mensagem',r.tel,msg)}`);$('#cpz').onclick=()=>copy(msg,'Mensagem copiada')}
+function cobra(i){const t=TIT[i],r=rv(t.r);modal('Cobrança · '+r.n,`<p class="mut" style="margin-top:0">Para ${esc(r.resp)} · ${r.tel}</p>${msgBox('cpc','Copiar mensagem',r.tel,msgCob(t))}`);wireMsg('cpc','Mensagem copiada')}
+function zap(r){const msg=msgZap(r);
+ modal('Mensagem para '+r.n,`<p class="mut" style="margin-top:0">Para ${esc(r.resp)} · ${r.tel}</p>${msgBox('cpz','Copiar mensagem',r.tel,msg)}`);wireMsg('cpz','Mensagem copiada')}
 
 V.precos=()=>`<div class="ttl"><div><h1>Preços e prazos</h1><p class="sub">O preço certo entra sozinho no pedido, sem consultar planilha</p></div></div>
  <div class="grid g3" style="margin-top:20px"><div class="card"><h2>Faixas</h2><div class="li"><span>Até 99 garrafões</span><b>Preço do revendedor</b></div><div class="li"><span>100 ou mais</span><b>R$ 6,90</b></div><div class="li"><span>Pedido mínimo</span><b>20 garrafões</b></div></div>
@@ -435,7 +454,9 @@ document.addEventListener('click',e=>{if(e.target.closest('#sair2')){e.preventDe
   const pm=m=>ps.filter(p=>p.pag===m).reduce((s,p)=>s+(p.din||0),0);modal('Volta do caminhão · '+d.vt,`<div class="li"><span>Entregas feitas</span><b>${ps.length}</b></div><div class="li"><span>Vazios recolhidos</span><b>${vz}</b></div>${['Dinheiro','Pix','Crédito'].map(m=>`<div class="li"><span>${m}</span><b class="num">${brl(pm(m))}</b></div>`).join('')}<div class="li"><b>Total recebido</b><b class="num">${brl(din)}</b></div><button class="btn" id="okv" style="margin-top:12px;width:100%">Conferido</button>`);
   $('#okv').onclick=()=>{EST.vazios+=vz;ps.forEach(p=>p.vaz=0);$('#dlg').close();toast('Volta conferida · estoque atualizado');go()}}
  if(d.en)entrega(PD.find(x=>x.id==d.en));
- if(d.cb){const t=TIT[d.cb],r=rv(t.r),msg=`Olá, ${r.resp.split(' ')[0]}! Lembrete: o ${t.doc} de ${brl(t.v)} ${t.d>0?`venceu há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}. Posso mandar a segunda via ou o Pix?`;modal('Cobrança · '+r.n,`<pre>${esc(msg)}</pre>${msgBtns('cpc','Copiar mensagem',r.tel,msg)}`);$('#cpc').onclick=()=>copy(msg,'Mensagem copiada')}
+ if(d.cb)cobra(+d.cb);
+ if(d.ed){const[k,i]=d.ed.split(':');k==='z'?zap(rv(+i)):cobra(+i)}
+ if(d.cp){const[k,i]=d.cp.split(':');copy(k==='z'?msgZap(rv(+i)):msgCob(TIT[+i]),'Mensagem copiada')}
  if(d.bx){TIT[d.bx].pg=1;toast('Pagamento registrado');go()}
  if(d.vis)formVis(d.vis,d.vr?+d.vr:null);if(d.hv)histVis(d.hv);
  if(b.id==='cf'){modal('Carga da fábrica',`<form id="cff" class="f"><label>Cheios recebidos<input type="number" id="c1" value="600"></label><label>Vazios devolvidos<input type="number" id="c2" value="600"></label><button class="btn" style="grid-column:1/-1">Registrar</button></form>`);
