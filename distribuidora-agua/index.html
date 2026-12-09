@@ -45,6 +45,8 @@ h2{font-size:19px;margin:0 0 12px;font-weight:600}
 .btn.dk{background:var(--deep)}.btn.ghost{background:var(--aq2);color:var(--ink)}
 .btn.wa{background:#1fa855;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}@media(max-width:420px){.mb{grid-template-columns:minmax(0,1fr)}}
+.dchk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.dchk label{flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}.dchk label:has(input:checked){border-color:var(--aq);background:var(--aq2)}.dchk input{width:20px;min-height:20px;margin:0}
+@media(max-width:420px){.dchk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .arw{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.arw button{min-width:56px;font-size:20px;line-height:1;padding:4px 14px}
 textarea{font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;resize:vertical;line-height:1.45;margin-bottom:6px}
@@ -63,6 +65,10 @@ textarea{font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line)
 .hero{background:var(--deep);color:#e6f7fc;border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:center;overflow:hidden;position:relative}
 .hero h1{color:#fff}.hero .sub{color:#a9dcec}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.stats.s6{grid-template-columns:repeat(6,minmax(0,1fr))}.hero h1{margin:0}
+.vb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:190px;margin-top:10px}.vb div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}.vb i{display:block;width:100%;max-width:44px;background:var(--aq2);border-radius:8px 8px 3px 3px}.vb i.on{background:var(--aq)}.vb span{font-size:11px;color:var(--mut);white-space:nowrap}.vb b{font-size:13px;font-weight:600}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 6px}.mini div{background:var(--aq2);border-radius:12px;padding:8px 10px}.mini b{display:block;font-size:22px}.mini span{font-size:12px;color:var(--mut)}
+tr.tt td{border-top:2px solid var(--line);background:var(--bg)}
 .stats div{border-left:2px solid #1d7898;padding-left:12px}
 .stats b{display:block;font-size:clamp(22px,2.6vw,30px);color:#fff;white-space:nowrap}
 .stats span{font-size:14px;color:#a9dcec}
@@ -103,7 +109,7 @@ textarea{font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line)
 .stp .n{width:36px;height:36px;border-radius:50%;background:var(--aq2);display:grid;place-items:center;font-weight:700}
 .stp.dn .n{background:var(--ok);color:#fff}
 .stp a{color:var(--aq);font-size:14px;font-weight:500}
-.mc{display:grid;gap:8px}.est{font-size:19px;font-weight:700;line-height:1.2}
+.mc{display:grid;gap:8px}.carr{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--ambb)}.carr .li{border-color:#00000014}.tot.t3{display:grid;grid-template-columns:1fr 1fr 1.3fr}.tot small{display:block;font-size:12px;font-weight:500;color:var(--mut)}.est{font-size:19px;font-weight:700;line-height:1.2}
 .kv{display:grid;gap:1px}.kv span,.tot span{font-size:13px;color:var(--mut)}.kv b{font-weight:500}.kv a{color:var(--ink);font-size:16px;font-weight:400;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .tot{display:flex;justify-content:space-between;gap:12px;background:var(--aq2);border-radius:14px;padding:10px 14px}.tot b{display:block;font-size:20px}.tot small{display:block;font-size:13px;font-weight:500;color:var(--mut)}.mc .chip{justify-self:start}
 .btn.big{width:100%;min-height:52px;font-size:17px;margin-top:4px}.btn:disabled{opacity:.45;cursor:default}
@@ -136,7 +142,7 @@ pre{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:12px;fo
 .hide{display:none!important}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:500;color:var(--mut);font-size:14px;padding:8px}td{padding:10px 8px;border-top:1px solid var(--line)}
-@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr) 140px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr) 140px}.stats,.stats.s6{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
 @media(max-width:760px){.groups,#sair{display:none}
 .tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:7;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--mut);text-decoration:none;padding:4px 0;min-height:48px;justify-content:center}
@@ -179,22 +185,26 @@ const nf=v=>v.toLocaleString('pt-BR');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join('');
-const GI={hoje:'<path d="M12 3C8 9 5 13 5 16a7 7 0 0014 0c0-3-3-7-7-13z"/>',pedidos:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',rotas:'<path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/>',rev:'<path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18M9 20v-6h6v6"/>',vas:'<path d="M9 2h6v3l2 3v12a2 2 0 01-2 2H9a2 2 0 01-2-2V8l2-3zM7 12h10"/>',din:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>'};
+const GI={hoje:'<path d="M12 3C8 9 5 13 5 16a7 7 0 0014 0c0-3-3-7-7-13z"/>',pedidos:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',rotas:'<path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/>',rev:'<path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18M9 20v-6h6v6"/>',vas:'<path d="M9 2h6v3l2 3v12a2 2 0 01-2 2H9a2 2 0 01-2-2V8l2-3zM7 12h10"/>',din:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',eq:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3 3 0 010 6M18 14c2 .7 3 2.8 3 6"/>'};
 const G=[
-{id:'hoje',l:'Hoje',s:[['painel','Resumo do dia']]},
+{id:'hoje',l:'Painel',lv:'Hoje',s:[['painel','Painel']]},
 {id:'pedidos',l:'Pedidos',s:[['pedidos','Pedidos'],['portal','Link do revendedor']]},
-{id:'rotas',l:'Rotas',s:[['cargas','Cargas'],['motorista','Tela do motorista'],['cadmot','Motoristas']]},
-{id:'rev',l:'Revendedores',s:[['revendedores','Cadastro'],['parados','Parados'],['precos','Preços e prazos'],['cadvend','Vendedores']]},
+{id:'rotas',l:'Rotas',s:[['cargas','Cargas'],['motorista','Tela do motorista']]},
+{id:'rev',l:'Clientes',s:[['revendedores','Cadastro'],['parados','Parados'],['precos','Preços e prazos']]},
 {id:'vas',l:'Vasilhames',s:[['vasilhames','Vasilhames'],['estoque','Estoque']]},
-{id:'din',l:'Dinheiro',s:[['receber','A receber'],['financeiro','Lucro e despesas'],['vendedores','Vendedores e metas']]}];
-const PERF={Dono:['*','D'],'Escritório':[['painel','pedidos','portal','cargas','cadmot','revendedores','parados','precos','cadvend','vasilhames','estoque','receber'],'E'],Vendedor:[['painel','revendedores','parados','pedidos','vendedores'],'C'],Motorista:[['motorista'],'A'],Revendedor:[['portal'],'SJ']};
+{id:'din',l:'Financeiro',s:[['fechamento','Fechamento do dia'],['receber','A receber'],['financeiro','Lucro e despesas']]},
+{id:'eq',l:'Equipe',lv:'Metas',s:[['acomp','Acompanhamento'],['vendedores','Metas e visitas'],['cadvend','Vendedores'],['cadmot','Motoristas']]}];
+const PERF={Dono:['*','D'],'Escritório':[['acomp','fechamento','receber','cadvend','cadmot'],'E'],Vendedor:[['painel','pedidos','revendedores','parados','vendedores'],'C'],Motorista:[['motorista'],'A'],Revendedor:[['portal'],'SJ']};
+const gLbl=g=>perfil==='Vendedor'&&g.lv?g.lv:g.l;
+const VEN=()=>perfil==='Vendedor';
 let perfil='Dono';
 
 const CUSTO=4.10,CAP=400;
 const MOT=[{n:'Antônio',tel:'(85) 99602-1144',email:'antonio@distribuidora',rota:'Maracanaú',placa:'PMX-4A21',cap:400,ativo:true},{n:'Raimundo',tel:'(85) 98845-3307',email:'raimundo@distribuidora',rota:'Caucaia',placa:'OSP-7C90',cap:300,ativo:true},{n:'Edson',tel:'(85) 99733-5620',email:'edson@distribuidora',rota:'Messejana',placa:'HXK-2B18',cap:300,ativo:true},{n:'Francisco',tel:'(85) 98120-4489',email:'francisco@distribuidora',rota:'Centro',placa:'NQT-9D33',cap:250,ativo:true}];
 const motDa=o=>MOT.find(m=>m.ativo&&m.rota===o);
 const capDa=o=>(motDa(o)||{cap:CAP}).cap;
-const ST=['Recebido','Separado','Na rota','Entregue'];
+const ST=['Recebido','Separação','Na rota','Entregue'];
+const DIAS=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],FREQ={Semanal:7,Quinzenal:15,Mensal:30},FREQTXT={Semanal:'toda semana',Quinzenal:'de 15 em 15 dias',Mensal:'1 vez no mês'},PRAZOS=[0,7,14,21,28];
 const R=[
 {id:1,n:'Depósito São José',t:'Depósito',resp:'José Almeida',tel:'(85) 98812-3301',end:'Rua 12, 340 — Jereissati, Maracanaú',ref:'Ao lado da farmácia',rota:'Maracanaú',dia:'Segunda',hr:'7h às 11h',ritmo:7,media:80,ult:80,sem:1,vas:120,lim:150,prazo:7,cred:2500,preco:7.20,vend:'Carlos',mes:410},
 {id:2,n:'Mercadinho Bom Preço',t:'Mercadinho',resp:'Ana Paula',tel:'(85) 99701-2245',end:'Av. Frei Cirilo, 2100 — Messejana',ref:'Esquina com a praça',rota:'Messejana',dia:'Quarta',hr:'8h às 17h',ritmo:7,media:30,ult:30,sem:12,vas:45,lim:60,prazo:0,cred:600,preco:7.50,vend:'Larissa',mes:60},
@@ -206,10 +216,13 @@ const R=[
 {id:8,n:'Mercadinho do Zé',t:'Mercadinho',resp:'José Cícero',tel:'(85) 99654-0021',end:'Rua das Flores, 12 — Jurema, Caucaia',ref:'Casa de esquina',rota:'Caucaia',dia:'Terça',hr:'8h às 17h',ritmo:10,media:25,ult:25,sem:18,vas:30,lim:40,prazo:0,cred:400,preco:7.50,vend:'Carlos',mes:25},
 {id:9,n:'Depósito Primavera',t:'Depósito',resp:'Cláudia Reis',tel:'(85) 98322-5566',end:'Av. Bezerra de Menezes, 3100 — São Gerardo',ref:'Ao lado do banco',rota:'Centro',dia:'Quarta',hr:'7h às 13h',ritmo:7,media:70,ult:70,sem:6,vas:95,lim:120,prazo:15,cred:2000,preco:7.20,vend:'Larissa',mes:280},
 {id:10,n:'Mercearia Dona Lúcia',t:'Mercadinho',resp:'Lúcia Feitosa',tel:'(85) 99877-3402',end:'Rua Paulo Firmeza, 77 — Messejana',ref:'Muro verde',rota:'Messejana',dia:'Terça',hr:'8h às 12h',ritmo:7,media:25,ult:25,sem:7,vas:28,lim:40,prazo:7,cred:500,preco:7.50,vend:'Larissa',mes:100}];
+R.forEach(r=>{r.dias=[r.dia];r.freq=r.ritmo<=10?'Semanal':r.ritmo<=15?'Quinzenal':'Mensal';r.prazo=r.prazo>14?14:r.prazo});
 const rv=id=>R.find(r=>r.id===id);
+const diasTxt=r=>r.dias.length?r.dias.join(', '):'Sem dia marcado';
 const bonus=q=>0;
 const precoUn=(r,q)=>q>=100?Math.min(r.preco,7.00)-0.10:r.preco;
-const PD=[{id:1041,r:5,q:120,st:1,o:'Link'},{id:1042,r:6,q:50,st:1,o:'Vendedor'},{id:1043,r:1,q:80,st:3,o:'Link',dia:'Ontem'},{id:1044,r:3,q:60,st:0,o:'WhatsApp'},{id:1045,r:10,q:25,st:2,o:'Telefone'},{id:1047,r:9,q:70,st:0,o:'Link'},{id:1048,r:4,q:20,st:0,o:'WhatsApp'}].map(p=>({...p,b:bonus(p.q),pu:precoUn(rv(p.r),p.q),dia:p.dia||'Hoje',v:rv(p.r).vend}));
+const PD=[{id:1041,r:5,q:120,st:1,o:'Link',b:4},{id:1042,r:6,q:50,st:1,o:'Vendedor',b:2},{id:1043,r:1,q:80,st:3,o:'Link',dia:'Ontem',ent:80,pag:'Pix',din:576},{id:1044,r:3,q:60,st:0,o:'WhatsApp'},{id:1045,r:10,q:25,st:2,o:'Telefone',b:1},{id:1046,r:1,q:30,st:3,o:'WhatsApp',ent:30,pag:'Dinheiro',din:216},{id:1049,r:7,q:40,st:3,o:'Vendedor',b:2,ent:35,pag:'Pix',din:255.5},{id:1047,r:9,q:70,st:0,o:'Link'},{id:1048,r:4,q:20,st:0,o:'WhatsApp'}].map(p=>({...p,b:p.b||0,pu:precoUn(rv(p.r),p.q),dia:p.dia||'Hoje',v:rv(p.r).vend}));
+const BONM=86,V7=[['Qua',2610],['Qui',2380],['Sex',3120],['Sáb',1840],['Seg',2950],['Ontem',2540]];
 const TIT=[{r:3,doc:'Boleto 2231',v:1140,d:10,pg:0},{r:2,doc:'Nota 2240',v:225,d:3,pg:0},{r:1,doc:'Boleto 2252',v:576,d:0,pg:0},{r:6,doc:'Boleto 2256',v:365,d:0,pg:0},{r:5,doc:'Boleto 2260',v:840,d:-6,pg:0},{r:9,doc:'Boleto 2263',v:504,d:-8,pg:0},{r:7,doc:'Boleto 2249',v:146,d:-2,pg:0}];
 const EST={cheios:1180,vazios:640,total:2720,cap:2000};
 const OUT=[{i:'Água mineral 500ml',u:'fardo c/ 12',q:86,m:40},{i:'Copo de água 200ml',u:'caixa c/ 48',q:22,m:30},{i:'Bebedouro de coluna',u:'unidade',q:6,m:3},{i:'Suporte para garrafão',u:'unidade',q:14,m:10}];
@@ -221,9 +234,9 @@ const VIS=[{v:'Carlos',r:8,d:'30/11',res:'Comprando de outro',obs:'Concorrente o
 const resChip=x=>`<span class="chip ${x==='Fez pedido'?'ok':x==='Comprando de outro'?'bad':'warn'}">${x}</span>`;
 const ultVis=r=>VIS.find(x=>x.r===r.id);
 const vAtivos=()=>VEND.filter(v=>v.ativo);
-const DESP=[{d:'Cargas da fábrica',v:15580},{d:'Motoristas e ajudantes',v:9600},{d:'Combustível',v:3480},{d:'Escritório e outros',v:1900},{d:'Manutenção dos caminhões',v:1250}];
+const DESP=[{d:'Cargas da fábrica',v:8140},{d:'Motoristas e ajudantes',v:2400},{d:'Combustível',v:980},{d:'Escritório e outros',v:520},{d:'Manutenção dos caminhões',v:310}];
 const ROTAS=['Maracanaú','Caucaia','Messejana','Centro'];
-const COMB={Maracanaú:1250,Caucaia:980,Messejana:720,Centro:530};
+const COMB={Maracanaú:320,Caucaia:240,Messejana:180,Centro:140};
 
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const modal=(t,h)=>{$('#dt').textContent=t;$('#dbd').innerHTML=h;$('#dlg').showModal()};
@@ -233,7 +246,7 @@ const WAI='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" a
 const msgBtns=(id,lbl,tel,msg)=>`<div class="mb"><button class="btn ghost" id="${id}">${lbl}</button><a class="btn wa" href="${waUrl(tel,msg)}" data-tel="${esc(tel)}" target="_blank" rel="noopener">${WAI}Enviar no WhatsApp</a></div>`;
 const msgBox=(id,lbl,tel,msg)=>`<label>Mensagem · pode editar antes de enviar<textarea id="msgt" rows="6">${esc(msg)}</textarea></label>${msgBtns(id,lbl,tel,msg)}`;
 function wireMsg(id,ok){const t=$('#msgt'),a=$('#dbd a.btn.wa');const tel=a.dataset.tel;t.oninput=()=>{a.href=waUrl(tel,t.value)};$('#'+id).onclick=()=>copy(t.value,ok)}
-const msgZap=r=>`Oi, ${r.resp.split(' ')[0]}! Tudo bem? Faz ${r.sem} dias que não passamos aí no ${r.n}. Posso mandar os ${r.media} garrafões no próximo caminhão de ${r.dia.toLowerCase()}? Se preferir, faça o pedido pelo nosso link.`;
+const msgZap=r=>`Oi, ${r.resp.split(' ')[0]}! Tudo bem? Faz ${r.sem} dias que não passamos aí no ${r.n}. Vai precisar de água no próximo caminhão de ${r.dia.toLowerCase()}? Me diga a quantidade ou faça o pedido pelo nosso link.`;
 const msgCob=t=>{const r=rv(t.r);return `Olá, ${r.resp.split(' ')[0]}! Lembrete: o ${t.doc} de ${brl(t.v)} ${t.d>0?`venceu há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}. Posso mandar a segunda via ou o Pix?`};
 const CPI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>';
 const rowAct=(k,id,tel,msg)=>`<span class="ra"><button class="btn ghost sm" data-ed="${k}:${id}" title="Editar mensagem" aria-label="Editar mensagem">✎</button><button class="btn ghost sm" data-cp="${k}:${id}" title="Copiar mensagem" aria-label="Copiar mensagem">${CPI}</button><a class="btn wa sm" href="${waUrl(tel,msg)}" target="_blank" rel="noopener" title="Enviar no WhatsApp" aria-label="Enviar no WhatsApp">${WAI}</a></span>`;
@@ -245,76 +258,127 @@ const prazoTxt=p=>p?p+' dias':'À vista';
 const stChip=s=>`<span class="chip ${s===3?'ok':s===2?'':'warn'}">${ST[s]}</span>`;
 const rua=()=>R.reduce((s,r)=>s+r.vas,0);
 const noCam=()=>PD.filter(p=>p.st===2).reduce((s,p)=>s+p.q+p.b,0);
-const hojeG=()=>PD.filter(p=>p.dia==='Hoje'&&p.st===3).reduce((s,p)=>s+p.q+p.b,0);
+const hojeG=()=>PD.filter(p=>p.dia==='Hoje'&&p.st===3).reduce((s,p)=>s+(p.ent??p.q)+p.b,0);
 const mesG=()=>R.reduce((s,r)=>s+r.mes,0);
-const credAviso=r=>{const a=atraso(r),d=deve(r);return a>0?`${r.n} tem conta vencida há ${a} dias (${brl(d)} em aberto). Ligue antes de liberar.`:d>r.cred?`${r.n} passou do limite de crédito de ${brl0(r.cred)}.`:''};
+const credAviso=r=>{const a=atraso(r),d=deve(r);return a>0?(VEN()?`${r.n} tem conta vencida há ${a} dias. Fale com o escritório antes de enviar.`:`${r.n} tem conta vencida há ${a} dias (${brl(d)} em aberto). Ligue antes de liberar.`):''};
 const rotaPeds=o=>PD.filter(p=>p.dia==='Hoje'&&rv(p.r).rota===o);
+const valP=p=>p.st===3?(p.din||0):p.q*p.pu;
+const hojeP=()=>PD.filter(p=>p.dia==='Hoje');
+const entTxt=p=>p.st===3&&p.ent!=null&&p.ent<p.q?`entregue ${p.ent} de ${p.q}`:'';
 const truckSvg=(v,max,lbl)=>{const pc=Math.min(1,v/(max||1)),over=v>max,w=Math.round(116*pc);return `<svg class="trkimg" viewBox="0 0 200 92" role="img" aria-label="${v} de ${max} garrafões"><rect x="4" y="8" width="124" height="60" rx="8" fill="var(--aq2)" stroke="var(--line)" stroke-width="2"/><rect x="8" y="12" width="${w}" height="52" rx="5" fill="${over?'var(--coral)':'var(--aq)'}"/>${[1,2,3].map(i=>`<line x1="${4+i*31}" y1="12" x2="${4+i*31}" y2="64" stroke="var(--card)" stroke-width="1.5" opacity=".55"/>`).join('')}<text x="66" y="45" text-anchor="middle" font-size="20" font-weight="700" fill="${pc>.45?'#fff':'var(--ink)'}">${lbl}</text><path d="M132 26h30c4 0 7 2 9 5l14 19c2 2 3 5 3 8v10h-56z" fill="var(--deep)"/><path d="M150 32h12l11 15h-23z" fill="#bfeefa"/><rect x="2" y="66" width="190" height="6" rx="3" fill="var(--deep)"/><circle cx="34" cy="76" r="11" fill="var(--ink)"/><circle cx="34" cy="76" r="4" fill="var(--card)"/><circle cx="100" cy="76" r="11" fill="var(--ink)"/><circle cx="100" cy="76" r="4" fill="var(--card)"/><circle cx="164" cy="76" r="11" fill="var(--ink)"/><circle cx="164" cy="76" r="4" fill="var(--card)"/></svg>`};
 const tank=(v,max,lbl)=>`<div class="tank"><i style="height:${Math.min(100,v/max*100)}%"></i><b>${lbl}</b></div>`;
 const ring=(pc)=>{const c=2*Math.PI*40;return `<svg class="ring" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="var(--aq2)" stroke-width="10"/><circle cx="48" cy="48" r="40" fill="none" stroke="var(--aq)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*Math.min(1,pc/100)} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="54" text-anchor="middle" font-size="19" font-weight="700" fill="var(--ink)">${pc}%</text></svg>`};
 
 const V={};
 function painelVend(){const cart=R.filter(r=>r.vend===vendAt),ids=cart.map(r=>r.id),v=VEND.find(x=>x.n===vendAt)||{meta:1,real:0,vis:0,com:0};
- const par=cart.filter(r=>parado(r)||menos(r)),atr=TIT.filter(t=>!t.pg&&t.d>=0&&ids.includes(t.r)).sort((a,b)=>b.d-a.d),acima=cart.filter(r=>r.vas>r.lim),novos=PD.filter(p=>p.v===vendAt&&p.st===0).length;
+ const par=cart.filter(r=>parado(r)||menos(r)),atr=TIT.filter(t=>!t.pg&&t.d>=0&&ids.includes(t.r)).sort((a,b)=>b.d-a.d),acima=cart.filter(r=>r.vas>r.lim),novos=PD.filter(p=>p.v===vendAt&&p.st===0).length,minhas=hojeP().filter(p=>p.v===vendAt).sort((a,b)=>a.st-b.st);
  return `<section class="hero" style="grid-template-columns:minmax(0,1fr)"><div><h1>Bom dia, ${esc(vendAt)}! ${par.length} ${par.length===1?'cliente':'clientes'} para chamar e ${atr.length} ${atr.length===1?'conta':'contas'} para cobrar</h1><p class="sub">Terça, 1º de dezembro · sua carteira</p>
- <div class="stats"><div><b>${cart.length}</b><span>revendedores na carteira</span></div><div><b>${Math.round(v.real/(v.meta||1)*100)}%</b><span>da meta do mês</span></div><div><b>${brl0(v.real*v.com)}</b><span>de comissão</span></div><div><b>${novos}</b><span>${novos===1?'pedido novo':'pedidos novos'}</span></div></div></div></section>
+ <div class="stats"><div><b>${cart.length}</b><span>clientes na carteira</span></div><div><b>${Math.round(v.real/(v.meta||1)*100)}%</b><span>da meta do mês</span></div><div><b>${novos}</b><span>${novos===1?'pedido novo':'pedidos novos'}</span></div><div><b>${minhas.filter(p=>p.st===3).length} de ${minhas.length}</b><span>entregas feitas</span></div></div></div></section>
+ <div class="card" style="margin-top:22px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>Minhas entregas de hoje</h2><a href="#pedidos" class="mut">Ver pedidos →</a></div>${minhas.length?minhas.map(p=>`<div class="li" style="flex-wrap:wrap"><span><b style="font-weight:600">${esc(rv(p.r).n)}</b><br><span class="mut">${p.q} garrafões${p.b?` + ${p.b} bônus`:''}${entTxt(p)?` · ${entTxt(p)}`:''}${p.st===3&&p.pag?' · recebido pelo motorista':''}</span></span>${stChip(p.st)}</div>`).join(''):'<p class="mut">Nenhum pedido seu hoje.</p>'}</div>
  <div class="grid g3" style="margin-top:22px">
- <div class="card"><h2>Chamar hoje</h2>${par.map(r=>`<div class="li"><span><b style="font-weight:600">${esc(r.n)}</b><br><span class="mut">${parado(r)?`${r.sem} dias sem comprar (normal ${r.ritmo})`:`pediu ${r.ult}, costuma ${r.media}`}</span></span>${rowAct('z',r.id,r.tel,msgZap(r))}</div>`).join('')||'<p class="mut">Todos no ritmo.</p>'}</div>
- <div class="card"><h2>Cobrar hoje</h2>${atr.map(t=>`<div class="li"><span>${esc(rv(t.r).n)}<br><span class="chip ${t.d?'bad':'warn'}">${brl(t.v)}</span> <span class="mut">${t.d?`há ${t.d} dias`:'vence hoje'}</span></span>${rowAct('c',TIT.indexOf(t),rv(t.r).tel,msgCob(t))}</div>`).join('')||'<p class="mut">Nada para cobrar hoje.</p>'}</div>
+ <div class="card"><h2>Chamar hoje</h2>${par.map(r=>`<div class="li"><span><b style="font-weight:600">${esc(r.n)}</b><br><span class="mut">${parado(r)?`${r.sem} dias sem pedir (pede ${FREQTXT[r.freq]})`:`pediu ${r.ult}, costuma ${r.media}`}</span></span>${rowAct('z',r.id,r.tel,msgZap(r))}</div>`).join('')||'<p class="mut">Todos no ritmo.</p>'}</div>
+ <div class="card"><h2>Cobrar hoje</h2>${atr.map(t=>`<div class="li"><span>${esc(rv(t.r).n)}<br><span class="chip ${t.d?'bad':'warn'}">${t.d?`vencido há ${t.d} dias`:'vence hoje'}</span></span>${rowAct('c',TIT.indexOf(t),rv(t.r).tel,msgCob(t))}</div>`).join('')||'<p class="mut">Nada para cobrar hoje.</p>'}</div>
  <div class="card"><h2>Recolher vasilhames</h2>${acima.map(r=>`<div class="li"><span>${esc(r.n)}<br><span class="mut">${r.vas-r.lim} acima do combinado</span></span><span class="chip bad">${r.vas}/${r.lim}</span></div>`).join('')||'<p class="mut">Todos dentro do combinado.</p>'}</div></div>
  <p class="mut" style="margin-top:14px">✎ edita a mensagem antes de enviar · copiar para usar no WhatsApp do computador · botão verde abre direto no WhatsApp do revendedor.</p>`}
 
+function fechTab(ps,full){const tot=ps.reduce((s,p)=>s+valP(p),0),g=ps.reduce((s,p)=>s+(p.st===3?(p.ent??p.q):p.q),0),bn=ps.reduce((s,p)=>s+p.b,0);
+ return `<div class="scroll"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Vendedor</th>${full?'<th>Rota</th>':''}<th>Garrafões</th><th>Bônus</th><th>Valor</th><th>Pagamento</th><th>Situação</th></tr></thead><tbody>${ps.map(p=>{const r=rv(p.r);return `<tr><td class="num mut">#${p.id}</td><td><b style="font-weight:600">${esc(r.n)}</b></td><td>${esc(p.v)}</td>${full?`<td>${r.rota}</td>`:''}<td class="num">${p.st===3&&p.ent!=null&&p.ent<p.q?`${p.ent} <span class="mut">de ${p.q}</span>`:p.q}</td><td class="num">${p.b?'+'+p.b:'—'}</td><td class="num"><b style="font-weight:600">${brl(valP(p))}</b></td><td>${p.pag||'<span class="mut">—</span>'}</td><td>${stChip(p.st)}</td></tr>`}).join('')}
+ <tr class="tt"><td></td><td><b>Total do dia</b></td><td></td>${full?'<td></td>':''}<td class="num"><b>${nf(g)}</b></td><td class="num"><b>${bn?'+'+bn:'—'}</b></td><td class="num"><b>${brl(tot)}</b></td><td></td><td></td></tr></tbody></table></div>`}
+function finDia(){const ps=hojeP(),dn=ps.filter(p=>p.st===3),ab=ps.filter(p=>p.st<3);
+ const pm=m=>dn.filter(p=>p.pag===m).reduce((s,p)=>s+(p.din||0),0),rec=dn.reduce((s,p)=>s+(p.din||0),0),prev=ab.reduce((s,p)=>s+p.q*p.pu,0),vend=rec+prev,bn=ps.reduce((s,p)=>s+p.b,0);
+ const custo=ps.reduce((s,p)=>s+((p.st===3?(p.ent??p.q):p.q)+p.b)*CUSTO,0);
+ return {ps,dn,ab,pm,rec,prev,vend,bn,luc:vend-custo,sep:ps.filter(p=>p.st===1).reduce((s,p)=>s+p.q+p.b,0),rota:ps.filter(p=>p.st===2).reduce((s,p)=>s+p.q+p.b,0),ent:dn.reduce((s,p)=>s+(p.ent??p.q)+p.b,0),aguard:ps.filter(p=>p.st===0).length}}
+
 V.painel=()=>{if(perfil==='Vendedor')return painelVend();
- const par=R.filter(r=>parado(r)||menos(r)),atr=TIT.filter(t=>!t.pg&&t.d>=0).sort((a,b)=>b.d-a.d),acima=R.filter(r=>r.vas>r.lim);
- const rec=TIT.filter(t=>!t.pg).reduce((s,t)=>s+t.v,0),lvl=Math.min(1,EST.cheios/EST.cap);
- const sai=ROTAS.some(o=>rotaPeds(o).some(p=>p.st===2)),ent=PD.some(p=>p.dia==='Hoje'&&p.st===3);
- const steps=[['6h30','Lista do dia',1],['7h','Pedidos fechados',1],['7h30','Carga dos caminhões',sai?1:2],['8h','Entregas',ent?1:sai?2:0],['16h','Volta do caminhão',0],['18h','Fechamento',0]];
- let cur=false;
- return `<section class="hero"><div><h1>Bom dia! ${PD.filter(p=>p.dia==='Hoje'&&p.st<3).length} entregas para hoje e ${par.length} revendedores para chamar</h1><p class="sub">Terça, 1º de dezembro</p>
- <div class="stats"><div><b>${nf(hojeG())}</b><span>garrafões entregues hoje</span></div><div><b>${nf(mesG())}</b><span>garrafões no mês</span></div><div><b>${brl0(rec)}</b><span>a receber</span></div><div><b>${nf(rua())}</b><span>vasilhames na rua</span></div></div></div>
- <svg class="bottle" viewBox="0 0 160 230" aria-label="Estoque de garrafões cheios"><defs><clipPath id="bc"><path d="M58 8h44v22l14 16c10 10 14 18 14 30v130a16 16 0 01-16 16H46a16 16 0 01-16-16V76c0-12 4-20 14-30l14-16z"/></clipPath></defs>
- <path d="M58 8h44v22l14 16c10 10 14 18 14 30v130a16 16 0 01-16 16H46a16 16 0 01-16-16V76c0-12 4-20 14-30l14-16z" fill="#ffffff12" stroke="#7fd6ec" stroke-width="3"/>
- <g clip-path="url(#bc)"><g class="wave"><path d="M-40 ${222-lvl*190} q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 v300 h-240z" fill="#3fd0ee"/></g></g>
- <text x="80" y="186" text-anchor="middle" fill="#04506e" font-size="24" font-weight="700">${nf(EST.cheios)}</text><text x="80" y="204" text-anchor="middle" fill="#04506e" font-size="12" font-weight="500">cheios no galpão</text></svg></section>
- <div class="tl">${steps.map(([h,l,s])=>{let c='';if(s===1)c='d';else if(!cur){c='c';cur=true}return `<div class="${c}"><b>${h}</b><span>${l}</span></div>`}).join('')}</div>
+ const f=finDia(),mx=Math.max(f.vend,...V7.map(x=>x[1]));
+ const recM=R.reduce((s,r)=>s+r.mes*r.preco,0),despM=DESP.reduce((s,d)=>s+d.v,0);
+ return `<section class="hero" style="grid-template-columns:minmax(0,1fr)"><div><p class="sub" style="margin:0 0 4px;color:#a9dcec">Terça, 1º de dezembro · financeiro do dia</p><h1>${brl(f.vend)} em vendas hoje</h1>
+ <div class="stats s6"><div><b>${brl0(f.rec)}</b><span>já entrou</span></div><div><b>${brl0(f.prev)}</b><span>a receber hoje</span></div><div><b>${brl0(f.luc)}</b><span>ganho previsto</span></div><div><b>${nf(f.ent)}</b><span>garrafões entregues</span></div><div><b>${nf(f.sep+f.rota)}</b><span>saindo agora</span></div><div><b>${f.bn}</b><span>garrafões de bônus</span></div></div></div></section>
  <div class="grid g3" style="margin-top:22px">
- <div class="card"><h2>Chamar hoje</h2>${par.map(r=>`<div class="li"><span><b style="font-weight:600">${esc(r.n)}</b><br><span class="mut">${parado(r)?`${r.sem} dias sem comprar (normal ${r.ritmo})`:`pediu ${r.ult}, costuma ${r.media}`}</span></span>${rowAct('z',r.id,r.tel,msgZap(r))}</div>`).join('')||'<p class="mut">Ninguém fora do ritmo.</p>'}</div>
- <div class="card"><h2>Cobrar hoje</h2>${atr.map(t=>`<div class="li"><span>${esc(rv(t.r).n)}<br><span class="chip ${t.d?'bad':'warn'}">${brl(t.v)}</span> <span class="mut">${t.d?`há ${t.d} dias`:'vence hoje'}</span></span>${rowAct('c',TIT.indexOf(t),rv(t.r).tel,msgCob(t))}</div>`).join('')||'<p class="mut">Nada para cobrar hoje.</p>'}</div>
- <div class="card"><h2>Recolher vasilhames</h2>${acima.map(r=>`<div class="li"><span>${esc(r.n)}<br><span class="mut">${r.vas-r.lim} acima do combinado</span></span><span class="chip bad">${r.vas}/${r.lim}</span></div>`).join('')||'<p class="mut">Todos dentro do combinado.</p>'}</div></div>
- <h2 style="margin:28px 0 12px">Caminhões de hoje</h2><div class="grid g4">${ROTAS.map(o=>{const ps=rotaPeds(o).filter(p=>p.st<3),t=ps.reduce((s,p)=>s+p.q+p.b,0),na=ps.some(p=>p.st===2);const m=motDa(o),cp=capDa(o);return `<div class="card trk">${truckSvg(t,cp,nf(t))}<div><b>${o}</b><div class="mut">${ps.length} ${ps.length===1?'entrega':'entregas'} · ${t} de ${cp}${m?` · ${esc(m.n)}`:''}</div><span class="chip ${na?'':'warn'}" style="margin-top:6px">${ps.length?na?'Na rua':'No galpão':'Sem carga'}</span></div></div>`}).join('')}</div>`};
+ <div class="card"><h2>O que entrou hoje</h2>${['Dinheiro','Pix','Crédito'].map(m=>`<div class="li"><span>${m}</span><b class="num">${brl(f.pm(m))}</b></div>`).join('')}<div class="li"><b>Total recebido</b><b class="num" style="color:var(--ok)">${brl(f.rec)}</b></div></div>
+ <div class="card"><h2>O que está saindo</h2><div class="li"><span>Aguardando o vendedor</span><b>${f.aguard} ${f.aguard===1?'pedido':'pedidos'}</b></div><div class="li"><span>Em separação</span><b class="num">${nf(f.sep)} garrafões</b></div><div class="li"><span>Na rota</span><b class="num">${nf(f.rota)} garrafões</b></div><div class="li"><span>Entregues</span><b class="num">${nf(f.ent)} garrafões</b></div></div>
+ <div class="card"><h2>Bônus</h2><div style="display:flex;gap:24px;flex-wrap:wrap"><div><div style="font-size:30px;font-weight:700">${f.bn}</div><div class="mut">garrafões hoje</div></div><div><div style="font-size:30px;font-weight:700">${BONM+f.bn}</div><div class="mut">no mês</div></div></div><div class="li" style="margin-top:8px"><span class="mut">Custo do bônus no mês</span><b class="num">${brl((BONM+f.bn)*CUSTO)}</b></div><p class="mut" style="margin:6px 0 0">Definido pelo vendedor com a direção, pedido a pedido.</p></div></div>
+ <div class="grid g2" style="margin-top:16px">
+ <div class="card"><h2>Vendas dos últimos 7 dias</h2><div class="vb">${[...V7,['Hoje',f.vend]].map(([d,v],i,a)=>`<div><span class="num">${brl0(v)}</span><i style="height:${Math.max(4,v/mx*100)}%" class="${i===a.length-1?'on':''}"></i><b>${d}</b></div>`).join('')}</div></div>
+ <div class="card"><h2>Mês até agora</h2><div class="li"><span>Vendas</span><b class="num">${brl0(recM)}</b></div><div class="li"><span>Despesas</span><b class="num">${brl0(despM)}</b></div><div class="li"><span>Lucro</span><b class="num" style="color:var(--ok)">${brl0(recM-despM)}</b></div><div class="li"><span>Garrafões vendidos</span><b class="num">${nf(mesG())}</b></div><div class="li"><span>A receber (contas a prazo)</span><b class="num">${brl0(TIT.filter(t=>!t.pg).reduce((s,t)=>s+t.v,0))}</b></div></div></div>
+ <div class="card" style="margin-top:16px"><h2>Vendedores</h2><div class="scroll"><table><thead><tr><th>Vendedor</th><th>Clientes</th><th>Pedidos hoje</th><th>Garrafões hoje</th><th>Vendas hoje</th><th>Meta do mês</th></tr></thead><tbody>${VEND.filter(v=>v.ativo).map(v=>{const ps=f.ps.filter(p=>p.v===v.n);return `<tr><td><b style="font-weight:600">${esc(v.n)}</b></td><td class="num">${R.filter(r=>r.vend===v.n).length}</td><td class="num">${ps.length}</td><td class="num">${nf(ps.reduce((s,p)=>s+p.q,0))}</td><td class="num">${brl(ps.reduce((s,p)=>s+valP(p),0))}</td><td class="num">${Math.round(v.real/(v.meta||1)*100)}%</td></tr>`}).join('')}</tbody></table></div></div>
+ <div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>Pedidos de hoje</h2><a href="#fechamento" class="mut">Ver fechamento completo →</a></div>${fechTab(f.ps,false)}</div>
+ <h2 style="margin:28px 0 12px">Caminhões de hoje</h2><div class="grid g4">${ROTAS.map(o=>{const ps=rotaPeds(o).filter(p=>p.st===1||p.st===2),t=ps.reduce((s,p)=>s+p.q+p.b,0),na=ps.some(p=>p.st===2);const m=motDa(o),cp=capDa(o);return `<div class="card trk">${truckSvg(t,cp,nf(t))}<div><b>${o}</b><div class="mut">${ps.length} ${ps.length===1?'entrega':'entregas'} · ${t} de ${cp}${m?` · ${esc(m.n)}`:''}</div><span class="chip ${na?'':'warn'}" style="margin-top:6px">${ps.length?na?'Na rua':'Carregando':'Sem carga'}</span></div></div>`}).join('')}</div>`};
 
-V.pedidos=()=>`<div class="ttl"><div><h1>${perfil==='Vendedor'?'Meus pedidos':'Pedidos'}</h1><p class="sub">${perfil==='Vendedor'?`Pedidos dos revendedores que escolheram você, ${esc(vendAt)}`:'Preço e crédito conferidos na hora'}</p></div><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">${perfil==='Vendedor'?'':`<label style="min-width:170px">Vendedor<select id="pvf">${['Todos',...VEND.map(v=>v.n)].map(n=>`<option ${n===pedV?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`}<button class="btn" id="np">Novo pedido</button></div></div>
- <div class="kb" style="margin-top:20px">${ST.map((s,i)=>{const ps=PD.filter(p=>p.st===i&&(perfil==='Vendedor'?p.v===vendAt:pedV==='Todos'||p.v===pedV)).sort((a,b)=>b.id-a.id);return `<div class="kc"><h3>${s}<span class="mut">${ps.length}</span></h3>${ps.map(p=>{const r=rv(p.r);return `<div class="oc"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.n)}</b><span class="mut">#${p.id}</span></div><div class="mut">${r.rota} · ${p.dia} · via ${p.o}</div><div class="mut">Vendedor: <b style="font-weight:600;color:var(--ink)">${esc(p.v)}</b>${p.novo&&p.st===0?' <span class="chip ok">Novo</span>':''}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:4px 8px;flex-wrap:wrap"><span class="num"><b>${p.q}</b>${p.b?` +${p.b}`:''} garrafões</span><span class="num">${brl(p.q*p.pu)}</span></div>${i<3?`<div class="arw">${i>0?`<button class="btn ghost sm" data-pm="${p.id}" title="Voltar para ${ST[i-1]}" aria-label="Voltar para ${ST[i-1]}">←</button>`:'<span></span>'}${`<button class="btn ghost sm" data-ps="${p.id}" title="Avançar para ${ST[i+1]}" aria-label="Avançar para ${ST[i+1]}">→</button>`}</div>`:''}</div>`}).join('')||'<p class="mut" style="margin:6px">Vazio</p>'}</div>`}).join('')}</div>`;
-function novoPed(){modal('Novo pedido',`<label>Revendedor<select id="nr">${R.map(r=>`<option value="${r.id}">${esc(r.n)}</option>`).join('')}</select></label>
- <div class="f" style="margin-top:12px"><label>Garrafões 20L<input type="number" id="nq" min="0" value="60"></label><label>Chegou por<select id="no"><option>WhatsApp</option><option>Telefone</option><option>Vendedor</option></select></label></div><div id="nres"></div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="rep">Repetir último</button><button class="btn" id="lan" style="flex:1">Lançar pedido</button></div>`);pedCalc()}
-function pedCalc(){const r=rv(+$('#nr').value),q=+$('#nq').value||0,pu=precoUn(r,q),b=bonus(q),av=credAviso(r);
- $('#nres').innerHTML=`<div class="alert ${av?'bad':'ok'}">${av?esc(av):`Crédito ok · prazo ${prazoTxt(r.prazo)}`}</div>
- <div class="li"><span class="mut">Preço do garrafão${q>=100?' (100+)':''}</span><span class="num">${brl(pu)}</span></div>
- <div class="li"><span class="mut">Entrega</span><span>${r.rota} · ${r.dia}</span></div><div class="li" style="margin-bottom:10px"><b>Total</b><b class="num" style="font-size:22px">${brl(q*pu)}</b></div>${q&&q<20?'<div class="alert warn">Pedido mínimo da rota: 20 garrafões.</div>':''}`}
+V.fechamento=()=>{const f=finDia();
+ return `<div class="ttl"><div><h1>Fechamento do dia</h1><p class="sub">Terça, 1º de dezembro · ${f.ps.length} pedidos · ${brl(f.vend)} em vendas</p></div></div>
+ <div class="grid g4" style="margin-top:20px">${[['Já entrou',f.rec,'ok'],['A receber hoje',f.prev,''],['Dinheiro',f.pm('Dinheiro'),''],['Pix + Crédito',f.pm('Pix')+f.pm('Crédito'),'']].map(([l,v])=>`<div class="card"><div class="mut">${l}</div><div style="font-size:26px;font-weight:700">${brl(v)}</div></div>`).join('')}</div>
+ <div class="card" style="margin-top:16px">${fechTab(f.ps,true)}</div>
+ <p class="mut">Entrega parcial aparece como "35 de 40": o valor já vem corrigido pelo que o motorista entregou.</p>`};
 
-V.cargas=()=>`<div class="ttl"><div><h1>Cargas de hoje</h1><p class="sub">Pedidos agrupados por caminhão, com a lista pronta para o galpão</p></div></div>
- <div class="grid g2" style="margin-top:20px">${ROTAS.map(o=>{const ps=rotaPeds(o).filter(p=>p.st<3),dn=rotaPeds(o).filter(p=>p.st===3),t=ps.reduce((s,p)=>s+p.q+p.b,0),pend=ps.filter(p=>p.st<2).length;
+V.acomp=()=>{const f=finDia();
+ return `<div class="ttl"><div><h1>Acompanhamento dos vendedores</h1><p class="sub">O que cada vendedor fez hoje e como está a carteira</p></div></div>
+ <div class="grid g2" style="margin-top:20px">${VEND.filter(v=>v.ativo).map(v=>{const ps=f.ps.filter(p=>p.v===v.n),c=R.filter(r=>r.vend===v.n),par=c.filter(r=>parado(r)||menos(r)),vs=VIS.filter(x=>x.v===v.n);
+ return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h2 style="margin:0">${esc(v.n)}</h2><div class="mut">${c.length} clientes · ${(v.rotas||[]).join(', ')}</div></div><a class="btn wa sm" href="${waUrl(v.tel)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(v.n)}">${WAI}</a></div>
+ <div class="mini">${ST.map((s,i)=>`<div><b>${ps.filter(p=>p.st===i).length}</b><span>${s}</span></div>`).join('')}</div>
+ <div class="li"><span class="mut">Garrafões vendidos hoje</span><b class="num">${nf(ps.reduce((s,p)=>s+p.q,0))}${ps.reduce((s,p)=>s+p.b,0)?` <span class="mut">+${ps.reduce((s,p)=>s+p.b,0)} bônus</span>`:''}</b></div>
+ <div class="li"><span class="mut">Meta do mês</span><b class="num">${Math.round(v.real/(v.meta||1)*100)}% · ${nf(v.real)} de ${nf(v.meta)}</b></div>
+ <div class="li"><span class="mut">Clientes parados</span><b>${par.length?par.map(r=>esc(r.n)).join(', '):'nenhum'}</b></div>
+ <h3 style="margin:14px 0 4px;font-size:15px">Últimas visitas</h3>${vs.slice(0,3).map(x=>`<div class="li" style="flex-wrap:wrap"><span>${esc(rv(x.r).n)}<br><span class="mut">${x.d}${x.obs?` · ${esc(x.obs)}`:''}</span></span>${resChip(x.res)}</div>`).join('')||'<p class="mut">Nenhuma visita registrada.</p>'}
+ <button class="btn ghost sm" data-hv="${esc(v.n)}" style="margin-top:8px">Ver todas as visitas</button></div>`}).join('')}</div>`};
+
+V.pedidos=()=>{const ven=VEN();
+ return `<div class="ttl"><div><h1>${ven?'Meus pedidos':'Pedidos'}</h1><p class="sub">${ven?'Confira o pedido, coloque o bônus combinado com a direção e envie para a separação':'Do pedido recebido até a entrega confirmada pelo motorista'}</p></div><div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">${ven?'':`<label style="min-width:170px">Vendedor<select id="pvf">${['Todos',...VEND.map(v=>v.n)].map(n=>`<option ${n===pedV?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`}<button class="btn" id="np">Novo pedido</button></div></div>
+ <div class="kb" style="margin-top:20px">${ST.map((s,i)=>{const ps=PD.filter(p=>p.st===i&&(ven?p.v===vendAt:pedV==='Todos'||p.v===pedV)).sort((a,b)=>b.id-a.id);return `<div class="kc"><h3>${s}<span class="mut">${ps.length}</span></h3>${ps.map(p=>{const r=rv(p.r);return `<div class="oc"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(r.n)}</b><span class="mut">#${p.id}</span></div><div class="mut">${r.rota} · ${p.dia} · via ${p.o}</div>${ven?'':`<div class="mut">Vendedor: <b style="font-weight:600;color:var(--ink)">${esc(p.v)}</b></div>`}${p.novo&&p.st===0?'<span class="chip ok" style="margin-top:4px">Novo</span>':''}
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:4px 8px;flex-wrap:wrap"><span class="num"><b>${p.st===3&&p.ent!=null?p.ent:p.q}</b>${p.st===3&&p.ent!=null&&p.ent<p.q?` de ${p.q}`:''} garrafões${p.b?` <span class="chip" style="padding:2px 8px">+${p.b} bônus</span>`:''}</span>${ven?'':`<span class="num">${brl(valP(p))}</span>`}</div>
+ ${p.st===3?`<div class="mut" style="margin-top:6px">✓ Recebido pelo motorista${ven?'':` · ${esc(p.pag||'')}`}</div>`:''}
+ ${i===0?`<div class="mb" style="margin-top:10px"><button class="btn ghost sm" data-aj="${p.id}">Ajustar / bônus</button><button class="btn sm" data-sep="${p.id}">Enviar p/ separação</button></div>`:''}
+ ${!ven&&i>0&&i<3?`<div class="arw"><button class="btn ghost sm" data-pm="${p.id}" title="Voltar para ${ST[i-1]}" aria-label="Voltar para ${ST[i-1]}">←</button>${i<2?`<button class="btn ghost sm" data-ps="${p.id}" title="Avançar para ${ST[i+1]}" aria-label="Avançar para ${ST[i+1]}">→</button>`:'<span></span>'}</div>`:''}</div>`}).join('')||'<p class="mut" style="margin:6px">Vazio</p>'}</div>`}).join('')}</div>`};
+function ajuste(p){const r=rv(p.r),ven=VEN();
+ modal('Pedido #'+p.id+' · '+r.n,`<form id="ajf" style="display:grid;gap:12px"><div class="f"><label>Garrafões pedidos<input type="number" id="aq" min="1" value="${p.q}"></label><label>Garrafões bônus<input type="number" id="ab" min="0" value="${p.b}"></label></div>
+ <p class="mut" style="margin:0">O bônus é combinado com a direção na hora. Ele vai na carga e não entra no valor do pedido.</p><div id="ajres"></div>
+ <div class="mb"><button type="button" class="btn ghost" id="ajs">Salvar</button><button class="btn" id="ajsep">Enviar para separação</button></div></form>`);
+ const calc=()=>{const q=+$('#aq').value||0,b=+$('#ab').value||0;$('#ajres').innerHTML=ven?`<div class="li"><span class="mut">Vai na carga</span><b>${q+b} garrafões</b></div>`:`<div class="li"><span class="mut">Vai na carga</span><b>${q+b} garrafões</b></div><div class="li"><span class="mut">Valor do pedido</span><b class="num">${brl(q*precoUn(r,q))}</b></div>`};calc();
+ $('#aq').oninput=calc;$('#ab').oninput=calc;
+ const salva=()=>{const q=+$('#aq').value||0;if(q<1){toast('Informe a quantidade');return false}p.q=q;p.b=Math.max(0,+$('#ab').value||0);p.pu=precoUn(r,q);p.novo=0;return true};
+ $('#ajs').onclick=()=>{if(salva()){$('#dlg').close();toast('Pedido atualizado');go()}};
+ $('#ajf').onsubmit=e=>{e.preventDefault();if(salva()){p.st=1;$('#dlg').close();toast(`${r.n} enviado para separação · já aparece para o motorista`);go()}}}
+function novoPed(){const lista=VEN()?R.filter(r=>r.vend===vendAt):R;modal('Novo pedido',`<label>Cliente<select id="nr">${lista.map(r=>`<option value="${r.id}">${esc(r.n)}</option>`).join('')}</select></label>
+ <div class="f" style="margin-top:12px"><label>Garrafões 20L<input type="number" id="nq" min="0" value="60"></label><label>Garrafões bônus<input type="number" id="nb" min="0" value="0"></label><label style="grid-column:1/-1">Chegou por<select id="no"><option>WhatsApp</option><option>Telefone</option><option>Vendedor</option></select></label></div><div id="nres"></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="rep">Repetir último</button><button class="btn ghost" id="lan">Lançar pedido</button><button class="btn" id="lans" style="flex:1">Lançar e enviar p/ separação</button></div>`);pedCalc()}
+function pedCalc(){const r=rv(+$('#nr').value),q=+$('#nq').value||0,b=+$('#nb').value||0,pu=precoUn(r,q),av=credAviso(r);
+ $('#nres').innerHTML=`<div class="alert ${av?'bad':'ok'}">${av?esc(av):`Em dia · prazo ${prazoTxt(r.prazo)}`}</div>
+ ${VEN()?'':`<div class="li"><span class="mut">Preço do garrafão${q>=100?' (100+)':''}</span><span class="num">${brl(pu)}</span></div>`}
+ <div class="li"><span class="mut">Entrega</span><span>${r.rota} · ${r.dia}</span></div><div class="li"><span class="mut">Vai na carga</span><span>${q+b} garrafões${b?` (${b} de bônus)`:''}</span></div>${VEN()?'<div style="height:10px"></div>':`<div class="li" style="margin-bottom:10px"><b>Total</b><b class="num" style="font-size:22px">${brl(q*pu)}</b></div>`}${q&&q<20?'<div class="alert warn">Pedido mínimo da rota: 20 garrafões.</div>':''}`}
+
+V.cargas=()=>`<div class="ttl"><div><h1>Cargas de hoje</h1><p class="sub">Pedidos que o vendedor enviou para separação, agrupados por caminhão</p></div></div>
+ <div class="grid g2" style="margin-top:20px">${ROTAS.map(o=>{const ps=rotaPeds(o).filter(p=>p.st===1||p.st===2),dn=rotaPeds(o).filter(p=>p.st===3),t=ps.reduce((s,p)=>s+p.q+p.b,0),pend=ps.filter(p=>p.st===1).length;
  const m=motDa(o),cp=capDa(o);return `<div class="card"><div class="trk">${truckSvg(t,cp,nf(t))}<div><h2 style="margin:0">Caminhão ${o}</h2><div class="mut">${t} de ${cp} garrafões · ${ps.length} entregas${dn.length?` · ${dn.length} feitas`:''}</div><div class="mut">${m?`Motorista ${esc(m.n)} · ${esc(m.placa)}`:'Sem motorista cadastrado'}</div></div></div>
- <div style="margin-top:12px">${ps.map((p,i)=>`<div class="li"><span>${i+1}. ${esc(rv(p.r).n)}</span><span class="num">${p.q+p.b} ${stChip(p.st)}</span></div>`).join('')||'<p class="mut">Nada pendente.</p>'}</div>
+ <div style="margin-top:12px">${ps.map((p,i)=>`<div class="li"><span>${i+1}. ${esc(rv(p.r).n)}</span><span class="num">${p.q}${p.b?` +${p.b}`:''} ${stChip(p.st)}</span></div>`).join('')||'<p class="mut">Nada pendente.</p>'}</div>
  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${pend?`<button class="btn ghost sm" data-lc="${o}">Lista de carga</button><button class="btn sm" data-sai="${o}">Caminhão saiu</button>`:''}${dn.length?`<button class="btn ghost sm" data-vt="${o}">Conferir volta</button>`:''}</div></div>`}).join('')}</div>`;
 
 let rotaMot='Maracanaú';
-V.motorista=()=>{const ps=rotaPeds(rotaMot).filter(p=>p.st>=1);
- return `<div class="ttl"><div><h1>Tela do motorista</h1><p class="sub">Só o que o motorista precisa: cliente, endereço, pedido e recebimento</p></div>${perfil==='Motorista'?'':`<label style="min-width:200px">Rota<select id="rm">${ROTAS.map(o=>`<option ${o===rotaMot?'selected':''}>${o}</option>`).join('')}</select></label>`}</div>
- <div class="phone" style="margin-top:22px"><div class="ph"><span style="opacity:.8">${esc((motDa(rotaMot)||{n:'Motorista'}).n)} · ${new Date(2026,11,1).toLocaleDateString('pt-BR')}</span><b>Rota ${rotaMot}</b>${ps.filter(p=>p.st===3).length} de ${ps.length} entregas feitas</div>
- ${ps.length?ps.map((p,i)=>{const r=rv(p.r),tot=p.q*p.pu;return `<div class="stp ${p.st===3?'dn':''}"><span class="n">${p.st===3?'✓':i+1}</span><div class="mc">
+V.motorista=()=>{const all=rotaPeds(rotaMot),car=all.filter(p=>p.st===1),ps=all.filter(p=>p.st>=2).sort((a,b)=>a.st-b.st),m=motDa(rotaMot),tc=car.reduce((s,p)=>s+p.q+p.b,0);
+ return `<div class="ttl"><div><h1>Tela do motorista</h1><p class="sub">Carregamento, entregas e recebimento</p></div>${perfil==='Motorista'?'':`<label style="min-width:200px">Rota<select id="rm">${ROTAS.map(o=>`<option ${o===rotaMot?'selected':''}>${o}</option>`).join('')}</select></label>`}</div>
+ <div class="phone" style="margin-top:22px"><div class="ph"><span style="opacity:.8">${esc((m||{n:'Motorista'}).n)} · ${new Date(2026,11,1).toLocaleDateString('pt-BR')}</span><b>Rota ${rotaMot}</b>${ps.filter(p=>p.st===3).length} de ${ps.length} entregas feitas</div>
+ ${car.length?`<div class="carr"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:17px">Carregamento</b><span class="chip warn">Em separação</span></div>
+ <div class="mut" style="margin:2px 0 8px">O vendedor enviou estes pedidos. Confira a carga no galpão.</div>
+ ${car.map(p=>`<div class="li"><span>${esc(rv(p.r).n)}</span><b class="num">${p.q}${p.b?` <small class="mut">+${p.b} bônus</small>`:''}</b></div>`).join('')}
+ <div class="li"><b>Total no caminhão</b><b class="num">${tc} garrafões</b></div><button class="btn big" data-carr="${rotaMot}">Carga conferida · sair para entregar</button></div>`:''}
+ ${ps.length?ps.map((p,i)=>{const r=rv(p.r),tot=p.st===3?(p.din||0):p.q*p.pu;return `<div class="stp ${p.st===3?'dn':''}"><span class="n">${p.st===3?'✓':i+1}</span><div class="mc">
  <b class="est">${esc(r.n)}</b>
  <div class="kv"><span>Cliente</span><b>${esc(r.resp)}</b></div>
  <div class="kv"><span>Endereço</span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.end)}" target="_blank" rel="noopener">${esc(r.end)}</a></div>
- <div class="tot"><div><span>Pedido</span><b>${p.q} garrafões</b></div><div style="text-align:right"><span>Total</span><b class="num">${brl(tot)}</b></div></div>
- ${p.st===3?`<div class="chip ok" style="margin-top:10px">Recebido · ${esc(p.pag||'')}</div>`:`<button class="btn big" data-en="${p.id}">Confirmar recebimento</button>`}</div></div>`}).join(''):'<p class="mut" style="padding:18px">Nenhuma carga separada para esta rota ainda.</p>'}</div>`};
-function entrega(p){const r=rv(p.r),tot=p.q*p.pu;let pg='';
- modal(r.n,`<div class="tot" style="margin:0 0 16px"><div><span>Pedido</span><b>${p.q} garrafões</b></div><div style="text-align:right"><span>Total</span><b class="num">${brl(tot)}</b></div></div>
- <p style="margin:0 0 8px;font-weight:600">Como o cliente pagou?</p><div class="pay">${['Dinheiro','Pix','Crédito'].map(m=>`<button type="button" data-pg="${m}">${m}</button>`).join('')}</div>
+ <div class="tot t3"><div><span>Pedido</span><b>${p.st===3&&p.ent!=null?p.ent:p.q}</b><small>${p.st===3&&p.ent!=null&&p.ent<p.q?`de ${p.q} garrafões`:'garrafões'}</small></div><div><span>Bônus</span><b>${p.b||0}</b><small>garrafões</small></div><div style="text-align:right"><span>Valor</span><b class="num">${brl(tot)}</b></div></div>
+ ${p.st===3?`<div class="chip ok" style="margin-top:10px">Recebido · ${esc(p.pag||'')}</div>`:`<button class="btn big" data-en="${p.id}">Confirmar entrega</button>`}</div></div>`}).join(''):(car.length?'':'<p class="mut" style="padding:18px">Nenhum pedido enviado para separação nesta rota ainda.</p>')}</div>`};
+function entrega(p){const r=rv(p.r);let pg='',tot=true;
+ modal(r.n,`<p class="mut" style="margin-top:0">Pedido de ${p.q} garrafões${p.b?` + ${p.b} de bônus`:''} · ${brl(p.pu)} cada</p>
+ <div class="pay" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button type="button" class="on" data-et="1">Entrega total</button><button type="button" data-et="0">Entreguei menos</button></div>
+ <label id="eqw" class="hide" style="margin-bottom:14px">Quantos garrafões foram entregues?<input type="number" id="eq" min="0" max="${p.q}" value="${p.q}"></label>
+ <div class="tot" style="margin:0 0 16px"><div><span>Entregue</span><b id="eqt">${p.q} garrafões</b></div><div style="text-align:right"><span>Valor a receber</span><b class="num" id="evt">${brl(p.q*p.pu)}</b></div></div>
+ <p style="margin:0 0 8px;font-weight:600">Como o cliente pagou?</p><div class="pay" id="pgs">${['Dinheiro','Pix','Crédito'].map(m=>`<button type="button" data-pg="${m}">${m}</button>`).join('')}</div>
  <button class="btn big" id="okr" disabled>Confirmar recebimento</button>`);
- $('#dbd').querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{pg=x.dataset.pg;$('#dbd').querySelectorAll('[data-pg]').forEach(y=>y.classList.toggle('on',y===x));$('#okr').disabled=false});
- $('#okr').onclick=()=>{if(!pg)return;const c=p.q+p.b;r.vas=Math.max(0,r.vas+c-p.q);p.st=3;p.pag=pg;p.vaz=p.q;p.din=tot;r.sem=0;r.ult=p.q;r.mes+=c;$('#dlg').close();toast(`Recebido · ${brl(tot)} no ${pg}`);go()}}
+ const qn=()=>tot?p.q:Math.max(0,Math.min(p.q,+$('#eq').value||0)),upd=()=>{const q=qn();$('#eqt').textContent=q+' garrafões';$('#evt').textContent=brl(q*p.pu)};
+ $('#dbd').querySelectorAll('[data-et]').forEach(x=>x.onclick=()=>{tot=x.dataset.et==='1';$('#dbd').querySelectorAll('[data-et]').forEach(y=>y.classList.toggle('on',y===x));$('#eqw').classList.toggle('hide',tot);if(!tot){$('#eq').value='';$('#eq').focus()}upd()});
+ $('#eq').oninput=upd;
+ $('#pgs').querySelectorAll('[data-pg]').forEach(x=>x.onclick=()=>{pg=x.dataset.pg;$('#pgs').querySelectorAll('[data-pg]').forEach(y=>y.classList.toggle('on',y===x));$('#okr').disabled=false});
+ $('#okr').onclick=()=>{if(!pg)return;const q=qn();if(!tot&&!$('#eq').value){toast('Informe quantos garrafões foram entregues');return}const v=q*p.pu;
+  r.vas=Math.max(0,r.vas+p.b);EST.cheios+=p.q-q;p.st=3;p.ent=q;p.pag=pg;p.vaz=q;p.din=v;r.sem=0;r.ult=q;r.mes+=q+p.b;$('#dlg').close();toast(`Recebido · ${brl(v)} no ${pg}${q<p.q?` · ${q} de ${p.q} entregues`:''}`);go()}}
 
 V.cadmot=()=>`<div class="ttl"><div><h1>Cadastro de motoristas</h1><p class="sub">Cada motorista fica ligado a um caminhão e a uma rota</p></div><button class="btn" id="nm">Novo motorista</button></div>
  <div class="card scroll" style="margin-top:20px"><table><thead><tr><th>Motorista</th><th>Telefone</th><th>Acesso</th><th>Rota</th><th>Caminhão</th><th>Capacidade</th><th>Situação</th><th></th></tr></thead><tbody>${MOT.map((m,i)=>`<tr><td><b style="font-weight:600">${esc(m.n)}</b></td><td class="num">${esc(m.tel)}</td><td class="mut">${esc(m.email)}</td><td>${esc(m.rota)}</td><td class="num">${esc(m.placa)}</td><td class="num">${m.cap} garrafões</td><td><span class="chip ${m.ativo?'ok':'warn'}">${m.ativo?'Ativo':'Inativo'}</span></td><td style="white-space:nowrap"><a class="btn wa sm" href="${waUrl(m.tel)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(m.n)}">${WAI}</a> <button class="btn ghost sm" data-em="${i}">Editar</button></td></tr>`).join('')}</tbody></table></div>`;
@@ -328,24 +392,23 @@ function formMot(i){const m=i==null?{n:'',tel:'',email:'',rota:ROTAS[0],placa:''
   if(d.ativo)MOT.forEach((x,j)=>{if(j!==i&&x.ativo&&x.rota===d.rota)x.ativo=false});
   if(i==null)MOT.push(d);else Object.assign(MOT[i],d);$('#dlg').close();toast(i==null?`${d.n} cadastrado na rota ${d.rota}`:'Motorista atualizado');go()}}
 
-V.revendedores=()=>`<div class="ttl"><div><h1>Revendedores</h1><p class="sub">${R.filter(r=>perfil!=='Vendedor'||r.vend===vendAt).length} pontos de venda${perfil==='Vendedor'?` · carteira de ${esc(vendAt)}`:''}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="rq" placeholder="Buscar nome ou rota" style="max-width:260px"><button class="btn" id="nrv">Novo revendedor</button></div></div>
- <div class="grid g3" id="rg" style="margin-top:20px">${R.filter(r=>perfil!=='Vendedor'||r.vend===vendAt).map(r=>`<div class="card rc" data-s="${esc((r.n+' '+r.rota).toLowerCase())}"><div class="hd"><span class="ini">${ini(r.n)}</span><div><b style="font-weight:600">${esc(r.n)}</b><div class="mut">${r.t} · ${r.rota} · ${r.dia}</div></div></div>
- <div class="mut">Compra ${r.media} garrafões a cada ${r.ritmo} dias</div>
+V.revendedores=()=>`<div class="ttl"><div><h1>Clientes</h1><p class="sub">${R.filter(r=>perfil!=='Vendedor'||r.vend===vendAt).length} pontos de venda${perfil==='Vendedor'?` · carteira de ${esc(vendAt)}`:''}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input id="rq" placeholder="Buscar nome ou rota" style="max-width:260px"><button class="btn" id="nrv">Novo cliente</button></div></div>
+ <div class="grid g3" id="rg" style="margin-top:20px">${R.filter(r=>perfil!=='Vendedor'||r.vend===vendAt).map(r=>`<div class="card rc" data-s="${esc((r.n+' '+r.rota).toLowerCase())}"><div class="hd"><span class="ini">${ini(r.n)}</span><div><b style="font-weight:600">${esc(r.n)}</b><div class="mut">${r.t} · ${r.rota}</div></div></div>
+ <div class="mut">Pede ${FREQTXT[r.freq]} · ${diasTxt(r)}</div>
  <div><div style="display:flex;justify-content:space-between" class="mut"><span>Vasilhames</span><span>${r.vas} de ${r.lim}</span></div><div class="bar"><i class="${r.vas>r.lim?'over':''}" style="width:${Math.min(100,r.vas/r.lim*100)}%"></i></div></div>
- <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${deve(r)?`<span class="chip ${atraso(r)?'bad':''}">${brl(deve(r))} em aberto</span>`:'<span class="chip ok">Em dia</span>'}<span style="display:flex;gap:6px"><a class="btn wa sm" href="${waUrl(r.tel)}" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp" aria-label="WhatsApp de ${esc(r.n)}">${WAI}</a><button class="btn ghost sm" data-fi="${r.id}">Ficha</button></span></div></div>`).join('')}</div>`;
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${deve(r)?`<span class="chip ${atraso(r)?'bad':''}">${VEN()?(atraso(r)?'Conta vencida':'Conta em aberto'):brl(deve(r))+' em aberto'}</span>`:'<span class="chip ok">Em dia</span>'}<span style="display:flex;gap:6px"><a class="btn wa sm" href="${waUrl(r.tel)}" target="_blank" rel="noopener" title="Abrir conversa no WhatsApp" aria-label="WhatsApp de ${esc(r.n)}">${WAI}</a><button class="btn ghost sm" data-fi="${r.id}">Ficha</button></span></div></div>`).join('')}</div>`;
 function ficha(r){const ts=TIT.filter(t=>t.r===r.id&&!t.pg);
  const msg=`Olá, ${r.resp.split(' ')[0]}! Segue o extrato do ${r.n}:\n${ts.length?ts.map(t=>`• ${t.doc}: ${brl(t.v)} — ${t.d>0?`vencido há ${t.d} dias`:t.d===0?'vence hoje':`vence em ${-t.d} dias`}`).join('\n'):'• Nenhuma conta em aberto'}\nVasilhames com vocês: ${r.vas}.`;
  modal(r.n,`<p class="mut" style="margin-top:0">${esc(r.resp)} · ${r.tel}<br>${esc(r.end)} · ${esc(r.ref)}</p>
- <div class="li"><span class="mut">Entrega</span><span>${r.dia}, ${r.hr}</span></div><div class="li"><span class="mut">Preço · prazo</span><span>${brl(r.preco)} · ${prazoTxt(r.prazo)}</span></div>
- <div class="li"><span class="mut">Limite de crédito</span><span>${brl0(r.cred)}</span></div>${ultVis(r)?`<div class="li" style="flex-wrap:wrap"><span class="mut">Última visita</span><span>${ultVis(r).d} · ${esc(ultVis(r).v)} ${resChip(ultVis(r).res)}</span></div>`:''}<div class="li"><span class="mut">Vendedor</span>${perfil==='Vendedor'?`<span>${esc(r.vend)}</span>`:`<select id="fv" data-r="${r.id}" style="max-width:180px;min-height:38px;padding:6px 10px">${vAtivos().map(v=>`<option ${v.n===r.vend?'selected':''}>${esc(v.n)}</option>`).join('')}</select>`}</div>
+ <div class="li"><span class="mut">Dias de pedido</span><span>${diasTxt(r)}</span></div><div class="li"><span class="mut">Frequência</span><span>${FREQTXT[r.freq]}</span></div><div class="li"><span class="mut">Recebe</span><span>${esc(r.hr)}</span></div><div class="li"><span class="mut">${VEN()?'Prazo':'Preço · prazo'}</span><span>${VEN()?'':brl(r.preco)+' · '}${prazoTxt(r.prazo)}</span></div>${ultVis(r)?`<div class="li" style="flex-wrap:wrap"><span class="mut">Última visita</span><span>${ultVis(r).d} · ${esc(ultVis(r).v)} ${resChip(ultVis(r).res)}</span></div>`:''}<div class="li"><span class="mut">Vendedor</span>${perfil==='Vendedor'?`<span>${esc(r.vend)}</span>`:`<select id="fv" data-r="${r.id}" style="max-width:180px;min-height:38px;padding:6px 10px">${vAtivos().map(v=>`<option ${v.n===r.vend?'selected':''}>${esc(v.n)}</option>`).join('')}</select>`}</div>
  <h2 style="margin-top:16px">Extrato para o WhatsApp</h2>${msgBox('cpx','Copiar extrato',r.tel,msg)}<button class="btn ghost" id="edr" data-er="${r.id}" style="width:100%;margin-top:14px">Editar cadastro</button>`);wireMsg('cpx','Extrato copiado')}
 
 V.parados=()=>{const l=R.filter(r=>parado(r)||menos(r));
- return `<div class="ttl"><div><h1>${l.length} revendedores saíram do ritmo</h1><p class="sub">O sistema aprende quanto e de quanto em quanto tempo cada um compra</p></div></div>
+ return `<div class="ttl"><div><h1>${l.length} revendedores saíram do ritmo</h1><p class="sub">Comparado com a frequência marcada no cadastro de cada cliente</p></div></div>
  <div class="grid g3" style="margin-top:20px">${l.map(r=>`<div class="card rc"><div class="hd"><span class="ini" style="background:var(--coralb);color:var(--coral)">${ini(r.n)}</span><div><b style="font-weight:600">${esc(r.n)}</b><div class="mut">${r.rota} · vendedor ${r.vend}</div></div></div>
- <div style="font-size:30px;font-weight:700;line-height:1">${parado(r)?`${r.sem} dias`:`${r.ult} garrafões`}</div><div class="mut">${parado(r)?`sem comprar · o normal é a cada ${r.ritmo}`:`no último pedido · a média é ${r.media}`}</div>
+ <div style="font-size:30px;font-weight:700;line-height:1">${parado(r)?`${r.sem} dias`:`${r.ult} garrafões`}</div><div class="mut">${parado(r)?`sem pedir · costuma pedir ${FREQTXT[r.freq]}`:`no último pedido · a média é ${r.media}`}</div>
  ${ultVis(r)?`<div class="mut">Última visita: ${ultVis(r).d} · ${resChip(ultVis(r).res)}</div>`:''}<div class="mb"><button class="btn" data-zap="${r.id}">Chamar no WhatsApp</button><button class="btn ghost" data-vis="${esc(r.vend)}" data-vr="${r.id}">Registrar visita</button></div></div>`).join('')}</div>
- <div class="card" style="margin-top:16px"><h2>Ritmo de todos</h2><div class="scroll"><table><thead><tr><th>Revendedor</th><th>Costuma</th><th>Sem comprar</th><th>Situação</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${r.media} / ${r.ritmo} dias</td><td class="num">${r.sem} dias</td><td>${parado(r)?'<span class="chip bad">Passou do dia</span>':menos(r)?'<span class="chip warn">Comprando menos</span>':'<span class="chip ok">No ritmo</span>'}</td></tr>`).join('')}</tbody></table></div></div>`};
+ <div class="card" style="margin-top:16px"><h2>Ritmo de todos</h2><div class="scroll"><table><thead><tr><th>Revendedor</th><th>Pede</th><th>Sem pedir</th><th>Situação</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.n)}</td><td>${FREQTXT[r.freq]} · ${diasTxt(r)}</td><td class="num">${r.sem} dias</td><td>${parado(r)?'<span class="chip bad">Passou do dia</span>':menos(r)?'<span class="chip warn">Comprando menos</span>':'<span class="chip ok">No ritmo</span>'}</td></tr>`).join('')}</tbody></table></div></div>`};
 function formVis(vn,rid){const cart=R.filter(r=>r.vend===vn);
  modal('Registrar visita · '+vn,`<form id="visf" style="display:grid;gap:14px"><label>Revendedor visitado<select id="vi1">${cart.map(r=>`<option value="${r.id}" ${r.id===rid?'selected':''}>${esc(r.n)}${parado(r)?' (parado)':''}</option>`).join('')}</select></label>
  <div><div class="mut" style="margin-bottom:6px">Como foi?</div><div class="pay" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0">${RES.map(x=>`<button type="button" data-rs="${x}">${x}</button>`).join('')}</div></div>
@@ -356,23 +419,23 @@ function formVis(vn,rid){const cart=R.filter(r=>r.vend===vn);
 function histVis(vn){const l=VIS.filter(x=>x.v===vn);
  modal('Visitas · '+vn,l.length?l.map(x=>`<div class="li" style="align-items:flex-start;flex-wrap:wrap"><span><b style="font-weight:600">${esc(rv(x.r).n)}</b><br><span class="mut">${x.d}${x.obs?` · ${esc(x.obs)}`:''}</span></span>${resChip(x.res)}</div>`).join(''):'<p class="mut">Nenhuma visita registrada ainda.</p>')}
 
-function formRev(id){const r=id==null?{n:'',t:'Depósito',resp:'',tel:'',end:'',ref:'',rota:ROTAS[0],dia:'Segunda',hr:'7h às 12h',preco:7.30,media:40,ritmo:7,lim:60,prazo:7,cred:1000,vend:perfil==='Vendedor'?vendAt:(vAtivos()[0]||{}).n}:rv(id);
+function formRev(id){const r=id==null?{n:'',t:'Depósito',resp:'',tel:'',end:'',ref:'',rota:ROTAS[0],dias:[],freq:'Semanal',hr:'7h às 12h',preco:7.30,lim:60,prazo:7,vend:VEN()?vendAt:(vAtivos()[0]||{}).n}:rv(id);
  const opt=(a,v)=>a.map(x=>`<option ${String(x)===String(v)?'selected':''}>${esc(x)}</option>`).join('');
- modal(id==null?'Novo revendedor':'Cadastro · '+r.n,`<form id="rf" class="f">
+ modal(id==null?'Novo cliente':'Cadastro · '+r.n,`<form id="rf" class="f">
  <label style="grid-column:1/-1">Nome do estabelecimento<input id="r1" value="${esc(r.n)}" required></label>
  <label>Tipo<select id="r2">${opt(['Depósito','Mercadinho','Ponto de venda','Conveniência'],r.t)}</select></label><label>Responsável<input id="r3" value="${esc(r.resp)}" required></label>
- <label>Telefone / WhatsApp<input id="r4" value="${esc(r.tel)}" placeholder="(85) 9....-...." required></label><label>Vendedor<select id="r5" ${perfil==='Vendedor'?'disabled':''}>${opt(vAtivos().map(v=>v.n),r.vend)}</select></label>
+ <label>Telefone / WhatsApp<input id="r4" value="${esc(r.tel)}" placeholder="(85) 9....-...." required></label><label>Vendedor<select id="r5" ${VEN()?'disabled':''}>${opt(vAtivos().map(v=>v.n),r.vend)}</select></label>
  <label style="grid-column:1/-1">Endereço de entrega<input id="r6" value="${esc(r.end)}" required></label>
  <label style="grid-column:1/-1">Ponto de referência<input id="r7" value="${esc(r.ref)}"></label>
- <label>Rota<select id="r8">${opt(ROTAS,r.rota)}</select></label><label>Dia de entrega<select id="r9">${opt(['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],r.dia)}</select></label>
- <label>Horário de recebimento<input id="r10" value="${esc(r.hr)}"></label><label>Preço do garrafão (R$)<input id="r11" type="number" step="0.01" value="${r.preco}"></label>
- <label>Compra normalmente (garrafões)<input id="r12" type="number" value="${r.media}"></label><label>A cada quantos dias<input id="r13" type="number" value="${r.ritmo}"></label>
- <label>Vasilhames combinados<input id="r14" type="number" value="${r.lim}"></label><label>Prazo de pagamento<select id="r15">${[0,7,15,30].map(x=>`<option value="${x}" ${x===r.prazo?'selected':''}>${prazoTxt(x)}</option>`).join('')}</select></label>
- <label>Limite de crédito (R$)<input id="r16" type="number" value="${r.cred}"></label>
- <button class="btn" style="grid-column:1/-1">Salvar revendedor</button></form>`);
+ <div style="grid-column:1/-1"><div class="mut" style="margin-bottom:6px">Dias em que o cliente faz pedido</div><div class="dchk">${DIAS.map(d=>`<label><input type="checkbox" value="${d}" ${r.dias.includes(d)?'checked':''}>${d.slice(0,3)}</label>`).join('')}</div></div>
+ <label>Frequência<select id="r9">${Object.keys(FREQ).map(k=>`<option value="${k}" ${k===r.freq?'selected':''}>${k} · ${FREQTXT[k]}</option>`).join('')}</select></label><label>Rota<select id="r8">${opt(ROTAS,r.rota)}</select></label>
+ <label>Horário de recebimento<input id="r10" value="${esc(r.hr)}"></label>${VEN()?'':`<label>Preço do garrafão (R$)<input id="r11" type="number" step="0.01" value="${r.preco}"></label>`}
+ <label>Vasilhames combinados<input id="r14" type="number" value="${r.lim}"></label><label>Prazo de pagamento<select id="r15">${PRAZOS.map(x=>`<option value="${x}" ${x===r.prazo?'selected':''}>${prazoTxt(x)}</option>`).join('')}</select></label>
+ <button class="btn" style="grid-column:1/-1">Salvar cliente</button></form>`);
  $('#rf').onsubmit=e=>{e.preventDefault();const g=i=>$('#r'+i).value.trim(),num=i=>+$('#r'+i).value||0;
-  const d={n:g(1),t:g(2),resp:g(3),tel:g(4),vend:perfil==='Vendedor'?vendAt:g(5),end:g(6),ref:g(7),rota:g(8),dia:g(9),hr:g(10),preco:num(11),media:num(12),ritmo:num(13)||7,lim:num(14),prazo:+$('#r15').value,cred:num(16)};
-  if(id==null){R.push({...d,id:Math.max(...R.map(x=>x.id))+1,ult:d.media,sem:0,vas:0,mes:0});toast(`${d.n} cadastrado · já pode fazer pedido`)}else{Object.assign(r,d);toast('Cadastro atualizado')}
+  const dias=[...document.querySelectorAll('#rf .dchk input:checked')].map(c=>c.value);if(!dias.length){toast('Marque pelo menos um dia de pedido');return}
+  const freq=$('#r9').value,d={n:g(1),t:g(2),resp:g(3),tel:g(4),vend:VEN()?vendAt:g(5),end:g(6),ref:g(7),rota:g(8),dias,dia:dias.join(', '),freq,ritmo:FREQ[freq],hr:g(10),preco:VEN()?r.preco:num(11),lim:num(14),prazo:+$('#r15').value};
+  if(id==null){R.push({...d,id:Math.max(...R.map(x=>x.id))+1,media:0,ult:0,sem:0,vas:0,mes:0});toast(`${d.n} cadastrado · já pode fazer pedido`)}else{Object.assign(r,d);toast('Cadastro atualizado')}
   $('#dlg').close();go()}}
 
 function cobra(i){const t=TIT[i],r=rv(t.r);modal('Cobrança · '+r.n,`<p class="mut" style="margin-top:0">Para ${esc(r.resp)} · ${r.tel}</p>${msgBox('cpc','Copiar mensagem',r.tel,msgCob(t))}`);wireMsg('cpc','Mensagem copiada')}
@@ -381,8 +444,8 @@ function zap(r){const msg=msgZap(r);
 
 V.precos=()=>`<div class="ttl"><div><h1>Preços e prazos</h1><p class="sub">O preço certo entra sozinho no pedido, sem consultar planilha</p></div></div>
  <div class="grid g2" style="margin-top:20px"><div class="card"><h2>Faixas</h2><div class="li"><span>Até 99 garrafões</span><b>Preço do revendedor</b></div><div class="li"><span>100 ou mais</span><b>R$ 6,90</b></div><div class="li"><span>Pedido mínimo</span><b>20 garrafões</b></div></div>
- <div class="card"><h2>Prazos</h2>${[0,7,15,30].map(p=>`<div class="li"><span>${prazoTxt(p)}</span><span class="chip">${R.filter(r=>r.prazo===p).length} revendedores</span></div>`).join('')}</div></div>
- <div class="card" style="margin-top:16px"><h2>Condição de cada revendedor</h2><div class="scroll"><table><thead><tr><th>Revendedor</th><th>Garrafão</th><th>Prazo</th><th>Limite</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${brl(r.preco)}</td><td>${prazoTxt(r.prazo)}</td><td class="num">${brl0(r.cred)}</td></tr>`).join('')}</tbody></table></div></div>`;
+ <div class="card"><h2>Prazos</h2>${PRAZOS.map(p=>`<div class="li"><span>${prazoTxt(p)}</span><span class="chip">${R.filter(r=>r.prazo===p).length} revendedores</span></div>`).join('')}</div></div>
+ <div class="card" style="margin-top:16px"><h2>Condição de cada revendedor</h2><div class="scroll"><table><thead><tr><th>Cliente</th><th>Garrafão</th><th>Prazo</th><th>Vendedor</th></tr></thead><tbody>${R.map(r=>`<tr><td>${esc(r.n)}</td><td class="num">${brl(r.preco)}</td><td>${prazoTxt(r.prazo)}</td><td>${esc(r.vend)}</td></tr>`).join('')}</tbody></table></div></div>`;
 
 V.vasilhames=()=>{const gal=EST.cheios+EST.vazios,cam=noCam(),ru=rua(),tot=gal+cam+ru,sumido=Math.max(0,EST.total-tot);
  const seg=[['Galpão',gal,'#04506e'],['Caminhões',cam,'#00a6c8'],['Revendedores',ru,'#3fd0ee'],['Sem registro',sumido,'#d9532f']];
@@ -400,11 +463,11 @@ V.estoque=()=>{const prev=R.reduce((s,r)=>s+Math.round(r.media/r.ritmo*3),0);
  <h2 style="margin:24px 0 12px">Outros produtos</h2><div class="grid g4">${OUT.map(o=>`<div class="card"><b style="font-weight:600">${o.i}</b><div class="mut">${o.u}</div><div style="font-size:28px;font-weight:700;margin:6px 0">${o.q}</div>${o.q<o.m?`<span class="chip bad">Repor · mín. ${o.m}</span>`:'<span class="chip ok">Ok</span>'}</div>`).join('')}</div>`};
 
 V.receber=()=>{const ab=TIT.filter(t=>!t.pg),gp=[['Atrasadas',ab.filter(t=>t.d>0),'bad'],['Vencem hoje',ab.filter(t=>t.d===0),'warn'],['Próximos dias',ab.filter(t=>t.d<0),'']];
- return `<div class="ttl"><div><h1>${brl0(ab.reduce((s,t)=>s+t.v,0))} a receber</h1><p class="sub">Revendedor atrasado ou acima do limite gera aviso na hora do pedido</p></div></div>
+ return `<div class="ttl"><div><h1>${brl0(ab.reduce((s,t)=>s+t.v,0))} a receber</h1><p class="sub">Cliente com conta vencida gera aviso na hora do pedido</p></div></div>
  <div class="grid g3" style="margin-top:20px">${gp.map(([l,ts,c])=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>${l}</h2><span class="chip ${c}">${brl0(ts.reduce((s,t)=>s+t.v,0))}</span></div>${ts.sort((a,b)=>b.d-a.d).map(t=>`<div class="li" style="flex-wrap:wrap"><span>${esc(rv(t.r).n)}<br><span class="mut">${t.doc} · ${t.d>0?`${t.d} dias`:t.d===0?'hoje':`em ${-t.d} dias`}</span></span><span style="display:flex;gap:6px;align-items:center"><b class="num">${brl(t.v)}</b><button class="btn ghost sm" data-cb="${TIT.indexOf(t)}">Cobrar</button><button class="btn sm" data-bx="${TIT.indexOf(t)}">Baixar</button></span></div>`).join('')||'<p class="mut">Nada aqui.</p>'}</div>`).join('')}</div>`};
 
 V.financeiro=()=>{const rec=R.reduce((s,r)=>s+r.mes*r.preco,0),desp=DESP.reduce((s,d)=>s+d.v,0),luc=rec-desp,g=mesG();
- const rt=ROTAS.map(o=>{const rs=R.filter(r=>r.rota===o),gg=rs.reduce((s,r)=>s+r.mes,0),re=rs.reduce((s,r)=>s+r.mes*r.preco,0);return{o,g:gg,re,l:re-gg*CUSTO-COMB[o]-gg*1.9}}).sort((a,b)=>b.l-a.l),mx=rt[0].l;
+ const rt=ROTAS.map(o=>{const rs=R.filter(r=>r.rota===o),gg=rs.reduce((s,r)=>s+r.mes,0),re=rs.reduce((s,r)=>s+r.mes*r.preco,0);return{o,g:gg,re,l:re-gg*CUSTO-COMB[o]-gg*0.9}}).sort((a,b)=>b.l-a.l),mx=rt[0].l;
  return `<div class="ttl"><div><h1>Lucro de ${brl0(luc)} no mês</h1><p class="sub">${brl(luc/g)} por garrafão · margem de ${Math.round(luc/rec*100)}%</p></div><button class="btn ghost" id="nd">Lançar despesa</button></div>
  <div class="grid g3" style="margin-top:20px"><div class="card"><div class="mut">Vendas</div><div style="font-size:30px;font-weight:700">${brl0(rec)}</div><div class="mut">${nf(g)} garrafões</div></div>
  <div class="card"><div class="mut">Despesas</div><div style="font-size:30px;font-weight:700">${brl0(desp)}</div><div class="mut">${DESP.length} categorias</div></div>
@@ -412,8 +475,8 @@ V.financeiro=()=>{const rec=R.reduce((s,r)=>s+r.mes*r.preco,0),desp=DESP.reduce(
  <div class="grid g2" style="margin-top:16px"><div class="card"><h2>Qual rota dá mais lucro</h2>${rt.map(x=>`<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span><b style="font-weight:600">${x.o}</b> <span class="mut">${nf(x.g)} garrafões</span></span><span class="num"><b>${brl0(x.l)}</b> <span class="mut">${brl(x.l/x.g)}/un</span></span></div><div class="bar"><i style="width:${x.l/mx*100}%"></i></div></div>`).join('')}<p class="mut">Desconta o garrafão na fábrica (${brl(CUSTO)}), combustível e motorista da rota.</p></div>
  <div class="card"><h2>Para onde foi o dinheiro</h2>${DESP.map(d=>`<div style="padding:7px 0"><div style="display:flex;justify-content:space-between"><span>${d.d}</span><span class="num">${brl0(d.v)}</span></div><div class="bar"><i style="width:${d.v/DESP[0].v*100}%;background:var(--deep)"></i></div></div>`).join('')}</div></div>`};
 
-V.vendedores=()=>`<div class="ttl"><div><h1>Vendedores e metas</h1><p class="sub">Dezembro · comissão de R$ 0,15 por garrafão da carteira</p></div></div>
- <div class="grid g2" style="margin-top:20px">${VEND.filter(v=>v.ativo&&(perfil!=='Vendedor'||v.n===vendAt)).map(v=>{const c=R.filter(r=>r.vend===v.n),pc=Math.round(v.real/(v.meta||1)*100);return `<div class="card"><div style="display:flex;gap:18px;align-items:center">${ring(pc)}<div><h2 style="margin:0">${v.n}</h2><div class="mut">${nf(v.real)} de ${nf(v.meta)} garrafões</div><div style="font-size:24px;font-weight:700;margin-top:4px">${brl(v.real*v.com)}</div><div class="mut">de comissão até agora</div></div></div>
+V.vendedores=()=>`<div class="ttl"><div><h1>${VEN()?'Minha meta e visitas':'Metas e visitas'}</h1><p class="sub">Dezembro · garrafões vendidos e visitas</p></div></div>
+ <div class="grid g2" style="margin-top:20px">${VEND.filter(v=>v.ativo&&(perfil!=='Vendedor'||v.n===vendAt)).map(v=>{const c=R.filter(r=>r.vend===v.n),pc=Math.round(v.real/(v.meta||1)*100);return `<div class="card"><div style="display:flex;gap:18px;align-items:center">${ring(pc)}<div><h2 style="margin:0">${v.n}</h2><div class="mut">${nf(v.real)} de ${nf(v.meta)} garrafões</div>${VEN()?'':`<div style="font-size:24px;font-weight:700;margin-top:4px">${brl(v.real*v.com)}</div><div class="mut">de comissão até agora</div>`}</div></div>
  <div class="li" style="margin-top:12px;border-top:1px solid var(--line)"><span class="mut">Visitas · novos pontos</span><span>${v.vis} · ${v.novos}</span></div><div class="li"><span class="mut">Carteira</span><span>${c.length} revendedores · ${c.filter(r=>parado(r)||menos(r)).length} parados</span></div>
  ${VIS.filter(x=>x.v===v.n).slice(0,3).map(x=>`<div class="li" style="flex-wrap:wrap"><span>${esc(rv(x.r).n)}<br><span class="mut">${x.d}${x.obs?` · ${esc(x.obs)}`:''}</span></span>${resChip(x.res)}</div>`).join('')}<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-vis="${v.n}">Registrar visita</button><button class="btn ghost sm" data-hv="${v.n}">Ver todas as visitas</button></div></div>`}).join('')}</div>`;
 
@@ -442,13 +505,13 @@ V.portal=()=>{const r=rv(portalR),ul=[...PD].reverse().find(p=>p.r===r.id);
  <button class="btn" id="pf">Fazer pedido</button>${ul?`<button class="btn ghost" id="prp">Repetir último (${ul.q})</button>`:''}</div></div>`};
 function portCalc(){const r=rv(portalR),q=+$('#pq').value||0,av=credAviso(r);
  $('#pres').innerHTML=`<div class="li"><span class="mut">${q} garrafões</span><b>${brl(q*precoUn(r,q))}</b></div>${q&&q<20?'<div class="alert warn">Pedido mínimo: 20 garrafões.</div>':''}${av?'<div class="alert warn">Há uma conta em aberto. O escritório confirma o pedido.</div>':''}`}
-function addPed(rid,q,o,v){const r=rv(rid);PD.push({id:Math.max(...PD.map(p=>p.id))+1,r:rid,q,b:bonus(q),pu:precoUn(r,q),st:0,o,dia:'Hoje',v:v||r.vend,novo:1});r.sem=0;r.ult=q}
+function addPed(rid,q,o,v,b){const r=rv(rid);PD.push({id:Math.max(...PD.map(p=>p.id))+1,r:rid,q,b:b||0,pu:precoUn(r,q),st:0,o,dia:'Hoje',v:v||r.vend,novo:1});r.sem=0;r.ult=q}
 
 const ok=id=>{const a=PERF[perfil][0];return a==='*'||a.includes(id)};
 function go(){let h=location.hash.slice(1);const al=PERF[perfil][0];if(!V[h]||!ok(h))h=al==='*'?'painel':al[0];
  const grp=G.find(g=>g.s.some(s=>s[0]===h)),gs=G.filter(g=>g.s.some(s=>ok(s[0]))),first=g=>g.s.find(s=>ok(s[0]))[0];
- $('#groups').innerHTML=gs.map(g=>`<a href="#${first(g)}" class="${g===grp?'on':''}">${g.l}</a>`).join('');
- $('#tabbar').innerHTML=gs.map(g=>`<a href="#${first(g)}" class="${g===grp?'on':''}"><svg viewBox="0 0 24 24">${GI[g.id]}</svg>${g.l==='Revendedores'?'Clientes':g.l}</a>`).join('');
+ $('#groups').innerHTML=gs.map(g=>`<a href="#${first(g)}" class="${g===grp?'on':''}">${gLbl(g)}</a>`).join('');
+ $('#tabbar').innerHTML=gs.map(g=>`<a href="#${first(g)}" class="${g===grp?'on':''}"><svg viewBox="0 0 24 24">${GI[g.id]}</svg>${gLbl(g)}</a>`).join('');
  $('#tabbar').style.gridTemplateColumns=`repeat(${gs.length},minmax(0,1fr))`;
  const subs=grp.s.filter(s=>ok(s[0]));
  $('#main').innerHTML=(subs.length>1?`<nav class="subt">${subs.map(s=>`<a href="#${s[0]}" class="${s[0]===h?'on':''}">${s[1]}</a>`).join('')}</nav>`:'')+V[h]()+'<p class="note">Protótipo Kria · todos os dados são de exemplo.</p>';
@@ -463,14 +526,17 @@ document.addEventListener('click',e=>{if(e.target.closest('#sair2')){e.preventDe
  if(d.pm){const p=PD.find(x=>x.id==d.pm);if(p.st>0)p.st--;toast(`${rv(p.r).n}: voltou para ${ST[p.st]}`);go()}
  if(b.id==='np')novoPed();
  if(b.id==='rep'){const r=+$('#nr').value,ul=[...PD].reverse().find(p=>p.r===r);$('#nq').value=ul?ul.q:rv(r).media;pedCalc()}
- if(b.id==='lan'){const r=+$('#nr').value,q=+$('#nq').value||0;if(q<20){toast('Pedido mínimo: 20 garrafões');return}const av=credAviso(rv(r));addPed(r,q,$('#no').value);$('#dlg').close();toast(av?'Pedido lançado · aguardando liberação do escritório':'Pedido lançado');go()}
- if(d.lc){const o=d.lc,ps=rotaPeds(o).filter(p=>p.st<2),m=motDa(o);const t=`LISTA DE CARGA — ROTA ${o.toUpperCase()}${m?`\nMotorista: ${m.n} · ${m.placa}`:''}\n\n${ps.map((p,i)=>`${i+1}. ${rv(p.r).n}: ${p.q+p.b} garrafões`).join('\n')}\n\nTOTAL: ${ps.reduce((s,p)=>s+p.q+p.b,0)} cheios`;
+ if(b.id==='lan'||b.id==='lans'){const r=+$('#nr').value,q=+$('#nq').value||0;if(q<20){toast('Pedido mínimo: 20 garrafões');return}addPed(r,q,$('#no').value,null,Math.max(0,+$('#nb').value||0));if(b.id==='lans'){PD[PD.length-1].st=1;PD[PD.length-1].novo=0}$('#dlg').close();toast(b.id==='lans'?'Pedido enviado para separação':'Pedido lançado');go()}
+ if(d.aj)ajuste(PD.find(x=>x.id==d.aj));
+ if(d.sep){const p=PD.find(x=>x.id==d.sep);p.st=1;p.novo=0;toast(`${rv(p.r).n} enviado para separação · já aparece para o motorista`);go()}
+ if(d.lc){const o=d.lc,ps=rotaPeds(o).filter(p=>p.st===1),m=motDa(o);const t=`LISTA DE CARGA — ROTA ${o.toUpperCase()}${m?`\nMotorista: ${m.n} · ${m.placa}`:''}\n\n${ps.map((p,i)=>`${i+1}. ${rv(p.r).n}: ${p.q+p.b} garrafões${p.b?` (${p.q} + ${p.b} bônus)`:''}`).join('\n')}\n\nTOTAL: ${ps.reduce((s,p)=>s+p.q+p.b,0)} cheios`;
   modal('Lista de carga · '+o,`<p class="mut" style="margin-top:0">${m?`Para ${esc(m.n)} · ${m.tel}`:'Rota sem motorista cadastrado'}</p>${msgBox('cpl','Copiar lista',m?m.tel:'',t)}`);wireMsg('cpl','Lista copiada')}
- if(d.sai){const ps=rotaPeds(d.sai).filter(p=>p.st<2),t=ps.reduce((s,p)=>s+p.q+p.b,0);ps.forEach(p=>p.st=2);EST.cheios-=t;toast(`Caminhão ${d.sai} saiu com ${t} garrafões`);go()}
+ if(d.sai){const ps=rotaPeds(d.sai).filter(p=>p.st===1),t=ps.reduce((s,p)=>s+p.q+p.b,0);ps.forEach(p=>p.st=2);EST.cheios-=t;toast(`Caminhão ${d.sai} saiu com ${t} garrafões`);go()}
  if(d.vt){const ps=rotaPeds(d.vt).filter(p=>p.st===3),vz=ps.reduce((s,p)=>s+(p.vaz||0),0),din=ps.reduce((s,p)=>s+(p.din||0),0);
   const pm=m=>ps.filter(p=>p.pag===m).reduce((s,p)=>s+(p.din||0),0);modal('Volta do caminhão · '+d.vt,`<div class="li"><span>Entregas feitas</span><b>${ps.length}</b></div><div class="li"><span>Vazios recolhidos</span><b>${vz}</b></div>${['Dinheiro','Pix','Crédito'].map(m=>`<div class="li"><span>${m}</span><b class="num">${brl(pm(m))}</b></div>`).join('')}<div class="li"><b>Total recebido</b><b class="num">${brl(din)}</b></div><button class="btn" id="okv" style="margin-top:12px;width:100%">Conferido</button>`);
   $('#okv').onclick=()=>{EST.vazios+=vz;ps.forEach(p=>p.vaz=0);$('#dlg').close();toast('Volta conferida · estoque atualizado');go()}}
  if(d.en)entrega(PD.find(x=>x.id==d.en));
+ if(d.carr){const ps=rotaPeds(d.carr).filter(p=>p.st===1),t=ps.reduce((s,p)=>s+p.q+p.b,0);ps.forEach(p=>p.st=2);EST.cheios-=t;toast(`Saiu para entregar com ${t} garrafões`);go()}
  if(d.cb)cobra(+d.cb);
  if(d.ed){const[k,i]=d.ed.split(':');k==='z'?zap(rv(+i)):cobra(+i)}
  if(d.cp){const[k,i]=d.cp.split(':');copy(k==='z'?msgZap(rv(+i)):msgCob(TIT[+i]),'Mensagem copiada')}
@@ -485,7 +551,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#sair2')){e.preventDe
  if(b.id==='nv')formVend(null);if(b.id==='nm')formMot(null);if(d.em)formMot(+d.em);if(b.id==='nrv')formRev(null);if(d.er)formRev(+d.er);if(d.ev)formVend(+d.ev);
  if(b.id==='sair')sair();
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='nq')pedCalc();if(t.id==='pq')portCalc();
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='nq'||t.id==='nb')pedCalc();if(t.id==='pq')portCalc();
  if(t.id==='rq'){const s=t.value.toLowerCase();document.querySelectorAll('#rg .card').forEach(c=>c.style.display=c.dataset.s.includes(s)?'':'none')}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='nr')pedCalc();if(t.id==='rm'){rotaMot=t.value;go()}if(t.id==='pr'){portalR=+t.value;go()}if(t.id==='pvf'){pedV=t.value;go()}if(t.id==='fv'){const r=rv(+t.dataset.r);r.vend=t.value;toast(`${r.n} agora é da carteira de ${t.value}`);go()}});
 $('#lf').onsubmit=e=>{e.preventDefault();if(perfil==='Vendedor'&&$('#lv').value)vendAt=$('#lv').value;$('#sair2').textContent=perfil==='Vendedor'?vendAt[0].toUpperCase():PERF[perfil][1];$('#login').classList.add('hide');$('#app').classList.remove('hide');location.hash='';go()};
