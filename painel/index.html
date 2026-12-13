@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213D">
+<title>Kria · Sistema de Gestão</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F6BD6'/%3E%3Cpath d='M25 18v28' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M42 18 26 33l17 13' stroke='%238FE3AE' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Cole aqui a configuração do Firebase do projeto da Kria (ou cole em Configurações dentro do sistema). */
+window.KRIA_FIREBASE = {apiKey:"AIzaSyCPd2jq5wBgODG1eA2CPPQtw7dw_vtJYo8", authDomain:"kria-sistema.firebaseapp.com", projectId:"kria-sistema", storageBucket:"kria-sistema.firebasestorage.app", messagingSenderId:"660693274836", appId:"1:660693274836:web:2ff0edf5c4ec0219072b41"};
+</script>
+<style>
+:root{
+  --blue:#2F6BD6; --blue-d:#1F4FA3; --mint:#8FE3AE; --mint-d:#2E9E63; --navy:#14213D; --slate:#5B6B85;
+  --bg:#F4F6FA; --panel:#FFFFFF; --ink:#14213D; --ink2:#4A5874; --ink3:#8792A8; --line:#E3E7EF; --line2:#EDF0F5;
+  --soft-blue:#E8F0FD; --soft-mint:#E3F7EB; --warn:#B26A00; --soft-warn:#FFF2DC; --bad:#C93838; --soft-bad:#FCE8E8; --mute:#EEF1F6;
+  --r:14px; --sh:0 1px 2px rgba(20,33,61,.05),0 6px 20px rgba(20,33,61,.05);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0D1526; --panel:#141E33; --ink:#EAF0FA; --ink2:#AEB9CF; --ink3:#73819C; --line:#243250; --line2:#1C2842;
+  --soft-blue:#18294A; --soft-mint:#143426; --soft-warn:#3A2A12; --soft-bad:#3B1A1D; --mute:#1B2640; --sh:0 1px 2px rgba(0,0,0,.3);
+  --blue:#5B8CEB; --mint-d:#6FD79B;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px}
+.num{font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+
+/* layout */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#C9D3E6;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 24px}
+.brand .wm{font-family:Archivo,sans-serif;font-weight:800;font-size:27px;color:#fff;letter-spacing:-.02em;line-height:1}
+.brand small{display:block;font-size:9.5px;letter-spacing:.22em;color:#8C9BB8;font-weight:700;margin-top:4px}
+.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;border:0;background:none;cursor:pointer;text-align:left;color:#B6C2D9;font-weight:600;width:100%;position:relative}
+.nav:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav.on{background:rgba(143,227,174,.12);color:#fff}
+.nav.on::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--mint)}
+.nav svg{width:18px;height:18px;flex:none}
+.nav .b{margin-left:auto;font-size:11px;font-weight:800;background:var(--bad);color:#fff;border-radius:99px;padding:1px 7px}
+.nav .c{margin-left:auto;font-size:11.5px;color:#7D8BA7}
+.navsec{font-size:10px;letter-spacing:.16em;color:#6C7A97;font-weight:800;padding:16px 12px 6px}
+.side-foot{margin-top:auto;padding:14px 12px 4px;font-size:11.5px;color:#7D8BA7;line-height:1.55;border-top:1px solid rgba(255,255,255,.08)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7D8BA7;margin-right:6px;vertical-align:1px}
+.dot.ok{background:var(--mint)} .dot.warn{background:#F0B54B}
+main{padding:28px 34px 90px;min-width:0;max-width:1440px}
+
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-family:Archivo,sans-serif;font-size:27px;letter-spacing:-.02em;margin:0;font-weight:800}
+.sub{color:var(--ink3);margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--panel);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700;white-space:nowrap;font-size:13.5px}
+.btn:hover{border-color:var(--ink3)}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.pri:hover{background:var(--blue-d)}
+.btn.mint{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn.xs{padding:4px 8px;font-size:11.5px;border-radius:7px}
+.btn.ghost{border-color:transparent;background:none}
+.btn svg{width:15px;height:15px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.banner{border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:13px;line-height:1.5;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner.info{background:var(--soft-blue);color:var(--blue-d)}
+.banner.warn{background:var(--soft-warn);color:var(--warn)}
+@media (prefers-color-scheme:dark){.banner.info{color:#A9C4F5}}
+.banner .bt{flex:1 1 260px;min-width:0}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.kpi .l{color:var(--ink3);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:Archivo,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .h{color:var(--ink3);font-size:12px;margin-top:2px}
+.kpi.hl{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.hl .l{color:var(--mint)} .kpi.hl .h{color:#A3B0C9}
+
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);box-shadow:var(--sh);min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.card-h h3{margin:0;font-size:14px;font-weight:800}
+.card-b{padding:6px 0}
+.pad{padding:16px 18px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 18px;cursor:pointer}
+.row:hover{background:var(--mute)}
+.row .grow{flex:1;min-width:0}
+.row .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{color:var(--ink3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:22px 18px;color:var(--ink3);line-height:1.5}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.nodot::before{display:none}
+.p-analise{background:var(--mute);color:var(--ink2)}
+.p-proposta{background:var(--soft-blue);color:var(--blue)}
+.p-dev{background:#EFE9FF;color:#6A4BD6}
+.p-teste{background:var(--soft-warn);color:var(--warn)}
+.p-implantado{background:var(--soft-mint);color:var(--mint-d)}
+.p-pausado{background:var(--mute);color:var(--ink3)}
+.p-cancelado{background:var(--soft-bad);color:var(--bad)}
+@media (prefers-color-scheme:dark){.p-dev{background:#2A2350;color:#B4A3FF}}
+.f-pago{background:var(--soft-mint);color:var(--mint-d)}
+.f-atrasado{background:var(--soft-bad);color:var(--bad)}
+.f-avencer{background:var(--soft-blue);color:var(--blue)}
+
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px 18px;border-top:1px solid var(--line2);cursor:pointer}
+.alert:first-child{border-top:0}
+.alert:hover{background:var(--mute)}
+.alert i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-style:normal;font-weight:800;font-size:13px}
+.alert .t{font-weight:700}
+.alert .s{color:var(--ink3);font-size:12.5px;margin-top:1px}
+.a-bad i{background:var(--soft-bad);color:var(--bad)}
+.a-warn i{background:var(--soft-warn);color:var(--warn)}
+.a-info i{background:var(--soft-blue);color:var(--blue)}
+
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:16px 18px}
+.fstep{background:var(--mute);border-radius:10px;padding:12px;cursor:pointer;border:1px solid transparent}
+.fstep:hover{border-color:var(--line)}
+.fstep .n{font-family:Archivo,sans-serif;font-size:24px;font-weight:800}
+.fstep .l{font-size:11.5px;color:var(--ink2);font-weight:700;margin-top:2px}
+
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px 18px 8px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar .col{width:100%;max-width:46px;border-radius:7px 7px 3px 3px;background:var(--blue);min-height:3px;position:relative}
+.bar .col.g{background:var(--mint)}
+.bar .stack{width:100%;max-width:46px;display:flex;flex-direction:column;justify-content:flex-end}
+.bar .v{font-size:10.5px;color:var(--ink2);font-weight:700;white-space:nowrap}
+.bar .m{font-size:11px;color:var(--ink3);font-weight:700;text-transform:capitalize}
+.legend{display:flex;gap:14px;padding:0 18px 14px;font-size:11.5px;color:var(--ink3);font-weight:600}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+.meter{height:8px;background:var(--mute);border-radius:99px;overflow:hidden}
+.meter > span{display:block;height:100%;border-radius:99px;background:var(--mint-d)}
+.meter.w > span{background:#E9A23B} .meter.b > span{background:var(--bad)} .meter.n > span{background:var(--ink3);opacity:.4}
+
+.toolbar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--ink3)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:99px;cursor:pointer;font-weight:700;font-size:12.5px;color:var(--ink2)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.chip.on{background:var(--blue);border-color:var(--blue)}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.pcard{background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;cursor:pointer;box-shadow:var(--sh);display:flex;flex-direction:column;gap:11px;transition:transform .12s,border-color .12s}
+.pcard:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pcard .hd{display:flex;gap:12px;align-items:flex-start}
+.av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:800;color:#fff;flex:none;font-size:16px}
+.pcard h4{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+.pcard .sys{color:var(--ink3);font-size:12.5px;margin-top:2px}
+.pcard .meta{display:flex;gap:14px;color:var(--ink2);font-size:12.5px;border-top:1px solid var(--line2);padding-top:11px;flex-wrap:wrap}
+.pcard .meta b{color:var(--ink)}
+.pcard .links{display:flex;gap:6px;flex-wrap:wrap}
+.lk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:7px;background:var(--soft-blue);color:var(--blue)}
+.lk:hover{filter:brightness(.96)}
+.plats{display:flex;gap:5px;flex-wrap:wrap}
+.plat{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--mute);color:var(--ink2);white-space:nowrap}
+.plat i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.miss{color:var(--warn);font-size:12px;font-weight:700}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:800;padding:11px 16px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:11px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--mute)}
+td.r,th.r{text-align:right}
+.tbl{overflow-x:auto}
+.copy{border:0;background:none;cursor:pointer;color:var(--ink3);padding:3px 4px;border-radius:5px;vertical-align:middle;line-height:0}
+.copy:hover{color:var(--ink);background:var(--mute)}
+.copy svg{width:13px;height:13px}
+.ext{display:inline-flex;align-items:center;gap:4px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-weight:600}
+
+.emailgrp{border-top:1px solid var(--line2);padding:14px 18px}
+.emailgrp:first-child{border-top:0}
+.emailgrp .em{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:8px}
+.emailgrp .uses{display:flex;flex-wrap:wrap;gap:6px}
+.use{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12.5px;font-weight:600;background:var(--panel);color:var(--ink)}
+.use:hover{border-color:var(--blue)}
+.use i{width:8px;height:8px;border-radius:2px}
+
+.urow{display:grid;grid-template-columns:200px 1fr 120px 110px;gap:14px;align-items:center;padding:12px 18px;border-top:1px solid var(--line2)}
+.urow:first-child{border-top:0}
+.urow .t{font-weight:700;font-size:13.5px}
+.urow .s{color:var(--ink3);font-size:12px}
+.urow .pct{font-family:Archivo,sans-serif;font-weight:800;font-size:16px;text-align:right}
+.stale{color:var(--warn);font-weight:700}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,16,30,.45);display:none;z-index:30}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(820px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.drawer.on{transform:none}
+.dr-h{padding:16px 24px;display:flex;align-items:center;gap:12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.dr-h h2{margin:0;font-family:Archivo,sans-serif;font-size:20px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs{display:flex;gap:2px;padding:0 24px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border:0;background:none;padding:12px 14px;font-weight:800;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab.on{color:var(--blue);border-color:var(--blue)}
+.dr-b{flex:1;overflow-y:auto;padding:22px 24px 40px}
+.dr-f{padding:12px 24px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--panel);align-items:center}
+.dr-f .sp{flex:1}
+.saved{font-size:12px;color:var(--ink3)}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.form.three{grid-template-columns:1fr 1fr 1fr}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-size:12px;font-weight:800;color:var(--ink2)}
+.f .hint{font-size:11.5px;color:var(--ink3)}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:9px 11px;width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--soft-blue);border-color:var(--blue)}
+.sec{grid-column:1/-1;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);font-weight:800;margin-top:8px;padding-top:14px;border-top:1px dashed var(--line)}
+.sec:first-child{margin-top:0;padding-top:0;border:0}
+.box{background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:14px;margin-bottom:12px}
+.box-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.box-h .sp{flex:1}
+.box-h select{font-weight:800;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel)}
+.note{background:var(--soft-warn);color:var(--warn);border-radius:10px;padding:11px 14px;font-size:12.5px;line-height:1.5;margin-bottom:16px;font-weight:600}
+.addbar{display:flex;gap:6px;flex-wrap:wrap}
+.log-add{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.log-add input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--panel)}
+.log-add input[type=date]{flex:none;width:150px;min-width:0}
+.log{border-left:2px solid var(--line);margin-left:6px;padding-left:18px}
+.log-i{position:relative;padding-bottom:16px}
+.log-i::before{content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:2px solid var(--blue)}
+.log-i .d{font-size:11.5px;color:var(--ink3);font-weight:800}
+.log-i .x{float:right}
+.minirow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line2);align-items:center}
+.minirow:first-child{border-top:0}
+
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:50;background:rgba(10,16,30,.5);padding:20px}
+.modal.on{display:grid}
+.mbox{background:var(--panel);border-radius:16px;padding:22px;width:min(540px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow-y:auto}
+.mbox h3{margin:0 0 6px;font-size:17px;font-family:Archivo,sans-serif}
+.mbox p{color:var(--ink2);margin:0 0 16px;line-height:1.5}
+.mbox textarea.big{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);font-family:"JetBrains Mono",monospace;font-size:12px}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:60}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--navy)}
+.lbox{background:var(--panel);border-radius:20px;padding:34px 30px;width:min(400px,100%);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.lbox .brand{padding:0 0 24px;justify-content:center}
+.lbox .brand .wm{color:var(--blue-d);font-size:34px}
+.lbox .brand small{color:var(--slate)}
+.lbox .f{margin-bottom:12px}
+.lbox .err{color:var(--bad);font-size:12.5px;font-weight:700;min-height:18px;margin:4px 0 10px}
+.lbox .alt{text-align:center;margin-top:14px;font-size:12.5px;color:var(--ink3)}
+.lbox .alt button{border:0;background:none;color:var(--blue);font-weight:800;cursor:pointer}
+
+.mtabs{display:none}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.funnel{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:780px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  .mtabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:20;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .mtabs .nav{flex-direction:column;gap:3px;font-size:10.5px;padding:6px 2px;align-items:center;text-align:center}
+  .mtabs .nav.on::before{display:none}
+  .mtabs .nav .b{position:absolute;top:0;right:8px;margin:0}
+  .mhead{display:flex!important}
+  main{padding:16px 14px 100px}
+  .form,.form.three{grid-template-columns:1fr}
+  .dr-b{padding:16px 14px 40px}.dr-h,.dr-f{padding-left:14px;padding-right:14px}.tabs{padding:0 6px}
+  .kpi .v{font-size:21px}
+  .urow{grid-template-columns:1fr auto}.urow .meterc{grid-column:1/-1;order:3}.urow .pct{display:none}
+  .funnel{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:23px}
+}
+.mhead{display:none;align-items:center;gap:10px;margin-bottom:16px}
+.mhead .wm{font-family:Archivo,sans-serif;font-weight:800;font-size:22px;color:var(--blue-d)}
+@media (prefers-color-scheme:dark){.mhead .wm{color:#fff}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="scrim" id="scrim"></div>
+<div class="drawer" id="drawer"></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =================== Constantes =================== */
+const LOGO = (s=34) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="17" fill="#2F6BD6"/><path d="M25 18v28" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M42 18 26.5 32.5 43.5 46" stroke="#8FE3AE" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
+
+const STATUS = [
+  {k:"analise",    l:"Em análise"},
+  {k:"proposta",   l:"Proposta enviada"},
+  {k:"dev",        l:"Em desenvolvimento"},
+  {k:"teste",      l:"Em teste"},
+  {k:"implantado", l:"Implantado"},
+  {k:"pausado",    l:"Pausado"},
+  {k:"cancelado",  l:"Cancelado"},
+];
+const TIPOS = {cliente:"Cliente", proprio:"Sistema próprio", saas:"SaaS próprio (assinaturas)"};
+
+const PLATS = {
+  "E-mail (Gmail)":      {c:"#EA4335", painel:"https://mail.google.com"},
+  "GitHub":              {c:"#6E5494", painel:"https://github.com"},
+  "Cloudflare Pages":    {c:"#F38020", painel:"https://dash.cloudflare.com"},
+  "Cloudflare Workers":  {c:"#F6A04D", painel:"https://dash.cloudflare.com"},
+  "Netlify":             {c:"#00AD9F", painel:"https://app.netlify.com"},
+  "Firebase":            {c:"#FFA000", painel:"https://console.firebase.google.com"},
+  "Supabase":            {c:"#3ECF8E", painel:"https://supabase.com/dashboard"},
+  "Vercel":              {c:"#7A7A86", painel:"https://vercel.com/dashboard"},
+  "Google AI / Gemini":  {c:"#4285F4", painel:"https://aistudio.google.com"},
+  "SerpApi":             {c:"#2C9C6A", painel:"https://serpapi.com/dashboard"},
+  "Registro.br":         {c:"#0B5CAB", painel:"https://registro.br"},
+  "Hostinger":           {c:"#673DE6", painel:"https://hpanel.hostinger.com"},
+  "Mercado Pago":        {c:"#00B1EA", painel:"https://www.mercadopago.com.br"},
+  "Outro":               {c:"#9AA3B5", painel:""},
+};
+const PLAT_NAMES = Object.keys(PLATS);
+const pc = n => (PLATS[n]||PLATS.Outro).c;
+
+/* Limites dos planos gratuitos (conferidos em dez/2026). */
+const PRESETS = [
+  {plataforma:"Firebase", metrica:"Firestore · leituras", limite:50000, unidade:"leituras", periodo:"dia"},
+  {plataforma:"Firebase", metrica:"Firestore · gravações", limite:20000, unidade:"gravações", periodo:"dia"},
+  {plataforma:"Firebase", metrica:"Firestore · dados guardados", limite:1024, unidade:"MB", periodo:"total"},
+  {plataforma:"Firebase", metrica:"Firestore · saída de rede", limite:10, unidade:"GB", periodo:"mês"},
+  {plataforma:"Cloudflare Pages", metrica:"Builds", limite:500, unidade:"builds", periodo:"mês"},
+  {plataforma:"Cloudflare Workers", metrica:"Requisições", limite:100000, unidade:"req", periodo:"dia"},
+  {plataforma:"Netlify", metrica:"Créditos", limite:300, unidade:"créditos", periodo:"mês"},
+  {plataforma:"SerpApi", metrica:"Buscas", limite:250, unidade:"buscas", periodo:"mês"},
+  {plataforma:"GitHub", metrica:"Pages · tamanho do site", limite:1024, unidade:"MB", periodo:"total"},
+  {plataforma:"Outro", metrica:"", limite:0, unidade:"", periodo:"mês"},
+];
+/* Gōta: já configurado com o projeto real (lido do config.js e do admin.js do Gōta). */
+const GOTA_DEFAULT = {
+  firebaseConfig:{apiKey:"AIzaSyDXtbAeHaMI8MHTFyequY79hxn64u8hGgo", authDomain:"gota-8199e.firebaseapp.com", projectId:"gota-8199e", storageBucket:"gota-8199e.firebasestorage.app", messagingSenderId:"902344354345", appId:"1:902344354345:web:84473cc6cac7bf7c128a38"},
+  modo:"colecao", colecao:"pagamentos", campoValor:"valor", campoData:"pagoEm", campoNome:"nome", campoStatus:"", valorPago:"", precoPadrao:19.9,
+  colecaoUsuarios:"usuarios",
+};
+const AV_COLORS = ["#2F6BD6","#1F4FA3","#2E9E63","#14213D","#6A4BD6","#C9572B","#0B8A9E","#B8458A"];
+
+/* Dados iniciais: o que já conhecemos dos projetos da Kria. */
+function seedData(){
+  const t = Date.now(); const P = (o)=>({...blankProjeto(), criadoEm:t, atualizadoEm:t, ...o});
+  return {
+    projetos:[
+      P({id:"gota", empresa:"Gōta", tipo:"saas", segmento:"Líderes dōTERRA", sistema:"Orçamentos e CRM para líderes", status:"implantado",
+        descricao:"Clientes, promoções, follow-up, estoque de óleos e venda em eventos. Painel admin em /admin.",
+        links:{prototipo:"", producao:"https://gota-lideres.pages.dev", admin:"https://gota-lideres.pages.dev/admin", proposta:"", repositorio:""},
+        financeiro:{implantacao:0, parcelas:1, primeiraParcela:"", mensalidade:0, diaVencimento:"", inicioCobranca:"", custoMensal:0, precoAssinatura:19.9},
+        contas:[{plataforma:"Cloudflare Pages", login:"", nome:"gota-lideres", link:"https://dash.cloudflare.com", plano:"Grátis", obs:""},
+                {plataforma:"Firebase", login:"", nome:"gota-8199e", link:"https://console.firebase.google.com/project/gota-8199e", plano:"Spark (grátis)", obs:"Login, líderes e pagamentos"}],
+        uso:[mk("Firebase","Firestore · leituras"), mk("Cloudflare Pages","Builds")],
+        historico:[{data:"2026-11-17", texto:"Hospedagem trocada do Netlify para o Cloudflare Pages"}]}),
+      P({id:"eluz", empresa:"Eluz Turismo", tipo:"cliente", segmento:"Agência de viagens", sistema:"Sistema de gestão da agência", status:"dev",
+        descricao:"Painel, clientes e funil, cotações, roteiros, vendas, financeiro, Central WhatsApp, fornecedores e busca de voos.",
+        links:{prototipo:"https://kriasistemas.github.io/eluz/", producao:"https://eluz-sistema.pages.dev", proposta:"https://claude.ai/artifact/WwSDShN8xMbhZkedBoYVwT", repositorio:"https://github.com/kriasistemas/eluz-sistema"},
+        financeiro:{implantacao:0, parcelas:1, primeiraParcela:"", mensalidade:159.9, diaVencimento:"", inicioCobranca:"", custoMensal:0, precoAssinatura:0},
+        notas:"Proposta: R$ 159,90/mês com 2 acessos, sem implantação e sem fidelidade. Acesso extra R$ 29,90/mês. 1ª cobrança 30 dias após o início do uso.",
+        contas:[{plataforma:"GitHub", login:"", nome:"kriasistemas/eluz-sistema", link:"https://github.com/kriasistemas/eluz-sistema", plano:"Grátis", obs:""},
+                {plataforma:"Cloudflare Pages", login:"", nome:"eluz-sistema", link:"https://dash.cloudflare.com", plano:"Grátis", obs:""},
+                {plataforma:"Firebase", login:"", nome:"eluz-turismo", link:"https://console.firebase.google.com/project/eluz-turismo", plano:"Spark (grátis)", obs:""},
+                {plataforma:"Cloudflare Workers", login:"", nome:"kria-voos", link:"https://dash.cloudflare.com", plano:"Grátis", obs:"Busca de voos"},
+                {plataforma:"SerpApi", login:"", nome:"", link:"https://serpapi.com/dashboard", plano:"Free", obs:"Chave usada no worker kria-voos"}],
+        uso:[mk("SerpApi","Buscas"), mk("Cloudflare Workers","Requisições"), mk("Firebase","Firestore · leituras"), mk("Firebase","Firestore · gravações")],
+        historico:[{data:"2026-12-01", texto:"Proposta enviada: R$ 159,90/mês, sem implantação"}]}),
+      P({id:"distribuidora", empresa:"Distribuidora de Água", tipo:"cliente", segmento:"Distribuidora de água", sistema:"Gestão da distribuidora", status:"proposta",
+        descricao:"Pedidos, cargas e rotas, tela do motorista, vasilhames, estoque, contas a receber, vendedores e painel do dono.",
+        links:{prototipo:"https://kriasistemas.github.io/distribuidora-agua", producao:"", proposta:"https://claude.ai/artifact/UF8Zj1tFskysWi9RoCy7vh", repositorio:""},
+        financeiro:{implantacao:1000, parcelas:3, primeiraParcela:"", mensalidade:159.9, diaVencimento:"", inicioCobranca:"", custoMensal:0, precoAssinatura:0},
+        notas:"Proposta: implantação R$ 1.000 (à vista ou 3x de R$ 333,33) + R$ 159,90/mês.",
+        historico:[{data:"2026-12-04", texto:"Proposta resumida enviada"}]}),
+      P({id:"pjclub", empresa:"PJ Club", tipo:"cliente", segmento:"Salão e barbearia", sistema:"Agendamento e gestão", status:"analise",
+        descricao:"Perfis Cliente, Recepção e Dono; agendamento, profissionais, comissões, clientes e Clube PJ.",
+        links:{prototipo:"https://kriasistemas.github.io/pjclub/", producao:"", proposta:"", repositorio:""}}),
+      P({id:"sullivan", empresa:"Sullivan Barbershop", tipo:"cliente", segmento:"Barbearia", sistema:"Agendamento", status:"analise",
+        links:{prototipo:"https://kriasistemas.github.io/sullivan/", producao:"", proposta:"", repositorio:""}}),
+      P({id:"cravo", empresa:"Cravo Studio", tipo:"cliente", segmento:"Barbearia e estética", sistema:"App de agendamento", status:"proposta",
+        links:{prototipo:"https://kriasistemas.github.io/cravo/", producao:"", proposta:"https://claude.ai/artifact/3R1LuYeokQNqmSxDaxQxeS", repositorio:""}}),
+      P({id:"zacati", empresa:"Zacati Móveis Projetados", tipo:"cliente", segmento:"Móveis planejados", sistema:"Zacati Gestão", status:"analise",
+        descricao:"Funil de vendas, clientes, orçamento, produção, agenda, estoque, financeiro, assistência e arquitetos.",
+        links:{prototipo:"https://kriasistemas.github.io/zacati/", producao:"", proposta:"", repositorio:""}}),
+      P({id:"veiculos", empresa:"Revenda de Veículos", tipo:"cliente", segmento:"Revenda de carros", sistema:"Gestão da revenda", status:"proposta",
+        links:{prototipo:"", producao:"", proposta:"https://claude.ai/artifact/DBqocbC8qNr2XvrDgHcz6g", repositorio:""}}),
+      P({id:"chales", empresa:"Chalés para Aluguel", tipo:"cliente", segmento:"Hospedagem", sistema:"Reservas dos chalés", status:"proposta",
+        links:{prototipo:"", producao:"", proposta:"https://claude.ai/artifact/CDqpJ8ssh7iYJcuj78z5uN", repositorio:""}}),
+      P({id:"festas", empresa:"Decoração de Festas", tipo:"cliente", segmento:"Decoração de festas", sistema:"Gestão de decoração", status:"proposta",
+        links:{prototipo:"", producao:"", proposta:"https://claude.ai/artifact/2sp4MJmruLWoEjWgV4tmGH", repositorio:""}}),
+      P({id:"galpao", empresa:"Galpão Arte 3D", tipo:"proprio", segmento:"Impressão 3D", sistema:"Sistema Galpão Arte 3D", status:"dev",
+        descricao:"Operação Galpão (cotações, financeiro) e Mercado Livre (produtos, lotes Full), com agentes de IA.",
+        links:{prototipo:"", producao:"", proposta:"", repositorio:""},
+        notas:"Catálogo em galpaoarte3d.com.br. Sistema vai para a conta Netlify da empresa, num subdomínio.",
+        contas:[{plataforma:"Netlify", login:"", nome:"", link:"https://app.netlify.com", plano:"Grátis", obs:"Conta da empresa (a do catálogo)"},
+                {plataforma:"Firebase", login:"", nome:"", link:"https://console.firebase.google.com", plano:"Spark (grátis)", obs:"Produtos do catálogo"}],
+        uso:[mk("Netlify","Créditos")]}),
+    ],
+    lanc:[], config:{}
+  };
+}
+function mk(plat, metrica){ const p = PRESETS.find(x=>x.plataforma===plat && x.metrica===metrica) || {}; return {id:uid(), plataforma:plat, metrica, usado:"", limite:p.limite||0, unidade:p.unidade||"", periodo:p.periodo||"mês", atualizadoEm:""}; }
+function blankProjeto(){
+  return {empresa:"", tipo:"cliente", segmento:"", sistema:"", descricao:"", status:"analise", contato:"", whatsapp:"",
+    links:{prototipo:"", producao:"", proposta:"", repositorio:""}, emailCadastro:"", ondeSenha:"",
+    contas:[], uso:[], historico:[], notas:"",
+    financeiro:{implantacao:0, parcelas:1, primeiraParcela:"", mensalidade:0, diaVencimento:"", inicioCobranca:"", custoMensal:0, precoAssinatura:0},
+    criadoEm:Date.now(), atualizadoEm:Date.now()};
+}
+
+/* =================== Utilidades =================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { if(typeof v==="number") return v; const s=String(v??"").trim().replace(/\s/g,""); if(!s) return 0; const n = s.includes(",") ? Number(s.replace(/\./g,"").replace(",",".")) : Number(s); return isFinite(n)?n:0; };
+const brl = n => (Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const brl0 = n => Math.abs(Number(n)||0) >= 10000 ? (Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0}) : brl(n);
+const fmtN = n => (Number(n)||0).toLocaleString("pt-BR");
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad = n => String(n).padStart(2,"0");
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today = () => isoDate(new Date());
+const ymOf = s => String(s||"").slice(0,7);
+const curYM = () => today().slice(0,7);
+const addMonths = (ym,n) => { const [y,m]=ym.split("-").map(Number); const d=new Date(y,m-1+n,1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; };
+const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESL = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const ymLabel = (ym,long) => { const [y,m]=ym.split("-").map(Number); return long ? `${MESL[m-1]} de ${y}` : `${MES[m-1]}/${String(y).slice(2)}`; };
+const cap = s => String(s).replace(/^./,c=>c.toUpperCase());
+const fmtDate = d => { if(!d) return ""; const [y,m,dd]=String(d).split("-"); return dd&&m&&y ? `${dd}/${m}/${y}` : d; };
+const daysBetween = (a,b) => Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+const dueDate = (ym, dia) => { const [y,m]=ym.split("-").map(Number); const last=new Date(y,m,0).getDate(); return `${ym}-${pad(Math.min(Math.max(1,Number(dia)||10),last))}`; };
+const href = u => { u=String(u||"").trim(); if(!u) return ""; if(!/^https?:\/\//i.test(u)) u="https://"+u; try{ const x=new URL(u); return /^https?:$/.test(x.protocol)?x.href:""; }catch{ return ""; } };
+const short = u => String(u||"").replace(/^https?:\/\//,"").replace(/\/$/,"");
+const st = k => STATUS.find(s=>s.k===k) || STATUS[0];
+const pill = k => `<span class="pill p-${esc(st(k).k)}">${esc(st(k).l)}</span>`;
+const avColor = s => AV_COLORS[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%AV_COLORS.length];
+const initials = s => (String(s).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("")||"?").toUpperCase();
+const ICON = {
+  copy:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`,
+  ext:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>`,
+  search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+  wa:`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.3Z"/></svg>`,
+};
+const copyBtn = t => t ? `<button class="copy" data-copy="${esc(t)}" title="Copiar">${ICON.copy}</button>` : "";
+const extLink = (u,label) => { const h=href(u); return h ? `<a class="ext" href="${esc(h)}" target="_blank" rel="noopener">${esc(label||short(u))} ${ICON.ext}</a>` : `<span style="color:var(--ink3)">—</span>`; };
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),2200); }
+async function copyTxt(t){ try{ await navigator.clipboard.writeText(t); toast("Copiado"); }catch{ toast("Não deu para copiar"); } }
+function parseLooseConfig(txt){
+  txt = String(txt||"");
+  try{ const o=JSON.parse(txt); if(o&&o.apiKey) return o; }catch{}
+  const keys=["apiKey","authDomain","projectId","storageBucket","messagingSenderId","appId","measurementId"]; const o={};
+  keys.forEach(k=>{ const m=txt.match(new RegExp(k+`\\s*["']?\\s*:\\s*["']([^"']+)["']`)); if(m) o[k]=m[1]; });
+  return o.apiKey && o.projectId ? o : null;
+}
+
+/* =================== Estado =================== */
+const S = {
+  mode:"demo", user:null, ready:false,
+  projetos:[], lanc:[], config:{},
+  gota:{status:"off", pagamentos:[], erro:"", email:""},
+  view:"painel", fStatus:"todos", q:"", usoPlat:"todas", finYM:curYM(),
+  editing:null, tab:"geral", dirty:false,
+};
+let B = null; // backend
+
+/* ---------- Backend local (demonstração) ---------- */
+const LocalBackend = {
+  key:"kria_demo_v2",
+  async init(){
+    let d=null; try{ d=JSON.parse(localStorage.getItem(this.key)); }catch{}
+    if(!d||!Array.isArray(d.projetos)){ d=seedData(); this._mem=d; this.persist(); }
+    this._mem=d; S.projetos=d.projetos; S.lanc=d.lanc||[]; S.config=d.config||{}; S.ready=true; render();
+  },
+  persist(){ try{ localStorage.setItem(this.key, JSON.stringify(this._mem)); }catch{} },
+  async saveProjeto(p){ const d=this._mem; const i=d.projetos.findIndex(x=>x.id===p.id); if(!p.id) p.id=uid(); if(i>=0) d.projetos[i]=p; else d.projetos.push(p); S.projetos=[...d.projetos]; this.persist(); render(); return p.id; },
+  async delProjeto(id){ const d=this._mem; d.projetos=d.projetos.filter(x=>x.id!==id); d.lanc=d.lanc.filter(l=>l.projetoId!==id); S.projetos=d.projetos; S.lanc=d.lanc; this.persist(); render(); },
+  async saveLanc(l){ const d=this._mem; if(!l.id) l.id=uid(); const i=d.lanc.findIndex(x=>x.id===l.id); if(i>=0) d.lanc[i]=l; else d.lanc.push(l); S.lanc=[...d.lanc]; this.persist(); render(); },
+  async delLanc(id){ const d=this._mem; d.lanc=d.lanc.filter(x=>x.id!==id); S.lanc=d.lanc; this.persist(); render(); },
+  async saveConfig(k,v){ this._mem.config[k]=v; S.config={...this._mem.config}; this.persist(); render(); },
+  async importAll(data){ this._mem={projetos:data.projetos||[], lanc:data.lanc||[], config:data.config||{}}; this.persist(); await this.init(); },
+  async reset(){ localStorage.removeItem(this.key); await this.init(); },
+};
+
+/* ---------- Backend Firebase (sistema de verdade) ---------- */
+const FB_V = "10.12.2";
+const FirebaseBackend = {
+  async load(cfg){
+    const base=`https://www.gstatic.com/firebasejs/${FB_V}/`;
+    const [A,Au,F] = await Promise.all([import(base+"firebase-app.js"), import(base+"firebase-auth.js"), import(base+"firebase-firestore.js")]);
+    this.A=A; this.Au=Au; this.F=F;
+    this.app=A.initializeApp(cfg,"kria"); this.auth=Au.getAuth(this.app); this.db=F.getFirestore(this.app);
+    await Au.setPersistence(this.auth, Au.browserLocalPersistence).catch(()=>{});
+  },
+  watchAuth(cb){ this.Au.onAuthStateChanged(this.auth, cb); },
+  async login(email,senha){ return this.Au.signInWithEmailAndPassword(this.auth,email,senha); },
+  async criar(email,senha){ return this.Au.createUserWithEmailAndPassword(this.auth,email,senha); },
+  async reset(email){ return this.Au.sendPasswordResetEmail(this.auth,email); },
+  async sair(){ this.unsubs?.forEach(u=>u()); return this.Au.signOut(this.auth); },
+  async ensureDono(uid){
+    const F=this.F; const ref=F.doc(this.db,"config","geral"); const snap=await F.getDoc(ref);
+    if(!snap.exists()){ await F.setDoc(ref,{dono:uid, criadoEm:Date.now()}); return true; }
+    return snap.data().dono===uid;
+  },
+  init(){
+    const F=this.F; this.unsubs=[]; let got={p:0,l:0};
+    const done=()=>{ if(got.p&&got.l){ S.ready=true; } render(); };
+    this.unsubs.push(F.onSnapshot(F.collection(this.db,"projetos"), s=>{ S.projetos=s.docs.map(d=>({...d.data(), id:d.id})); got.p=1; done(); }, e=>fbErr(e)));
+    this.unsubs.push(F.onSnapshot(F.collection(this.db,"lanc"), s=>{ S.lanc=s.docs.map(d=>({...d.data(), id:d.id})); got.l=1; done(); }, e=>fbErr(e)));
+    this.unsubs.push(F.onSnapshot(F.collection(this.db,"config"), s=>{ const c={}; s.docs.forEach(d=>c[d.id]=d.data()); S.config=c; render(); maybeAutoGota(); }, e=>fbErr(e)));
+  },
+  async saveProjeto(p){ const F=this.F; const id=p.id||F.doc(F.collection(this.db,"projetos")).id; const {id:_,...body}=p; await F.setDoc(F.doc(this.db,"projetos",id), clean(body)); return id; },
+  async delProjeto(id){ const F=this.F; await F.deleteDoc(F.doc(this.db,"projetos",id)); for(const l of S.lanc.filter(l=>l.projetoId===id)) await F.deleteDoc(F.doc(this.db,"lanc",l.id)); },
+  async saveLanc(l){ const F=this.F; const id=l.id||F.doc(F.collection(this.db,"lanc")).id; const {id:_,...body}=l; await F.setDoc(F.doc(this.db,"lanc",id), clean(body)); },
+  async delLanc(id){ const F=this.F; await F.deleteDoc(F.doc(this.db,"lanc",id)); },
+  async saveConfig(k,v){ const F=this.F; await F.setDoc(F.doc(this.db,"config",k), clean(v)); },
+  async importAll(data){ for(const p of (data.projetos||[])) await this.saveProjeto(p); for(const l of (data.lanc||[])) await this.saveLanc(l); },
+};
+const clean = o => JSON.parse(JSON.stringify(o));
+function fbErr(e){ console.error(e); toast(e?.code==="permission-denied" ? "Sem permissão para ler os dados" : "Erro de conexão com o banco"); }
+
+/* =================== Integração Gōta =================== */
+const Gota = {
+  app:null, auth:null, db:null, unsub:null,
+  cfg(){ const c=S.config.gota||{}; if(c.desativada) return {}; return {...GOTA_DEFAULT, ...Object.fromEntries(Object.entries(c).filter(([k,v])=>v!==""&&v!=null))}; },
+  async ensureApp(){
+    const c=this.cfg(); if(!c.firebaseConfig) throw new Error("Falta a configuração do Firebase do Gōta.");
+    if(this.app) return;
+    const A=FirebaseBackend.A, Au=FirebaseBackend.Au, F=FirebaseBackend.F;
+    this.app = A.getApps().find(a=>a.name==="gota") || A.initializeApp(c.firebaseConfig,"gota");
+    this.auth = Au.getAuth(this.app); this.db = F.getFirestore(this.app);
+    await Au.setPersistence(this.auth, Au.browserLocalPersistence).catch(()=>{});
+  },
+  async connect(email, senha){
+    await this.ensureApp();
+    await FirebaseBackend.Au.signInWithEmailAndPassword(this.auth, email, senha);
+    this.listen();
+  },
+  async resume(){
+    try{ await this.ensureApp(); }catch{ return; }
+    FirebaseBackend.Au.onAuthStateChanged(this.auth, u=>{ if(u){ S.gota.email=u.email; this.listen(); } else { S.gota.status="login"; render(); } });
+  },
+  listen(){
+    const F=FirebaseBackend.F; const c=this.cfg(); this.unsub?.();
+    S.gota.status="loading"; render();
+    const col = c.modo==="array" ? (c.colecaoLideres||"lideres") : (c.colecao||"pagamentos");
+    this.unsub = F.onSnapshot(F.collection(this.db, col), snap=>{
+      S.gota.pagamentos = normalizeGota(snap.docs.map(d=>({id:d.id, data:d.data()})), c);
+      S.gota.status="on"; S.gota.erro=""; render(); saveGotaCache();
+    }, e=>{ S.gota.status="erro"; S.gota.erro = e.code==="permission-denied" ? "O Gōta não liberou a leitura para esta conta. Use o login de admin do Gōta." : (e.message||"Erro"); render(); });
+    this.unsubU?.();
+    this.unsubU = F.onSnapshot(F.collection(this.db, c.colecaoUsuarios||"usuarios"), snap=>{
+      S.gota.lideres = resumoLideres(snap.docs.map(d=>({uid:d.id, ...d.data()})), num(c.precoPadrao)||19.9); render(); saveGotaCache();
+    }, ()=>{});
+  },
+  async disconnect(){ this.unsub?.(); this.unsubU?.(); if(this.auth) await FirebaseBackend.Au.signOut(this.auth); S.gota={status:"login", pagamentos:[], lideres:null, erro:"", email:""}; render(); },
+};
+function toISO(v){
+  if(!v) return "";
+  if(typeof v==="object" && typeof v.toDate==="function") return isoDate(v.toDate());
+  if(typeof v==="object" && typeof v.seconds==="number") return isoDate(new Date(v.seconds*1000));
+  if(typeof v==="number") return isoDate(new Date(v < 1e12 ? v*1000 : v));
+  const s=String(v); let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})/); if(m) return `${m[3]}-${m[2]}-${m[1]}`;
+  m=s.match(/^(\d{4})-(\d{2})$/); if(m) return `${m[1]}-${m[2]}-01`;
+  const d=new Date(s); return isNaN(d) ? "" : isoDate(d);
+}
+/* Mesma regra de situação do painel admin do Gōta. */
+function resumoLideres(users, padrao){
+  const t=today(); const r={emDia:0, atrasadas:0, teste:0, testeVencido:0, bloqueadas:0, previsto:0, total:0};
+  users.filter(u=>u.papel!=="admin").forEach(u=>{ r.total++;
+    let s; if(u.status==="bloqueado") s="bloqueadas"; else if(u.status==="teste"){ const d=toISO(u.testeAte); s = d && d>=t ? "teste" : "testeVencido"; } else if(u.proximoVencimento && u.proximoVencimento<t) s="atrasadas"; else s="emDia";
+    r[s]++; if(s==="emDia"||s==="atrasadas") r.previsto += num(u.valorMensal ?? padrao) || padrao; });
+  r.previsto=Math.round(r.previsto*100)/100; return r;
+}
+function getPath(o,p){ return String(p||"").split(".").reduce((a,k)=>a==null?a:a[k], o); }
+function normalizeGota(docs, c){
+  const fv=c.campoValor||"valor", fd=c.campoData||"data", fn=c.campoNome||"nome", fs=c.campoStatus||"", pv=String(c.valorPago||"").toLowerCase();
+  const isPaid = it => { if(!fs) return true; const v=getPath(it,fs); if(typeof v==="boolean") return v; return String(v).toLowerCase()===(pv||"pago"); };
+  const out=[];
+  if(c.modo==="array"){
+    const fa=c.campoArray||"pagamentos";
+    docs.forEach(d=>{ const arr=getPath(d.data,fa); const nome=getPath(d.data,fn)||d.id;
+      if(Array.isArray(arr)) arr.forEach((it,i)=>{ if(it&&typeof it==="object"){ if(!isPaid(it)) return; out.push({id:`${d.id}_${i}`, nome, valor:num(getPath(it,fv) ?? c.precoPadrao), data:toISO(getPath(it,fd))}); } else { const dt=toISO(it); if(dt) out.push({id:`${d.id}_${i}`, nome, valor:num(c.precoPadrao), data:dt}); } });
+      else if(arr && typeof arr==="object") Object.entries(arr).forEach(([k,it])=>{ const dt=toISO(typeof it==="object"?getPath(it,fd):k); if(dt&&(typeof it!=="object"||isPaid(it))) out.push({id:`${d.id}_${k}`, nome, valor:num((typeof it==="object"&&getPath(it,fv))||c.precoPadrao), data:dt}); });
+    });
+  } else {
+    docs.forEach(d=>{ if(!isPaid(d.data)) return; out.push({id:d.id, nome:getPath(d.data,fn)||"", valor:num(getPath(d.data,fv) ?? c.precoPadrao), data:toISO(getPath(d.data,fd))}); });
+  }
+  return out.filter(p=>p.data).sort((a,b)=>b.data.localeCompare(a.data));
+}
+let _cacheT=null;
+function saveGotaCache(){
+  clearTimeout(_cacheT); _cacheT=setTimeout(()=>{
+    const meses={}; S.gota.pagamentos.forEach(p=>{ const m=ymOf(p.data); meses[m]=meses[m]||{total:0,qtd:0}; meses[m].total=Math.round((meses[m].total+p.valor)*100)/100; meses[m].qtd++; });
+    const L=S.gota.lideres||(S.config.gotaCache||{}).lideres||null;
+    const old=JSON.stringify({m:(S.config.gotaCache||{}).meses||{}, l:(S.config.gotaCache||{}).lideres||null});
+    if(old!==JSON.stringify({m:meses,l:L})) B.saveConfig("gotaCache",{meses, lideres:L, atualizadoEm:Date.now()}).catch(()=>{});
+  },1500);
+}
+let _gotaTried=false;
+function maybeAutoGota(){ if(S.mode!=="firebase"||_gotaTried) return; if(Gota.cfg().firebaseConfig){ _gotaTried=true; S.gota.status="login"; Gota.resume(); } }
+const gotaLideres = () => S.gota.lideres || S.config.gotaCache?.lideres || null;
+/* Receita do Gōta num mês: ao vivo quando conectado, senão o último resumo salvo. */
+function gotaMes(ym){
+  if(S.gota.status==="on"){ const l=S.gota.pagamentos.filter(p=>ymOf(p.data)===ym); return {total:l.reduce((a,p)=>a+p.valor,0), qtd:l.length, lista:l, live:true}; }
+  const c=(S.config.gotaCache?.meses||{})[ym]; return {total:c?.total||0, qtd:c?.qtd||0, lista:[], live:false};
+}
+
+/* =================== Regras financeiras =================== */
+const isReceita = l => l.tipo!=="despesa";
+function cobrancas(p){
+  const f=p.financeiro||{}; const out=[];
+  const mens=num(f.mensalidade);
+  if(mens>0 && f.inicioCobranca && p.status!=="cancelado"){
+    let ym=ymOf(f.inicioCobranca); const end=addMonths(curYM(),1); let guard=0;
+    const dia = f.diaVencimento || Number(String(f.inicioCobranca).slice(8,10)) || 10;
+    while(ym<=end && guard++<60){ out.push({pid:p.id, tipo:"mensalidade", ref:ym, valor:mens, venc:dueDate(ym,dia), label:`Mensalidade ${ymLabel(ym)}`}); ym=addMonths(ym,1); }
+  }
+  const imp=num(f.implantacao), n=Math.max(1,Number(f.parcelas)||1);
+  if(imp>0 && f.primeiraParcela && p.status!=="cancelado"){
+    const base=Math.floor(imp/n*100)/100;
+    for(let i=0;i<n;i++){ const ym=addMonths(ymOf(f.primeiraParcela),i); const v = i===n-1 ? Math.round((imp-base*(n-1))*100)/100 : base;
+      out.push({pid:p.id, tipo:"implantacao", ref:`p${i+1}`, valor:v, venc:dueDate(ym, String(f.primeiraParcela).slice(8,10)), label: n>1?`Implantação ${i+1}/${n}`:"Implantação"}); }
+  }
+  const t=today();
+  out.forEach(c=>{ c.pago=S.lanc.find(l=>l.projetoId===p.id && l.tipo===c.tipo && l.ref===c.ref) || null; c.situacao = c.pago ? "pago" : (c.venc < t ? "atrasado" : "avencer"); });
+  return out;
+}
+const todasCobrancas = () => S.projetos.flatMap(cobrancas);
+function recebidoMes(ym){ const l=S.lanc.filter(x=>isReceita(x)&&ymOf(x.data)===ym).reduce((a,x)=>a+num(x.valor),0); return l + gotaMes(ym).total; }
+function despesasMes(ym){
+  const man=S.lanc.filter(x=>x.tipo==="despesa"&&ymOf(x.data)===ym).reduce((a,x)=>a+num(x.valor),0);
+  const fixo=S.projetos.filter(p=>!["cancelado"].includes(p.status)).reduce((a,p)=>a+num(p.financeiro?.custoMensal),0);
+  return {man, fixo, total:man+(ym<=curYM()?fixo:0)};
+}
+const mrr = () => S.projetos.filter(p=>p.status==="implantado").reduce((a,p)=>a+num(p.financeiro?.mensalidade),0);
+const sitPill = s => s==="pago"?`<span class="pill f-pago">Pago</span>`:s==="atrasado"?`<span class="pill f-atrasado">Atrasado</span>`:`<span class="pill f-avencer">A vencer</span>`;
+
+/* uso */
+const usoPct = u => { const l=num(u.limite), v=u.usado===""||u.usado==null?null:num(u.usado); return (l>0 && v!=null) ? Math.round(v/l*1000)/10 : null; };
+const usoStale = u => !u.atualizadoEm || daysBetween(u.atualizadoEm, today())>10;
+const meterCls = p => p==null?"n":p>=85?"b":p>=60?"w":"";
+const meter = p => `<div class="meter ${meterCls(p)}"><span style="width:${p==null?100:Math.min(100,p)}%"></span></div>`;
+const maxUso = p => { const ps=(p.uso||[]).map(usoPct).filter(x=>x!=null); return ps.length?Math.max(...ps):null; };
+function usoLink(p,u){
+  const fb=(p.contas||[]).find(c=>c.plataforma===u.plataforma);
+  if(u.plataforma==="Firebase"){ const id=(fb?.nome||"").trim(); return id?`https://console.firebase.google.com/project/${encodeURIComponent(id)}/usage`:PLATS.Firebase.painel; }
+  return href(fb?.link) || PLATS[u.plataforma]?.painel || "";
+}
+
+/* alertas */
+function alertas(){
+  const a=[]; const t=today();
+  todasCobrancas().filter(c=>c.situacao==="atrasado").forEach(c=>{ const p=S.projetos.find(x=>x.id===c.pid); a.push({k:"bad", i:"R$", t:`${p.empresa}: ${c.label} atrasada`, s:`${brl(c.valor)} · venceu em ${fmtDate(c.venc)} (${daysBetween(c.venc,t)} dias)`, go:`fin:${c.pid}`}); });
+  S.projetos.forEach(p=>(p.uso||[]).forEach(u=>{ const pc_=usoPct(u); if(pc_!=null&&pc_>=80) a.push({k:pc_>=95?"bad":"warn", i:"%", t:`${p.empresa}: ${u.plataforma} em ${fmtN(pc_)}%`, s:`${u.metrica} · ${fmtN(num(u.usado))} de ${fmtN(num(u.limite))} ${u.unidade} por ${u.periodo}`, go:`uso:${p.id}`}); }));
+  const ativos=S.projetos.filter(p=>["implantado","teste","dev"].includes(p.status));
+  const staleN=ativos.reduce((n,p)=>n+(p.uso||[]).filter(usoStale).length,0);
+  if(staleN) a.push({k:"info", i:"↻", t:`${staleN} medição(ões) de uso sem atualizar há mais de 10 dias`, s:"Abra Uso das plataformas e atualize os números", go:"view:uso"});
+  ativos.filter(p=>p.tipo==="cliente" && !p.emailCadastro).forEach(p=>a.push({k:"info", i:"@", t:`${p.empresa}: falta o e-mail de cadastro`, s:"Anote o e-mail criado para abrir as contas deste cliente", go:`contas:${p.id}`}));
+  const GL=gotaLideres(); if(GL&&GL.atrasadas) a.push({k:"warn", i:"G", t:`Gōta: ${GL.atrasadas} líder(es) com mensalidade atrasada`, s:"Cobre pelo painel admin do Gōta", go:"view:financeiro"});
+  if(S.mode==="firebase" && Gota.cfg().firebaseConfig && S.gota.status!=="on") a.push({k:"warn", i:"G", t:"Gōta desconectado neste aparelho", s:"Entre com o login de admin do Gōta para somar as assinaturas", go:"view:integracoes"});
+  if(S.mode==="firebase" && !Gota.cfg().firebaseConfig) a.push({k:"info", i:"G", t:"Integração com o Gōta ainda não configurada", s:"Configure em Integrações", go:"view:integracoes"});
+  const order={bad:0,warn:1,info:2}; return a.sort((x,y)=>order[x.k]-order[y.k]);
+}
+
+/* =================== Render =================== */
+const NAV = [
+  ["painel","Painel",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`],
+  ["projetos","Projetos",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`],
+  ["financeiro","Financeiro",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`],
+  ["uso","Uso das plataformas",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>`],
+  ["contas","Contas e e-mails",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`],
+  ["integracoes","Integrações",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>`],
+  ["config","Configurações",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>`],
+];
+function render(){
+  if(S.mode==="login") return renderLogin();
+  const root=$("#root");
+  if(!root.querySelector(".app")) root.innerHTML = `<div class="app"><aside id="side"></aside><main id="main"></main></div><nav class="mtabs" id="mtabs"></nav>`;
+  const al=alertas(); const atras=todasCobrancas().filter(c=>c.situacao==="atrasado").length;
+  const badge = k => k==="financeiro"&&atras ? `<span class="b">${atras}</span>` : k==="projetos" ? `<span class="c">${S.projetos.length||""}</span>` : "";
+  const syncTxt = S.mode==="demo" ? `<span class="dot warn"></span>Modo demonstração` : `<span class="dot ok"></span>${esc(S.user?.email||"Conectado")}`;
+  $("#side").innerHTML = `<div class="brand">${LOGO(38)}<div><div class="wm">kria</div><small>SISTEMAS SOB MEDIDA</small></div></div>
+    ${NAV.slice(0,5).map(([k,l,i])=>`<button class="nav ${S.view===k?"on":""}" data-view="${k}">${i}${l}${badge(k)}</button>`).join("")}
+    <div class="navsec">SISTEMA</div>
+    ${NAV.slice(5).map(([k,l,i])=>`<button class="nav ${S.view===k?"on":""}" data-view="${k}">${i}${l}</button>`).join("")}
+    <div class="side-foot">${syncTxt}<br>Gōta: ${S.gota.status==="on"?"conectado":S.mode==="demo"?"disponível no sistema publicado":"desconectado"}</div>`;
+  $("#mtabs").innerHTML = NAV.filter(n=>["painel","projetos","financeiro","uso","contas"].includes(n[0])).map(([k,l,i])=>`<button class="nav ${S.view===k?"on":""}" data-view="${k}">${i}${l.split(" ")[0]}${k==="financeiro"&&atras?`<span class="b">${atras}</span>`:""}</button>`).join("");
+  const m=$("#main"); const y=window.scrollY;
+  const head = `<div class="mhead">${LOGO(30)}<span class="wm">kria</span><span class="sp" style="flex:1"></span><button class="btn sm" data-view="integracoes">Integrações</button><button class="btn sm" data-view="config">⚙</button></div>`;
+  const demo = S.mode==="demo" ? `<div class="banner info"><span class="bt"><b>Modo demonstração.</b> Os dados ficam só neste navegador. Para usar de verdade, com login, sincronização entre aparelhos e integração com o Gōta, conecte o Firebase em Configurações.</span><button class="btn sm" data-view="config">Configurar</button></div>` : "";
+  const V={painel:vPainel, projetos:vProjetos, financeiro:vFinanceiro, uso:vUso, contas:vContas, integracoes:vIntegracoes, config:vConfig};
+  m.innerHTML = head + (S.view==="painel"?demo:"") + (S.ready ? (V[S.view]||vPainel)(al) : `<div class="empty">Carregando…</div>`);
+  window.scrollTo(0,y);
+  if(S.editing) drawDrawer(true);
+}
+const header = (t,s,a="") => `<div class="top"><div><h1>${t}</h1><div class="sub">${s}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap">${a}</div></div>`;
+const newBtn = `<button class="btn pri" data-act="novo">${ICON.plus}Novo projeto</button>`;
+
+function vPainel(al){
+  const ym=curYM(); const rec=recebidoMes(ym);
+  const cobM=todasCobrancas().filter(c=>ymOf(c.venc)===ym);
+  const aRec=cobM.filter(c=>c.situacao!=="pago").reduce((a,c)=>a+c.valor,0);
+  const atras=todasCobrancas().filter(c=>c.situacao==="atrasado");
+  const g=gotaMes(ym); const gPrev=gotaMes(addMonths(ym,-1));
+  const recorrente = mrr() + (gotaLideres()?.previsto ?? Math.max(g.total,gPrev.total));
+  const cnt = k => S.projetos.filter(p=>p.status===k).length;
+  const t=today();
+  const prox=todasCobrancas().filter(c=>c.situacao!=="pago" && daysBetween(t,c.venc)<=20).sort((a,b)=>a.venc.localeCompare(b.venc)).slice(0,7);
+  const meses=[...Array(6)].map((_,i)=>addMonths(ym,i-5));
+  const vals=meses.map(mm=>{ const man=S.lanc.filter(x=>isReceita(x)&&ymOf(x.data)===mm).reduce((a,x)=>a+num(x.valor),0); return {mm, man, gota:gotaMes(mm).total}; });
+  const mx=Math.max(1,...vals.map(v=>v.man+v.gota));
+  return header(`Olá, Robson`, `${cap(ymLabel(ym,true))} · visão geral da Kria`, newBtn) + `
+  <div class="kpis">
+    <div class="kpi hl"><div class="l">Recebido no mês</div><div class="v">${brl0(rec)}</div><div class="h">${g.total?`inclui ${brl0(g.total)} do Gōta`:"clientes e avulsos"}</div></div>
+    <div class="kpi"><div class="l">A receber no mês</div><div class="v">${brl0(aRec)}</div><div class="h">${cobM.filter(c=>c.situacao!=="pago").length} cobrança(s) em aberto</div></div>
+    <div class="kpi"><div class="l">Receita recorrente</div><div class="v">${brl0(recorrente)}</div><div class="h">mensalidades + assinaturas Gōta</div></div>
+    <div class="kpi"><div class="l">Em atraso</div><div class="v" style="color:${atras.length?"var(--bad)":"inherit"}">${brl0(atras.reduce((a,c)=>a+c.valor,0))}</div><div class="h">${atras.length} cobrança(s)</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Sistemas por etapa</h3><button class="btn sm ghost" data-view="projetos">Ver projetos →</button></div>
+    <div class="funnel">${[["analise","Em análise"],["proposta","Proposta enviada"],["dev","Em desenvolvimento"],["teste","Em teste"],["implantado","Implantados"]].map(([k,l])=>`<div class="fstep" data-fs-go="${k}"><div class="n">${cnt(k)}</div><div class="l">${l}</div></div>`).join("")}</div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-h"><h3>Precisa da sua atenção</h3><span class="sub" style="margin:0;font-size:12px">${al.length} item(ns)</span></div>
+      <div>${al.length? al.slice(0,8).map(x=>`<div class="alert a-${x.k}" data-go="${esc(x.go)}"><i>${esc(x.i)}</i><div><div class="t">${esc(x.t)}</div><div class="s">${esc(x.s)}</div></div></div>`).join("") : `<div class="empty">Tudo em dia. Nenhuma cobrança atrasada nem plataforma perto do limite.</div>`}</div></div>
+    <div class="card"><div class="card-h"><h3>Próximos vencimentos</h3><button class="btn sm ghost" data-view="financeiro">Financeiro →</button></div>
+      <div class="card-b">${prox.length? prox.map(c=>{ const p=S.projetos.find(x=>x.id===c.pid); const d=daysBetween(t,c.venc); return `<div class="row" data-open="${esc(p.id)}" data-opentab="financeiro"><div class="av" style="background:${avColor(p.empresa)};width:32px;height:32px;font-size:13px;border-radius:9px">${esc(initials(p.empresa))}</div><div class="grow"><div class="t">${esc(p.empresa)}</div><div class="s">${esc(c.label)} · ${fmtDate(c.venc)}</div></div><div style="text-align:right"><div class="num" style="font-weight:800">${brl(c.valor)}</div><div class="s" style="font-size:11.5px;color:${d<0?"var(--bad)":"var(--ink3)"};font-weight:700">${d<0?`${-d}d atrasado`:d===0?"hoje":`em ${d}d`}</div></div></div>`; }).join("")
+        : `<div class="empty">Nenhuma cobrança nos próximos 20 dias. Para gerar cobranças, preencha a mensalidade e o início da cobrança na aba Financeiro de cada projeto implantado.</div>`}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="card-h"><h3>Receita dos últimos 6 meses</h3></div>
+      <div class="bars">${vals.map(v=>{ const tot=v.man+v.gota; return `<div class="bar"><div class="v">${tot?brl0(tot):""}</div><div class="stack" style="height:${Math.max(2,tot/mx*100)}%">${v.gota?`<div class="col g" style="height:${v.gota/tot*100}%;border-radius:${v.man?"7px 7px 0 0":"7px 7px 3px 3px"}"></div>`:""}${v.man||!v.gota?`<div class="col" style="flex:1;border-radius:${v.gota?"0 0 3px 3px":"7px 7px 3px 3px"}"></div>`:""}</div><div class="m">${ymLabel(v.mm)}</div></div>`; }).join("")}</div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Clientes e avulsos</span><span><i style="background:var(--mint)"></i>Assinaturas Gōta</span></div></div>
+    <div class="card"><div class="card-h"><h3>Uso mais alto das plataformas</h3><button class="btn sm ghost" data-view="uso">Ver tudo →</button></div>
+      <div class="card-b">${usoTop(5)}</div></div>
+  </div>`;
+}
+function usoTop(n){
+  const all=S.projetos.flatMap(p=>(p.uso||[]).map(u=>({p,u,pct:usoPct(u)}))).filter(x=>x.pct!=null).sort((a,b)=>b.pct-a.pct).slice(0,n);
+  if(!all.length) return `<div class="empty">Nenhuma medição preenchida ainda. Em cada projeto, aba Uso, anote quanto já foi usado de cada plataforma.</div>`;
+  return all.map(({p,u,pct})=>`<div class="row" data-open="${esc(p.id)}" data-opentab="uso" style="cursor:pointer"><div class="grow"><div class="t" style="font-size:13px">${esc(p.empresa)} · ${esc(u.plataforma)}</div><div class="s">${esc(u.metrica)}</div><div style="margin-top:6px">${meter(pct)}</div></div><div class="num" style="font-weight:800;width:54px;text-align:right">${fmtN(pct)}%</div></div>`).join("");
+}
+
+function matches(p){
+  const f=S.fStatus;
+  if(f==="implantados" && p.status!=="implantado") return false;
+  if(f==="analise" && !["analise","proposta"].includes(p.status)) return false;
+  if(f==="andamento" && !["dev","teste"].includes(p.status)) return false;
+  if(f==="proprios" && p.tipo==="cliente") return false;
+  if(f==="parados" && !["pausado","cancelado"].includes(p.status)) return false;
+  if(!S.q) return true;
+  const hay=[p.empresa,p.sistema,p.segmento,p.contato,p.emailCadastro,...Object.values(p.links||{}),...(p.contas||[]).flatMap(c=>[c.plataforma,c.login,c.link,c.nome])].join(" ").toLowerCase();
+  return hay.includes(S.q.toLowerCase());
+}
+function vProjetos(){
+  const list=S.projetos.filter(matches).sort((a,b)=>{ const o=["implantado","teste","dev","proposta","analise","pausado","cancelado"]; return o.indexOf(a.status)-o.indexOf(b.status) || (a.empresa||"").localeCompare(b.empresa||""); });
+  const c = f => S.projetos.filter(p=>{ const o=S.fStatus; S.fStatus=f; const r=matches({...p}); S.fStatus=o; return r; }).length;
+  const qOld=S.q; S.q="";
+  const chips=[["todos","Todos"],["implantados","Implantados"],["andamento","Em desenvolvimento"],["analise","Em análise"],["proprios","Próprios"],["parados","Pausados/cancelados"]].map(([k,l])=>`<button class="chip ${S.fStatus===k?"on":""}" data-fs="${k}">${l} · ${c(k)}</button>`).join("");
+  S.q=qOld;
+  return header("Projetos","Todos os sistemas da Kria: os implantados nos clientes e os que ainda estão em análise", newBtn) + `
+  <div class="toolbar"><div class="search">${ICON.search}<input id="q" placeholder="Buscar empresa, sistema, e-mail, link…" value="${esc(S.q)}"></div></div>
+  <div class="chips">${chips}</div>
+  ${list.length? `<div class="cards">${list.map(pcard).join("")}</div>` : `<div class="card"><div class="empty">Nada encontrado com esse filtro.</div></div>`}`;
+}
+function pcard(p){
+  const L=p.links||{}; const f=p.financeiro||{}; const mx=maxUso(p);
+  const plats=[...new Set((p.contas||[]).map(c=>c.plataforma))];
+  return `<div class="pcard" data-open="${esc(p.id)}">
+    <div class="hd"><div class="av" style="background:${avColor(p.empresa)}">${esc(initials(p.empresa))}</div><div style="flex:1;min-width:0"><h4>${esc(p.empresa||"Sem nome")}</h4><div class="sys">${esc(p.sistema||"—")}${p.tipo!=="cliente"?` · ${esc(TIPOS[p.tipo])}`:""}</div></div>${pill(p.status)}</div>
+    <div class="links">${href(L.producao)?`<a class="lk" href="${esc(href(L.producao))}" target="_blank" rel="noopener" data-stop>No ar ${ICON.ext}</a>`:""}${href(L.prototipo)?`<a class="lk" href="${esc(href(L.prototipo))}" target="_blank" rel="noopener" data-stop>Protótipo ${ICON.ext}</a>`:""}${href(L.proposta)?`<a class="lk" href="${esc(href(L.proposta))}" target="_blank" rel="noopener" data-stop>Proposta ${ICON.ext}</a>`:""}</div>
+    ${plats.length?`<div class="plats">${plats.map(n=>`<span class="plat"><i style="background:${pc(n)}"></i>${esc(n)}</span>`).join("")}</div>`:""}
+    ${mx!=null?`<div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:5px"><span>Maior uso de plataforma</span><span>${fmtN(mx)}%</span></div>${meter(mx)}</div>`:""}
+    ${p.tipo==="cliente" && ["implantado","teste","dev"].includes(p.status) && !p.emailCadastro?`<div class="miss">Falta anotar o e-mail de cadastro</div>`:""}
+    <div class="meta">${p.tipo==="saas"?`<span>Assinatura <b>${brl(f.precoAssinatura)}</b>/líder</span>`:`<span>Implantação <b>${num(f.implantacao)?brl0(f.implantacao):"sem"}</b></span><span>Mensal <b>${num(f.mensalidade)?brl(f.mensalidade):"—"}</b></span>`}</div>
+  </div>`;
+}
+
+function vFinanceiro(){
+  const ym=S.finYM; const cob=todasCobrancas().filter(c=>ymOf(c.venc)===ym).sort((a,b)=>a.venc.localeCompare(b.venc));
+  const atrasAnt=todasCobrancas().filter(c=>c.situacao==="atrasado" && ymOf(c.venc)<ym);
+  const rec=recebidoMes(ym); const desp=despesasMes(ym); const g=gotaMes(ym);
+  const aberto=cob.filter(c=>c.situacao!=="pago").reduce((a,c)=>a+c.valor,0);
+  const lanM=S.lanc.filter(l=>ymOf(l.data)===ym).sort((a,b)=>b.data.localeCompare(a.data));
+  const pName = id => S.projetos.find(p=>p.id===id)?.empresa || "—";
+  const cobRow = c => { const p=S.projetos.find(x=>x.id===c.pid); const wa=waLink(p,c);
+    return `<tr><td><a href="#" data-open="${esc(p.id)}" data-opentab="financeiro" style="font-weight:800;color:var(--ink)">${esc(p.empresa)}</a><div class="s" style="color:var(--ink3);font-size:12px">${esc(c.label)}</div></td><td class="num">${fmtDate(c.venc)}</td><td class="r num" style="font-weight:800">${brl(c.valor)}</td><td>${sitPill(c.situacao)}${c.pago?`<div style="font-size:11.5px;color:var(--ink3);margin-top:3px">em ${fmtDate(c.pago.data)}${c.pago.forma?` · ${esc(c.pago.forma)}`:""}</div>`:""}</td>
+      <td class="r" style="white-space:nowrap">${c.pago?`<button class="btn xs ghost" data-unpay="${esc(c.pago.id)}">Desfazer</button>`:`${wa?`<a class="btn xs" href="${esc(wa)}" target="_blank" rel="noopener" title="Cobrar no WhatsApp">${ICON.wa}Cobrar</a> `:""}<button class="btn xs mint" data-pay="${esc(c.pid)}|${esc(c.tipo)}|${esc(c.ref)}|${c.valor}">Marcar pago</button>`}</td></tr>`; };
+  return header("Financeiro", "Cobranças dos clientes, assinaturas do Gōta e despesas", `<button class="btn" data-act="lanc">${ICON.plus}Lançamento</button>`) + `
+  <div class="toolbar"><button class="btn sm" data-ym="-1">←</button><div style="font-weight:800;font-size:15px;min-width:150px;text-align:center">${cap(ymLabel(ym,true))}</div><button class="btn sm" data-ym="1">→</button>${ym!==curYM()?`<button class="btn sm ghost" data-ym="0">Hoje</button>`:""}</div>
+  <div class="kpis">
+    <div class="kpi hl"><div class="l">Recebido</div><div class="v">${brl0(rec)}</div><div class="h">${g.total?`${brl0(g.total)} do Gōta`:"no mês"}</div></div>
+    <div class="kpi"><div class="l">Em aberto</div><div class="v">${brl0(aberto)}</div><div class="h">${cob.filter(c=>c.situacao!=="pago").length} cobrança(s) do mês</div></div>
+    <div class="kpi"><div class="l">Despesas</div><div class="v">${brl0(desp.total)}</div><div class="h">plataformas ${brl0(ym<=curYM()?desp.fixo:0)} + lançadas ${brl0(desp.man)}</div></div>
+    <div class="kpi"><div class="l">Resultado</div><div class="v" style="color:${rec-desp.total<0?"var(--bad)":"var(--mint-d)"}">${brl0(rec-desp.total)}</div><div class="h">recebido − despesas</div></div>
+  </div>
+  ${atrasAnt.length?`<div class="banner warn"><span class="bt"><b>${atrasAnt.length} cobrança(s) de meses anteriores ainda em atraso</b> · ${brl(atrasAnt.reduce((a,c)=>a+c.valor,0))}</span></div>
+    <div class="card tbl" style="margin-bottom:16px"><table><thead><tr><th>Cliente</th><th>Vencimento</th><th class="r">Valor</th><th>Situação</th><th></th></tr></thead><tbody>${atrasAnt.map(cobRow).join("")}</tbody></table></div>`:""}
+  <div class="card tbl" style="margin-bottom:16px"><div class="card-h"><h3>Cobranças de ${ymLabel(ym)}</h3><span class="sub" style="margin:0;font-size:12px">mensalidades e parcelas de implantação</span></div>
+    ${cob.length?`<table><thead><tr><th>Cliente</th><th>Vencimento</th><th class="r">Valor</th><th>Situação</th><th></th></tr></thead><tbody>${cob.map(cobRow).join("")}</tbody></table>`
+    :`<div class="empty">Nenhuma cobrança neste mês. As cobranças aparecem sozinhas quando o projeto tem mensalidade e data de início da cobrança, ou valor de implantação e data da 1ª parcela (aba Financeiro do projeto).</div>`}</div>
+  <div class="grid2">
+    <div class="card"><div class="card-h"><h3><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--mint);margin-right:7px"></span>Assinaturas Gōta</h3><span class="sub" style="margin:0;font-size:12px">${g.live?"ao vivo":S.mode==="demo"?"no sistema publicado":"último resumo salvo"}</span></div>
+      <div class="pad">${gotaBox(ym,g)}</div></div>
+    <div class="card"><div class="card-h"><h3>Lançamentos do mês</h3><button class="btn sm" data-act="lanc">${ICON.plus}Novo</button></div>
+      <div class="card-b">${lanM.length? lanM.map(l=>`<div class="row" style="cursor:default"><div class="grow"><div class="t" style="font-size:13px">${esc(l.descricao || (l.tipo==="mensalidade"?`Mensalidade ${ymLabel(l.ref||ym)}`:l.tipo==="implantacao"?`Implantação ${esc(l.ref||"")}`:"Lançamento"))}</div><div class="s">${esc(pName(l.projetoId))} · ${fmtDate(l.data)}${l.forma?` · ${esc(l.forma)}`:""}</div></div><div class="num" style="font-weight:800;color:${l.tipo==="despesa"?"var(--bad)":"var(--mint-d)"}">${l.tipo==="despesa"?"−":"+"}${brl(l.valor)}</div><button class="copy" data-dellanc="${esc(l.id)}" title="Excluir">✕</button></div>`).join("")
+        : `<div class="empty">Nenhum lançamento neste mês.</div>`}</div></div>
+  </div>`;
+}
+function gotaBox(ym,g){
+  const p=S.projetos.find(x=>x.tipo==="saas");
+  if(S.mode==="demo") return `<p style="margin:0;color:var(--ink2);line-height:1.55">Quando o sistema estiver publicado com o Firebase, cada pagamento que você marcar no painel do Gōta entra aqui sozinho e soma no recebido do mês.</p>`;
+  if(!Gota.cfg().firebaseConfig) return `<p style="margin:0 0 12px;color:var(--ink2)">A integração está desligada.</p><button class="btn sm pri" data-view="integracoes">Ligar integração</button>`;
+  const lista=g.lista.slice(0,8); const L=gotaLideres();
+  const lid = L ? `<div class="plats" style="margin:-2px 0 12px"><span class="plat"><i style="background:var(--mint-d)"></i>${L.emDia} em dia</span><span class="plat"><i style="background:var(--bad)"></i>${L.atrasadas} atrasada(s)</span><span class="plat"><i style="background:var(--blue)"></i>${L.teste} em teste</span>${L.bloqueadas?`<span class="plat"><i style="background:var(--ink3)"></i>${L.bloqueadas} bloqueada(s)</span>`:""}</div><div class="sub" style="margin:-4px 0 12px;font-size:12.5px">Previsto por mês: <b style="color:var(--ink)">${brl(L.previsto)}</b> (líderes em dia e atrasadas)</div>` : "";
+  return `<div style="display:flex;gap:24px;margin-bottom:12px"><div><div class="sub" style="margin:0;font-size:11.5px;font-weight:800;text-transform:uppercase">Recebido</div><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:22px">${brl(g.total)}</div></div><div><div class="sub" style="margin:0;font-size:11.5px;font-weight:800;text-transform:uppercase">Pagamentos</div><div style="font-family:Archivo,sans-serif;font-weight:800;font-size:22px">${g.qtd}</div></div></div>
+    ${lid}${g.live? (lista.length? lista.map(x=>`<div class="minirow"><span>${esc(x.nome||"Líder")}<span style="color:var(--ink3);font-size:12px"> · ${fmtDate(x.data)}</span></span><b class="num">${brl(x.valor)}</b></div>`).join("") + (g.lista.length>8?`<div class="sub" style="font-size:12px">+ ${g.lista.length-8} pagamento(s)</div>`:"") : `<div class="sub">Nenhum pagamento registrado no Gōta neste mês.</div>`)
+      : `<div class="banner warn" style="margin:0"><span class="bt">Gōta desconectado neste aparelho; mostrando o último resumo salvo.</span><button class="btn sm" data-view="integracoes">Conectar</button></div>`}
+    ${p?`<div style="margin-top:10px"><button class="btn sm ghost" data-open="${esc(p.id)}">Abrir projeto Gōta →</button></div>`:""}`;
+}
+function waLink(p,c){
+  const d=String(p.whatsapp||"").replace(/\D/g,""); if(d.length<10) return "";
+  const n=d.length<=11?"55"+d:d;
+  const msg=`Olá${p.contato?`, ${p.contato.split(" ")[0]}`:""}! Tudo bem? Passando para lembrar da ${c.tipo==="mensalidade"?`mensalidade do sistema (${ymLabel(c.ref,true)})`:c.label.toLowerCase()} no valor de ${brl(c.valor)}, com vencimento em ${fmtDate(c.venc)}. Qualquer dúvida estou à disposição. Robson · Kria`;
+  return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`;
+}
+
+function vUso(){
+  const rows=S.projetos.flatMap(p=>(p.uso||[]).map(u=>({p,u,pct:usoPct(u)})));
+  const plats=[...new Set(rows.map(r=>r.u.plataforma))];
+  const list=rows.filter(r=>S.usoPlat==="todas"||r.u.plataforma===S.usoPlat).sort((a,b)=>(b.pct??-1)-(a.pct??-1));
+  const crit=rows.filter(r=>r.pct!=null&&r.pct>=80).length, stale=rows.filter(r=>usoStale(r.u)).length;
+  return header("Uso das plataformas", "Quanto cada sistema já usou dos limites gratuitos de Firebase, Cloudflare, Netlify, SerpApi e outras") + `
+  <div class="banner info"><span class="bt">Os painéis das plataformas não deixam ler o uso de fora. Por isso, os números são anotados por você: clique em <b>Ver uso</b>, confira o número no painel e atualize aqui. Os limites dos planos grátis já vêm preenchidos.</span></div>
+  <div class="kpis"><div class="kpi"><div class="l">Medições</div><div class="v">${rows.length}</div><div class="h">em ${new Set(rows.map(r=>r.p.id)).size} sistema(s)</div></div>
+    <div class="kpi"><div class="l">Acima de 80%</div><div class="v" style="color:${crit?"var(--bad)":"inherit"}">${crit}</div><div class="h">perto do limite</div></div>
+    <div class="kpi"><div class="l">Desatualizadas</div><div class="v" style="color:${stale?"var(--warn)":"inherit"}">${stale}</div><div class="h">mais de 10 dias sem conferir</div></div>
+    <div class="kpi"><div class="l">Custo das plataformas</div><div class="v">${brl0(S.projetos.reduce((a,p)=>a+num(p.financeiro?.custoMensal),0))}</div><div class="h">por mês, somando os projetos</div></div></div>
+  <div class="chips"><button class="chip ${S.usoPlat==="todas"?"on":""}" data-up="todas">Todas</button>${plats.map(n=>`<button class="chip ${S.usoPlat===n?"on":""}" data-up="${esc(n)}">${esc(n)}</button>`).join("")}</div>
+  <div class="card">${list.length? list.map(({p,u,pct})=>`<div class="urow">
+      <div><div class="t">${esc(p.empresa)}</div><div class="s"><span class="plat" style="margin-top:4px"><i style="background:${pc(u.plataforma)}"></i>${esc(u.plataforma)}</span></div></div>
+      <div class="meterc"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;gap:10px"><span style="font-weight:700">${esc(u.metrica||"Uso")}</span><span class="num" style="color:var(--ink2)">${u.usado===""||u.usado==null?"não medido":fmtN(num(u.usado))} / ${fmtN(num(u.limite))} ${esc(u.unidade)} por ${esc(u.periodo)}</span></div>${meter(pct)}<div class="s" style="font-size:11.5px;margin-top:5px">${u.atualizadoEm?`Conferido em ${fmtDate(u.atualizadoEm)}`:"Nunca conferido"}${usoStale(u)?` · <span class="stale">atualizar</span>`:""}</div></div>
+      <div class="upd" style="display:flex;gap:6px;justify-content:flex-end">${usoLink(p,u)?`<a class="btn xs" href="${esc(usoLink(p,u))}" target="_blank" rel="noopener">Ver uso ${ICON.ext}</a>`:""}<button class="btn xs pri" data-upd="${esc(p.id)}|${esc(u.id)}">Atualizar</button></div>
+      <div class="pct" style="color:${pct==null?"var(--ink3)":pct>=85?"var(--bad)":pct>=60?"var(--warn)":"var(--mint-d)"}">${pct==null?"—":fmtN(pct)+"%"}</div></div>`).join("")
+    : `<div class="empty">Nenhuma medição cadastrada. Abra um projeto, aba Uso, e adicione as plataformas que ele usa.</div>`}</div>`;
+}
+
+function vContas(){
+  const groups={}; const add=(em,o)=>{ const k=String(em||"").trim().toLowerCase(); if(!k) return; (groups[k]=groups[k]||[]).push(o); };
+  const semLogin=[];
+  S.projetos.forEach(p=>{
+    if(p.emailCadastro) add(p.emailCadastro,{p, plataforma:"E-mail (Gmail)", nome:"E-mail de cadastro", link:"https://mail.google.com"});
+    (p.contas||[]).forEach(c=>{ if(c.login) add(c.login,{p, ...c}); else semLogin.push({p,...c}); });
+  });
+  const q=S.q.toLowerCase();
+  const keys=Object.keys(groups).filter(k=>!q||k.includes(q)||groups[k].some(o=>(o.p.empresa+" "+o.plataforma+" "+(o.nome||"")).toLowerCase().includes(q))).sort();
+  const semF=semLogin.filter(o=>!q||(o.p.empresa+" "+o.plataforma+" "+(o.nome||"")).toLowerCase().includes(q));
+  return header("Contas e e-mails","Qual e-mail foi usado em cada plataforma, de cada cliente") + `
+  <div class="note">As senhas não ficam aqui. Guarde-as num gerenciador de senhas (Bitwarden, por exemplo) e anote em cada projeto onde a senha está.</div>
+  <div class="toolbar"><div class="search">${ICON.search}<input id="q" placeholder="Buscar e-mail, empresa ou plataforma…" value="${esc(S.q)}"></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Por e-mail</h3><span class="sub" style="margin:0;font-size:12px">${keys.length} e-mail(s)</span></div>
+    ${keys.length? keys.map(k=>`<div class="emailgrp"><div class="em"><span class="mono" style="font-size:13.5px;font-weight:600">${esc(k)}</span>${copyBtn(k)}</div><div class="uses">${groups[k].map(o=>`<a class="use" href="${esc(href(o.link)||PLATS[o.plataforma]?.painel||"#")}" target="_blank" rel="noopener"><i style="background:${pc(o.plataforma)}"></i>${esc(o.plataforma)} · ${esc(o.p.empresa)}${o.nome&&o.plataforma!=="E-mail (Gmail)"?` <span style="color:var(--ink3)">(${esc(o.nome)})</span>`:""}</a>`).join("")}</div></div>`).join("")
+    : `<div class="empty">Nenhum e-mail anotado ainda. Em cada projeto, aba Contas e e-mails, anote o e-mail criado para a empresa e o login de cada plataforma.</div>`}</div>
+  ${semF.length?`<div class="card tbl"><div class="card-h"><h3>Contas sem e-mail anotado</h3><span class="miss">${semF.length} conta(s)</span></div><table><thead><tr><th>Empresa</th><th>Plataforma</th><th>Projeto na plataforma</th><th>Painel</th><th></th></tr></thead><tbody>
+    ${semF.map(o=>`<tr><td style="font-weight:800">${esc(o.p.empresa)}</td><td><span class="plat"><i style="background:${pc(o.plataforma)}"></i>${esc(o.plataforma)}</span></td><td class="mono">${esc(o.nome||"—")}</td><td>${extLink(o.link)}</td><td class="r"><button class="btn xs" data-open="${esc(o.p.id)}" data-opentab="contas">Anotar e-mail</button></td></tr>`).join("")}</tbody></table></div>`:""}`;
+}
+
+function vIntegracoes(){
+  const c=Gota.cfg(); const custom=!!(S.config.gota&&S.config.gota.firebaseConfig);
+  const stTxt={off:"Não configurada",login:"Aguardando login",loading:"Conectando…",on:"Conectado",erro:"Erro"}[S.gota.status]||"—";
+  const fld=(k,l,ph,hint="")=>`<div class="f"><label>${l}</label><input data-g="${k}" value="${esc(c[k]??"")}" placeholder="${esc(ph)}">${hint?`<span class="hint">${hint}</span>`:""}</div>`;
+  return header("Integrações","Conexões do sistema Kria com os seus outros sistemas") + `
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Gōta · assinaturas das líderes</h3><span class="pill ${S.gota.status==="on"?"f-pago":S.gota.status==="erro"?"f-atrasado":"p-analise"}">${stTxt}</span></div>
+   <div class="pad">
+    <p style="margin:0 0 16px;color:var(--ink2);line-height:1.55">Quando você marca no painel do Gōta que uma líder pagou, o pagamento aparece aqui no Financeiro e soma no recebido do mês. O sistema Kria só lê os dados do Gōta, nunca altera nada lá.</p>
+    ${S.mode==="demo"?`<div class="banner warn" style="margin:0"><span class="bt">A integração funciona no sistema publicado com o Firebase. Primeiro conecte o Firebase da Kria em Configurações.</span></div>`:`
+    ${S.gota.erro?`<div class="banner warn"><span class="bt">${esc(S.gota.erro)}</span></div>`:""}
+    ${S.gota.status==="on"?`<div class="banner info" style="margin-bottom:16px"><span class="bt">Conectado como <b>${esc(S.gota.email||"")}</b> · ${S.gota.pagamentos.length} pagamento(s) lidos</span><button class="btn sm" data-act="gota-sair">Desconectar</button></div>`:""}
+    ${!c.firebaseConfig?`<div class="banner warn"><span class="bt">A integração está desligada.</span><button class="btn sm" data-act="gota-ligar">Ligar de novo</button></div>`:""}
+    ${c.firebaseConfig && S.gota.status!=="on"?`<p style="margin:0 0 12px;color:var(--ink2)">Já está tudo configurado para o projeto <b class="mono">${esc(c.firebaseConfig.projectId)}</b>. Falta só entrar com o seu login de admin do Gōta neste aparelho.</p><div class="form" style="margin-bottom:18px"><div class="f"><label>E-mail de admin do Gōta</label><input id="gEmail" type="email" autocomplete="username"></div><div class="f"><label>Senha</label><input id="gSenha" type="password" autocomplete="current-password"></div><div class="f full"><button class="btn pri" data-act="gota-entrar" style="justify-self:start">Conectar ao Gōta</button><span class="hint">Use o mesmo login que você usa no /admin do Gōta. A senha não é guardada no sistema Kria.</span></div></div>`:""}
+    <details><summary style="cursor:pointer;font-weight:800;margin-bottom:12px;color:var(--ink3)">Configuração técnica (já preenchida)</summary>
+     <div class="form">
+      <div class="f full"><label>Configuração do Firebase do Gōta (firebaseConfig)</label><textarea id="gCfg" style="font-family:JetBrains Mono,monospace;font-size:12px">${esc(JSON.stringify((c.firebaseConfig||GOTA_DEFAULT.firebaseConfig),null,1))}</textarea><span class="hint">Fica no console do Firebase → projeto do Gōta → Configurações do projeto → Seus apps.</span></div>
+      <div class="f"><label>Onde ficam os pagamentos</label><select data-g="modo"><option value="colecao" ${c.modo!=="array"?"selected":""}>Uma coleção só de pagamentos</option><option value="array" ${c.modo==="array"?"selected":""}>Lista de pagamentos dentro de cada líder</option></select></div>
+      ${c.modo==="array"?fld("colecaoLideres","Coleção das líderes","lideres")+fld("campoArray","Campo com a lista de pagamentos","pagamentos"):fld("colecao","Coleção dos pagamentos","pagamentos")}
+      ${fld("campoValor","Campo do valor","valor")}${fld("campoData","Campo da data do pagamento","data")}
+      ${fld("campoNome","Campo do nome da líder","nome")}${fld("precoPadrao","Valor padrão, se não houver campo de valor","19,90")}
+      ${fld("campoStatus","Campo de situação (opcional)","status","Deixe vazio se todo registro já é um pagamento feito.")}${fld("valorPago","Valor que indica pago","pago")}
+      <div class="f full" style="flex-direction:row;gap:8px;flex-wrap:wrap"><button class="btn" data-act="gota-salvar">Salvar alterações</button>${custom?`<button class="btn ghost" data-act="gota-padrao">Voltar ao padrão</button>`:""}${c.firebaseConfig?`<button class="btn ghost danger" data-act="gota-remover">Desligar integração</button>`:""}</div>
+     </div></details>`}
+   </div></div>`;
+}
+
+function vConfig(){
+  const cfg = S.mode==="firebase" ? (window.KRIA_FIREBASE || safeJSON(localStorage.getItem("kria_fb_config"))) : null;
+  return header("Configurações","Conexão, backup e dados do sistema") + `
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Banco de dados</h3><span class="pill ${S.mode==="firebase"?"f-pago":"p-teste"}">${S.mode==="firebase"?"Firebase conectado":"Modo demonstração"}</span></div><div class="pad">
+   ${S.mode==="firebase"?`<p style="margin:0 0 12px;color:var(--ink2)">Projeto Firebase <b class="mono">${esc(cfg?.projectId||"")}</b> · logado como <b>${esc(S.user?.email||"")}</b></p>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="sair">Sair</button>${!window.KRIA_FIREBASE?`<button class="btn ghost danger" data-act="fb-remover">Desconectar este aparelho do Firebase</button>`:""}</div>
+     ${S.projetos.length===0?`<div class="banner info" style="margin-top:14px"><span class="bt">O banco está vazio.</span><button class="btn sm pri" data-act="seed">Importar os projetos iniciais da Kria</button></div>`:""}`
+   :`<p style="margin:0 0 12px;color:var(--ink2);line-height:1.55">Para usar de verdade, crie um projeto no Firebase só para a Kria (com login por e-mail e senha e o Firestore ligados), cole a configuração abaixo e entre. Depois do primeiro acesso, só a sua conta consegue ver os dados.</p>
+     <div class="f" style="margin-bottom:12px"><label>Configuração do Firebase da Kria (firebaseConfig)</label><textarea id="fbCfg" style="font-family:JetBrains Mono,monospace;font-size:12px;min-height:120px" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };'></textarea></div>
+     <button class="btn pri" data-act="fb-conectar">Conectar e ir para o login</button>`}
+  </div></div>
+  <div class="card"><div class="card-h"><h3>Backup</h3></div><div class="pad" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button class="btn" data-act="exportar">Baixar backup (.json)</button><button class="btn" data-act="copiar-backup">Copiar backup</button><button class="btn" data-act="importar">Importar backup</button>
+    ${S.mode==="demo"?`<button class="btn ghost danger" data-act="reset">Restaurar dados de exemplo</button>`:""}
+  </div></div>`;
+}
+const safeJSON = s => { try{ return JSON.parse(s); }catch{ return null; } };
+
+/* =================== Gaveta do projeto =================== */
+function openProjeto(id, tab){
+  const p = id ? S.projetos.find(x=>x.id===id) : null;
+  S.editing = p ? clean(p) : {...blankProjeto(), id:null};
+  const e=S.editing; e.links={prototipo:"",producao:"",proposta:"",repositorio:"",...(e.links||{})}; e.financeiro={...blankProjeto().financeiro,...(e.financeiro||{})};
+  e.contas=e.contas||[]; e.uso=e.uso||[]; e.historico=e.historico||[];
+  S.tab = tab||"geral"; S.dirty=false;
+  drawDrawer(); $("#scrim").classList.add("on"); $("#drawer").classList.add("on");
+}
+function closeDrawer(force){
+  if(S.dirty && !force) return confirmBox("Sair sem salvar?","Há alterações não salvas neste projeto.","Sair sem salvar",()=>closeDrawer(true));
+  $("#scrim").classList.remove("on"); $("#drawer").classList.remove("on"); S.editing=null;
+}
+function drawDrawer(soft){
+  const e=S.editing; if(!e) return;
+  if(soft){ // vindo de uma atualização dos dados: só redesenha a aba Financeiro, e nunca no meio de uma digitação
+    const a=document.activeElement;
+    if(S.tab!=="financeiro" || (a && a.closest && a.closest("#drawer") && /INPUT|SELECT|TEXTAREA/.test(a.tagName))) return;
+  }
+  const tabs=[["geral","Geral"],["contas","Contas e e-mails"],["uso","Uso"],["financeiro","Financeiro"],["historico","Histórico"]];
+  const d=$("#drawer");
+  d.innerHTML = `<div class="dr-h"><div class="av" style="background:${avColor(e.empresa||"?")}">${esc(initials(e.empresa||"Novo"))}</div><h2>${esc(e.empresa||(e.id?"Sem nome":"Novo projeto"))}</h2>${pill(e.status)}<button class="btn ghost sm" data-act="fechar" aria-label="Fechar">✕</button></div>
+    <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${S.tab===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</div>
+    <div class="dr-b" id="drb">${({geral:tGeral,contas:tContas,uso:tUso,financeiro:tFin,historico:tHist})[S.tab](e)}</div>
+    <div class="dr-f">${e.id?`<button class="btn danger sm ghost" data-act="excluir">Excluir</button>`:""}<span class="sp"></span><span class="saved" id="saved">${S.dirty?"Alterações não salvas":""}</span><button class="btn" data-act="fechar">Fechar</button><button class="btn pri" data-act="salvar">Salvar</button></div>`;
+}
+const fi = (path,l,type="text",extra="",full=false,hint="") => { const v=getPath(S.editing,path); return `<div class="f ${full?"full":""}"><label>${l}</label><input data-k="${path}" type="${type}" value="${esc(v)}" ${extra}>${hint?`<span class="hint">${hint}</span>`:""}</div>`; };
+function tGeral(e){
+  return `<div class="form">
+    <div class="sec">Cliente</div>
+    ${fi("empresa","Nome da empresa","text",'placeholder="Ex.: Eluz Turismo"')}
+    <div class="f"><label>Tipo</label><select data-k="tipo">${Object.entries(TIPOS).map(([k,l])=>`<option value="${k}" ${e.tipo===k?"selected":""}>${l}</option>`).join("")}</select></div>
+    ${fi("segmento","Segmento")}${fi("contato","Responsável")}
+    ${fi("whatsapp","WhatsApp do responsável","tel",'placeholder="(85) 9…"',false,"Usado no botão de cobrança")}
+    <div class="f"><label>Etapa</label><select data-k="status">${STATUS.map(s=>`<option value="${s.k}" ${e.status===s.k?"selected":""}>${s.l}</option>`).join("")}</select></div>
+    <div class="sec">Sistema</div>
+    ${fi("sistema","Nome do sistema","text","",true)}
+    <div class="f full"><label>O que o sistema faz</label><textarea data-k="descricao">${esc(e.descricao)}</textarea></div>
+    <div class="sec">Links</div>
+    ${fi("links.producao","Sistema no ar","url",'placeholder="https://…"')}${fi("links.prototipo","Protótipo","url",'placeholder="https://kriasistemas.github.io/…"')}
+    ${fi("links.proposta","Proposta","url")}${fi("links.repositorio","Repositório (GitHub)","url")}
+    <div class="f full"><label>Anotações</label><textarea data-k="notas" placeholder="Combinados, pendências, ideias…">${esc(e.notas)}</textarea></div>
+  </div>`;
+}
+function tContas(e){
+  return `<div class="note">Anote aqui os e-mails e logins. As senhas, não: guarde-as num gerenciador de senhas e escreva só onde estão.</div>
+   <div class="form" style="margin-bottom:18px">
+    ${fi("emailCadastro","E-mail criado para a empresa","email",'placeholder="empresa.kria@gmail.com"',false,"O e-mail usado para abrir as contas deste cliente")}
+    ${fi("ondeSenha","Onde estão as senhas","text",'placeholder="Ex.: Bitwarden › Kria › Eluz"')}
+   </div>
+   ${e.contas.map((c,i)=>`<div class="box"><div class="box-h"><i style="width:10px;height:10px;border-radius:3px;background:${pc(c.plataforma)}"></i>
+      <select data-ci="${i}" data-ck="plataforma">${PLAT_NAMES.map(n=>`<option ${c.plataforma===n?"selected":""}>${esc(n)}</option>`).join("")}</select>
+      <span class="sp"></span>${href(c.link)?`<a class="btn xs" href="${esc(href(c.link))}" target="_blank" rel="noopener">Abrir painel ${ICON.ext}</a>`:""}<button class="btn xs ghost danger" data-delc="${i}">Remover</button></div>
+      <div class="form">
+       <div class="f"><label>E-mail / login usado</label><input data-ci="${i}" data-ck="login" value="${esc(c.login)}" placeholder="${esc(e.emailCadastro||"conta@gmail.com")}"></div>
+       <div class="f"><label>Nome do projeto na plataforma</label><input data-ci="${i}" data-ck="nome" value="${esc(c.nome)}" placeholder="${c.plataforma==="Firebase"?"ID do projeto, ex.: eluz-turismo":"ex.: eluz-sistema"}"></div>
+       <div class="f full"><label>Link do painel</label><input data-ci="${i}" data-ck="link" value="${esc(c.link)}" placeholder="${esc(PLATS[c.plataforma]?.painel||"https://")}"></div>
+       <div class="f"><label>Plano</label><input data-ci="${i}" data-ck="plano" value="${esc(c.plano)}" placeholder="Grátis, Pro…"></div>
+       <div class="f"><label>Observação</label><input data-ci="${i}" data-ck="obs" value="${esc(c.obs)}"></div>
+      </div></div>`).join("")}
+   <div class="addbar">${["GitHub","Cloudflare Pages","Cloudflare Workers","Netlify","Firebase","Supabase","Google AI / Gemini","SerpApi","Registro.br"].map(n=>`<button class="btn sm" data-addc="${esc(n)}">+ ${esc(n)}</button>`).join("")}<button class="btn sm" data-addc="Outro">+ Outra</button></div>`;
+}
+function tUso(e){
+  const plats=[...new Set(e.contas.map(c=>c.plataforma))];
+  const sug=PRESETS.filter(p=>p.plataforma!=="Outro" && (plats.includes(p.plataforma)) && !e.uso.some(u=>u.plataforma===p.plataforma&&u.metrica===p.metrica));
+  return `<p style="margin:0 0 16px;color:var(--ink2);line-height:1.5">Anote quanto este sistema já usou de cada plataforma. A barra fica amarela a partir de 60% e vermelha a partir de 85%.</p>
+   ${e.uso.map((u,i)=>{ const p=usoPct(u); return `<div class="box"><div class="box-h"><span class="plat"><i style="background:${pc(u.plataforma)}"></i>${esc(u.plataforma)}</span><b style="font-size:13.5px">${esc(u.metrica||"Uso")}</b><span class="sp"></span><span style="font-family:Archivo,sans-serif;font-weight:800;font-size:17px;color:${p==null?"var(--ink3)":p>=85?"var(--bad)":p>=60?"var(--warn)":"var(--mint-d)"}">${p==null?"—":fmtN(p)+"%"}</span></div>
+     <div style="margin-bottom:12px">${meter(p)}</div>
+     <div class="form three">
+      <div class="f"><label>Usado</label><input data-ui="${i}" data-uk="usado" value="${esc(u.usado)}" inputmode="decimal" placeholder="0"></div>
+      <div class="f"><label>Limite</label><input data-ui="${i}" data-uk="limite" value="${esc(u.limite)}" inputmode="decimal"></div>
+      <div class="f"><label>Unidade e período</label><div style="display:flex;gap:6px"><input data-ui="${i}" data-uk="unidade" value="${esc(u.unidade)}" style="flex:1;min-width:70px"><select data-ui="${i}" data-uk="periodo">${["dia","mês","total"].map(x=>`<option ${u.periodo===x?"selected":""}>${x}</option>`).join("")}</select></div></div>
+      <div class="f"><label>Métrica</label><input data-ui="${i}" data-uk="metrica" value="${esc(u.metrica)}"></div>
+      <div class="f"><label>Conferido em</label><input type="date" data-ui="${i}" data-uk="atualizadoEm" value="${esc(u.atualizadoEm)}"></div>
+      <div class="f" style="justify-content:flex-end;flex-direction:row;gap:6px;align-items:flex-end">${usoLink(e,u)?`<a class="btn sm" href="${esc(usoLink(e,u))}" target="_blank" rel="noopener">Ver uso ${ICON.ext}</a>`:""}<button class="btn sm ghost danger" data-delu="${i}">Remover</button></div>
+     </div></div>`; }).join("")}
+   ${sug.length?`<div style="font-size:12px;font-weight:800;color:var(--ink2);margin:6px 0 8px">Sugestões pelas contas deste projeto</div><div class="addbar" style="margin-bottom:12px">${sug.map(p=>`<button class="btn sm" data-addu="${esc(p.plataforma)}|${esc(p.metrica)}">+ ${esc(p.plataforma)} · ${esc(p.metrica)}</button>`).join("")}</div>`:""}
+   <div style="font-size:12px;font-weight:800;color:var(--ink2);margin:6px 0 8px">Todas as medições</div>
+   <div class="addbar">${PRESETS.map(p=>`<button class="btn xs" data-addu="${esc(p.plataforma)}|${esc(p.metrica)}">+ ${esc(p.plataforma==="Outro"?"Outra medição":p.plataforma+" · "+p.metrica)}</button>`).join("")}</div>`;
+}
+function tFin(e){
+  const f=e.financeiro;
+  if(e.tipo==="saas"){
+    const ym=curYM(); const g=gotaMes(ym), gp=gotaMes(addMonths(ym,-1));
+    return `<div class="form" style="margin-bottom:18px">${fi("financeiro.precoAssinatura","Preço da assinatura por líder (R$)","text",'inputmode="decimal"')}${fi("financeiro.custoMensal","Custo mensal das plataformas (R$)","text",'inputmode="decimal"')}</div>
+     <div class="box"><div class="box-h"><b>Assinaturas recebidas</b><span class="sp"></span><span class="sub" style="margin:0;font-size:12px">${g.live?"ao vivo do Gōta":"resumo salvo"}</span></div>
+      <div class="minirow"><span>${cap(ymLabel(ym,true))}</span><b>${brl(g.total)} · ${g.qtd} pagamento(s)</b></div>
+      <div class="minirow"><span>${cap(ymLabel(addMonths(ym,-1),true))}</span><b>${brl(gp.total)} · ${gp.qtd} pagamento(s)</b></div>
+      ${S.mode==="demo"?`<div class="sub" style="margin-top:10px;font-size:12.5px">Os pagamentos do Gōta entram aqui quando o sistema estiver publicado com o Firebase.</div>`:(!Gota.cfg().firebaseConfig?`<div style="margin-top:10px"><button class="btn sm pri" data-view-close="integracoes">Configurar integração com o Gōta</button></div>`:"")}
+     </div>`;
+  }
+  const cob=e.id?cobrancas({...e}):[]; const pago=cob.filter(c=>c.pago).reduce((a,c)=>a+num(c.pago.valor),0); const aberto=cob.filter(c=>!c.pago&&c.venc<=today()).reduce((a,c)=>a+c.valor,0);
+  return `<div class="form">
+    <div class="sec">Implantação</div>
+    ${fi("financeiro.implantacao","Valor da implantação (R$)","text",'inputmode="decimal" placeholder="0 = sem implantação"')}
+    ${fi("financeiro.parcelas","Parcelas","number",'min="1" max="24"')}
+    ${fi("financeiro.primeiraParcela","Vencimento da 1ª parcela","date")}
+    <div class="f"><label>&nbsp;</label><span class="hint" style="padding-top:10px">${num(f.implantacao)>0?`${Math.max(1,Number(f.parcelas)||1)}x de ${brl(num(f.implantacao)/Math.max(1,Number(f.parcelas)||1))}`:"Sem taxa de implantação"}</span></div>
+    <div class="sec">Mensalidade</div>
+    ${fi("financeiro.mensalidade","Mensalidade (R$)","text",'inputmode="decimal"')}
+    ${fi("financeiro.diaVencimento","Dia do vencimento","number",'min="1" max="31" placeholder="ex.: 10"')}
+    ${fi("financeiro.inicioCobranca","Início da cobrança","date","",false,"A partir desta data o sistema gera uma cobrança por mês")}
+    ${fi("financeiro.custoMensal","Custo mensal das plataformas (R$)","text",'inputmode="decimal" placeholder="0 se tudo é grátis"',false,"Domínio, planos pagos, APIs")}
+  </div>
+  ${e.id?`<div class="box" style="margin-top:20px"><div class="box-h"><b>Cobranças</b><span class="sp"></span><span class="sub" style="margin:0;font-size:12px">Recebido ${brl(pago)} · vencido em aberto ${brl(aberto)}</span></div>
+    ${S.dirty?`<div class="sub" style="font-size:12.5px;margin-bottom:8px">Salve para atualizar a lista de cobranças.</div>`:""}
+    ${cob.length?cob.slice().reverse().map(c=>`<div class="minirow"><div><b style="font-size:13px">${esc(c.label)}</b><div class="sub" style="margin:0;font-size:12px">vence ${fmtDate(c.venc)}${c.pago?` · pago em ${fmtDate(c.pago.data)}`:""}</div></div><div style="display:flex;gap:8px;align-items:center"><b class="num">${brl(c.valor)}</b>${sitPill(c.situacao)}${c.pago?`<button class="btn xs ghost" data-unpay="${esc(c.pago.id)}">Desfazer</button>`:`<button class="btn xs mint" data-pay="${esc(e.id)}|${esc(c.tipo)}|${esc(c.ref)}|${c.valor}">Pago</button>`}</div></div>`).join("")
+      :`<div class="sub" style="font-size:12.5px">Preencha a mensalidade com o início da cobrança, ou a implantação com a data da 1ª parcela, e salve.</div>`}
+  </div>`:""}`;
+}
+function tHist(e){
+  const h=e.historico.map((x,i)=>({...x,i})).sort((a,b)=>(b.data||"").localeCompare(a.data||""));
+  return `<div class="log-add"><input type="date" id="logDate" value="${today()}"><input id="logTxt" placeholder="Ex.: Reunião de apresentação; cliente aprovou a proposta"><button class="btn pri" data-act="addlog">Adicionar</button></div>
+   ${h.length?`<div class="log">${h.map(x=>`<div class="log-i"><button class="copy x" data-dellog="${x.i}" title="Remover">✕</button><div class="d">${esc(fmtDate(x.data))}</div><div>${esc(x.texto)}</div></div>`).join("")}</div>`:`<div class="empty" style="padding:6px 0">Registre reuniões, entregas, pagamentos e pedidos de ajuste.</div>`}`;
+}
+function setPath(o,p,v){ const ks=p.split("."); let x=o; ks.slice(0,-1).forEach(k=>{ x[k]=x[k]||{}; x=x[k]; }); x[ks.at(-1)]=v; }
+async function salvar(){
+  const e=S.editing; if(!(e.empresa||"").trim()){ S.tab="geral"; drawDrawer(); return toast("Informe o nome da empresa"); }
+  const f=e.financeiro; ["implantacao","mensalidade","custoMensal","precoAssinatura"].forEach(k=>f[k]=num(f[k])); f.parcelas=Math.max(1,Math.min(24,Number(f.parcelas)||1));
+  e.uso.forEach(u=>{ u.limite=num(u.limite); if(u.usado!==""&&u.usado!=null) u.usado=num(u.usado); });
+  e.contas=e.contas.filter(c=>c.login||c.link||c.nome||c.obs||c.plano||c.plataforma);
+  e.atualizadoEm=Date.now();
+  try{ const id=await B.saveProjeto(clean(e)); e.id=id; S.dirty=false; toast("Projeto salvo"); drawDrawer(); $("#saved").textContent="Salvo às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); }
+  catch(err){ console.error(err); toast("Erro ao salvar: "+(err.code||err.message||"")); }
+}
+
+/* =================== Modais =================== */
+function modal(html){ $("#mbox").innerHTML=html; $("#modal").classList.add("on"); }
+function closeModal(){ $("#modal").classList.remove("on"); }
+function confirmBox(t,txt,ok,fn){ modal(`<h3>${esc(t)}</h3><p>${esc(txt)}</p><div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn danger" data-m="ok">${esc(ok)}</button></div>`); $("#mbox").querySelector('[data-m=ok]').onclick=()=>{ closeModal(); fn(); }; }
+function payModal(pid,tipo,ref,valor){
+  const p=S.projetos.find(x=>x.id===pid);
+  modal(`<h3>Registrar pagamento</h3><p>${esc(p?.empresa)} · ${tipo==="mensalidade"?`Mensalidade ${ymLabel(ref,true)}`:`Implantação ${ref.replace("p","parcela ")}`}</p>
+   <div class="form"><div class="f"><label>Valor recebido (R$)</label><input id="pv" value="${esc(String(valor).replace(".",","))}" inputmode="decimal"></div><div class="f"><label>Data</label><input id="pd" type="date" value="${today()}"></div>
+   <div class="f full"><label>Forma</label><select id="pf"><option>Pix</option><option>Boleto</option><option>Transferência</option><option>Dinheiro</option><option>Cartão</option></select></div></div>
+   <div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn mint" data-m="ok">Confirmar pagamento</button></div>`);
+  $("#mbox").querySelector('[data-m=ok]').onclick=async()=>{ const l={projetoId:pid, tipo, ref, valor:num($("#pv").value), data:$("#pd").value||today(), forma:$("#pf").value, criadoEm:Date.now()};
+    closeModal(); try{ await B.saveLanc(l); toast("Pagamento registrado"); }catch(e){ toast("Erro ao salvar"); } };
+}
+function lancModal(){
+  modal(`<h3>Novo lançamento</h3><p>Receitas avulsas (um ajuste cobrado à parte, por exemplo) ou despesas (domínio, plano pago, API).</p>
+   <div class="form"><div class="f"><label>Tipo</label><select id="lt"><option value="avulso">Receita avulsa</option><option value="despesa">Despesa</option></select></div>
+   <div class="f"><label>Projeto</label><select id="lp"><option value="">Kria (geral)</option>${S.projetos.slice().sort((a,b)=>a.empresa.localeCompare(b.empresa)).map(p=>`<option value="${esc(p.id)}">${esc(p.empresa)}</option>`).join("")}</select></div>
+   <div class="f full"><label>Descrição</label><input id="ld" placeholder="Ex.: Domínio eluzturismo.com.br"></div>
+   <div class="f"><label>Valor (R$)</label><input id="lv" inputmode="decimal"></div><div class="f"><label>Data</label><input id="ldt" type="date" value="${today()}"></div></div>
+   <div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn pri" data-m="ok">Salvar</button></div>`);
+  $("#mbox").querySelector('[data-m=ok]').onclick=async()=>{ const v=num($("#lv").value); if(!v) return toast("Informe o valor");
+    const l={tipo:$("#lt").value, projetoId:$("#lp").value, descricao:$("#ld").value.trim(), valor:v, data:$("#ldt").value||today(), ref:"", criadoEm:Date.now()};
+    closeModal(); await B.saveLanc(l); toast("Lançamento salvo"); };
+}
+function usoModal(pid,uidv){
+  const p=S.projetos.find(x=>x.id===pid); const u=(p.uso||[]).find(x=>x.id===uidv); if(!u) return;
+  modal(`<h3>Atualizar uso</h3><p>${esc(p.empresa)} · ${esc(u.plataforma)} · ${esc(u.metrica)}</p>
+   <div class="form"><div class="f"><label>Usado (${esc(u.unidade)})</label><input id="uu" value="${esc(u.usado)}" inputmode="decimal" autofocus></div><div class="f"><label>Limite por ${esc(u.periodo)}</label><input id="ul" value="${esc(u.limite)}" inputmode="decimal"></div></div>
+   ${usoLink(p,u)?`<p style="margin:12px 0 0"><a href="${esc(usoLink(p,u))}" target="_blank" rel="noopener">Abrir o painel de uso ${ICON.ext}</a></p>`:""}
+   <div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn pri" data-m="ok">Salvar</button></div>`);
+  $("#mbox").querySelector('[data-m=ok]').onclick=async()=>{ const np=clean(p); const nu=np.uso.find(x=>x.id===uidv); nu.usado=$("#uu").value===""?"":num($("#uu").value); nu.limite=num($("#ul").value); nu.atualizadoEm=today(); np.atualizadoEm=Date.now();
+    closeModal(); await B.saveProjeto(np); toast("Uso atualizado"); };
+}
+
+/* =================== Eventos =================== */
+document.addEventListener("click", async ev=>{
+  const t=ev.target.closest("[data-view],[data-view-close],[data-open],[data-act],[data-fs],[data-fs-go],[data-up],[data-copy],[data-go],[data-ym],[data-pay],[data-unpay],[data-dellanc],[data-upd],[data-tab],[data-addc],[data-delc],[data-addu],[data-delu],[data-dellog],[data-m],[data-stop]");
+  if(!t) return;
+  if(t.dataset.stop!==undefined){ ev.stopPropagation(); return; }
+  if(t.dataset.m==="no"){ closeModal(); return; }
+  if(t.dataset.view){ S.view=t.dataset.view; S.q=""; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.viewClose){ closeDrawer(true); S.view=t.dataset.viewClose; render(); return; }
+  if(t.dataset.open){ ev.preventDefault(); openProjeto(t.dataset.open, t.dataset.opentab); return; }
+  if(t.dataset.fs){ S.fStatus=t.dataset.fs; render(); return; }
+  if(t.dataset.fsGo){ const m={analise:"analise",proposta:"analise",dev:"andamento",teste:"andamento",implantado:"implantados"}; S.fStatus=m[t.dataset.fsGo]; S.view="projetos"; render(); return; }
+  if(t.dataset.up){ S.usoPlat=t.dataset.up; render(); return; }
+  if(t.dataset.copy){ copyTxt(t.dataset.copy); return; }
+  if(t.dataset.go){ const [k,v]=t.dataset.go.split(":"); if(k==="view"){ S.view=v; render(); } else if(k==="fin"){ openProjeto(v,"financeiro"); } else if(k==="uso"){ openProjeto(v,"uso"); } else if(k==="contas"){ openProjeto(v,"contas"); } return; }
+  if(t.dataset.ym){ const n=Number(t.dataset.ym); S.finYM = n===0?curYM():addMonths(S.finYM,n); render(); return; }
+  if(t.dataset.pay){ const [pid,tipo,ref,v]=t.dataset.pay.split("|"); payModal(pid,tipo,ref,Number(v)); return; }
+  if(t.dataset.unpay){ confirmBox("Desfazer pagamento?","A cobrança volta a ficar em aberto.","Desfazer",()=>B.delLanc(t.dataset.unpay)); return; }
+  if(t.dataset.dellanc){ confirmBox("Excluir lançamento?","Ele sai do financeiro.","Excluir",()=>B.delLanc(t.dataset.dellanc)); return; }
+  if(t.dataset.upd){ const [p,u]=t.dataset.upd.split("|"); usoModal(p,u); return; }
+  const e=S.editing;
+  if(t.dataset.tab){ S.tab=t.dataset.tab; drawDrawer(); return; }
+  if(t.dataset.addc){ const n=t.dataset.addc; e.contas.push({plataforma:n, login:e.emailCadastro||"", nome:"", link:PLATS[n]?.painel||"", plano:"Grátis", obs:""}); S.dirty=true; drawDrawer(); return; }
+  if(t.dataset.delc!==undefined){ e.contas.splice(Number(t.dataset.delc),1); S.dirty=true; drawDrawer(); return; }
+  if(t.dataset.addu){ const [pl,me]=t.dataset.addu.split("|"); e.uso.push(mk(pl,me)); S.dirty=true; drawDrawer(); return; }
+  if(t.dataset.delu!==undefined){ e.uso.splice(Number(t.dataset.delu),1); S.dirty=true; drawDrawer(); return; }
+  if(t.dataset.dellog!==undefined){ e.historico.splice(Number(t.dataset.dellog),1); S.dirty=true; drawDrawer(); return; }
+  const a=t.dataset.act;
+  if(a==="novo") openProjeto(null);
+  if(a==="fechar") closeDrawer();
+  if(a==="salvar") salvar();
+  if(a==="excluir") confirmBox("Excluir projeto?",`“${e.empresa}”, as contas, o uso, o histórico e os pagamentos dele serão apagados.`,"Excluir",async()=>{ await B.delProjeto(e.id); S.dirty=false; closeDrawer(true); toast("Projeto excluído"); });
+  if(a==="addlog"){ const txt=$("#logTxt").value.trim(); if(!txt) return; e.historico.push({data:$("#logDate").value||today(), texto:txt}); S.dirty=true; drawDrawer(); }
+  if(a==="lanc") lancModal();
+  if(a==="exportar"){ const blob=new Blob([JSON.stringify({projetos:S.projetos,lanc:S.lanc,exportadoEm:new Date().toISOString()},null,2)],{type:"application/json"}); const u=URL.createObjectURL(blob); const x=document.createElement("a"); x.href=u; x.download=`kria-backup-${today()}.json`; document.body.appendChild(x); x.click(); x.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); toast("Backup gerado"); }
+  if(a==="copiar-backup") copyTxt(JSON.stringify({projetos:S.projetos,lanc:S.lanc},null,1));
+  if(a==="importar"){ modal(`<h3>Importar backup</h3><p>Cole o conteúdo do backup (.json). Projetos e lançamentos com o mesmo id são substituídos.</p><textarea class="big" id="imp"></textarea><div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn pri" data-m="ok">Importar</button></div>`);
+    $("#mbox").querySelector('[data-m=ok]').onclick=async()=>{ const d=safeJSON($("#imp").value); if(!d||!Array.isArray(d.projetos)) return toast("Backup inválido"); closeModal();
+      if(S.mode==="demo"){ const cur={projetos:S.projetos.slice(),lanc:S.lanc.slice(),config:S.config}; d.projetos.forEach(p=>{ const i=cur.projetos.findIndex(x=>x.id===p.id); i>=0?cur.projetos[i]=p:cur.projetos.push(p); }); (d.lanc||[]).forEach(l=>{ const i=cur.lanc.findIndex(x=>x.id===l.id); i>=0?cur.lanc[i]=l:cur.lanc.push(l); }); await B.importAll(cur); } else await B.importAll(d);
+      toast("Backup importado"); }; }
+  if(a==="reset") confirmBox("Restaurar dados de exemplo?","Tudo o que foi feito no modo demonstração neste navegador será apagado.","Restaurar",()=>B.reset());
+  if(a==="seed"){ const d=seedData(); await B.importAll(d); toast("Projetos iniciais importados"); }
+  if(a==="fb-conectar"){ const c=parseLooseConfig($("#fbCfg").value); if(!c) return toast("Não reconheci a configuração. Cole o bloco firebaseConfig inteiro."); try{ localStorage.setItem("kria_fb_config",JSON.stringify(c)); }catch{} location.reload(); }
+  if(a==="fb-remover") confirmBox("Desconectar do Firebase?","Este aparelho volta para o modo demonstração. Os dados no Firebase não são apagados.","Desconectar",()=>{ localStorage.removeItem("kria_fb_config"); location.reload(); });
+  if(a==="sair"){ await B.sair(); location.reload(); }
+  if(a==="gota-salvar"){
+    const cfg = parseLooseConfig($("#gCfg").value); if(!cfg) return toast("Cole a configuração do Firebase do Gōta");
+    const g={...(S.config.gota||{})}; document.querySelectorAll("[data-g]").forEach(i=>g[i.dataset.g]=i.value.trim()); g.firebaseConfig=cfg; g.precoPadrao=num(g.precoPadrao)||19.9; g.modo=g.modo||"colecao";
+    await B.saveConfig("gota",g); Gota.app=null; _gotaTried=false; S.gota.status="login"; toast("Configuração salva. Agora conecte com o login de admin do Gōta."); }
+  if(a==="gota-entrar"){ const em=$("#gEmail").value.trim(), se=$("#gSenha").value; if(!em||!se) return toast("Informe e-mail e senha do Gōta");
+    try{ S.gota.erro=""; await Gota.connect(em,se); S.gota.email=em; toast("Gōta conectado"); }catch(err){ S.gota.status="erro"; S.gota.erro = /invalid|wrong|user-not-found|credential/i.test(err.code||"") ? "E-mail ou senha do Gōta incorretos." : (err.message||"Não foi possível conectar."); render(); } }
+  if(a==="gota-sair") Gota.disconnect();
+  if(a==="gota-ligar"){ await B.saveConfig("gota",{}); _gotaTried=false; Gota.app=null; maybeAutoGota(); }
+  if(a==="gota-padrao"){ await B.saveConfig("gota",{}); Gota.app=null; toast("Configuração padrão restaurada"); }
+  if(a==="gota-remover") confirmBox("Desligar integração?","O Financeiro deixa de mostrar as assinaturas do Gōta. Nada é apagado no Gōta.","Desligar",async()=>{ await Gota.disconnect(); await B.saveConfig("gota",{desativada:true}); });
+});
+document.addEventListener("input", ev=>{
+  const t=ev.target;
+  if(t.id==="q"){ S.q=t.value; const pos=t.selectionStart; render(); const n=$("#q"); if(n){ n.focus(); n.setSelectionRange(pos,pos); } return; }
+  const e=S.editing; if(!e || !t.closest("#drawer")) return;
+  if(t.dataset.k){ setPath(e,t.dataset.k,t.value); S.dirty=true; $("#saved").textContent="Alterações não salvas";
+    if(t.dataset.k==="empresa") $("#drawer h2").textContent=t.value||"Novo projeto";
+    if(t.dataset.k==="status") $("#drawer .dr-h .pill").outerHTML=pill(t.value);
+    if(t.dataset.k==="tipo"&&S.tab==="geral") {} }
+  if(t.dataset.ci!==undefined){ e.contas[Number(t.dataset.ci)][t.dataset.ck]=t.value; S.dirty=true; $("#saved").textContent="Alterações não salvas"; if(t.dataset.ck==="plataforma") drawDrawer(); }
+  if(t.dataset.ui!==undefined){ e.uso[Number(t.dataset.ui)][t.dataset.uk]=t.value; S.dirty=true; $("#saved").textContent="Alterações não salvas";
+    if(["usado","limite"].includes(t.dataset.uk)){ const box=t.closest(".box"); const p=usoPct(e.uso[Number(t.dataset.ui)]); box.querySelector(".meter").outerHTML=meter(p); } }
+});
+document.addEventListener("change", ev=>{ const t=ev.target; if(t.dataset.g==="modo"){ const g={...(S.config.gota||{}), modo:t.value}; S.config={...S.config, gota:g}; const cfgTxt=$("#gCfg")?.value; render(); if(cfgTxt&&$("#gCfg")) $("#gCfg").value=cfgTxt; } if(S.editing && t.dataset.k==="tipo") drawDrawer(); });
+document.addEventListener("keydown", ev=>{
+  if(ev.key==="Enter" && ev.target.id==="logTxt"){ ev.preventDefault(); document.querySelector('[data-act="addlog"]').click(); }
+  if(ev.key==="Enter" && ev.target.closest?.(".lbox")){ ev.preventDefault(); document.querySelector('[data-login]')?.click(); }
+  if(ev.key==="Escape"){ if($("#modal").classList.contains("on")) closeModal(); else if(S.editing) closeDrawer(); }
+  if((ev.metaKey||ev.ctrlKey) && ev.key==="s" && S.editing){ ev.preventDefault(); salvar(); }
+});
+$("#scrim").onclick=()=>closeDrawer();
+$("#modal").addEventListener("click", ev=>{ if(ev.target.id==="modal") closeModal(); });
+
+/* =================== Login =================== */
+let loginMode="entrar", loginErr="";
+function renderLogin(){
+  $("#root").innerHTML = `<div class="login"><div class="lbox"><div class="brand">${LOGO(46)}<div><div class="wm">kria</div><small>SISTEMAS SOB MEDIDA</small></div></div>
+    <div class="f"><label>E-mail</label><input id="le" type="email" autocomplete="username"></div>
+    <div class="f"><label>Senha</label><input id="ls" type="password" autocomplete="${loginMode==="criar"?"new-password":"current-password"}"></div>
+    <div class="err">${esc(loginErr)}</div>
+    <button class="btn pri" style="width:100%;padding:12px" data-login>${loginMode==="criar"?"Criar meu acesso":"Entrar"}</button>
+    <div class="alt">${loginMode==="criar"?`Já tem acesso? <button data-lm="entrar">Entrar</button>`:`Primeiro acesso? <button data-lm="criar">Criar acesso</button> · <button data-lm="reset">Esqueci a senha</button>`}</div>
+    <div class="alt" style="margin-top:20px"><button data-lm="demo" style="color:var(--ink3);font-weight:600">Usar em modo demonstração</button></div></div></div>`;
+  $("#root").querySelector("[data-login]").onclick=doLogin;
+  $("#root").querySelectorAll("[data-lm]").forEach(b=>b.onclick=async()=>{ const m=b.dataset.lm;
+    if(m==="demo"){ localStorage.removeItem("kria_fb_config"); location.reload(); return; }
+    if(m==="reset"){ const em=$("#le").value.trim(); if(!em){ loginErr="Digite seu e-mail acima e clique de novo."; return renderLogin(); } try{ await B.reset(em); loginErr="Enviamos um e-mail para redefinir a senha."; }catch{ loginErr="Não foi possível enviar o e-mail."; } return renderLogin(); }
+    loginMode=m; loginErr=""; renderLogin(); });
+}
+async function doLogin(){
+  const em=$("#le").value.trim(), se=$("#ls").value; if(!em||!se){ loginErr="Preencha e-mail e senha."; return renderLogin(); }
+  try{ if(loginMode==="criar") await B.criar(em,se); else await B.login(em,se); }
+  catch(e){ const c=e.code||""; loginErr = /email-already/.test(c)?"Este e-mail já tem acesso. Use Entrar.":/weak-password/.test(c)?"A senha precisa de pelo menos 6 caracteres.":/invalid|wrong|not-found|credential/.test(c)?"E-mail ou senha incorretos.":/operation-not-allowed/.test(c)?"Ative o login por e-mail e senha no Firebase (Authentication).":"Não foi possível entrar: "+c; renderLogin(); $("#le").value=em; }
+}
+
+/* =================== Início =================== */
+(async function boot(){
+  const cfg = window.KRIA_FIREBASE || safeJSON((()=>{ try{ return localStorage.getItem("kria_fb_config"); }catch{ return null; } })());
+  if(!cfg){ S.mode="demo"; B=LocalBackend; await B.init(); return; }
+  try{ await FirebaseBackend.load(cfg); }
+  catch(e){ console.error(e); S.mode="demo"; B=LocalBackend; await B.init(); toast("Não consegui carregar o Firebase. Abrindo em modo demonstração."); return; }
+  B=FirebaseBackend; S.mode="login"; $("#root").innerHTML=`<div class="login"><div style="color:#fff">Carregando…</div></div>`;
+  B.watchAuth(async u=>{
+    if(!u){ S.mode="login"; S.user=null; renderLogin(); return; }
+    try{ const ok=await B.ensureDono(u.uid); if(!ok){ loginErr="Esta conta não tem acesso ao sistema Kria."; await B.sair(); return; } }
+    catch(e){ loginErr = e.code==="permission-denied" ? "Esta conta não tem acesso ao sistema Kria." : "Erro ao verificar o acesso. Confira as regras do Firestore."; await B.sair(); return; }
+    S.user=u; S.mode="firebase"; $("#root").innerHTML=""; render(); B.init();
+  });
+})();
+</script>
+</body>
+</html>

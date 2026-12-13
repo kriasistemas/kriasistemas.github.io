@@ -1,0 +1,29 @@
+rules_version = '2';
+// Regras do Firestore do sistema Kria.
+// Quem criar o primeiro acesso vira o dono; depois disso só essa conta lê e grava.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function dono() {
+      return signed()
+        && exists(/databases/$(database)/documents/config/geral)
+        && get(/databases/$(database)/documents/config/geral).data.dono == request.auth.uid;
+    }
+
+    match /config/geral {
+      allow get: if signed();
+      allow create: if signed() && request.resource.data.dono == request.auth.uid;
+      allow update: if dono() && request.resource.data.dono == resource.data.dono;
+      allow delete: if false;
+    }
+    match /config/{doc} {
+      allow read, write: if dono() && doc != 'geral';
+    }
+    match /projetos/{id} {
+      allow read, write: if dono();
+    }
+    match /lanc/{id} {
+      allow read, write: if dono();
+    }
+  }
+}
