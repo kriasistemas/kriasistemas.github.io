@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1D2E">
+<title>Dr. Jared Estética · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1D2E'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='30' fill='%23F28A3B'%3EJ%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "dr-jared",
+ "ocupacao": 0.42,
+ "nome": "Dr. Jared Estética",
+ "saudacao": "Dr. Jared",
+ "frase": "Resultados reais de impacto, com o melhor da estética e da ciência.",
+ "endereco": "Fortaleza · Ceará",
+ "loginDemo": "agenda@drjared.com.br",
+ "publicoMasc": 0.22,
+ "termoPaciente": {
+  "singular": "Paciente",
+  "plural": "Pacientes",
+  "genero": "o"
+ },
+ "avatarCores": [
+  "#2F6FED",
+  "#0E1D2E",
+  "#E0731F",
+  "#4B6584",
+  "#2D8C8C",
+  "#7A5BC4",
+  "#3A4E68"
+ ],
+ "faturamentoBase": 62000,
+ "qtdPacientes": 58,
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F3F6FA",
+   "ink": "#0E1D2E",
+   "ink2": "#3C4E63",
+   "muted": "#7A8798",
+   "line": "#DFE6EF",
+   "line2": "#EBF0F6",
+   "tint": "#EEF3F9",
+   "primary": "#2F6FED",
+   "on-primary": "#FFFFFF",
+   "accent": "#F28A3B",
+   "on-accent": "#FFFFFF",
+   "side": "#0E1D2E",
+   "side-ink": "#E9EFF7",
+   "r": "14px",
+   "r-sm": "10px",
+   "f-ui": "'Plus Jakarta Sans',system-ui,sans-serif",
+   "f-disp": "'Instrument Serif',Georgia,serif",
+   "w-disp": "400",
+   "h1": "40px",
+   "f-num": "'Plus Jakarta Sans',sans-serif",
+   "w-num": "700",
+   "ls-disp": "-.01em"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dr. Jared",
+   "funcao": "Biomédico esteta",
+   "cor": "#0E1D2E",
+   "comissao": 0
+  },
+  {
+   "nome": "Lívia Teixeira",
+   "funcao": "Esteticista",
+   "cor": "#2F6FED",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Rafaela Frota",
+   "funcao": "Recepção",
+   "cor": "#999",
+   "atende": false
+  }
+ ],
+ "categorias": [
+  {
+   "k": "inj",
+   "l": "Harmonização",
+   "cor": "#2F6FED"
+  },
+  {
+   "k": "pele",
+   "l": "Pele",
+   "cor": "#2D8C8C"
+  },
+  {
+   "k": "corp",
+   "l": "Corporal",
+   "cor": "#E0731F"
+  },
+  {
+   "k": "cap",
+   "l": "Capilar",
+   "cor": "#7A5BC4"
+  }
+ ],
+ "recursos": {
+  "mapaFacial": true,
+  "mapaCorporal": true
+ },
+ "protocoloCorporal": "Criolipólise + enzimas · abdômen e flancos",
+ "procedimentos": [
+  {
+   "nome": "Avaliação",
+   "cat": "inj",
+   "preco": 0,
+   "precoTxt": "Cortesia",
+   "dur": 30,
+   "area": "face",
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Toxina botulínica",
+   "cat": "inj",
+   "preco": 1150,
+   "dur": 40,
+   "retorno": 120,
+   "area": "face",
+   "termo": true,
+   "insumo": "Toxina botulínica 100U",
+   "prof": [
+    "Dr. Jared"
+   ]
+  },
+  {
+   "nome": "Preenchimento de olheiras",
+   "cat": "inj",
+   "preco": 1350,
+   "dur": 50,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dr. Jared"
+   ]
+  },
+  {
+   "nome": "Preenchimento facial",
+   "cat": "inj",
+   "preco": 1400,
+   "dur": 50,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dr. Jared"
+   ]
+  },
+  {
+   "nome": "Enzimas · gordura facial",
+   "cat": "inj",
+   "preco": 420,
+   "dur": 30,
+   "retorno": 0,
+   "sessoes": 4,
+   "area": "face",
+   "termo": true,
+   "insumo": "Enzimas lipolíticas",
+   "prof": [
+    "Dr. Jared"
+   ]
+  },
+  {
+   "nome": "Tratamento de acne",
+   "cat": "pele",
+   "preco": 290,
+   "dur": 60,
+   "sessoes": 6,
+   "area": "face",
+   "prof": [
+    "Lívia Teixeira",
+    "Dr. Jared"
+   ],
+   "evolucao": [
+    "Extração e alta frequência; pústulas em regressão na região malar.",
+    "Peeling de ácido salicílico 20%. Pele reagindo bem, menos lesões ativas."
+   ]
+  },
+  {
+   "nome": "Peeling para manchas",
+   "cat": "pele",
+   "preco": 360,
+   "dur": 45,
+   "sessoes": 4,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Lívia Teixeira"
+   ]
+  },
+  {
+   "nome": "Criolipólise",
+   "cat": "corp",
+   "preco": 650,
+   "dur": 60,
+   "retorno": 60,
+   "sessoes": 2,
+   "area": "corpo",
+   "termo": true,
+   "prof": [
+    "Lívia Teixeira"
+   ]
+  },
+  {
+   "nome": "Enzimas · gordura localizada",
+   "cat": "corp",
+   "preco": 380,
+   "dur": 30,
+   "sessoes": 6,
+   "area": "corpo",
+   "termo": true,
+   "insumo": "Enzimas lipolíticas",
+   "prof": [
+    "Dr. Jared"
+   ]
+  },
+  {
+   "nome": "Terapia capilar",
+   "cat": "cap",
+   "preco": 320,
+   "dur": 45,
+   "sessoes": 6,
+   "area": "face",
+   "prof": [
+    "Dr. Jared",
+    "Lívia Teixeira"
+   ]
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Botulift 100U",
+   "cat": "Toxina botulínica",
+   "lote": "BT2408C",
+   "vence": 160,
+   "qtd": 5,
+   "min": 3,
+   "unid": "fr",
+   "custo": 690
+  },
+  {
+   "item": "Rennova Fill 1 ml",
+   "cat": "Ácido hialurônico",
+   "lote": "RF91027",
+   "vence": 212,
+   "qtd": 7,
+   "min": 4,
+   "unid": "sr",
+   "custo": 420
+  },
+  {
+   "item": "Rennova Lift Plus 1 ml",
+   "cat": "Ácido hialurônico",
+   "lote": "RL44310",
+   "vence": 37,
+   "qtd": 2,
+   "min": 3,
+   "unid": "sr",
+   "custo": 460
+  },
+  {
+   "item": "Enzimas lipolíticas (kit)",
+   "cat": "Enzimas",
+   "lote": "EZ1180",
+   "vence": 95,
+   "qtd": 14,
+   "min": 8,
+   "unid": "kit",
+   "custo": 85
+  },
+  {
+   "item": "Ácido salicílico 20%",
+   "cat": "Peelings",
+   "lote": "AS0773",
+   "vence": 300,
+   "qtd": 4,
+   "min": 2,
+   "unid": "fr",
+   "custo": 68
+  },
+  {
+   "item": "Manta criolipólise",
+   "cat": "Corporal",
+   "lote": "MC5521",
+   "vence": 420,
+   "qtd": 11,
+   "min": 10,
+   "unid": "un",
+   "custo": 45
+  },
+  {
+   "item": "Minoxidil para MMP",
+   "cat": "Capilar",
+   "lote": "MX3302",
+   "vence": 58,
+   "qtd": 9,
+   "min": 4,
+   "unid": "amp",
+   "custo": 22
+  }
+ ]
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#F4F7FB':'#0E1D2E', s=d?'#F28A3B':'#E0731F'; return `<div style="display:flex;align-items:center;gap:${cp?10:13}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><div style="min-width:0"><div style="font-family:'Instrument Serif',Georgia,serif;font-size:${cp?24:31}px;line-height:.95;letter-spacing:-.01em;white-space:nowrap"><i style="color:${s}">Dr.</i> Jared</div>${cp?'':`<div style="font-size:9.5px;letter-spacing:.3em;margin-top:8px;font-weight:600;opacity:.72">ESTÉTICA AVANÇADA</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=3"></script>
+</body>
+</html>

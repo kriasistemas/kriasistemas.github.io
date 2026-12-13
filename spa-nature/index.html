@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5C1129">
+<title>Spa Nature Cambeba · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235C1129'/%3E%3Cpath d='M32 44c-5-6-6-13 0-22 6 9 5 16 0 22z' fill='none' stroke='%23F2DDD0' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "spa-nature",
+ "ocupacao": 0.42,
+ "nome": "Spa Nature Cambeba",
+ "saudacao": "equipe Spa Nature",
+ "frase": "Cuidado, beleza e autoestima, em um só lugar.",
+ "endereco": "Av. Pedro Lazar, 970 · Cambeba · Fortaleza",
+ "loginDemo": "recepcao@spanature.com.br",
+ "avatarCores": [
+  "#8C3A4F",
+  "#B07A6A",
+  "#6E4A57",
+  "#A35A63",
+  "#7F6A5B",
+  "#C08A6B",
+  "#5C1129"
+ ],
+ "faturamentoBase": 74000,
+ "qtdPacientes": 70,
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Marcellus&family=Lora:ital,wght@0,500;1,500&family=Figtree:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFCFA",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F8F1EC",
+   "ink": "#2B1A1F",
+   "ink2": "#5A444A",
+   "muted": "#94808A",
+   "line": "#EBDDD6",
+   "line2": "#F2E8E2",
+   "tint": "#F4E8E1",
+   "primary": "#7A1B37",
+   "on-primary": "#FFF4EE",
+   "accent": "#C08A6B",
+   "on-accent": "#FFFFFF",
+   "side": "#5C1129",
+   "side-ink": "#F6E6DB",
+   "r": "18px",
+   "r-sm": "12px",
+   "f-ui": "Figtree,system-ui,sans-serif",
+   "f-disp": "Lora,Georgia,serif",
+   "w-disp": "500",
+   "h1": "34px",
+   "f-num": "Figtree,sans-serif",
+   "w-num": "600",
+   "ls-disp": "-.01em"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dra. Aline Pontes",
+   "funcao": "Biomédica · injetáveis",
+   "cor": "#7A1B37",
+   "comissao": 0.4
+  },
+  {
+   "nome": "Juliana Freitas",
+   "funcao": "Esteticista facial",
+   "cor": "#C08A6B",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Renata Gurgel",
+   "funcao": "Esteticista corporal",
+   "cor": "#6E4A57",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Débora Maia",
+   "funcao": "Recepção",
+   "cor": "#999",
+   "atende": false
+  }
+ ],
+ "salas": [
+  "Sala Lótus",
+  "Sala Orquídea",
+  "Sala Bambu"
+ ],
+ "categorias": [
+  {
+   "k": "inj",
+   "l": "Injetáveis",
+   "cor": "#7A1B37"
+  },
+  {
+   "k": "fac",
+   "l": "Facial",
+   "cor": "#C08A6B"
+  },
+  {
+   "k": "corp",
+   "l": "Corporal",
+   "cor": "#6E7F5E"
+  },
+  {
+   "k": "spa",
+   "l": "Spa",
+   "cor": "#8C7A9B"
+  }
+ ],
+ "recursos": {
+  "mapaFacial": true,
+  "mapaCorporal": true
+ },
+ "protocoloCorporal": "Criolipólise + drenagem · abdômen",
+ "presenteAniv": "um Day Spa com 20% de desconto este mês",
+ "procedimentos": [
+  {
+   "nome": "Avaliação",
+   "cat": "fac",
+   "preco": 0,
+   "precoTxt": "Cortesia",
+   "dur": 30,
+   "area": "face",
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Preenchimento labial",
+   "cat": "inj",
+   "preco": 1500,
+   "dur": 50,
+   "retorno": 300,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dra. Aline Pontes"
+   ]
+  },
+  {
+   "nome": "Rinomodelação",
+   "cat": "inj",
+   "preco": 1400,
+   "dur": 45,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dra. Aline Pontes"
+   ]
+  },
+  {
+   "nome": "Toxina botulínica",
+   "cat": "inj",
+   "preco": 1250,
+   "dur": 40,
+   "retorno": 120,
+   "area": "face",
+   "termo": true,
+   "insumo": "Toxina botulínica 100U",
+   "prof": [
+    "Dra. Aline Pontes"
+   ]
+  },
+  {
+   "nome": "Microagulhamento",
+   "cat": "fac",
+   "preco": 450,
+   "dur": 60,
+   "sessoes": 3,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Juliana Freitas"
+   ]
+  },
+  {
+   "nome": "Limpeza de pele profunda",
+   "cat": "fac",
+   "preco": 220,
+   "dur": 75,
+   "retorno": 45,
+   "area": "face",
+   "prof": [
+    "Juliana Freitas"
+   ]
+  },
+  {
+   "nome": "Criolipólise",
+   "cat": "corp",
+   "preco": 700,
+   "dur": 60,
+   "retorno": 60,
+   "sessoes": 2,
+   "area": "corpo",
+   "termo": true,
+   "prof": [
+    "Renata Gurgel"
+   ]
+  },
+  {
+   "nome": "Bumbum na nuca",
+   "cat": "corp",
+   "preco": 340,
+   "dur": 50,
+   "sessoes": 8,
+   "area": "corpo",
+   "prof": [
+    "Renata Gurgel"
+   ]
+  },
+  {
+   "nome": "Drenagem linfática",
+   "cat": "corp",
+   "preco": 150,
+   "dur": 60,
+   "sessoes": 10,
+   "area": "corpo",
+   "prof": [
+    "Renata Gurgel"
+   ]
+  },
+  {
+   "nome": "Massagem relaxante",
+   "cat": "spa",
+   "preco": 180,
+   "dur": 60,
+   "area": "corpo",
+   "prof": [
+    "Renata Gurgel",
+    "Juliana Freitas"
+   ]
+  },
+  {
+   "nome": "Day Spa Nature",
+   "cat": "spa",
+   "preco": 490,
+   "dur": 180,
+   "area": "corpo",
+   "prof": [
+    "Renata Gurgel"
+   ],
+   "online": true
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Restylane Kysse 1 ml",
+   "cat": "Ácido hialurônico · lábios",
+   "lote": "RK60113",
+   "vence": 188,
+   "qtd": 6,
+   "min": 4,
+   "unid": "sr",
+   "custo": 720
+  },
+  {
+   "item": "Botox 100U",
+   "cat": "Toxina botulínica",
+   "lote": "C7962B1",
+   "vence": 36,
+   "qtd": 2,
+   "min": 3,
+   "unid": "fr",
+   "custo": 1150
+  },
+  {
+   "item": "Dermapen · cartuchos 16 agulhas",
+   "cat": "Microagulhamento",
+   "lote": "DP1622",
+   "vence": 510,
+   "qtd": 30,
+   "min": 15,
+   "unid": "un",
+   "custo": 14
+  },
+  {
+   "item": "Manta criolipólise",
+   "cat": "Corporal",
+   "lote": "MC5590",
+   "vence": 410,
+   "qtd": 8,
+   "min": 10,
+   "unid": "un",
+   "custo": 45
+  },
+  {
+   "item": "Óleo de massagem (amêndoas)",
+   "cat": "Spa",
+   "lote": "OM2207",
+   "vence": 140,
+   "qtd": 6,
+   "min": 4,
+   "unid": "L",
+   "custo": 38
+  },
+  {
+   "item": "Máscara de argila verde",
+   "cat": "Facial",
+   "lote": "AG1173",
+   "vence": 42,
+   "qtd": 3,
+   "min": 2,
+   "unid": "kg",
+   "custo": 29
+  }
+ ]
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#F4E3D7':'#5C1129', s=d?'rgba(244,227,215,.7)':'#A0606F'; return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><svg width="${cp?30:(ce?56:40)}" height="${cp?30:(ce?56:40)}" viewBox="0 0 64 64" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 46c-5-6-6-14 0-24 6 10 5 18 0 24z"/><path d="M31 46c-8-1-14-8-15-18 8 2 13 8 15 18zM33 46c8-1 14-8 15-18-8 2-13 8-15 18z"/><path d="M29 47c-9 2-17-1-21-8 7-2 15 0 21 8zM35 47c9 2 17-1 21-8-7-2-15 0-21 8z"/><path d="M18 50c9 2 19 2 28 0" opacity=".6"/></svg><div style="min-width:0"><div style="font-family:Marcellus,Georgia,serif;font-size:${cp?15:(ce?24:19)}px;letter-spacing:.14em;line-height:1;white-space:nowrap">SPA NATURE</div>${cp?'':`<div style="font-family:Marcellus,Georgia,serif;font-size:${ce?13:11}px;letter-spacing:.42em;margin-top:6px;color:${s}">CAMBEBA</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=3"></script>
+</body>
+</html>

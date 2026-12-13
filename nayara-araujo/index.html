@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F241D">
+<title>Nayara Araújo Estética · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232F241D'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='32' fill='%23D2AE63'%3EN%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "nayara-araujo",
+ "ocupacao": 0.6,
+ "nome": "Nayara Araújo Estética",
+ "saudacao": "Nayara",
+ "frase": "Você é o seu projeto mais importante.",
+ "endereco": "Fortaleza · Ceará",
+ "loginDemo": "nayara@nayaraaraujo.com.br",
+ "avatarCores": [
+  "#B88A3E",
+  "#7A5A2E",
+  "#9C7B5B",
+  "#5E4636",
+  "#A67C52",
+  "#8B6B4A",
+  "#C49A6C"
+ ],
+ "faturamentoBase": 31000,
+ "qtdPacientes": 56,
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Jost:wght@400;500;600&display=swap",
+  "vars": {
+   "surface": "#FFFDF9",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F7F3ED",
+   "ink": "#2B211B",
+   "ink2": "#5B4A3E",
+   "muted": "#96877A",
+   "line": "#E9DFD2",
+   "line2": "#F1EAE0",
+   "tint": "#F3EBDF",
+   "primary": "#A8803E",
+   "on-primary": "#FFFFFF",
+   "accent": "#2F241D",
+   "on-accent": "#F3E2B8",
+   "side": "#2F241D",
+   "side-ink": "#F1E4CB",
+   "r": "12px",
+   "r-sm": "9px",
+   "f-ui": "Jost,system-ui,sans-serif",
+   "f-disp": "'Playfair Display',Georgia,serif",
+   "w-disp": "500",
+   "h1": "34px",
+   "f-num": "Jost,sans-serif",
+   "w-num": "500",
+   "ls-disp": "-.01em"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Nayara Araújo",
+   "funcao": "Esteticista · proprietária",
+   "cor": "#A8803E",
+   "comissao": 0
+  },
+  {
+   "nome": "Bianca Sousa",
+   "funcao": "Esteticista",
+   "cor": "#5E4636",
+   "comissao": 0.3
+  }
+ ],
+ "categorias": [
+  {
+   "k": "fac",
+   "l": "Facial",
+   "cor": "#A8803E"
+  },
+  {
+   "k": "corp",
+   "l": "Corporal",
+   "cor": "#7B6A55"
+  },
+  {
+   "k": "pele",
+   "l": "Pele e marcas",
+   "cor": "#B5655A"
+  }
+ ],
+ "recursos": {
+  "mapaFacial": false,
+  "mapaCorporal": true
+ },
+ "protocoloCorporal": "Remodelagem corporal · abdômen e flancos",
+ "procedimentos": [
+  {
+   "nome": "Avaliação",
+   "cat": "fac",
+   "preco": 0,
+   "precoTxt": "Cortesia",
+   "dur": 30,
+   "area": "face",
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Limpeza de pele",
+   "cat": "fac",
+   "preco": 180,
+   "dur": 75,
+   "retorno": 40,
+   "area": "face",
+   "prof": [
+    "Nayara Araújo",
+    "Bianca Sousa"
+   ]
+  },
+  {
+   "nome": "Microagulhamento",
+   "cat": "fac",
+   "preco": 380,
+   "dur": 60,
+   "sessoes": 3,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Nayara Araújo"
+   ]
+  },
+  {
+   "nome": "Peeling químico",
+   "cat": "fac",
+   "preco": 230,
+   "dur": 45,
+   "sessoes": 4,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Nayara Araújo"
+   ]
+  },
+  {
+   "nome": "Remoção de sinais",
+   "cat": "pele",
+   "preco": 250,
+   "dur": 30,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Nayara Araújo"
+   ]
+  },
+  {
+   "nome": "Tratamento de estrias",
+   "cat": "pele",
+   "preco": 290,
+   "dur": 60,
+   "sessoes": 8,
+   "area": "corpo",
+   "termo": true,
+   "prof": [
+    "Nayara Araújo"
+   ]
+  },
+  {
+   "nome": "Bumbum Power",
+   "cat": "corp",
+   "preco": 270,
+   "dur": 50,
+   "sessoes": 10,
+   "area": "corpo",
+   "prof": [
+    "Bianca Sousa",
+    "Nayara Araújo"
+   ]
+  },
+  {
+   "nome": "Remodelagem corporal",
+   "cat": "corp",
+   "preco": 240,
+   "dur": 60,
+   "sessoes": 10,
+   "area": "corpo",
+   "prof": [
+    "Bianca Sousa"
+   ]
+  },
+  {
+   "nome": "Drenagem linfática",
+   "cat": "corp",
+   "preco": 130,
+   "dur": 60,
+   "sessoes": 10,
+   "area": "corpo",
+   "prof": [
+    "Bianca Sousa"
+   ]
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Ácido glicólico 70%",
+   "cat": "Peelings",
+   "lote": "GL7012",
+   "vence": 210,
+   "qtd": 3,
+   "min": 2,
+   "unid": "fr",
+   "custo": 92
+  },
+  {
+   "item": "Cartuchos para microagulhamento",
+   "cat": "Facial",
+   "lote": "CM3381",
+   "vence": 380,
+   "qtd": 12,
+   "min": 15,
+   "unid": "un",
+   "custo": 12
+  },
+  {
+   "item": "Ponteira para plasma",
+   "cat": "Remoção de sinais",
+   "lote": "PP0921",
+   "vence": 300,
+   "qtd": 20,
+   "min": 10,
+   "unid": "un",
+   "custo": 6
+  },
+  {
+   "item": "Gel condutor",
+   "cat": "Corporal",
+   "lote": "GC4410",
+   "vence": 39,
+   "qtd": 4,
+   "min": 2,
+   "unid": "L",
+   "custo": 24
+  },
+  {
+   "item": "Ativo para estrias (kit)",
+   "cat": "Corporal",
+   "lote": "AE2201",
+   "vence": 125,
+   "qtd": 7,
+   "min": 4,
+   "unid": "kit",
+   "custo": 58
+  }
+ ]
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#E7C984':'#7A5A2E', s=d?'#B88A3E':'#C7A15A'; return `<div style="display:flex;align-items:center;gap:${cp?10:13}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><div style="min-width:0"><div style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:${cp?21:(ce?32:27)}px;line-height:1;white-space:nowrap;background:linear-gradient(100deg,${c},${s});-webkit-background-clip:text;background-clip:text;color:transparent">Nayara Araújo</div>${cp?'':`<div style="font-size:8.5px;letter-spacing:.34em;margin-top:8px;font-weight:600;color:${c};opacity:.8">ESTÉTICA FACIAL E CORPORAL</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=3"></script>
+</body>
+</html>
