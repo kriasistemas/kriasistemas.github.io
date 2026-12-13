@@ -518,7 +518,9 @@ const FirebaseBackend = {
     const done=()=>{ if(got.p&&got.l){ S.ready=true; } render(); };
     this.unsubs.push(F.onSnapshot(F.collection(this.db,"projetos"), s=>{ S.projetos=s.docs.map(d=>({...d.data(), id:d.id})); got.p=1; done(); }, e=>fbErr(e)));
     this.unsubs.push(F.onSnapshot(F.collection(this.db,"lanc"), s=>{ S.lanc=s.docs.map(d=>({...d.data(), id:d.id})); got.l=1; done(); }, e=>fbErr(e)));
-    this.unsubs.push(F.onSnapshot(F.collection(this.db,"config"), s=>{ const c={}; s.docs.forEach(d=>c[d.id]=d.data()); S.config=c; render(); maybeAutoGota(); }, e=>fbErr(e)));
+    /* Cada documento de config é lido separado: a regra não deixa listar a coleção inteira (config/geral é protegido). */
+    let cfgSeen=0;
+    ["gota","gotaCache"].forEach(k=>this.unsubs.push(F.onSnapshot(F.doc(this.db,"config",k), d=>{ const c={...S.config}; if(d.exists()) c[k]=d.data(); else delete c[k]; S.config=c; render(); if(++cfgSeen>=2) maybeAutoGota(); }, e=>{ console.error(e); if(++cfgSeen>=2) maybeAutoGota(); })));
   },
   async saveProjeto(p){ const F=this.F; const id=p.id||F.doc(F.collection(this.db,"projetos")).id; const {id:_,...body}=p; await F.setDoc(F.doc(this.db,"projetos",id), clean(body)); return id; },
   async delProjeto(id){ const F=this.F; await F.deleteDoc(F.doc(this.db,"projetos",id)); for(const l of S.lanc.filter(l=>l.projetoId===id)) await F.deleteDoc(F.doc(this.db,"lanc",l.id)); },
@@ -774,7 +776,7 @@ function vProjetos(){
   <div class="chips">${chips}</div>
   ${list.length? `<div class="cards">${list.map(pcard).join("")}</div>` : `<div class="card"><div class="empty">Nada encontrado com esse filtro.</div></div>`}`;
 }
-function emailsDe(p){ return [...new Set([p.emailCadastro, ...(p.contas||[]).map(c=>c.login)].map(x=>String(x||"").trim().toLowerCase()).filter(Boolean))]; }
+function emailsDe(p){ return [...new Set([p.emailCadastro, ...(p.contas||[]).map(c=>c.login)].map(x=>String(x||"").trim().toLowerCase()).filter(x=>x.includes("@")))]; }
 function pcard(p){
   const L=p.links||{}; const f=p.financeiro||{}; const mx=maxUso(p);
   const plats=[...new Set((p.contas||[]).map(c=>c.plataforma))];
