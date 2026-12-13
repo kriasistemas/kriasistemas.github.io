@@ -166,6 +166,14 @@ h1{font-family:Archivo,sans-serif;font-size:27px;letter-spacing:-.02em;margin:0;
 .plat{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--mute);color:var(--ink2);white-space:nowrap}
 .plat i{width:8px;height:8px;border-radius:2px;display:inline-block}
 .miss{color:var(--warn);font-size:12px;font-weight:700}
+.pbtns{display:flex;gap:6px;flex-wrap:wrap}
+.pbtn{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 4px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:12px;font-weight:700}
+.pbtn b{width:22px;height:22px;border-radius:6px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:-.02em}
+.pbtn:hover{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.pmails{display:flex;flex-direction:column;gap:4px;background:var(--mute);border-radius:9px;padding:6px 8px}
+.pmail{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.pmail .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.pmail .copy{flex:none}
 
 table{width:100%;border-collapse:collapse}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:800;padding:11px 16px;border-bottom:1px solid var(--line2);white-space:nowrap}
@@ -320,6 +328,7 @@ const PLATS = {
   "Outro":               {c:"#9AA3B5", painel:""},
 };
 const PLAT_NAMES = Object.keys(PLATS);
+const PLAT_AB = {"E-mail (Gmail)":"@", "GitHub":"GH", "Cloudflare Pages":"CF", "Cloudflare Workers":"CW", "Netlify":"NT", "Firebase":"FB", "Supabase":"SB", "Vercel":"VC", "Google AI / Gemini":"AI", "SerpApi":"SA", "Registro.br":"BR", "Hostinger":"HO", "Mercado Pago":"MP", "Outro":"•"};
 const pc = n => (PLATS[n]||PLATS.Outro).c;
 
 /* Limites dos planos gratuitos (conferidos em dez/2026). */
@@ -765,13 +774,15 @@ function vProjetos(){
   <div class="chips">${chips}</div>
   ${list.length? `<div class="cards">${list.map(pcard).join("")}</div>` : `<div class="card"><div class="empty">Nada encontrado com esse filtro.</div></div>`}`;
 }
+function emailsDe(p){ return [...new Set([p.emailCadastro, ...(p.contas||[]).map(c=>c.login)].map(x=>String(x||"").trim().toLowerCase()).filter(Boolean))]; }
 function pcard(p){
   const L=p.links||{}; const f=p.financeiro||{}; const mx=maxUso(p);
   const plats=[...new Set((p.contas||[]).map(c=>c.plataforma))];
   return `<div class="pcard" data-open="${esc(p.id)}">
     <div class="hd"><div class="av" style="background:${avColor(p.empresa)}">${esc(initials(p.empresa))}</div><div style="flex:1;min-width:0"><h4>${esc(p.empresa||"Sem nome")}</h4><div class="sys">${esc(p.sistema||"—")}${p.tipo!=="cliente"?` · ${esc(TIPOS[p.tipo])}`:""}</div></div>${pill(p.status)}</div>
     <div class="links">${href(L.producao)?`<a class="lk" href="${esc(href(L.producao))}" target="_blank" rel="noopener" data-stop>No ar ${ICON.ext}</a>`:""}${href(L.prototipo)?`<a class="lk" href="${esc(href(L.prototipo))}" target="_blank" rel="noopener" data-stop>Protótipo ${ICON.ext}</a>`:""}${href(L.proposta)?`<a class="lk" href="${esc(href(L.proposta))}" target="_blank" rel="noopener" data-stop>Proposta ${ICON.ext}</a>`:""}</div>
-    ${plats.length?`<div class="plats">${plats.map(n=>`<span class="plat"><i style="background:${pc(n)}"></i>${esc(n)}</span>`).join("")}</div>`:""}
+    ${(p.contas||[]).length?`<div class="pbtns">${(p.contas||[]).map(c=>{ const h=href(c.link)||PLATS[c.plataforma]?.painel||""; const tip=`${c.plataforma}${c.nome?" · "+c.nome:""}${c.login?" · "+c.login:""}`; return h?`<a class="pbtn" href="${esc(h)}" target="_blank" rel="noopener" data-stop title="${esc(tip)}" style="--c:${pc(c.plataforma)}"><b>${esc(PLAT_AB[c.plataforma]||"•")}</b><span>${esc(c.plataforma.replace("Cloudflare ","CF ").replace("Google AI / Gemini","Gemini"))}</span></a>`:""; }).join("")}</div>`:""}
+    ${emailsDe(p).length?`<div class="pmails">${emailsDe(p).map(em=>`<div class="pmail"><span class="mono">${esc(em)}</span><button class="copy" data-copy="${esc(em)}" title="Copiar e-mail">${ICON.copy}</button></div>`).join("")}</div>`:""}
     ${mx!=null?`<div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:5px"><span>Maior uso de plataforma</span><span>${fmtN(mx)}%</span></div>${meter(mx)}</div>`:""}
     ${p.tipo==="cliente" && ["implantado","teste","dev"].includes(p.status) && !p.emailCadastro?`<div class="miss">Falta anotar o e-mail de cadastro</div>`:""}
     <div class="meta">${p.tipo==="saas"?`<span>Assinatura <b>${brl(f.precoAssinatura)}</b>/líder</span>`:`<span>Implantação <b>${num(f.implantacao)?brl0(f.implantacao):"sem"}</b></span><span>Mensal <b>${num(f.mensalidade)?brl(f.mensalidade):"—"}</b></span>`}</div>
