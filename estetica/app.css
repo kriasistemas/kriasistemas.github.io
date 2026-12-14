@@ -12,7 +12,7 @@ a{color:inherit;text-decoration:none}
 /* ---------- login ---------- */
 .login{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
 .login-art{background:var(--side);color:var(--side-ink);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:48px 56px}
-.login-art::after{content:"";position:absolute;right:-18%;bottom:-22%;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--side-ink) 14%,transparent);box-shadow:0 0 0 40px color-mix(in srgb,var(--side-ink) 3%,transparent),0 0 0 90px color-mix(in srgb,var(--side-ink) 2%,transparent)}
+.login:not([class*="L-"]) .login-art::after{content:"";position:absolute;right:-18%;bottom:-22%;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--side-ink) 14%,transparent);box-shadow:0 0 0 40px color-mix(in srgb,var(--side-ink) 3%,transparent),0 0 0 90px color-mix(in srgb,var(--side-ink) 2%,transparent)}
 .login-art .quote{font-family:var(--f-disp);font-size:34px;line-height:1.15;max-width:440px;position:relative;z-index:1}
 .login-art .meta{font-size:12.5px;opacity:.7;letter-spacing:.04em;position:relative;z-index:1}
 .login-form{display:grid;place-items:center;padding:32px}
@@ -272,3 +272,199 @@ main{min-width:0;padding:30px 38px 80px}
   .kria{display:none}
   .ag-tools .day{min-width:0;font-size:18px;width:100%}
 }
+
+/* ================= capas (cada marca com o seu layout) ================= */
+.mlogo{display:none}
+.login.inv .login-art{order:2}
+.login-art.lt{background:var(--tint);color:var(--ink)}
+.login-art .quote.sm{font-size:19px;max-width:360px;margin-top:22px;opacity:.85;line-height:1.35}
+.ca-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;position:relative;z-index:2}
+.ca-bot{position:relative;z-index:2}
+
+/* editorial */
+.L-editorial .login-art{padding:46px 58px}
+.ca-num{font-size:10px;letter-spacing:.34em;text-transform:uppercase;opacity:.5;writing-mode:vertical-rl;transform:rotate(180deg)}
+.ca-letra{position:absolute;right:-3%;top:47%;transform:translateY(-50%);font-family:var(--f-disp);font-size:min(40vw,600px);line-height:.78;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--side-ink) 20%,transparent);letter-spacing:-.08em;pointer-events:none;white-space:nowrap}
+.L-editorial .ca-bot::before{content:"";display:block;width:54px;height:1px;background:var(--accent);margin-bottom:24px}
+.L-editorial .quote{font-size:44px;font-style:italic;max-width:520px;font-weight:400}
+.L-editorial .login-form{background:var(--surface)}
+.L-editorial .lf h1{font-size:34px;font-style:italic}
+.L-editorial .fld input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0;background:transparent}
+.L-editorial .fld input:focus{box-shadow:none;border-color:var(--accent)}
+
+/* painel (cartões flutuando sobre uma grade) */
+.L-painel .login-art{background-color:var(--side);background-image:linear-gradient(color-mix(in srgb,var(--side-ink) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--side-ink) 6%,transparent) 1px,transparent 1px);background-size:44px 44px}
+.L-painel .login-art::before{content:"";position:absolute;inset:auto -20% -40% auto;width:80%;aspect-ratio:1;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 62%);pointer-events:none}
+.ca-stage{position:relative;height:330px;z-index:1}
+.fc{position:absolute;background:color-mix(in srgb,var(--side-ink) 9%,transparent);border:1px solid color-mix(in srgb,var(--side-ink) 16%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.fc .fl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.fc .fv{font-family:var(--f-num,var(--f-ui));font-weight:700;font-size:30px;margin:4px 0 8px}
+.fc .fv small{font-size:13px;font-weight:500;opacity:.7}
+.fc .fr{display:flex;gap:9px;align-items:center;font-size:12.5px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--side-ink) 10%,transparent)}
+.fc .fr i{width:7px;height:7px;border-radius:50%;flex:none}.fc .fr .fn{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc.f1{left:0;top:0;width:280px}
+.fc.f2{right:4%;top:46px;width:230px}
+.fc.f3{left:18%;bottom:0;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;border-radius:99px;padding:11px 18px}
+.fc .dot{width:9px;height:9px;border-radius:50%;background:#3FD08A;box-shadow:0 0 0 4px rgba(63,208,138,.22)}
+.spark{display:flex;align-items:flex-end;gap:6px;height:54px}.spark span{flex:1;background:var(--accent);border-radius:3px 3px 0 0;opacity:.55}.spark span:last-child{opacity:1}
+.L-painel .login-form{background:var(--bg)}
+
+/* tipográfico (nome gigante) */
+.L-tipo .login-art{padding:46px 56px;background:var(--tint)}
+.L-tipo .login-art::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:repeating-linear-gradient(0deg,transparent 0 33px,color-mix(in srgb,var(--accent) 22%,transparent) 33px 34px);mask:linear-gradient(transparent,#000);-webkit-mask:linear-gradient(transparent,#000);pointer-events:none}
+.ca-titulo{font-family:var(--f-disp);font-style:italic;color:var(--accent);line-height:.88;position:relative;z-index:1;margin:auto 0 30px}
+.ca-titulo span{display:block;font-size:clamp(64px,8.2vw,132px);letter-spacing:-.02em}
+.ca-titulo span:nth-child(2){padding-left:12%}
+.L-tipo .quote{font-family:var(--f-ui);font-size:15px;font-style:normal;color:var(--ink2);max-width:360px}
+.L-tipo .meta{color:var(--muted);opacity:1;margin-top:10px}
+.L-tipo .login-form{background:var(--surface);border-left:1px solid var(--line)}
+
+/* arco (janela em arco) */
+.L-arco .login-art{background:var(--bg);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;gap:20px;padding:44px 52px 0}
+.ca-arco-t{grid-column:1/-1}
+.ca-arco{grid-column:2;grid-row:2;align-self:end;width:min(320px,30vw);height:min(500px,68vh);border-radius:999px 999px 0 0;background:linear-gradient(170deg,var(--side),color-mix(in srgb,var(--side) 55%,var(--accent)));display:grid;place-items:center;color:var(--side-ink);position:relative;overflow:hidden}
+.ca-arco::before{content:"";position:absolute;inset:14px 14px 0;border:1px solid color-mix(in srgb,var(--side-ink) 30%,transparent);border-bottom:0;border-radius:999px 999px 0 0}
+.ca-arco .in{width:62%;opacity:.9}.ca-arco .in svg{width:100%;height:auto}
+.ca-arco-q{grid-column:1;grid-row:2;align-self:end;padding-bottom:48px}
+.L-arco .quote{color:var(--ink);font-size:36px;max-width:300px}
+.L-arco .meta{color:var(--muted);opacity:1;margin-top:14px}
+.L-arco .login-form{background:var(--surface)}
+.L-arco .lf .btn.p{border-radius:99px}
+
+/* faixas (texto em movimento + fita métrica) */
+.L-faixa .login-art{padding:44px 0 40px}
+.L-faixa .ca-top,.L-faixa .ca-bot{padding:0 54px}
+.ca-faixas{transform:rotate(-7deg);margin:0 -10%;display:flex;flex-direction:column;gap:6px}
+.fx{font-family:var(--f-disp);font-size:clamp(44px,5.4vw,78px);white-space:nowrap;line-height:1.05;letter-spacing:.02em;color:var(--accent);animation:fxm 38s linear infinite}
+.fx.o{color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--side-ink) 45%,transparent);animation-direction:reverse}
+.fx i{font-style:normal;font-size:.45em;vertical-align:middle;opacity:.6}
+@keyframes fxm{from{transform:translateX(0)}to{transform:translateX(-30%)}}
+.L-faixa .quote{font-size:28px;max-width:430px}
+.ca-fita{display:flex;align-items:flex-start;height:34px;margin-top:22px;background:var(--accent);color:var(--side);padding:0 8px;border-radius:3px;max-width:430px}
+.ca-fita span{flex:1;height:8px;border-left:1px solid currentColor;position:relative}
+.ca-fita span[data-n]{height:15px}.ca-fita span[data-n]::after{content:attr(data-n);position:absolute;top:15px;left:-6px;font-size:9px;font-weight:700}
+.L-faixa .login-form{background:var(--bg)}
+
+/* neon (letreiro na parede de madeira) */
+.L-neon .login-art{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.55)),repeating-linear-gradient(90deg,var(--wood1,#3A2518) 0 21px,var(--wood2,#2C1B11) 21px 23px,var(--wood1,#3A2518) 23px 46px)}
+.ca-neon{text-align:center;color:#fff;position:relative;z-index:1}
+.ca-neon .n1{font-family:var(--f-script,var(--f-disp));font-size:clamp(64px,7.4vw,112px);line-height:1;color:#fff;text-shadow:0 0 6px #fff,0 0 18px var(--neon,#FFC6D6),0 0 42px var(--neon,#FFC6D6),0 0 80px var(--neon,#FF8FB1)}
+.ca-neon .n2{font-family:var(--f-ui);letter-spacing:.42em;font-size:17px;margin-top:6px;text-shadow:0 0 10px var(--neon,#FFC6D6)}
+.ca-neon .nh{width:130px;color:#fff;filter:drop-shadow(0 0 6px var(--neon,#FFC6D6)) drop-shadow(0 0 16px var(--neon,#FF8FB1));margin-top:-6px}
+.L-neon .quote{font-size:24px;max-width:380px}
+.L-neon .login-form{background:var(--bg)}
+
+/* colagem de fotos */
+.L-colagem .login-art{background:var(--tint)}
+.ca-col{position:relative;height:min(420px,52vh);margin:10px 0}
+.ca-col .tile{position:absolute;width:44%;aspect-ratio:3/4;border:7px solid #fff;border-radius:6px;box-shadow:0 24px 40px -18px rgba(0,0,0,.35);overflow:hidden;background:#fff}
+.ca-col .tile .img{width:100%;height:100%;display:grid;place-items:center}.ca-col .tile .img svg{width:58%;opacity:.55}
+.ca-col .t0{left:2%;top:8%;transform:rotate(-6deg)}
+.ca-col .t1{left:30%;top:0;transform:rotate(3deg);z-index:2}
+.ca-col .t2{left:55%;top:14%;transform:rotate(-2deg)}
+.chip-f{position:absolute;left:10px;bottom:10px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px;letter-spacing:.04em}
+.L-colagem .quote{color:var(--ink);font-size:30px;max-width:420px}
+.L-colagem .meta{color:var(--muted);opacity:1;margin-top:10px}
+.L-colagem .login-form{background:var(--surface)}
+
+/* listras de barbearia */
+.L-listras .login-art{padding-left:84px;background:radial-gradient(circle at 70% 40%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),var(--side)}
+.ca-poste{position:absolute;left:0;top:0;bottom:0;width:30px;background:repeating-linear-gradient(-45deg,var(--accent) 0 16px,var(--side) 16px 26px,#EDE6D6 26px 42px,var(--side) 42px 52px);background-size:100% 148px;animation:poste 6s linear infinite;border-right:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+@keyframes poste{to{background-position:0 148px}}
+.ca-mk{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ca-mk svg{width:min(250px,24vw);height:auto;color:var(--accent);filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.ca-pal{font-family:var(--f-disp);font-size:clamp(40px,5vw,72px);letter-spacing:.14em;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 70%,transparent);line-height:1}
+.L-listras .quote{font-size:26px;max-width:420px;text-transform:uppercase;letter-spacing:.02em}
+.L-listras .login-form{background:var(--bg)}
+
+/* carimbo girando */
+.L-carimbo .login-art{align-items:center;justify-content:center;gap:34px;text-align:center;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--side-ink) 9%,transparent),transparent 58%),var(--side)}
+.ca-selo{position:relative;width:min(380px,34vw);aspect-ratio:1;display:grid;place-items:center}
+.ca-selo>svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 40s linear infinite;font-family:var(--f-ui);font-weight:700}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ca-selo .in{width:60%;transform:scale(.8)}
+.L-carimbo .quote{font-size:22px;max-width:380px;margin:0 auto}
+.L-carimbo .meta{margin-top:10px}
+.L-carimbo .login-form{background:var(--bg)}
+
+/* mosaico de serviços (salão) */
+.ca-mos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0;position:relative;z-index:1}
+.ca-mos .mt{aspect-ratio:1;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--side-ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--side-ink) 12%,transparent)}
+.ca-mos .mt b{font-family:var(--f-disp);font-size:clamp(17px,1.7vw,24px);font-weight:400}
+.ca-mos .mt span{font-size:11px;opacity:.5;letter-spacing:.1em}
+.ca-mos .m1,.ca-mos .m5{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.ca-mos .m3{background:var(--side-ink);color:var(--side);border-color:transparent}
+.L-mosaico .quote{font-size:26px;max-width:420px}
+.L-mosaico .login-form{background:var(--bg)}
+
+/* patas (pet shop) */
+.L-patas .login-art{background-color:var(--side);background-image:var(--paw);background-size:120px 120px}
+.ca-pet{position:relative;align-self:center;width:min(360px,32vw);aspect-ratio:1;z-index:1}
+.ca-pet .ring{position:absolute;inset:0;border-radius:50%;background:#fff;display:grid;place-items:center;padding:16%;box-shadow:0 0 0 14px color-mix(in srgb,#fff 22%,transparent),0 30px 60px -20px rgba(0,0,0,.35)}
+.ca-pet .bub{position:absolute;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:14px;padding:9px 16px;border-radius:99px;box-shadow:0 10px 20px -8px rgba(0,0,0,.3);white-space:nowrap}
+.ca-pet .b0{left:-14%;top:12%;transform:rotate(-8deg)}.ca-pet .b1{right:-16%;top:42%;transform:rotate(6deg);background:#fff;color:var(--ink)}.ca-pet .b2{left:2%;bottom:2%;transform:rotate(4deg)}
+.L-patas .quote{font-size:28px;max-width:420px}
+.L-patas .login-form{background:var(--bg)}
+.L-patas .lf .btn.p,.L-carteira .lf .btn.p{border-radius:99px}
+.L-patas .fld input,.L-carteira .fld input{border-radius:14px}
+
+/* carteirinha (clínica veterinária) */
+.L-carteira .login-art{background:linear-gradient(150deg,var(--side),color-mix(in srgb,var(--side) 60%,var(--accent)))}
+.L-carteira .login-art::before{content:"";position:absolute;width:60%;aspect-ratio:1;border-radius:50%;right:-15%;top:-15%;background:color-mix(in srgb,var(--side-ink) 8%,transparent)}
+.ca-cart{position:relative;z-index:1;background:#fff;color:#1d1d24;border-radius:22px;padding:22px;width:min(390px,100%);box-shadow:0 30px 60px -24px rgba(0,0,0,.45);transform:rotate(-3deg);align-self:center}
+.ca-cart .ch1{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7a7a88;padding-bottom:14px;border-bottom:1px dashed #ddd}
+.ca-cart .ch1 b{color:var(--primary);letter-spacing:0;text-transform:none;font-size:12px}
+.ca-cart .cr{display:flex;gap:14px;align-items:center;padding:16px 0}
+.ca-cart .cn{font-family:var(--f-disp);font-size:24px;font-weight:700}.ca-cart .cs{font-size:12.5px;color:#6b6b78}
+.ca-cart .cv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ca-cart .cv div{background:#F5F4F9;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;gap:2px}
+.ca-cart .cv i{font-style:normal;font-size:11px;font-weight:700}.ca-cart .cv i.ok{color:#2E8A57}.ca-cart .cv i.wn{color:#B7791F}
+.L-carteira .quote{font-size:26px;max-width:420px}
+.L-carteira .login-form{background:var(--bg)}
+
+/* centro (cartão em arco sobre fundo cheio) */
+.L-centro{display:grid;place-items:center;background:var(--side);color:var(--side-ink);position:relative;overflow:hidden;grid-template-columns:1fr;padding:40px 18px}
+.L-centro::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--side-ink) 12%,transparent),transparent 55%)}
+.cc-mk{position:absolute;width:min(1100px,130vw);left:50%;top:52%;transform:translate(-50%,-50%);opacity:.07;color:var(--side-ink);pointer-events:none}
+.cc-mk svg{width:100%;height:auto}
+.cc-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;width:100%}
+.cc-card{background:var(--surface);color:var(--ink);border-radius:220px 220px 26px 26px;padding:70px 38px 32px;width:min(430px,100%);box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+.cc-card .lf h1{margin-top:0;text-align:center}.cc-card .lf p.s{text-align:center}
+.cc-card .btn.p{border-radius:99px}
+.L-centro .quote{font-family:var(--f-disp);font-size:22px;opacity:.85;text-align:center;max-width:460px}
+
+/* ---------- lateral e fundo variam por marca ---------- */
+.lat-clara .side{background:var(--surface);color:var(--ink);border-right:1px solid var(--line);--side-ink:var(--ink)}
+.lat-clara .nav.on{background:color-mix(in srgb,var(--primary) 10%,transparent);color:var(--primary)}
+.lat-clara .nav.on svg{opacity:1}
+.lat-flutuante .app{padding:12px 0 12px 12px}
+.lat-flutuante .side{border-radius:22px;height:calc(100vh - 24px);top:12px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
+.lat-flutuante .nav{border-radius:12px}
+.bg-pontos{background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+.bg-gradiente{background-image:linear-gradient(180deg,var(--tint) 0,var(--bg) 420px);background-repeat:no-repeat}
+.bg-linhas{background-image:repeating-linear-gradient(90deg,transparent 0 119px,color-mix(in srgb,var(--ink) 4%,transparent) 119px 120px)}
+.av.pet{border-radius:30%}
+.vac-ic{width:30px;height:30px;border-radius:9px;background:var(--tint);display:grid;place-items:center;color:var(--primary)}.vac-ic svg{width:16px;height:16px}
+.kpi.plano{border-top:3px solid var(--accent)}
+.tl-i .tag svg{width:14px;height:14px}
+
+@media (max-width:820px){
+  .login .login-art{min-height:auto;padding:30px 24px 32px!important;gap:22px}
+  .login.inv .login-art{order:0}
+  .ca-letra{font-size:240px;right:-8%}
+  .L-editorial .quote,.L-arco .quote,.L-colagem .quote{font-size:26px}
+  .ca-stage{height:auto;display:flex;flex-direction:column;gap:10px}.fc{position:static;width:auto!important}.fc.f2{display:none}
+  .ca-titulo{margin:24px 0 18px}.ca-titulo span{font-size:64px}
+  .L-arco .login-art{grid-template-columns:1fr auto;padding-bottom:0!important}.ca-arco{width:130px;height:190px}.ca-arco-q{padding-bottom:22px}
+  .L-faixa .login-art{padding-left:0!important;padding-right:0!important}.L-faixa .ca-top,.L-faixa .ca-bot{padding:0 24px}.fx{font-size:40px}
+  .ca-neon .n1{font-size:62px}
+  .ca-col{height:240px}
+  .L-listras .login-art{padding-left:52px!important}.ca-poste{width:20px}.ca-mk svg{width:150px}
+  .ca-selo{width:230px}
+  .ca-mos .mt{aspect-ratio:auto;min-height:74px}
+  .ca-pet{width:210px;margin:10px auto}.ca-pet .bub{font-size:12px}
+  .ca-cart{transform:none}
+  .cc-card{border-radius:160px 160px 22px 22px;padding:56px 22px 26px}
+  .lat-flutuante .app{padding:0}
+}
+.ca-pet,.ca-selo,.ca-cart,.ca-mos,.ca-col,.ca-stage,.ca-mk,.ca-titulo,.ca-neon,.ca-faixas{flex:none}

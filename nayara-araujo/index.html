@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2F241D">
 <title>Nayara Araújo Estética · Gestão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../estetica/app.css?v=3">
+<link rel="stylesheet" href="../estetica/app.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232F241D'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='32' fill='%23D2AE63'%3EN%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -257,10 +257,16 @@ window.CLINICA = {
    "unid": "kit",
    "custo": 58
   }
- ]
+ ],
+ "capa": {
+  "layout": "tipo",
+  "titulo": "Nayara|Araújo"
+ },
+ "lateral": "clara",
+ "fundo": "liso"
 };
 window.CLINICA.logo = function(d,cp,ce){ const c=d?'#E7C984':'#7A5A2E', s=d?'#B88A3E':'#C7A15A'; return `<div style="display:flex;align-items:center;gap:${cp?10:13}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><div style="min-width:0"><div style="font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:${cp?21:(ce?32:27)}px;line-height:1;white-space:nowrap;background:linear-gradient(100deg,${c},${s});-webkit-background-clip:text;background-clip:text;color:transparent">Nayara Araújo</div>${cp?'':`<div style="font-size:8.5px;letter-spacing:.34em;margin-top:8px;font-weight:600;color:${c};opacity:.8">ESTÉTICA FACIAL E CORPORAL</div>`}</div></div>`; };
 </script>
-<script src="../estetica/app.js?v=3"></script>
+<script src="../estetica/app.js?v=5"></script>
 </body>
 </html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1B20">
+<title>Dra. Bárbara Queiroz · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B1B20'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia' font-size='24' fill='%23D9E3EE'%3EBQ%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "barbara-queiroz",
+ "seg": "estetica",
+ "ocupacao": 0.4,
+ "nome": "Dra. Bárbara Queiroz",
+ "saudacao": "Dra. Bárbara",
+ "frase": "Beleza realçada com elegância.",
+ "endereco": "Fortaleza · Ceará",
+ "loginDemo": "agenda@drabarbaraqueiroz.com.br",
+ "qtdPacientes": 62,
+ "fotoTom": 22,
+ "capa": {
+  "layout": "colagem",
+  "inv": true,
+  "tags": [
+   "UPFace™",
+   "NewSkin™",
+   "Lábios"
+  ]
+ },
+ "lateral": "clara",
+ "fundo": "linhas",
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Gloock&family=Albert+Sans:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F5F6F8",
+   "ink": "#1B1B20",
+   "ink2": "#45474F",
+   "muted": "#868A95",
+   "line": "#E2E5EA",
+   "line2": "#ECEEF2",
+   "tint": "#E9EEF4",
+   "primary": "#1B1B20",
+   "on-primary": "#FFFFFF",
+   "accent": "#B9736C",
+   "on-accent": "#FFFFFF",
+   "side": "#1B1B20",
+   "side-ink": "#E7EDF4",
+   "r": "10px",
+   "r-sm": "7px",
+   "f-ui": "'Albert Sans',system-ui,sans-serif",
+   "f-disp": "'Gloock',Georgia,serif",
+   "w-disp": "400",
+   "h1": "36px",
+   "f-num": "'Albert Sans',sans-serif",
+   "w-num": "700",
+   "ls-disp": "-.01em"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dra. Bárbara Queiroz",
+   "funcao": "Harmonização facial",
+   "cor": "#1B1B20",
+   "comissao": 0
+  },
+  {
+   "nome": "Larissa Mota",
+   "funcao": "Esteticista",
+   "cor": "#B9736C",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Kelly Pontes",
+   "funcao": "Recepção",
+   "cor": "#999",
+   "atende": false
+  }
+ ],
+ "categorias": [
+  {
+   "k": "inj",
+   "l": "Harmonização",
+   "cor": "#1B1B20"
+  },
+  {
+   "k": "pele",
+   "l": "Pele · NewSkin",
+   "cor": "#B9736C"
+  },
+  {
+   "k": "lab",
+   "l": "Lábios",
+   "cor": "#7F8EA3"
+  }
+ ],
+ "recursos": {
+  "mapaFacial": true
+ },
+ "presenteAniv": "um NewSkin com 25% de desconto",
+ "procedimentos": [
+  {
+   "nome": "Avaliação",
+   "cat": "inj",
+   "preco": 0,
+   "precoTxt": "Cortesia",
+   "dur": 30,
+   "area": "face",
+   "online": "avaliacao"
+  },
+  {
+   "nome": "UPFace · harmonização full face",
+   "cat": "inj",
+   "preco": 6900,
+   "dur": 120,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico + toxina",
+   "prof": [
+    "Dra. Bárbara Queiroz"
+   ]
+  },
+  {
+   "nome": "Botox",
+   "cat": "inj",
+   "preco": 1200,
+   "dur": 40,
+   "retorno": 120,
+   "area": "face",
+   "termo": true,
+   "insumo": "Toxina botulínica 100U",
+   "prof": [
+    "Dra. Bárbara Queiroz"
+   ]
+  },
+  {
+   "nome": "Preenchimento de lábios",
+   "cat": "lab",
+   "preco": 1300,
+   "dur": 50,
+   "retorno": 300,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dra. Bárbara Queiroz"
+   ]
+  },
+  {
+   "nome": "Bioestimulador de colágeno",
+   "cat": "inj",
+   "preco": 2400,
+   "dur": 60,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Bioestimulador",
+   "prof": [
+    "Dra. Bárbara Queiroz"
+   ]
+  },
+  {
+   "nome": "NewSkin · peeling multicamadas",
+   "cat": "pele",
+   "preco": 650,
+   "dur": 60,
+   "sessoes": 3,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Dra. Bárbara Queiroz",
+    "Larissa Mota"
+   ]
+  },
+  {
+   "nome": "Skinbooster",
+   "cat": "pele",
+   "preco": 1100,
+   "dur": 45,
+   "sessoes": 3,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Dra. Bárbara Queiroz"
+   ]
+  },
+  {
+   "nome": "Limpeza de pele",
+   "cat": "pele",
+   "preco": 220,
+   "dur": 75,
+   "retorno": 40,
+   "area": "face",
+   "prof": [
+    "Larissa Mota"
+   ]
+  },
+  {
+   "nome": "Hidratação labial",
+   "cat": "lab",
+   "preco": 180,
+   "dur": 30,
+   "area": "face",
+   "prof": [
+    "Larissa Mota"
+   ]
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Botox 100U",
+   "cat": "Toxina botulínica",
+   "lote": "BX2603C",
+   "vence": 170,
+   "qtd": 5,
+   "min": 3,
+   "unid": "fr",
+   "custo": 720
+  },
+  {
+   "item": "Ácido hialurônico lábios 1 ml",
+   "cat": "Preenchedor",
+   "lote": "AL55120",
+   "vence": 120,
+   "qtd": 3,
+   "min": 4,
+   "unid": "sr",
+   "custo": 450
+  },
+  {
+   "item": "Ácido hialurônico volume 1 ml",
+   "cat": "Preenchedor",
+   "lote": "AV66014",
+   "vence": 33,
+   "qtd": 5,
+   "min": 3,
+   "unid": "sr",
+   "custo": 470
+  },
+  {
+   "item": "Bioestimulador de colágeno",
+   "cat": "Bioestimulador",
+   "lote": "BC4402",
+   "vence": 260,
+   "qtd": 4,
+   "min": 2,
+   "unid": "fr",
+   "custo": 980
+  },
+  {
+   "item": "Kit NewSkin (ácidos)",
+   "cat": "Peelings",
+   "lote": "NS0921",
+   "vence": 90,
+   "qtd": 6,
+   "min": 4,
+   "unid": "kit",
+   "custo": 160
+  }
+ ]
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#E7EDF4':'#1B1B20', s=d?'rgba(231,237,244,.6)':'#7F8EA3'; return `<div style="display:flex;align-items:center;gap:${cp?10:13}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><div style="width:${cp?32:(ce?58:42)}px;height:${cp?32:(ce?58:42)}px;border:1px solid ${c};border-radius:50%;display:grid;place-items:center;font-family:Gloock,Georgia,serif;font-size:${cp?13:(ce?22:16)}px;flex:none">BQ</div><div style="min-width:0"><div style="font-family:Gloock,Georgia,serif;font-size:${cp?17:(ce?28:21)}px;line-height:1;white-space:nowrap">Bárbara Queiroz</div>${cp?'':`<div style="font-size:${ce?10.5:9}px;letter-spacing:.34em;margin-top:6px;color:${s};font-weight:600">DRA. · HARMONIZAÇÃO</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=5"></script>
+</body>
+</html>

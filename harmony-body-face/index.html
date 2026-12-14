@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2A1A12">
+<title>Harmony Body Face · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232A1A12'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='30' fill='%23F7D9DF'%3EH%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "harmony-body-face",
+ "seg": "estetica",
+ "ocupacao": 0.38,
+ "nome": "Harmony Body Face",
+ "saudacao": "Dra. Rita",
+ "frase": "Realce sua beleza hoje.",
+ "endereco": "Fortaleza · Ceará",
+ "loginDemo": "agenda@harmonybodyface.com.br",
+ "qtdPacientes": 66,
+ "fotoTom": 10,
+ "capa": {
+  "layout": "neon",
+  "neon": "Harmony",
+  "neon2": "BODY FACE"
+ },
+ "lateral": "flutuante",
+ "fundo": "gradiente",
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,500&family=Outfit:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#FAF5F2",
+   "ink": "#2A1A12",
+   "ink2": "#5A4337",
+   "muted": "#977F72",
+   "line": "#EEE2DA",
+   "line2": "#F4ECE6",
+   "tint": "#F6EBE6",
+   "primary": "#9E3B4C",
+   "on-primary": "#FFFFFF",
+   "accent": "#C8A36A",
+   "on-accent": "#2A1A12",
+   "side": "#2A1A12",
+   "side-ink": "#F7E6E0",
+   "r": "16px",
+   "r-sm": "11px",
+   "f-ui": "'Outfit',system-ui,sans-serif",
+   "f-disp": "'Playfair Display',Georgia,serif",
+   "f-script": "'Great Vibes',cursive",
+   "w-disp": "500",
+   "h1": "36px",
+   "f-num": "'Outfit',sans-serif",
+   "w-num": "600",
+   "ls-disp": "-.01em",
+   "neon": "#FF9EB8",
+   "wood1": "#3D2619",
+   "wood2": "#2B1A10"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dra. Rita Feitosa",
+   "funcao": "Harmonização orofacial",
+   "cor": "#9E3B4C",
+   "comissao": 0
+  },
+  {
+   "nome": "Aline Cavalcante",
+   "funcao": "Esteticista · tecnologias",
+   "cor": "#C8A36A",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Bruna Lima",
+   "funcao": "Esteticista · corporal",
+   "cor": "#6E8B74",
+   "comissao": 0.3
+  }
+ ],
+ "categorias": [
+  {
+   "k": "inj",
+   "l": "Harmonização",
+   "cor": "#9E3B4C"
+  },
+  {
+   "k": "tec",
+   "l": "Tecnologias",
+   "cor": "#C8A36A"
+  },
+  {
+   "k": "corp",
+   "l": "Corporal",
+   "cor": "#6E8B74"
+  }
+ ],
+ "recursos": {
+  "mapaFacial": true,
+  "mapaCorporal": true
+ },
+ "protocoloCorporal": "Criolipólise + Ezbody · abdômen",
+ "presenteAniv": "uma sessão de ultrassom microfocado com 30% de desconto",
+ "procedimentos": [
+  {
+   "nome": "Avaliação",
+   "cat": "inj",
+   "preco": 0,
+   "precoTxt": "Cortesia",
+   "dur": 30,
+   "area": "face",
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Botox",
+   "cat": "inj",
+   "preco": 1100,
+   "dur": 40,
+   "retorno": 120,
+   "area": "face",
+   "termo": true,
+   "insumo": "Toxina botulínica 100U",
+   "prof": [
+    "Dra. Rita Feitosa"
+   ]
+  },
+  {
+   "nome": "Preenchimento labial",
+   "cat": "inj",
+   "preco": 1250,
+   "dur": 50,
+   "retorno": 300,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dra. Rita Feitosa"
+   ]
+  },
+  {
+   "nome": "Rinomodelação",
+   "cat": "inj",
+   "preco": 1500,
+   "dur": 50,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dra. Rita Feitosa"
+   ]
+  },
+  {
+   "nome": "Perfiloplastia",
+   "cat": "inj",
+   "preco": 3900,
+   "dur": 90,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dra. Rita Feitosa"
+   ]
+  },
+  {
+   "nome": "Mento",
+   "cat": "inj",
+   "preco": 1400,
+   "dur": 45,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Dra. Rita Feitosa"
+   ]
+  },
+  {
+   "nome": "Laser de CO2",
+   "cat": "tec",
+   "preco": 900,
+   "dur": 60,
+   "sessoes": 3,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Dra. Rita Feitosa",
+    "Aline Cavalcante"
+   ]
+  },
+  {
+   "nome": "Ultraformer",
+   "cat": "tec",
+   "preco": 2200,
+   "dur": 75,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Aline Cavalcante"
+   ]
+  },
+  {
+   "nome": "Remoção de tatuagem",
+   "cat": "tec",
+   "preco": 350,
+   "dur": 30,
+   "sessoes": 6,
+   "area": "corpo",
+   "termo": true,
+   "prof": [
+    "Aline Cavalcante"
+   ]
+  },
+  {
+   "nome": "Criolipólise",
+   "cat": "corp",
+   "preco": 650,
+   "dur": 60,
+   "sessoes": 2,
+   "area": "corpo",
+   "termo": true,
+   "prof": [
+    "Bruna Lima"
+   ]
+  },
+  {
+   "nome": "Ezbody",
+   "cat": "corp",
+   "preco": 380,
+   "dur": 45,
+   "sessoes": 6,
+   "area": "corpo",
+   "prof": [
+    "Bruna Lima"
+   ]
+  },
+  {
+   "nome": "Harmonização glútea",
+   "cat": "corp",
+   "preco": 4500,
+   "dur": 90,
+   "retorno": 540,
+   "area": "corpo",
+   "termo": true,
+   "insumo": "Bioestimulador",
+   "prof": [
+    "Dra. Rita Feitosa"
+   ]
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Botox 100U",
+   "cat": "Toxina botulínica",
+   "lote": "BX2511A",
+   "vence": 150,
+   "qtd": 4,
+   "min": 3,
+   "unid": "fr",
+   "custo": 720
+  },
+  {
+   "item": "Ácido hialurônico 1 ml",
+   "cat": "Preenchedor",
+   "lote": "AH80217",
+   "vence": 40,
+   "qtd": 6,
+   "min": 4,
+   "unid": "sr",
+   "custo": 430
+  },
+  {
+   "item": "Bioestimulador de colágeno",
+   "cat": "Bioestimulador",
+   "lote": "BC3310",
+   "vence": 210,
+   "qtd": 2,
+   "min": 3,
+   "unid": "fr",
+   "custo": 980
+  },
+  {
+   "item": "Manta criolipólise",
+   "cat": "Corporal",
+   "lote": "MC7710",
+   "vence": 380,
+   "qtd": 14,
+   "min": 10,
+   "unid": "un",
+   "custo": 45
+  },
+  {
+   "item": "Ponteira Ultraformer 4.5",
+   "cat": "Tecnologias",
+   "lote": "UF4521",
+   "vence": 500,
+   "qtd": 1,
+   "min": 1,
+   "unid": "un",
+   "custo": 2600
+  },
+  {
+   "item": "Anestésico tópico",
+   "cat": "Apoio",
+   "lote": "AT1120",
+   "vence": 75,
+   "qtd": 9,
+   "min": 4,
+   "unid": "bisn",
+   "custo": 38
+  }
+ ]
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FBE4E9':'#3A2418', s=d?'rgba(251,228,233,.62)':'#B07A6A'; return `<div style="display:flex;align-items:center;gap:${cp?10:0}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><div style="min-width:0"><div style="font-family:'Great Vibes',cursive;font-size:${cp?28:(ce?50:36)}px;line-height:.85;white-space:nowrap">Harmony</div>${cp?'':`<div style="font-size:${ce?11:9}px;letter-spacing:.52em;margin-top:6px;color:${s};font-weight:600">BODY FACE</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=5"></script>
+</body>
+</html>

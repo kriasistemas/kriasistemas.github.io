@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#5C1129">
 <title>Spa Nature Cambeba · Gestão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../estetica/app.css?v=3">
+<link rel="stylesheet" href="../estetica/app.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235C1129'/%3E%3Cpath d='M32 44c-5-6-6-13 0-22 6 9 5 16 0 22z' fill='none' stroke='%23F2DDD0' stroke-width='2'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -316,10 +316,16 @@ window.CLINICA = {
    "unid": "kg",
    "custo": 29
   }
- ]
+ ],
+ "capa": {
+  "layout": "centro",
+  "marca": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 46c-5-6-6-14 0-24 6 10 5 18 0 24z\"/><path d=\"M31 46c-8-1-14-8-15-18 8 2 13 8 15 18zM33 46c8-1 14-8 15-18-8 2-13 8-15 18z\"/><path d=\"M29 47c-9 2-17-1-21-8 7-2 15 0 21 8zM35 47c9 2 17-1 21-8-7-2-15 0-21 8z\"/><path d=\"M18 50c9 2 19 2 28 0\" opacity=\".6\"/></svg>"
+ },
+ "lateral": "flutuante",
+ "fundo": "gradiente"
 };
 window.CLINICA.logo = function(d,cp,ce){ const c=d?'#F4E3D7':'#5C1129', s=d?'rgba(244,227,215,.7)':'#A0606F'; return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><svg width="${cp?30:(ce?56:40)}" height="${cp?30:(ce?56:40)}" viewBox="0 0 64 64" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 46c-5-6-6-14 0-24 6 10 5 18 0 24z"/><path d="M31 46c-8-1-14-8-15-18 8 2 13 8 15 18zM33 46c8-1 14-8 15-18-8 2-13 8-15 18z"/><path d="M29 47c-9 2-17-1-21-8 7-2 15 0 21 8zM35 47c9 2 17-1 21-8-7-2-15 0-21 8z"/><path d="M18 50c9 2 19 2 28 0" opacity=".6"/></svg><div style="min-width:0"><div style="font-family:Marcellus,Georgia,serif;font-size:${cp?15:(ce?24:19)}px;letter-spacing:.14em;line-height:1;white-space:nowrap">SPA NATURE</div>${cp?'':`<div style="font-family:Marcellus,Georgia,serif;font-size:${ce?13:11}px;letter-spacing:.42em;margin-top:6px;color:${s}">CAMBEBA</div>`}</div></div>`; };
 </script>
-<script src="../estetica/app.js?v=3"></script>
+<script src="../estetica/app.js?v=5"></script>
 </body>
 </html>

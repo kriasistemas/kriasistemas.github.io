@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121212">
+<title>Barbearia Matias · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23121212'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Impact,sans-serif' font-size='30' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "barbearia-matias",
+ "seg": "barbearia",
+ "ocupacao": 0.58,
+ "nome": "Barbearia Matias",
+ "saudacao": "Matias",
+ "frase": "Excelência em cada corte.",
+ "endereco": "Seg a sáb 8h às 19h · Dom 8h às 14h30",
+ "loginDemo": "agenda@barbeariamatias.com.br",
+ "qtdPacientes": 70,
+ "publicoMasc": 0.88,
+ "abreAs": 8,
+ "fechaAs": 19,
+ "sabadoAte": 19,
+ "domingo": 14.5,
+ "fotoTom": 210,
+ "nomeExemplo": "Lucas",
+ "termoPaciente": {
+  "singular": "Cliente",
+  "plural": "Clientes",
+  "genero": "o"
+ },
+ "avatarCores": [
+  "#121212",
+  "#4A4A4A",
+  "#2E5E8C",
+  "#7A7A7A",
+  "#B03A2E",
+  "#333",
+  "#5E5E5E"
+ ],
+ "capa": {
+  "layout": "carimbo",
+  "circulo": "BARBA · CABELO · BIGODE · EXCELÊNCIA EM CADA CORTE · "
+ },
+ "lateral": "escura",
+ "fundo": "liso",
+ "planos": [
+  {
+   "nome": "Plano Matias · Cortes ilimitados",
+   "preco": 79,
+   "usos": 6,
+   "desc": "Corte quantas vezes quiser no mês"
+  },
+  {
+   "nome": "Plano Matias · Corte + barba",
+   "preco": 129,
+   "usos": 6,
+   "desc": "Corte e barba ilimitados"
+  }
+ ],
+ "adesaoPlano": 0.28,
+ "anamnese": [
+  [
+   "Corte de sempre",
+   [
+    "Degradê navalhado, zero na lateral",
+    "Social na tesoura",
+    "Low fade com risquinho",
+    "Americano, máquina 2 nas laterais",
+    "Mid fade, topo texturizado"
+   ]
+  ],
+  [
+   "Barba",
+   [
+    "Desenhada na navalha, contorno alto",
+    "Só aparar e alinhar",
+    "Barba cheia, só hidratar",
+    "Não usa barba"
+   ]
+  ],
+  [
+   "Finalização",
+   [
+    "Pomada matte",
+    "Pomada com brilho",
+    "Sem produto",
+    "Pó texturizador"
+   ]
+  ],
+  [
+   "Sobrancelha",
+   [
+    "Faz junto com o corte",
+    "Não faz"
+   ]
+  ],
+  [
+   "Pele",
+   [
+    "Sensível à navalha, pós-barba sem álcool",
+    "Normal",
+    "Foliculite na nuca, cuidado"
+   ]
+  ],
+  [
+   "Enquanto espera",
+   [
+    "Café",
+    "Cerveja gelada",
+    "Água",
+    "Refrigerante"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Degradê navalhado, zero nas laterais e tesoura no topo. Pediu a franja um pouco maior da próxima vez.",
+  "Corte de sempre. Barba desenhada com toalha quente.",
+  "Ajustei o pezinho e o contorno da barba. Volta em 15 dias.",
+  "Pigmentação leve na barba, ficou natural. Cliente aprovou."
+ ],
+ "mensagens": [
+  {
+   "t": "Confirmação do horário",
+   "q": "Um dia antes",
+   "txt": "Fala, {nome}! Amanhã tem horário marcado aqui na {clinica}. Responde SIM pra confirmar. Se não der, avisa que a gente remarca."
+  },
+  {
+   "t": "Tá na hora do corte",
+   "q": "20 dias depois do último corte",
+   "txt": "{nome}, já são uns 20 dias do último corte. Bora deixar na régua? Tenho horário essa semana."
+  },
+  {
+   "t": "Clube · renovação",
+   "q": "3 dias antes de renovar",
+   "txt": "{nome}, seu plano do clube renova dia 10. Qualquer coisa é só chamar."
+  },
+  {
+   "t": "Aniversário",
+   "q": "No dia",
+   "txt": "Parabéns, {nome}! Seu presente tá aqui: a barba desse mês é por nossa conta."
+  },
+  {
+   "t": "Avaliação no Google",
+   "q": "Depois da 1ª visita",
+   "txt": "{nome}, curtiu o corte? Deixa uma avaliação rapidinha no Google, ajuda demais a barbearia."
+  }
+ ],
+ "presenteAniv": "o corte do mês com 50% de desconto",
+ "recursos": {
+  "termos": false,
+  "loja": true
+ },
+ "txt": {
+  "fechado": "Domingo: 8h às 14h30."
+ },
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Work+Sans:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F2F2F0",
+   "ink": "#121212",
+   "ink2": "#3F3F3F",
+   "muted": "#7D7D7A",
+   "line": "#E1E1DD",
+   "line2": "#EAEAE6",
+   "tint": "#EBEBE7",
+   "primary": "#121212",
+   "on-primary": "#FFFFFF",
+   "accent": "#B03A2E",
+   "on-accent": "#FFFFFF",
+   "side": "#121212",
+   "side-ink": "#F2F2F0",
+   "r": "4px",
+   "r-sm": "3px",
+   "f-ui": "'Work Sans',system-ui,sans-serif",
+   "f-disp": "'Big Shoulders Display',sans-serif",
+   "w-disp": "800",
+   "h1": "42px",
+   "f-num": "'Big Shoulders Display',sans-serif",
+   "w-num": "800",
+   "ls-disp": ".01em"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Matias Rocha",
+   "funcao": "Barbeiro · dono",
+   "cor": "#121212",
+   "comissao": 0
+  },
+  {
+   "nome": "Davi Lima",
+   "funcao": "Barbeiro",
+   "cor": "#2E5E8C",
+   "comissao": 0.4
+  },
+  {
+   "nome": "Igor Sampaio",
+   "funcao": "Barbeiro",
+   "cor": "#B03A2E",
+   "comissao": 0.4
+  },
+  {
+   "nome": "Jéssica Moreira",
+   "funcao": "Manicure e depilação",
+   "cor": "#7A7A7A",
+   "comissao": 0.4
+  }
+ ],
+ "categorias": [
+  {
+   "k": "cab",
+   "l": "Corte",
+   "cor": "#121212"
+  },
+  {
+   "k": "bar",
+   "l": "Barba",
+   "cor": "#B03A2E"
+  },
+  {
+   "k": "man",
+   "l": "Manicure e pedicure",
+   "cor": "#2E5E8C"
+  },
+  {
+   "k": "dep",
+   "l": "Depilação",
+   "cor": "#8A8A8A"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Corte",
+   "cat": "cab",
+   "preco": 30,
+   "dur": 30,
+   "retorno": 20,
+   "area": "cabelo",
+   "freq": 6,
+   "prof": [
+    "Matias Rocha",
+    "Davi Lima",
+    "Igor Sampaio"
+   ]
+  },
+  {
+   "nome": "Corte + barba",
+   "cat": "cab",
+   "preco": 50,
+   "dur": 50,
+   "retorno": 20,
+   "area": "cabelo",
+   "freq": 4,
+   "prof": [
+    "Matias Rocha",
+    "Davi Lima",
+    "Igor Sampaio"
+   ]
+  },
+  {
+   "nome": "Barba",
+   "cat": "bar",
+   "preco": 25,
+   "dur": 25,
+   "retorno": 14,
+   "area": "cabelo",
+   "freq": 2.5,
+   "prof": [
+    "Matias Rocha",
+    "Davi Lima",
+    "Igor Sampaio"
+   ]
+  },
+  {
+   "nome": "Pezinho",
+   "cat": "cab",
+   "preco": 10,
+   "dur": 10,
+   "area": "cabelo",
+   "freq": 1.5,
+   "prof": [
+    "Matias Rocha",
+    "Davi Lima",
+    "Igor Sampaio"
+   ]
+  },
+  {
+   "nome": "Luzes",
+   "cat": "cab",
+   "preco": 80,
+   "dur": 90,
+   "retorno": 45,
+   "area": "cabelo",
+   "freq": 0.5,
+   "prof": [
+    "Matias Rocha"
+   ]
+  },
+  {
+   "nome": "Sobrancelha",
+   "cat": "bar",
+   "preco": 10,
+   "dur": 10,
+   "area": "cabelo",
+   "freq": 1.2,
+   "prof": [
+    "Davi Lima",
+    "Igor Sampaio"
+   ]
+  },
+  {
+   "nome": "Manicure",
+   "cat": "man",
+   "preco": 25,
+   "dur": 40,
+   "retorno": 15,
+   "area": "unha",
+   "freq": 3,
+   "prof": [
+    "Jéssica Moreira"
+   ]
+  },
+  {
+   "nome": "Pedicure",
+   "cat": "man",
+   "preco": 30,
+   "dur": 45,
+   "retorno": 20,
+   "area": "unha",
+   "freq": 2,
+   "prof": [
+    "Jéssica Moreira"
+   ]
+  },
+  {
+   "nome": "Depilação nariz e orelha",
+   "cat": "dep",
+   "preco": 15,
+   "dur": 15,
+   "area": "cabelo",
+   "freq": 1.5,
+   "prof": [
+    "Jéssica Moreira"
+   ]
+  }
+ ],
+ "loja": [
+  {
+   "nome": "Pomada modeladora",
+   "desc": "Fixação média, brilho leve",
+   "preco": 35,
+   "est": 22
+  },
+  {
+   "nome": "Balm para barba",
+   "desc": "Hidrata e alinha",
+   "preco": 30,
+   "est": 9
+  },
+  {
+   "nome": "Gel fixador",
+   "desc": "Pote 250 g",
+   "preco": 18,
+   "est": 3
+  },
+  {
+   "nome": "Refrigerante lata",
+   "desc": "No balcão",
+   "preco": 6,
+   "est": 40
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Lâmina descartável (caixa 100)",
+   "cat": "Uso",
+   "lote": "LM0911",
+   "vence": 650,
+   "qtd": 5,
+   "min": 3,
+   "unid": "cx",
+   "custo": 35
+  },
+  {
+   "item": "Talco neutro",
+   "cat": "Uso",
+   "lote": "TN2204",
+   "vence": 300,
+   "qtd": 2,
+   "min": 3,
+   "unid": "un",
+   "custo": 12
+  },
+  {
+   "item": "Cera depilatória",
+   "cat": "Depilação",
+   "lote": "CD4410",
+   "vence": 38,
+   "qtd": 3,
+   "min": 2,
+   "unid": "pote",
+   "custo": 28
+  },
+  {
+   "item": "Esmaltes (kit)",
+   "cat": "Manicure",
+   "lote": "ES1188",
+   "vence": 220,
+   "qtd": 24,
+   "min": 12,
+   "unid": "un",
+   "custo": 6
+  },
+  {
+   "item": "Gel fixador (revenda)",
+   "cat": "Revenda",
+   "lote": "GF7020",
+   "vence": 400,
+   "qtd": 3,
+   "min": 6,
+   "unid": "un",
+   "custo": 8
+  }
+ ]
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#121212', s=d?'rgba(255,255,255,.6)':'#6F6F6F'; return `<div style="display:flex;align-items:center;gap:${cp?10:11}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><div style="width:${cp?32:(ce?64:42)}px;height:${cp?32:(ce?64:42)}px;border-radius:50%;border:2px solid ${c};display:grid;place-items:center;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:${cp?17:(ce?32:22)}px;flex:none">M</div><div style="min-width:0"><div style="font-size:${cp?9:(ce?12:10)}px;letter-spacing:.36em;font-weight:700;margin-bottom:3px">BARBEARIA</div><div style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:${cp?24:(ce?44:30)}px;line-height:.85;letter-spacing:.06em;white-space:nowrap">MATIAS</div>${cp?'':`<div style="font-size:${ce?11.5:10}px;letter-spacing:.2em;margin-top:5px;color:${s};font-style:italic">barba, cabelo &amp; bigode</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=5"></script>
+</body>
+</html>

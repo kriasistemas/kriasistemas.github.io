@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3C2A63">
+<title>Alê Pet's · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238C6BC4'/%3E%3Cellipse cx='32' cy='39' rx='10' ry='8.5' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "ale-pets",
+ "seg": "pet",
+ "ocupacao": 0.5,
+ "nome": "Alê Pet's",
+ "saudacao": "equipe Alê Pet's",
+ "frase": "Tudo para o bem-estar do seu pet: clínica, banho e tosa, táxi dog e plano de saúde.",
+ "endereco": "Messejana · Fortaleza",
+ "loginDemo": "recepcao@alepets.com.br",
+ "qtdPacientes": 64,
+ "abreAs": 8,
+ "fechaAs": 19,
+ "sabadoAte": 16,
+ "fotoTom": 265,
+ "termoPaciente": {
+  "singular": "Pet",
+  "plural": "Pets",
+  "genero": "o"
+ },
+ "avatarCores": [
+  "#8C6BC4",
+  "#2FB39E",
+  "#3C2A63",
+  "#F2B33D",
+  "#E0607E",
+  "#5B8DD6",
+  "#6D5A9C"
+ ],
+ "capa": {
+  "layout": "carteira"
+ },
+ "lateral": "clara",
+ "fundo": "pontos",
+ "anamnese": [
+  [
+   "Temperamento",
+   [
+    "Dócil, adora banho",
+    "Agitado no secador",
+    "Medroso, precisa de calma",
+    "Não gosta que mexa nas patas"
+   ]
+  ],
+  [
+   "Pelagem",
+   [
+    "Longa, embola fácil",
+    "Curta",
+    "Dupla, não tosar rente",
+    "Encaracolada"
+   ]
+  ],
+  [
+   "Tosa preferida",
+   [
+    "Tosa bebê",
+    "Higiênica",
+    "Tesoura, rosto arredondado",
+    "Máquina 4 no corpo"
+   ]
+  ],
+  [
+   "Perfume",
+   [
+    "Pode usar",
+    "Sem perfume",
+    "Só colônia leve"
+   ]
+  ],
+  [
+   "Acessório",
+   [
+    "Lacinho",
+    "Gravatinha",
+    "Bandana",
+    "Nada"
+   ]
+  ],
+  [
+   "Cuidados de saúde",
+   [
+    "Nenhum",
+    "Dermatite: shampoo hipoalergênico",
+    "Otite: secar bem o ouvido",
+    "Cardiopata: evitar estresse"
+   ]
+  ],
+  [
+   "Castrado",
+   [
+    "Sim",
+    "Não"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Banho com hidratação, ouvidos limpos e unhas cortadas. Ficou tranquilo no secador.",
+  "Alguns nós atrás das orelhas, desembolados com cuidado. Tutor avisado.",
+  "Tosa higiênica e tesoura no rosto. Foto enviada ao tutor.",
+  "Pele um pouco avermelhada na barriga; sugerimos avaliação com a veterinária."
+ ],
+ "mensagens": [
+  {
+   "t": "Confirmação do horário",
+   "q": "Um dia antes",
+   "txt": "Oi, {nome}! Amanhã é dia de banho do {pet} aqui na {clinica}. Responde SIM para confirmar."
+  },
+  {
+   "t": "Seu pet está pronto",
+   "q": "Quando o banho termina",
+   "txt": "{nome}, o {pet} está pronto e cheiroso! Segue a fotinho. Pode vir buscar quando quiser."
+  },
+  {
+   "t": "Hora do banho",
+   "q": "15 dias depois",
+   "txt": "{nome}, já faz 15 dias do último banho do {pet}. Vamos agendar o próximo?"
+  },
+  {
+   "t": "Vacina vencendo",
+   "q": "7 dias antes",
+   "txt": "{nome}, a vacina do {pet} vence semana que vem. Quer agendar a aplicação?"
+  },
+  {
+   "t": "Aniversário do pet",
+   "q": "No dia",
+   "txt": "Hoje é aniversário do {pet}! Tem um petisco de presente esperando aqui."
+  },
+  {
+   "t": "Avaliação no Google",
+   "q": "Depois da 1ª visita",
+   "txt": "{nome}, o {pet} gostou da gente? Uma avaliação no Google ajuda muito."
+  }
+ ],
+ "presenteAniv": "um banho com 20% de desconto",
+ "recursos": {
+  "termos": true,
+  "vacinas": true,
+  "taxi": true,
+  "loja": true
+ },
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mulish:wght@400;600;700;800&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F7F5FC",
+   "ink": "#241A3A",
+   "ink2": "#4B4166",
+   "muted": "#857C9C",
+   "line": "#E6E0F2",
+   "line2": "#EFEBF7",
+   "tint": "#EEE8F8",
+   "primary": "#7454B8",
+   "on-primary": "#FFFFFF",
+   "accent": "#2FB39E",
+   "on-accent": "#FFFFFF",
+   "side": "#3C2A63",
+   "side-ink": "#F2ECFF",
+   "r": "16px",
+   "r-sm": "11px",
+   "f-ui": "'Mulish',system-ui,sans-serif",
+   "f-disp": "'Baloo 2',sans-serif",
+   "w-disp": "800",
+   "h1": "36px",
+   "f-num": "'Baloo 2',sans-serif",
+   "w-num": "700",
+   "ls-disp": "0"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dra. Alessandra Pinheiro",
+   "funcao": "Médica veterinária",
+   "cor": "#7454B8",
+   "comissao": 0
+  },
+  {
+   "nome": "Dr. Marcelo Lima",
+   "funcao": "Médico veterinário",
+   "cor": "#5B8DD6",
+   "comissao": 0.35
+  },
+  {
+   "nome": "Juliana Rocha",
+   "funcao": "Banho e tosa",
+   "cor": "#2FB39E",
+   "comissao": 0.4
+  },
+  {
+   "nome": "Erick Sousa",
+   "funcao": "Banhista · táxi dog",
+   "cor": "#F2B33D",
+   "comissao": 0.35
+  }
+ ],
+ "categorias": [
+  {
+   "k": "vet",
+   "l": "Clínica",
+   "cor": "#7454B8"
+  },
+  {
+   "k": "vac",
+   "l": "Vacinas e exames",
+   "cor": "#5B8DD6"
+  },
+  {
+   "k": "ban",
+   "l": "Banho e tosa",
+   "cor": "#2FB39E"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Consulta",
+   "cat": "vet",
+   "preco": 150,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "freq": 3,
+   "prof": [
+    "Dra. Alessandra Pinheiro",
+    "Dr. Marcelo Lima"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Retorno de consulta",
+   "cat": "vet",
+   "preco": 0,
+   "precoTxt": "Incluso",
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "freq": 1.2,
+   "online": false,
+   "prof": [
+    "Dra. Alessandra Pinheiro",
+    "Dr. Marcelo Lima"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Vacina V10",
+   "cat": "vac",
+   "preco": 110,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "retorno": 365,
+   "termo": true,
+   "freq": 1.5,
+   "insumo": "Vacina V10",
+   "prof": [
+    "Dra. Alessandra Pinheiro",
+    "Dr. Marcelo Lima"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Vacina antirrábica",
+   "cat": "vac",
+   "preco": 70,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "retorno": 365,
+   "freq": 1,
+   "insumo": "Vacina antirrábica",
+   "prof": [
+    "Dra. Alessandra Pinheiro",
+    "Dr. Marcelo Lima"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Hemograma + bioquímico",
+   "cat": "vac",
+   "preco": 180,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "freq": 0.8,
+   "prof": [
+    "Dr. Marcelo Lima"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Ultrassom",
+   "cat": "vac",
+   "preco": 220,
+   "dur": 40,
+   "porte": false,
+   "area": "pet",
+   "freq": 0.4,
+   "prof": [
+    "Dr. Marcelo Lima"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Banho",
+   "cat": "ban",
+   "preco": 45,
+   "dur": 60,
+   "retorno": 15,
+   "area": "pet",
+   "freq": 4,
+   "prof": [
+    "Juliana Rocha",
+    "Erick Sousa"
+   ]
+  },
+  {
+   "nome": "Banho + tosa",
+   "cat": "ban",
+   "preco": 85,
+   "dur": 100,
+   "retorno": 30,
+   "area": "pet",
+   "freq": 2,
+   "prof": [
+    "Juliana Rocha"
+   ]
+  }
+ ],
+ "loja": [
+  {
+   "nome": "Ração terapêutica",
+   "desc": "Renal, gastro e dermato",
+   "preco": 189,
+   "est": 9
+  },
+  {
+   "nome": "Vermífugo",
+   "desc": "Comprimido · por peso",
+   "preco": 39,
+   "est": 28
+  },
+  {
+   "nome": "Coleira antipulgas",
+   "desc": "8 meses de proteção",
+   "preco": 219,
+   "est": 3
+  },
+  {
+   "nome": "Plano de saúde Petlove",
+   "desc": "Adesão pela clínica",
+   "preco": 79,
+   "est": 99
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Vacina V10",
+   "cat": "Vacinas",
+   "lote": "V10-4410",
+   "vence": 52,
+   "qtd": 6,
+   "min": 6,
+   "unid": "dose",
+   "custo": 48
+  },
+  {
+   "item": "Vacina antirrábica",
+   "cat": "Vacinas",
+   "lote": "AR-8812",
+   "vence": 140,
+   "qtd": 14,
+   "min": 6,
+   "unid": "dose",
+   "custo": 22
+  },
+  {
+   "item": "Vacina gripe canina",
+   "cat": "Vacinas",
+   "lote": "GC-3007",
+   "vence": 30,
+   "qtd": 3,
+   "min": 4,
+   "unid": "dose",
+   "custo": 55
+  },
+  {
+   "item": "Seringas 3 ml",
+   "cat": "Clínica",
+   "lote": "SR3000",
+   "vence": 800,
+   "qtd": 180,
+   "min": 100,
+   "unid": "un",
+   "custo": 0.45
+  },
+  {
+   "item": "Shampoo clorexidina",
+   "cat": "Banho",
+   "lote": "SC2019",
+   "vence": 200,
+   "qtd": 2,
+   "min": 2,
+   "unid": "l",
+   "custo": 72
+  },
+  {
+   "item": "Coleira antipulgas (revenda)",
+   "cat": "Revenda",
+   "lote": "CA0915",
+   "vence": 420,
+   "qtd": 3,
+   "min": 5,
+   "unid": "un",
+   "custo": 128
+  }
+ ]
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#3C2A63', s=d?'#7FE0CF':'#2FB39E'; return `<div style="display:flex;align-items:center;gap:${cp?10:10}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><svg width="${cp?32:(ce?68:42)}" height="${cp?32:(ce?68:42)}" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#8C6BC4"/><g fill="#fff"><ellipse cx="32" cy="39" rx="10" ry="8.5"/><circle cx="18" cy="28" r="4.6"/><circle cx="26" cy="19" r="4.6"/><circle cx="38" cy="19" r="4.6"/><circle cx="46" cy="28" r="4.6"/></g><path d="M32 34v10M27 39h10" stroke="#2FB39E" stroke-width="3.2" stroke-linecap="round"/></svg><div style="min-width:0"><div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:${cp?22:(ce?38:28)}px;line-height:.9;white-space:nowrap">Alê Pet's</div>${cp?'':`<div style="font-size:${ce?11.5:10}px;letter-spacing:.22em;margin-top:5px;color:${s};font-weight:800">CENTRO VETERINÁRIO</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=5"></script>
+</body>
+</html>
