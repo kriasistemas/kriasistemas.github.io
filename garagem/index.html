@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F2A24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Garagem">
+<title>Garagem · coleção e peças</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#EFE9DD; --paper:#F8F4EC; --card:#FFFDF8; --ink:#1D1A15; --ink2:#4B453B; --muted:#8A8172; --line:#E2D9C8; --line2:#ECE5D7;
+  --green:#1F3B2D; --green2:#2E5641; --red:#B5362A; --red-bg:#F6E0DC; --amber:#A76A12; --amber-bg:#F6EAD2; --ok:#2F6B47; --ok-bg:#E1EEE4;
+  --chrome:#C9CCCF; --r:16px;
+  --f-ui:'IBM Plex Sans Condensed',system-ui,sans-serif; --f-disp:'Fraunces',Georgia,serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#2A2F2B}
+body{font-family:var(--f-ui);color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.hd .search input{color:var(--ink)}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(100px + env(safe-area-inset-bottom));box-shadow:0 0 0 1px rgba(0,0,0,.2),0 30px 80px rgba(0,0,0,.4)}
+@media (min-width:520px){ body{padding:24px 0;background:radial-gradient(circle at 30% 20%,#3A443D,#1C211E)} .app{border-radius:28px;overflow:hidden;min-height:calc(100vh - 48px)} }
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:-.01em}
+
+/* topo */
+.hd{background:var(--green);color:#F3EDE0;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;position:relative;overflow:hidden}
+.hd::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;border:1px solid rgba(243,237,224,.12);box-shadow:0 0 0 26px rgba(243,237,224,.03),0 0 0 56px rgba(243,237,224,.02)}
+.hd .ov{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+.hd h1{font-family:var(--f-disp);font-weight:600;font-size:30px;margin:4px 0 14px;line-height:1.05;letter-spacing:-.01em}
+.stats{display:flex;gap:8px;position:relative;z-index:1}
+.st{flex:1;background:rgba(243,237,224,.09);border:1px solid rgba(243,237,224,.12);border-radius:12px;padding:9px 11px}
+.st b{display:block;font-family:var(--f-disp);font-size:22px;font-weight:600;line-height:1.1}
+.st span{font-size:11.5px;opacity:.7}
+.st.alert b{color:#F2A094}
+.hd .gear{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));background:rgba(243,237,224,.1);border:0;color:inherit;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;z-index:2}
+
+.wrap{padding:16px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:48px}
+.search input{border:0;outline:0;background:transparent;flex:1;font-size:16px;min-width:0}
+.search svg{width:19px;height:19px;color:var(--muted);flex:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:6px 13px;font-size:13.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 10px}
+.sec h2{font-family:var(--f-disp);font-size:20px;font-weight:600;margin:0}
+.sec small{color:var(--muted);font-size:13px}
+
+/* garagem */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative;transition:transform .12s}
+.car:active{transform:scale(.98)}
+.car .pic{aspect-ratio:16/10;display:grid;place-items:center;padding:6px 4px 0;position:relative}
+.car .pic svg{width:100%;height:auto}
+.car .pic .yr{position:absolute;left:9px;top:8px;font-family:var(--f-mono);font-size:11px;background:rgba(255,253,248,.85);padding:2px 6px;border-radius:6px}
+.car .tx{padding:8px 11px 11px;border-top:1px dashed var(--line)}
+.car .mk{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.car .nm{font-family:var(--f-disp);font-weight:600;font-size:16.5px;line-height:1.15;margin-top:1px}
+.car .vs{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.car .ft{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--line2);color:var(--ink2)}
+.pill.bd{background:var(--red-bg);color:var(--red)}.pill.wn{background:var(--amber-bg);color:var(--amber)}.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.add-car{border:1.5px dashed #CBBFA8;background:transparent;border-radius:var(--r);display:grid;place-items:center;gap:6px;color:var(--ink2);font-weight:600;min-height:180px;cursor:pointer;text-align:center;font-size:14px}
+.add-car svg{width:26px;height:26px}
+
+/* carro */
+.back{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,253,248,.9);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.back.r{left:auto;right:12px}
+.back svg{width:20px;height:20px}
+.hero{position:relative;padding:calc(54px + env(safe-area-inset-top)) 12px 6px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:46%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 34px),linear-gradient(transparent,rgba(0,0,0,.06))}
+.hero svg{width:100%;height:auto;position:relative}
+.cinfo{padding:4px 18px 4px}
+.cinfo .mk{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cinfo h1{font-family:var(--f-disp);font-size:30px;font-weight:600;margin:2px 0 2px;line-height:1.05}
+.cinfo .vs{color:var(--ink2)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.meta span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--paper)}
+.tabs{display:flex;gap:4px;margin:16px 16px 0;background:var(--line2);border-radius:12px;padding:4px;position:sticky;top:0;z-index:4}
+.tab{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 4px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink2)}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tab .c{font-size:11.5px;opacity:.6;margin-left:2px}
+
+/* peças */
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.part .q{width:52px;flex:none;text-align:center;border-radius:12px;padding:6px 0;background:var(--ok-bg);color:var(--ok)}
+.part .q b{display:block;font-family:var(--f-disp);font-size:24px;line-height:1}
+.part .q small{font-size:10.5px;font-weight:600;letter-spacing:.04em}
+.part .q.wn{background:var(--amber-bg);color:var(--amber)}
+.part .q.bd{background:var(--red-bg);color:var(--red)}
+.part .i{flex:1;min-width:0}
+.part .n{font-weight:600;font-size:15.5px;line-height:1.2}
+.part .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.part .acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn svg{width:16px;height:16px}
+.btn.p{background:var(--green);border-color:var(--green);color:#F3EDE0}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.use{background:var(--ink);border-color:var(--ink);color:var(--paper);padding:7px 11px}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn.w{width:100%;padding:13px}
+.btn:disabled{opacity:.35}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+.note{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--ink2);margin:6px 0 12px}
+
+/* lojas */
+.shop{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:9px}
+.shop .n{font-weight:700;font-size:16px}
+.shop .a{font-size:13.5px;color:var(--ink2);margin-top:3px;display:flex;gap:6px}
+.shop .a svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--muted)}
+.shop .o{font-size:13px;color:var(--muted);margin-top:6px}
+.shop .bt{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+.shop .cars{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+
+/* histórico */
+.lg{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line2)}
+.lg .d{width:46px;flex:none;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);padding-top:2px}
+.lg .ic{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center}
+.lg .ic svg{width:15px;height:15px}
+.lg .ic.u{background:var(--ink);color:var(--paper)}.lg .ic.e{background:var(--ok-bg);color:var(--ok)}
+.lg .t{font-size:14px}.lg .s{font-size:12.5px;color:var(--muted)}
+
+/* busca */
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.res .h{padding:11px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line2)}
+.res .r{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line2);cursor:pointer}
+.res .r:last-child{border-bottom:0}
+.res .r .mini{width:64px;flex:none}
+.res .r .mini svg{width:100%;height:auto}
+.verdict{border-radius:14px;padding:14px 16px;margin:12px 0;display:flex;gap:12px;align-items:center}
+.verdict b{font-family:var(--f-disp);font-size:19px;display:block}
+.verdict.yes{background:var(--ok-bg);color:var(--ok)}.verdict.no{background:var(--red-bg);color:var(--red)}
+.verdict svg{width:28px;height:28px;flex:none}
+
+/* compras */
+.buy{display:flex;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line2)}
+.buy:last-child{border-bottom:0}
+.buy .i{flex:1;min-width:0}
+
+/* navegação */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(29,26,21,.97);backdrop-filter:blur(10px);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:20}
+@media (min-width:520px){.nav{bottom:24px;border-radius:0 0 28px 28px}}
+.nav button{background:none;border:0;color:rgba(248,244,236,.55);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;padding:5px 10px;cursor:pointer;position:relative;min-width:62px}
+.nav button svg{width:23px;height:23px}
+.nav button.on{color:#F8F4EC}
+.nav .bdg{position:absolute;top:0;right:12px;background:var(--red);color:#fff;font-size:10px;border-radius:99px;padding:0 5px;min-width:16px;line-height:16px}
+.fab{position:fixed;right:max(16px,calc(50% - 240px + 16px));bottom:calc(84px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;background:var(--red);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(181,54,42,.7);cursor:pointer;z-index:15}
+@media (min-width:520px){.fab{bottom:110px}}
+.fab svg{width:26px;height:26px}
+
+/* folha (modal) */
+.scrim{position:fixed;inset:0;background:rgba(20,18,14,.5);z-index:40;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{background:var(--paper);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;transform:translateY(30px);transition:transform .22s}
+.scrim.on .sheet{transform:none}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-family:var(--f-disp);font-size:22px;margin:0 0 4px;font-weight:600}
+.sheet .sub{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:5px;letter-spacing:.02em}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 13px;font-size:16px;outline:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--green2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 16px}
+.stepper button{width:52px;height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:26px;cursor:pointer}
+.stepper b{font-family:var(--f-disp);font-size:44px;min-width:60px;text-align:center}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sw button.on{border-color:var(--ink);transform:scale(1.08)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.types button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 4px 4px;cursor:pointer;font-size:11.5px;font-weight:600}
+.types button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.types svg{width:100%;height:auto}
+.prev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;margin-bottom:12px}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.2s;z-index:60;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.kria{text-align:center;font-size:11px;color:var(--muted);padding:18px 0 4px;letter-spacing:.04em}
+.kria b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="nav" id="nav"></nav>
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+/* ================= utilidades ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>(Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pad=n=>String(n).padStart(2,"0");
+const hoje=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;};
+const fmtD=s=>{const [y,m,d]=s.split("-");return `${d}/${m}`;};
+const fmtDL=s=>{const [y,m,d]=s.split("-");return `${d}/${m}/${y}`;};
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19;}let a=h>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+const I={
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+ car:'<path d="M3 15v-3l2-5h14l2 5v3"/><path d="M2 15h20v3H2z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+ box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+ cart:'<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
+ left:'<path d="m15 18-6-6 6-6"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.6-2.4a4 4 0 0 0-5-5L2 10l8-8z" transform="scale(.9) translate(1.3 1.3)"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ wa:'<path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.3 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 1.6 14H1.5a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 3 7.3a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 8 1.6V1.5a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.6 1.6 0 0 0 19.4 8"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+ share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+};
+const ic=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]||""}</svg>`;
+
+/* ================= ilustrações dos carros ================= */
+const BODY={
+ sedan:{b:"M12 70 L14 57 Q16 50 30 49 L62 47 L82 30 Q86 27 94 27 L142 27 Q150 27 156 33 L172 47 L200 50 Q208 51 209 58 L209 69 Q209 74 204 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L16 74 Q12 74 12 70 Z", w:["M87 46 L97 33 L119 33 L119 46 Z","M125 46 L125 33 L145 33 Q149 33 152 36 L161 46 Z"]},
+ fusca:{b:"M22 72 Q16 60 28 55 Q40 51 52 51 Q60 26 110 24 Q152 24 170 47 Q192 51 199 61 Q203 67 200 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L24 74 Z", w:["M70 49 Q78 32 105 31 L107 49 Z","M113 49 L113 31 Q140 32 153 49 Z"], extra:'<path d="M52 51 Q44 60 48 74" stroke="rgba(0,0,0,.18)" fill="none" stroke-width="1.5"/><path d="M168 47 Q176 58 172 74" stroke="rgba(0,0,0,.18)" fill="none" stroke-width="1.5"/>'},
+ coupe:{b:"M10 69 L12 57 Q14 51 28 50 L72 47 L100 30 Q104 28 112 28 L138 29 Q144 29 152 36 L180 50 L204 54 Q210 55 210 62 L210 69 Q210 74 205 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L14 74 Q10 74 10 69 Z", w:["M104 46 L114 34 L128 34 L128 46 Z","M133 46 L133 34 L138 34 Q144 34 150 39 L159 46 Z"], extra:'<path d="M30 58 L200 60" stroke="rgba(0,0,0,.35)" stroke-width="3"/>'},
+ wagon:{b:"M12 70 L14 57 Q16 50 30 49 L62 47 L82 29 Q86 27 94 27 L196 27 Q203 27 205 34 L208 50 L209 69 Q209 74 204 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L16 74 Q12 74 12 70 Z", w:["M87 46 L98 33 L120 33 L120 46 Z","M125 46 L125 33 L157 33 L157 46 Z","M162 46 L162 33 L199 33 L201 46 Z"]},
+ kombi:{b:"M24 74 L19 38 Q19 17 40 16 L188 16 Q204 16 204 33 L206 69 Q206 74 201 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 Z", w:["M30 22 L58 22 L58 40 L27 40 Z","M64 22 L94 22 L94 40 L64 40 Z","M100 22 L130 22 L130 40 L100 40 Z","M136 22 L166 22 L166 40 L136 40 Z","M172 22 L196 22 Q198 22 198 26 L198 40 L172 40 Z"], top:"M19 44 L19 38 Q19 17 40 16 L188 16 Q204 16 204 33 L205 46 Z"},
+ picape:{b:"M10 70 L12 54 Q13 48 24 47 L60 46 L68 25 Q70 21 77 21 L110 21 Q116 21 116 28 L116 46 L206 46 Q209 46 209 50 L209 70 Q209 74 205 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L14 74 Q10 74 10 70 Z", w:["M73 42 L78 27 L110 27 L110 42 Z"], extra:'<path d="M122 50 L204 50" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>'},
+ jeep:{b:"M14 72 L14 48 Q14 43 20 43 L62 42 L72 23 L78 23 L76 42 L120 42 L120 26 L194 26 Q200 26 200 32 L200 72 Q200 74 198 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L16 74 Z", w:["M126 32 L160 32 L160 42 L126 42 Z","M165 32 L194 32 L194 42 L165 42 Z"], extra:'<circle cx="206" cy="54" r="11" fill="#2A2A2A"/><circle cx="206" cy="54" r="5" fill="#777"/>'},
+ esportivo:{b:"M8 68 Q10 59 26 57 L74 53 Q98 35 122 34 Q150 34 174 51 L202 56 Q211 58 211 66 L211 70 Q211 74 206 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L12 74 Q8 74 8 68 Z", w:["M99 51 Q109 40 123 39 Q141 39 156 51 Z"], extra:'<path d="M28 63 L204 64" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>'},
+ conversivel:{b:"M10 70 L12 57 Q14 51 28 50 L82 48 L92 36 L96 36 L90 48 L172 48 L204 52 Q210 53 210 60 L210 69 Q210 74 205 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L14 74 Q10 74 10 70 Z", w:[], extra:'<path d="M100 48 Q112 40 140 41 Q150 41 154 48" fill="#6B3A2A" opacity=".85"/><path d="M150 44 L204 52" stroke="rgba(255,255,255,.55)" stroke-width="2"/>'},
+};
+const TIPOS=[["sedan","Sedã"],["coupe","Cupê"],["fusca","Fusca"],["wagon","Perua"],["kombi","Kombi"],["picape","Picape"],["jeep","Jipe"],["esportivo","Esportivo"],["conversivel","Conversível"]];
+const CORES=[["Vermelho","#B42B22"],["Laranja","#D9661C"],["Amarelo","#E2B02A"],["Verde","#2F6B43"],["Verde-oliva","#5E6B3A"],["Azul","#2C5C9A"],["Azul-claro","#7FA9C9"],["Turquesa","#3FA6A0"],["Bordô","#6E1F2B"],["Marrom","#6A4630"],["Bege","#D8C39A"],["Branco","#F1EEE6"],["Prata","#B8BCC0"],["Cinza","#6E7378"],["Preto","#1F1F22"]];
+function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=p<0?0:255,f=Math.abs(p);r=Math.round((t-r)*f+r);g=Math.round((t-g)*f+g);b=Math.round((t-b)*f+b);return "#"+(1<<24|r<<16|g<<8|b).toString(16).slice(1);}
+let gid=0;
+function carSVG(tipo,cor,opt={}){
+  const B=BODY[tipo]||BODY.sedan, id="g"+(++gid), lt=parseInt(cor.slice(1),16)>0xD0D0D0;
+  const wheel=x=>`<circle cx="${x}" cy="74" r="13.5" fill="#1C1C1C"/><circle cx="${x}" cy="74" r="${opt.whitewall?9.5:7.5}" fill="${opt.whitewall?"#EDEDED":"#3A3A3A"}"/><circle cx="${x}" cy="74" r="6.2" fill="url(#${id}c)"/><circle cx="${x}" cy="74" r="1.6" fill="#555"/>`;
+  return `<svg viewBox="0 0 220 96" xmlns="http://www.w3.org/2000/svg"><defs>
+   <linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(cor,.22)}"/><stop offset=".55" stop-color="${cor}"/><stop offset="1" stop-color="${shade(cor,-.32)}"/></linearGradient>
+   <linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5F6"/><stop offset="1" stop-color="#9FA4A8"/></linearGradient>
+   <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DCE6"/><stop offset="1" stop-color="#5D7684"/></linearGradient></defs>
+   <ellipse cx="110" cy="88" rx="92" ry="5" fill="rgba(0,0,0,.16)"/>
+   <path d="${B.b}" fill="url(#${id})" stroke="${lt?"rgba(0,0,0,.25)":"rgba(0,0,0,.35)"}" stroke-width="1"/>
+   ${B.top&&opt.duasCores!==false?`<path d="${B.top}" fill="#F3F0E8" opacity=".95"/>`:""}
+   ${B.w.map(w=>`<path d="${w}" fill="url(#${id}w)" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>`).join("")}
+   ${B.extra||""}
+   <rect x="${tipo==="kombi"?20:9}" y="66" width="12" height="4" rx="2" fill="url(#${id}c)"/><rect x="${tipo==="jeep"?196:200}" y="66" width="12" height="4" rx="2" fill="url(#${id}c)"/>
+   ${tipo!=="kombi"&&tipo!=="jeep"?`<circle cx="${tipo==="fusca"?186:16}" cy="60" r="3" fill="#FFF3C4" stroke="rgba(0,0,0,.2)"/>`:""}
+   ${wheel(52)}${wheel(168)}</svg>`;
+}
+
+/* ================= dados de exemplo ================= */
+const CARROS0=[
+ ["Volkswagen","Fusca","1300",1972,"Azul","#2C5C9A","fusca","Garagem 1"],
+ ["Volkswagen","Fusca","Itamar 1600",1994,"Branco","#F1EEE6","fusca","Garagem 1"],
+ ["Chevrolet","Opala","Comodoro 4.1",1979,"Marrom","#6A4630","sedan","Garagem 1"],
+ ["Chevrolet","Opala","SS cupê 4.1",1976,"Amarelo","#E2B02A","coupe","Garagem 1"],
+ ["Ford","Maverick","GT V8",1975,"Preto","#1F1F22","coupe","Garagem 2"],
+ ["Dodge","Charger","R/T V8",1972,"Vermelho","#B42B22","coupe","Garagem 2"],
+ ["Dodge","Dart","sedã V8",1971,"Verde","#2F6B43","sedan","Garagem 2"],
+ ["Ford","Galaxie","500",1968,"Preto","#1F1F22","sedan","Galpão"],
+ ["Ford","Landau","V8",1981,"Prata","#B8BCC0","sedan","Galpão"],
+ ["Chevrolet","Chevette","SL 1.6",1981,"Bege","#D8C39A","sedan","Garagem 1"],
+ ["Volkswagen","Brasília","1600",1978,"Amarelo","#E2B02A","wagon","Garagem 1"],
+ ["Volkswagen","Variant","1600",1974,"Vermelho","#B42B22","wagon","Garagem 1"],
+ ["Volkswagen","Kombi","Corujinha",1974,"Azul-claro","#7FA9C9","kombi","Galpão"],
+ ["Volkswagen","Karmann-Ghia","TC",1972,"Verde","#2F6B43","esportivo","Garagem 2"],
+ ["Volkswagen","SP2","1700",1974,"Laranja","#D9661C","esportivo","Garagem 2"],
+ ["Puma","GTE","1600",1978,"Vermelho","#B42B22","esportivo","Garagem 2"],
+ ["Ford","Corcel","GT",1973,"Azul","#2C5C9A","coupe","Garagem 1"],
+ ["Ford","Belina","II",1977,"Verde","#2F6B43","wagon","Galpão"],
+ ["Chevrolet","C10","picape",1970,"Azul-claro","#7FA9C9","picape","Galpão"],
+ ["Chevrolet","Veraneio","4.1",1978,"Branco","#F1EEE6","wagon","Galpão"],
+ ["Willys","Rural","4x4",1968,"Verde-oliva","#5E6B3A","jeep","Galpão"],
+ ["Willys","Jeep","CJ-5",1961,"Verde-oliva","#5E6B3A","jeep","Galpão"],
+ ["Willys","Aero-Willys","2600",1966,"Cinza","#6E7378","sedan","Galpão"],
+ ["Simca","Chambord","",1961,"Bordô","#6E1F2B","sedan","Galpão"],
+ ["DKW-Vemag","Belcar","",1964,"Azul","#2C5C9A","sedan","Galpão"],
+ ["Chevrolet","Bel Air","conversível",1957,"Turquesa","#3FA6A0","conversivel","Garagem 2"],
+ ["Ford","Mustang","Fastback",1967,"Vermelho","#B42B22","coupe","Garagem 2"],
+ ["Chevrolet","Impala","Sport sedan",1964,"Bordô","#6E1F2B","sedan","Garagem 2"],
+ ["Volkswagen","Passat","TS",1978,"Laranja","#D9661C","coupe","Garagem 1"],
+ ["Volkswagen","Gol","GT",1986,"Vermelho","#B42B22","coupe","Garagem 1"],
+ ["Ford","Escort","XR3 conversível",1989,"Branco","#F1EEE6","conversivel","Garagem 1"],
+ ["Chevrolet","Caravan","Diplomata",1988,"Prata","#B8BCC0","wagon","Galpão"],
+ ["Ford","F-100","",1975,"Vermelho","#B42B22","picape","Galpão"],
+ ["Gurgel","X-12","",1980,"Laranja","#D9661C","jeep","Galpão"],
+];
+const AR=["Fusca","Brasília","Variant","Kombi","Karmann-Ghia","SP2","GTE"];
+const BASE=["Jogo de velas","Cabos de vela","Tampa do distribuidor","Rotor","Platinado","Condensador","Filtro de óleo","Filtro de ar","Correia do alternador","Bomba de combustível","Kit reparo do carburador","Lona de freio traseira","Cilindro de roda","Kit de embreagem","Bobina de ignição","Borracha do para-brisa","Lâmpada do farol","Junta da tampa de válvulas"];
+const EXTRA={ar:["Cebolão de óleo","Tela do filtro de óleo","Cabo do acelerador","Retentor da polia"], v8:["Junta do cárter","Bomba d'água","Mangueira do radiador","Pastilha de freio dianteira","Rolamento de roda"], ford:["Emblema da grade","Friso lateral cromado"], chevr:["Calota central","Junta do cabeçote","Bomba d'água"], willys:["Cruzeta do cardã","Retentor do diferencial","Lona de freio dianteira"], importado:["Kit de vedação das portas","Emblema original","Lanterna traseira"]};
+const LOCAIS=["Prateleira A1","Prateleira A2","Prateleira A3","Prateleira B1","Prateleira B2","Prateleira C1","Gaveteiro 1","Gaveteiro 2","Caixa azul","Armário do galpão"];
+const LOJAS0=[
+ {id:"l1",nome:"Auto Peças do Antigo",endereco:"Av. Bezerra de Menezes, 1200 · São Gerardo · Fortaleza",tel:"(85) 98800-1201",link:"",obs:"Especialista em VW a ar. Pedir pelo Seu Raimundo.",carros:"ar"},
+ {id:"l2",nome:"Casa do Opala",endereco:"Rua Padre Mororó, 455 · Centro · Fortaleza",tel:"(85) 98800-4552",link:"",obs:"Peças de Opala, Caravan, Veraneio e C10. Tem retífica parceira.",carros:"chevr"},
+ {id:"l3",nome:"V8 Clássicos",endereco:"Rua Guilherme Rocha, 980 · Centro · Fortaleza",tel:"(85) 98800-9803",link:"",obs:"Maverick, Galaxie, Landau, Dodge. Encomenda peça de São Paulo em 5 dias.",carros:"v8"},
+ {id:"l4",nome:"Ferro-velho do Zé (Maracanaú)",endereco:"Av. Mendel Steinbruch, km 2 · Maracanaú",tel:"(85) 98800-2020",link:"",obs:"Bom para frisos, emblemas e peças de lata. Ligar antes.",carros:"todos"},
+ {id:"l5",nome:"Mercado Livre · loja Antigos SP",endereco:"Compra online · entrega em 7 dias",tel:"",link:"https://www.mercadolivre.com.br",obs:"Melhor preço em kit de borrachas e vedação.",carros:"importado"},
+ {id:"l6",nome:"Willys Peças Nordeste",endereco:"Rua Jaime Benévolo, 310 · Fátima · Fortaleza",tel:"(85) 98800-3105",link:"",obs:"Jeep, Rural e Aero. Também tem peças de Gurgel.",carros:"willys"},
+];
+function grupo(c){ if(AR.includes(c.modelo)) return "ar"; if(c.marca==="Willys"||c.marca==="Gurgel"||c.marca==="DKW-Vemag"||c.marca==="Simca") return "willys"; if(["Maverick","Charger","Dart","Galaxie","Landau"].includes(c.modelo)) return "v8"; if(["Bel Air","Mustang","Impala"].includes(c.modelo)) return "importado"; if(c.marca==="Chevrolet") return "chevr"; return "ford"; }
+function demo(){
+  const r=rng("garagem-colecao"); const carros=[], pecas=[], mov=[];
+  CARROS0.forEach((x,i)=>{
+    const [marca,modelo,versao,ano,cor,hex,tipo,local]=x;
+    const c={id:"c"+i,marca,modelo,versao,ano,cor,hex,tipo,local,placa:ano<1997?"Placa preta":"",whitewall:ano<1970,obs:""}; carros.push(c);
+    const g=grupo(c); const lista=[...BASE.filter(()=>r()<.62),...(EXTRA[g]||[]).filter(()=>r()<.8)];
+    if(g==="ar"){ const k=lista.indexOf("Bomba de combustível"); }
+    lista.slice(0,8+Math.floor(r()*9)).forEach(n=>{
+      const min=r()<.8?1:2; let q=1+Math.floor(r()*4); if(r()<.09) q=0;
+      const lj=LOJAS0.find(l=>l.carros===g)||LOJAS0[3];
+      pecas.push({id:uid(),carroId:c.id,nome:n,codigo:"",qtd:q,min,local:LOCAIS[Math.floor(r()*LOCAIS.length)],preco:Math.round((20+r()*260)/5)*5,lojaId:r()<.85?lj.id:"l4",obs:""});
+    });
+  });
+  const d=new Date(); for(let i=0;i<14;i++){ const p=pecas[Math.floor(r()*pecas.length)]; const dd=new Date(d); dd.setDate(d.getDate()-Math.floor(r()*60)-1); mov.push({id:uid(),pecaId:p.id,carroId:p.carroId,nome:p.nome,tipo:r()<.6?"uso":"entrada",qtd:1+Math.floor(r()*2),data:`${dd.getFullYear()}-${pad(dd.getMonth()+1)}-${pad(dd.getDate())}`,obs:""}); }
+  const lojas=LOJAS0.map(l=>({...l,carros: l.carros==="todos"?carros.map(c=>c.id):carros.filter(c=>grupo(c)===l.carros).map(c=>c.id)}));
+  return {v:1,nome:"Garagem do Seu Antônio",carros,pecas,lojas,mov:mov.sort((a,b)=>b.data.localeCompare(a.data))};
+}
+
+/* ================= estado e armazenamento ================= */
+const KEY="kria-garagem-v2";
+let D; try{ D=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(!D||!D.carros) D=demo();
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} };
+save();
+const S={view:"garagem",carro:null,tab:"pecas",q:"",marca:"Todas",bq:"",bOnly:false};
+const carro=id=>D.carros.find(c=>c.id===id);
+const peca=id=>D.pecas.find(p=>p.id===id);
+const loja=id=>D.lojas.find(l=>l.id===id);
+const pecasDe=id=>D.pecas.filter(p=>p.carroId===id);
+const nomeCarro=c=>`${c.modelo}${c.versao?" "+c.versao:""} ${c.ano}`;
+const sit=p=>p.qtd<=0?"bd":p.qtd<p.min?"wn":"ok";
+const falta=()=>D.pecas.filter(p=>p.qtd<=0||p.qtd<p.min);
+const pic=(c,o)=>carSVG(c.tipo,c.hex,{whitewall:c.whitewall,...o});
+
+/* ================= telas ================= */
+function render(){
+  const app=$("#app"); const v=S.view;
+  app.innerHTML = v==="carro"?vCarro():v==="busca"?vBusca():v==="compras"?vCompras():v==="lojas"?vLojas():vGaragem();
+  const zer=D.pecas.filter(p=>p.qtd<=0).length;
+  $("#nav").innerHTML=[["garagem","car","Garagem"],["busca","search","Tenho em casa?"],["compras","cart","Comprar"],["lojas","pin","Lojas"]].map(([k,i,l])=>`<button class="${(v===k||(k==="garagem"&&v==="carro"))?"on":""}" data-go="${k}">${ic(i)}${l}${k==="compras"&&zer?`<span class="bdg">${falta().length}</span>`:""}</button>`).join("");
+  const q=$("#bq"); if(q&&S.focusBq){ q.focus(); q.setSelectionRange(q.value.length,q.value.length); S.focusBq=false; }
+}
+function vGaragem(){
+  const marcas=["Todas",...[...new Set(D.carros.map(c=>c.marca))].sort()];
+  const q=norm(S.q);
+  const list=D.carros.filter(c=>(S.marca==="Todas"||c.marca===S.marca)&&(!q||norm(`${c.marca} ${c.modelo} ${c.versao} ${c.ano} ${c.cor}`).includes(q)));
+  const zer=D.pecas.filter(p=>p.qtd<=0).length, tot=D.pecas.reduce((a,p)=>a+Math.max(0,p.qtd),0);
+  return `<header class="hd"><button class="gear" data-act="ajustes" aria-label="Ajustes">${ic("gear",1.6)}</button><div class="ov">Coleção</div><h1>${esc(D.nome)}</h1>
+   <div class="stats"><div class="st"><b class="num">${D.carros.length}</b><span>carros</span></div><div class="st"><b class="num">${tot}</b><span>peças em casa</span></div><div class="st ${zer?"alert":""}" data-go="compras" style="cursor:pointer"><b class="num">${zer}</b><span>zeradas</span></div></div></header>
+  <div class="wrap"><div class="search">${ic("search")}<input id="q" placeholder="Buscar carro, ano ou cor" value="${esc(S.q)}" autocomplete="off"></div>
+   <div class="chips">${marcas.map(m=>`<button class="chip ${S.marca===m?"on":""}" data-marca="${esc(m)}">${esc(m)}</button>`).join("")}</div>
+   <div class="sec"><h2>Garagem</h2><small>${list.length} ${list.length===1?"carro":"carros"}</small></div>
+   <div class="grid">${list.map(c=>{ const ps=pecasDe(c.id); const z=ps.filter(p=>p.qtd<=0).length;
+     return `<div class="car" data-car="${c.id}"><div class="pic" style="background:linear-gradient(180deg,${shade(c.hex,.82)},${shade(c.hex,.9)})"><span class="yr">${c.ano}</span>${pic(c)}</div>
+      <div class="tx"><div class="mk">${esc(c.marca)}</div><div class="nm">${esc(c.modelo)}</div><div class="vs">${esc(c.versao||c.cor)}</div>
+      <div class="ft"><span class="pill">${ps.length} peças</span>${z?`<span class="pill bd">${z} zerada${z>1?"s":""}</span>`:""}</div></div></div>`; }).join("")}
+    <button class="add-car" data-act="novoCarro">${ic("plus")}Adicionar carro</button></div>
+   <div class="kria">Protótipo por <b>Kria</b> · sistemas sob medida</div></div>`;
+}
+function vCarro(){
+  const c=carro(S.carro); if(!c){ S.view="garagem"; return vGaragem(); }
+  const ps=pecasDe(c.id).sort((a,b)=>({bd:0,wn:1,ok:2}[sit(a)]-{bd:0,wn:1,ok:2}[sit(b)])||a.nome.localeCompare(b.nome));
+  const ls=D.lojas.filter(l=>l.carros.includes(c.id));
+  const mv=D.mov.filter(m=>m.carroId===c.id);
+  const T=S.tab;
+  let body="";
+  if(T==="pecas"){
+    const z=ps.filter(p=>p.qtd<=0).length;
+    body=`${z?`<div class="note"><b style="color:var(--red)">${z} peça${z>1?"s":""} zerada${z>1?"s":""}.</b> Já estão na lista de compras.</div>`:""}
+     ${ps.map(p=>`<div class="part"><div class="q ${sit(p)}"><b class="num">${p.qtd}</b><small>${p.qtd<=0?"ZERADA":p.qtd===1?"UNID.":"UNID."}</small></div>
+       <div class="i" data-pe="${p.id}" style="cursor:pointer"><div class="n">${esc(p.nome)}</div><div class="s">${esc(p.local)}${p.lojaId&&loja(p.lojaId)?` · ${esc(loja(p.lojaId).nome)}`:""}</div></div>
+       <div class="acts"><button class="btn use" data-usar="${p.id}" ${p.qtd<=0?"disabled":""}>${ic("wrench",1.8)}Usei</button><button class="btn sm" data-entrada="${p.id}">${ic("plus",2)}Chegou</button></div></div>`).join("")||`<div class="empty">Nenhuma peça cadastrada para este carro ainda.</div>`}
+     <button class="btn p w" data-act="novaPeca" style="margin-top:6px">${ic("plus",2)}Adicionar peça ao estoque</button>`;
+  } else if(T==="lojas"){
+    body=`<div class="note">Onde comprar peças para o ${esc(c.modelo)}. O endereço abre no mapa e o telefone no WhatsApp.</div>${ls.map(shopCard).join("")||`<div class="empty">Nenhuma loja salva para este carro.</div>`}
+     <button class="btn p w" data-act="novaLoja" style="margin-top:6px">${ic("plus",2)}Adicionar loja para este carro</button>`;
+  } else if(T==="hist"){
+    body=mv.length?mv.map(logRow).join(""):`<div class="empty">Ainda não teve movimentação de peças deste carro.</div>`;
+  } else {
+    body=`<div class="res" style="padding:4px 0">${[["Marca",c.marca],["Modelo",c.modelo],["Versão",c.versao||"—"],["Ano",c.ano],["Cor",c.cor],["Documento",c.placa||"—"],["Onde fica",c.local||"—"]].map(([k,v])=>`<div class="buy"><div class="i" style="color:var(--muted);font-size:13.5px">${k}</div><b>${esc(v)}</b></div>`).join("")}</div>
+     ${c.obs?`<div class="note">${esc(c.obs)}</div>`:""}
+     <div class="row2" style="margin-top:12px"><button class="btn" data-act="editCarro">${ic("edit")}Editar carro</button><button class="btn" data-act="delCarro" style="color:var(--red)">${ic("x")}Remover</button></div>`;
+  }
+  return `<button class="back" data-go="garagem" aria-label="Voltar">${ic("left",2.2)}</button><button class="back r" data-act="editCarro" aria-label="Editar">${ic("edit",1.8)}</button>
+   <div class="hero" style="background:linear-gradient(180deg,${shade(c.hex,.78)},${shade(c.hex,.9)} 70%,var(--bg))">${pic(c)}</div>
+   <div class="cinfo"><div class="mk">${esc(c.marca)} · ${c.ano}</div><h1>${esc(c.modelo)}</h1><div class="vs">${esc([c.versao,c.cor].filter(Boolean).join(" · "))}</div>
+    <div class="meta">${c.placa?`<span>${esc(c.placa)}</span>`:""}${c.local?`<span>${esc(c.local)}</span>`:""}<span>${ps.length} peças · ${ps.reduce((a,p)=>a+Math.max(0,p.qtd),0)} unidades</span></div></div>
+   <div class="tabs">${[["pecas","Peças",ps.length],["lojas","Onde comprar",ls.length],["hist","Histórico",""],["ficha","Ficha",""]].map(([k,l,n])=>`<button class="tab ${T===k?"on":""}" data-tab="${k}">${l}${n!==""?`<span class="c">${n}</span>`:""}</button>`).join("")}</div>
+   <div class="wrap">${body}</div>`;
+}
+function shopCard(l){
+  const tel=(l.tel||"").replace(/\D/g,""); const cs=l.carros.map(carro).filter(Boolean);
+  return `<div class="shop"><div style="display:flex;justify-content:space-between;gap:8px"><div class="n">${esc(l.nome)}</div><button class="btn sm" data-editloja="${l.id}" aria-label="Editar">${ic("edit")}</button></div>
+   ${l.endereco?`<div class="a">${ic("pin")}<span>${esc(l.endereco)}</span></div>`:""}${l.obs?`<div class="o">${esc(l.obs)}</div>`:""}
+   <div class="bt">${l.endereco&&!/online/i.test(l.endereco)?`<a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.endereco)}">${ic("pin")}Mapa</a>`:""}${tel?`<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/55${tel}">${ic("wa")}WhatsApp</a><a class="btn sm" href="tel:${tel}">${ic("phone")}Ligar</a>`:""}${l.link?`<a class="btn sm" target="_blank" rel="noopener" href="${esc(l.link)}">${ic("link")}Site</a>`:""}</div>
+   ${S.view==="lojas"?`<div class="cars">${cs.slice(0,8).map(c=>`<span class="pill">${esc(c.modelo)} ${c.ano}</span>`).join("")}${cs.length>8?`<span class="pill">+${cs.length-8}</span>`:""}</div>`:""}</div>`;
+}
+function logRow(m){
+  const c=carro(m.carroId);
+  return `<div class="lg"><div class="d">${fmtD(m.data)}</div><div class="ic ${m.tipo==="uso"?"u":"e"}">${ic(m.tipo==="uso"?"wrench":"plus",2)}</div><div><div class="t">${m.tipo==="uso"?`Usou ${m.qtd}× ${esc(m.nome)}`:`Chegaram ${m.qtd}× ${esc(m.nome)}`}</div><div class="s">${S.view==="carro"?"":esc(c?nomeCarro(c):"")}${m.obs?` ${S.view==="carro"?"":"· "}${esc(m.obs)}`:""}</div></div></div>`;
+}
+function vBusca(){
+  const q=norm(S.bq);
+  let res=[]; if(q.length>=2) res=D.pecas.filter(p=>norm(p.nome).includes(q)||norm(p.codigo).includes(q)||norm(carro(p.carroId)?.modelo).includes(q));
+  if(S.bOnly) res=res.filter(p=>p.qtd>0);
+  const grupos={}; res.forEach(p=>{ (grupos[p.nome]=grupos[p.nome]||[]).push(p); });
+  const tem=res.filter(p=>p.qtd>0).reduce((a,p)=>a+p.qtd,0);
+  const sug=["Platinado","Velas","Filtro de óleo","Borracha","Bomba","Embreagem"];
+  return `<header class="hd" style="padding-bottom:18px"><div class="ov">Antes de comprar</div><h1>Tenho em casa?</h1>
+   <div class="search" style="border-color:transparent">${ic("search")}<input id="bq" placeholder="Digite a peça. Ex.: platinado" value="${esc(S.bq)}" autocomplete="off" enterkeyhint="search"></div></header>
+  <div class="wrap">
+   ${q.length<2?`<div class="note">Está na loja e ficou na dúvida? Digite o nome da peça e veja na hora se já tem em casa, para qual carro e em que prateleira.</div>
+     <div class="chips" style="flex-wrap:wrap">${sug.map(s=>`<button class="chip" data-sug="${s}">${s}</button>`).join("")}</div>
+     <div class="sec"><h2>Últimas movimentações</h2></div><div class="res" style="padding:0 12px">${D.mov.slice(0,8).map(logRow).join("")}</div>`
+   : `<div class="verdict ${tem?"yes":"no"}">${ic(tem?"check":"x",2.4)}<div><b>${tem?`Sim, tem ${tem} em casa`:"Não tem em casa"}</b><span style="font-size:13.5px">${tem?"Confira abaixo de qual carro é antes de comprar.":"Pode comprar sem medo de duplicar."}</span></div></div>
+     <div class="chips" style="padding-top:0"><button class="chip ${S.bOnly?"":"on"}" data-bonly="0">Todas</button><button class="chip ${S.bOnly?"on":""}" data-bonly="1">Só as que tenho</button></div>
+     ${Object.entries(grupos).map(([n,ps])=>`<div class="res"><div class="h"><span>${esc(n)}</span><span class="pill">${ps.reduce((a,p)=>a+Math.max(0,p.qtd),0)} em casa</span></div>
+       ${ps.map(p=>{ const c=carro(p.carroId); return `<div class="r" data-car="${c.id}" data-tabgo="pecas"><div class="mini">${pic(c)}</div><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(nomeCarro(c))}</div><div style="font-size:12.5px;color:var(--muted)">${esc(p.local)}</div></div><span class="pill ${sit(p)}">${p.qtd<=0?"zerada":p.qtd+" un."}</span></div>`; }).join("")}</div>`).join("")||`<div class="empty">Nenhuma peça com esse nome.</div>`}`}
+  </div>`;
+}
+function vCompras(){
+  const f=falta(); const by={};
+  f.forEach(p=>{ const k=p.lojaId&&loja(p.lojaId)?p.lojaId:"_"; (by[k]=by[k]||[]).push(p); });
+  const est=f.reduce((a,p)=>a+(p.preco||0)*Math.max(1,p.min-p.qtd+1),0);
+  return `<header class="hd" style="padding-bottom:18px"><div class="ov">Lista de compras</div><h1>Precisa comprar</h1>
+    <div class="stats"><div class="st alert"><b class="num">${f.filter(p=>p.qtd<=0).length}</b><span>zeradas</span></div><div class="st"><b class="num">${f.filter(p=>p.qtd>0).length}</b><span>acabando</span></div><div class="st"><b class="num" style="font-size:18px">${brl(est).replace(",00","")}</b><span>estimado</span></div></div></header>
+   <div class="wrap"><div class="note">Entra aqui sozinha toda peça que zerou ou ficou abaixo do mínimo. Quando comprar, toque em <b>Comprei</b> e o estoque volta.</div>
+   ${Object.entries(by).map(([k,ps])=>{ const l=k==="_"?null:loja(k);
+     return `<div class="res"><div class="h"><span>${l?esc(l.nome):"Sem loja definida"}</span>${l?`<button class="btn sm" data-sharel="${k}">${ic("wa")}Pedir</button>`:""}</div>
+      ${ps.map(p=>{ const c=carro(p.carroId); return `<div class="buy"><span class="pill ${sit(p)}" style="min-width:58px;justify-content:center">${p.qtd<=0?"zerada":"resta "+p.qtd}</span><div class="i"><div style="font-weight:600">${esc(p.nome)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(nomeCarro(c))}${p.preco?` · último preço ${brl(p.preco)}`:""}</div></div><button class="btn sm p" data-entrada="${p.id}">Comprei</button></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Nada para comprar. Estoque em dia.</div>`}
+   <button class="btn w" data-act="shareAll" style="margin-top:4px">${ic("share")}Mandar a lista completa no WhatsApp</button></div>`;
+}
+function vLojas(){
+  return `<header class="hd" style="padding-bottom:20px"><div class="ov">Onde comprar</div><h1>Lojas e contatos</h1><div style="font-size:14px;opacity:.75;position:relative;z-index:1">${D.lojas.length} lojas salvas, cada uma ligada aos carros que atende.</div></header>
+   <div class="wrap">${D.lojas.map(shopCard).join("")}<button class="btn p w" data-act="novaLoja" style="margin-top:6px">${ic("plus",2)}Adicionar loja</button></div>`;
+}
+
+/* ================= folhas (formulários) ================= */
+function sheet(h){ $("#sheet").innerHTML=`<div class="grab"></div>${h}`; $("#scrim").classList.add("on"); }
+const close=()=>$("#scrim").classList.remove("on");
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),2600); }
+let stepVal=1;
+function usarSheet(id){
+  const p=peca(id), c=carro(p.carroId); stepVal=1;
+  sheet(`<h3>Usei ${esc(p.nome)}</h3><div class="sub">${esc(nomeCarro(c))} · tem ${p.qtd} em casa (${esc(p.local)})</div>
+   <div class="stepper"><button data-step="-1">−</button><b class="num" id="stv">1</b><button data-step="1" data-max="${p.qtd}">+</button></div>
+   <div class="fld"><label>Em qual carro foi usada</label><select id="uCar">${D.carros.map(x=>`<option value="${x.id}" ${x.id===c.id?"selected":""}>${esc(nomeCarro(x))}</option>`).join("")}</select></div>
+   <div class="fld"><label>Observação (opcional)</label><input id="uObs" placeholder="Ex.: troca na revisão"></div>
+   <button class="btn red w" data-confirmuso="${p.id}">${ic("wrench",2)}Dar baixa no estoque</button>`);
+}
+function entradaSheet(id){
+  const p=peca(id), c=carro(p.carroId); stepVal=Math.max(1,p.min-p.qtd+1);
+  sheet(`<h3>Chegou ${esc(p.nome)}</h3><div class="sub">${esc(nomeCarro(c))} · hoje tem ${p.qtd}</div>
+   <div class="stepper"><button data-step="-1">−</button><b class="num" id="stv">${stepVal}</b><button data-step="1">+</button></div>
+   <div class="row2"><div class="fld"><label>Preço por unidade</label><input id="ePreco" inputmode="decimal" value="${p.preco||""}" placeholder="R$"></div>
+   <div class="fld"><label>Comprou onde</label><select id="eLoja"><option value="">—</option>${D.lojas.map(l=>`<option value="${l.id}" ${l.id===p.lojaId?"selected":""}>${esc(l.nome)}</option>`).join("")}</select></div></div>
+   <button class="btn p w" data-confirmentrada="${p.id}">${ic("plus",2)}Somar ao estoque</button>`);
+}
+function pecaSheet(id){
+  const p=id?peca(id):{nome:"",codigo:"",qtd:1,min:1,local:"",preco:"",lojaId:"",obs:"",carroId:S.carro};
+  const c=carro(p.carroId);
+  sheet(`<h3>${id?"Editar peça":"Nova peça"}</h3><div class="sub">${esc(nomeCarro(c))}</div>
+   <div class="fld"><label>Nome da peça</label><input id="pNome" value="${esc(p.nome)}" placeholder="Ex.: Platinado" list="dlp"></div>
+   <datalist id="dlp">${[...new Set(D.pecas.map(x=>x.nome))].sort().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+   <div class="row2"><div class="fld"><label>Quantidade em casa</label><input id="pQtd" type="number" inputmode="numeric" min="0" value="${p.qtd}"></div><div class="fld"><label>Mínimo em casa</label><input id="pMin" type="number" inputmode="numeric" min="0" value="${p.min}"></div></div>
+   <div class="row2"><div class="fld"><label>Onde está guardada</label><input id="pLocal" value="${esc(p.local)}" placeholder="Ex.: Prateleira A2" list="dll"></div><div class="fld"><label>Código / referência</label><input id="pCod" value="${esc(p.codigo)}" placeholder="Opcional"></div></div>
+   <datalist id="dll">${[...new Set(D.pecas.map(x=>x.local))].sort().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+   <div class="row2"><div class="fld"><label>Último preço</label><input id="pPreco" inputmode="decimal" value="${p.preco||""}" placeholder="R$"></div><div class="fld"><label>Loja</label><select id="pLoja"><option value="">—</option>${D.lojas.map(l=>`<option value="${l.id}" ${l.id===p.lojaId?"selected":""}>${esc(l.nome)}</option>`).join("")}</select></div></div>
+   <button class="btn p w" data-salvapeca="${id||""}">Salvar peça</button>${id?`<button class="btn w" data-delpeca="${id}" style="margin-top:8px;color:var(--red)">Remover peça</button>`:""}`);
+}
+let fc={};
+function carroSheet(id){
+  const c=id?carro(id):{marca:"",modelo:"",versao:"",ano:"",cor:"Vermelho",hex:"#B42B22",tipo:"sedan",local:"",placa:"",obs:""};
+  fc={...c};
+  sheet(`<h3>${id?"Editar carro":"Novo carro"}</h3><div class="sub">A ilustração muda com o estilo e a cor.</div>
+   <div class="prev" id="cPrev">${carSVG(fc.tipo,fc.hex,{whitewall:Number(fc.ano)<1970})}</div>
+   <div class="row2"><div class="fld"><label>Marca</label><input id="cMarca" value="${esc(c.marca)}" placeholder="Ex.: Chevrolet" list="dlm"></div><div class="fld"><label>Modelo</label><input id="cModelo" value="${esc(c.modelo)}" placeholder="Ex.: Opala"></div></div>
+   <datalist id="dlm">${[...new Set(D.carros.map(x=>x.marca))].sort().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+   <div class="row2"><div class="fld"><label>Versão</label><input id="cVersao" value="${esc(c.versao)}" placeholder="Ex.: SS 4.1"></div><div class="fld"><label>Ano</label><input id="cAno" type="number" inputmode="numeric" value="${esc(c.ano)}" placeholder="1976"></div></div>
+   <div class="fld"><label>Estilo</label><div class="types">${TIPOS.map(([k,l])=>`<button data-tipo="${k}" class="${fc.tipo===k?"on":""}">${carSVG(k,"#8A8172")}${l}</button>`).join("")}</div></div>
+   <div class="fld"><label>Cor · <span id="cCorN">${esc(fc.cor)}</span></label><div class="sw">${CORES.map(([n,h])=>`<button data-cor="${n}|${h}" class="${fc.hex===h?"on":""}" style="background:${h}" aria-label="${n}"></button>`).join("")}</div></div>
+   <div class="row2"><div class="fld"><label>Onde fica</label><input id="cLocal" value="${esc(c.local)}" placeholder="Ex.: Galpão"></div><div class="fld"><label>Documento</label><input id="cPlaca" value="${esc(c.placa)}" placeholder="Ex.: Placa preta"></div></div>
+   <div class="fld"><label>Observações</label><textarea id="cObs" rows="2" placeholder="Ex.: motor retificado em 2023">${esc(c.obs)}</textarea></div>
+   <button class="btn p w" data-salvacarro="${id||""}">Salvar carro</button>`);
+}
+function lojaSheet(id){
+  const l=id?loja(id):{nome:"",endereco:"",tel:"",link:"",obs:"",carros:S.view==="carro"&&S.carro?[S.carro]:[]};
+  sheet(`<h3>${id?"Editar loja":"Nova loja"}</h3><div class="sub">Salve onde comprar e para quais carros.</div>
+   <div class="fld"><label>Nome</label><input id="lNome" value="${esc(l.nome)}" placeholder="Ex.: Casa do Opala"></div>
+   <div class="fld"><label>Endereço</label><input id="lEnd" value="${esc(l.endereco)}" placeholder="Rua, número, bairro, cidade"></div>
+   <div class="row2"><div class="fld"><label>Telefone / WhatsApp</label><input id="lTel" inputmode="tel" value="${esc(l.tel)}" placeholder="(85) 9 0000-0000"></div><div class="fld"><label>Site ou link</label><input id="lLink" value="${esc(l.link)}" placeholder="Opcional"></div></div>
+   <div class="fld"><label>Observação</label><input id="lObs" value="${esc(l.obs)}" placeholder="Ex.: falar com o Seu Raimundo"></div>
+   <div class="fld"><label>Carros que essa loja atende</label><div class="chips" style="flex-wrap:wrap;padding-top:2px">${D.carros.map(c=>`<button class="chip ${l.carros.includes(c.id)?"on":""}" data-lc="${c.id}">${esc(c.modelo)} ${c.ano}</button>`).join("")}</div></div>
+   <button class="btn p w" data-salvaloja="${id||""}">Salvar loja</button>${id?`<button class="btn w" data-delloja="${id}" style="margin-top:8px;color:var(--red)">Remover loja</button>`:""}`);
+}
+function ajustesSheet(){
+  sheet(`<h3>Ajustes</h3><div class="sub">Os dados ficam salvos neste celular.</div>
+   <div class="fld"><label>Nome da garagem</label><input id="aNome" value="${esc(D.nome)}"></div>
+   <button class="btn p w" data-act="salvaNome">Salvar</button>
+   <div class="note" style="margin-top:16px">Na versão final, os dados ficam na nuvem: abre igual no celular, no tablet e no computador, e dá para cadastrar fotos reais de cada carro e das notas de compra.</div>
+   <button class="btn w" data-act="reset" style="color:var(--red)">Voltar aos dados de exemplo</button>`);
+}
+const lojaMsg=(ps,l)=>`Olá${l?", "+l.nome:""}! Preciso cotar:\n`+ps.map(p=>`• ${p.nome} (${nomeCarro(carro(p.carroId))}) · ${Math.max(1,p.min-p.qtd+1)} un.`).join("\n");
+
+/* ================= eventos ================= */
+document.addEventListener("click",e=>{
+  if(e.target.id==="scrim"){ close(); return; }
+  const t=e.target.closest("[data-go],[data-car],[data-tab],[data-marca],[data-act],[data-usar],[data-entrada],[data-pe],[data-step],[data-confirmuso],[data-confirmentrada],[data-salvapeca],[data-delpeca],[data-tipo],[data-cor],[data-salvacarro],[data-editloja],[data-lc],[data-salvaloja],[data-delloja],[data-sug],[data-bonly],[data-sharel]");
+  if(!t) return; const d=t.dataset;
+  if(d.go){ S.view=d.go; close(); render(); scrollTo(0,0); return; }
+  if(d.car){ S.carro=d.car; S.view="carro"; S.tab=d.tabgo||"pecas"; render(); scrollTo(0,0); return; }
+  if(d.tab){ S.tab=d.tab; render(); return; }
+  if(d.marca){ S.marca=d.marca; render(); return; }
+  if(d.sug){ S.bq=d.sug; S.focusBq=true; render(); return; }
+  if(d.bonly!==undefined){ S.bOnly=d.bonly==="1"; render(); return; }
+  if(d.usar){ usarSheet(d.usar); return; }
+  if(d.entrada){ entradaSheet(d.entrada); return; }
+  if(d.pe){ pecaSheet(d.pe); return; }
+  if(d.step){ const mx=d.max?Number(d.max):99; stepVal=Math.min(mx,Math.max(1,stepVal+Number(d.step))); $("#stv").textContent=stepVal; return; }
+  if(d.confirmuso){ const p=peca(d.confirmuso); const n=Math.min(stepVal,p.qtd); p.qtd-=n; D.mov.unshift({id:uid(),pecaId:p.id,carroId:$("#uCar").value,nome:p.nome,tipo:"uso",qtd:n,data:hoje(),obs:$("#uObs").value.trim()}); save(); close(); render();
+    toast(p.qtd<=0?`Baixa feita. ${p.nome} zerou e foi para a lista de compras.`:`Baixa feita. Restam ${p.qtd} em casa.`); return; }
+  if(d.confirmentrada){ const p=peca(d.confirmentrada); p.qtd=Math.max(0,p.qtd)+stepVal; const pr=parseFloat(($("#ePreco").value||"").replace(",",".")); if(pr) p.preco=pr; if($("#eLoja").value) p.lojaId=$("#eLoja").value;
+    D.mov.unshift({id:uid(),pecaId:p.id,carroId:p.carroId,nome:p.nome,tipo:"entrada",qtd:stepVal,data:hoje(),obs:p.lojaId&&loja(p.lojaId)?loja(p.lojaId).nome:""}); save(); close(); render(); toast(`Estoque atualizado: ${p.qtd} em casa.`); return; }
+  if(d.salvapeca!==undefined){ const nome=$("#pNome").value.trim(); if(!nome){ toast("Coloque o nome da peça"); return; }
+    const o={nome,qtd:Math.max(0,parseInt($("#pQtd").value)||0),min:Math.max(0,parseInt($("#pMin").value)||0),local:$("#pLocal").value.trim(),codigo:$("#pCod").value.trim(),preco:parseFloat(($("#pPreco").value||"").replace(",","."))||0,lojaId:$("#pLoja").value};
+    if(d.salvapeca) Object.assign(peca(d.salvapeca),o); else D.pecas.push({id:uid(),carroId:S.carro,obs:"",...o});
+    save(); close(); render(); toast("Peça salva"); return; }
+  if(d.delpeca){ D.pecas=D.pecas.filter(p=>p.id!==d.delpeca); save(); close(); render(); toast("Peça removida"); return; }
+  if(d.tipo){ fc.tipo=d.tipo; document.querySelectorAll("[data-tipo]").forEach(b=>b.classList.toggle("on",b.dataset.tipo===d.tipo)); $("#cPrev").innerHTML=carSVG(fc.tipo,fc.hex,{whitewall:Number($("#cAno").value)<1970}); return; }
+  if(d.cor){ const [n,h]=d.cor.split("|"); fc.cor=n; fc.hex=h; document.querySelectorAll("[data-cor]").forEach(b=>b.classList.toggle("on",b===t)); $("#cCorN").textContent=n; $("#cPrev").innerHTML=carSVG(fc.tipo,fc.hex,{whitewall:Number($("#cAno").value)<1970}); return; }
+  if(d.salvacarro!==undefined){ const o={marca:$("#cMarca").value.trim(),modelo:$("#cModelo").value.trim(),versao:$("#cVersao").value.trim(),ano:parseInt($("#cAno").value)||"",cor:fc.cor,hex:fc.hex,tipo:fc.tipo,local:$("#cLocal").value.trim(),placa:$("#cPlaca").value.trim(),obs:$("#cObs").value.trim()};
+    if(!o.modelo){ toast("Coloque o modelo do carro"); return; } o.whitewall=Number(o.ano)<1970;
+    if(d.salvacarro) Object.assign(carro(d.salvacarro),o); else { const c={id:"c"+uid(),...o}; D.carros.push(c); S.carro=c.id; S.view="carro"; S.tab="pecas"; }
+    save(); close(); render(); toast("Carro salvo"); return; }
+  if(d.editloja){ lojaSheet(d.editloja); return; }
+  if(d.lc){ t.classList.toggle("on"); return; }
+  if(d.salvaloja!==undefined){ const nome=$("#lNome").value.trim(); if(!nome){ toast("Coloque o nome da loja"); return; }
+    const o={nome,endereco:$("#lEnd").value.trim(),tel:$("#lTel").value.trim(),link:$("#lLink").value.trim(),obs:$("#lObs").value.trim(),carros:[...document.querySelectorAll("[data-lc].on")].map(b=>b.dataset.lc)};
+    if(d.salvaloja) Object.assign(loja(d.salvaloja),o); else D.lojas.push({id:"l"+uid(),...o});
+    save(); close(); render(); toast("Loja salva"); return; }
+  if(d.delloja){ D.lojas=D.lojas.filter(l=>l.id!==d.delloja); D.pecas.forEach(p=>{ if(p.lojaId===d.delloja) p.lojaId=""; }); save(); close(); render(); toast("Loja removida"); return; }
+  if(d.sharel){ const l=loja(d.sharel); const ps=falta().filter(p=>p.lojaId===l.id); const tel=(l.tel||"").replace(/\D/g,""); open(`https://wa.me/${tel?"55"+tel:""}?text=${encodeURIComponent(lojaMsg(ps,l))}`,"_blank","noopener"); return; }
+  const a=d.act;
+  if(a==="novoCarro") carroSheet(null);
+  if(a==="editCarro") carroSheet(S.carro);
+  if(a==="delCarro"){ if(confirmDel()){ D.pecas=D.pecas.filter(p=>p.carroId!==S.carro); D.carros=D.carros.filter(c=>c.id!==S.carro); D.lojas.forEach(l=>l.carros=l.carros.filter(x=>x!==S.carro)); save(); S.view="garagem"; render(); toast("Carro removido"); } }
+  if(a==="novaPeca") pecaSheet(null);
+  if(a==="novaLoja") lojaSheet(null);
+  if(a==="ajustes") ajustesSheet();
+  if(a==="salvaNome"){ D.nome=$("#aNome").value.trim()||D.nome; save(); close(); render(); }
+  if(a==="reset"){ D=demo(); save(); close(); S.view="garagem"; render(); toast("Dados de exemplo restaurados"); }
+  if(a==="shareAll"){ open(`https://wa.me/?text=${encodeURIComponent("Lista de compras · "+D.nome+"\n"+falta().map(p=>`• ${p.nome} (${nomeCarro(carro(p.carroId))})`).join("\n"))}`,"_blank","noopener"); }
+});
+let delArm=0;
+function confirmDel(){ if(Date.now()-delArm<4000){ delArm=0; return true; } delArm=Date.now(); toast("Toque de novo em Remover para confirmar"); return false; }
+document.addEventListener("input",e=>{
+  if(e.target.id==="q"){ S.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); }
+  if(e.target.id==="bq"){ S.bq=e.target.value; S.focusBq=true; render(); }
+  if(e.target.id==="cAno"&&$("#cPrev")) $("#cPrev").innerHTML=carSVG(fc.tipo,fc.hex,{whitewall:Number(e.target.value)<1970});
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+render();
+})();
+</script>
+</body>
+</html>
