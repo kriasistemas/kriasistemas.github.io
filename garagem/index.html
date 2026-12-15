@@ -37,8 +37,8 @@ a{color:inherit;text-decoration:none}
 .hd::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;border:1px solid rgba(243,237,224,.12);box-shadow:0 0 0 26px rgba(243,237,224,.03),0 0 0 56px rgba(243,237,224,.02)}
 .hd .ov{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
 .brand{display:flex;gap:12px;align-items:center;margin-bottom:14px;position:relative;z-index:1;padding-right:44px}
-.brand .logo{width:54px;height:54px;flex:none;border-radius:16px;background:rgba(243,237,224,.1);display:grid;place-items:center}.brand .logo svg{width:50px;height:50px}
-.brand h1{margin:2px 0 0!important}
+.brand .logo{width:76px;height:76px;flex:none;border-radius:20px;background:rgba(243,237,224,.1);display:grid;place-items:center}.brand .logo img{width:72px!important;height:72px!important}
+.brand h1{margin:0!important;font-size:34px!important;line-height:1.02!important}
 .hd h1{font-family:var(--f-disp);font-weight:600;font-size:30px;margin:4px 0 14px;line-height:1.05;letter-spacing:-.01em}
 .stats{display:flex;gap:8px;position:relative;z-index:1}
 .st{flex:1;background:rgba(243,237,224,.09);border:1px solid rgba(243,237,224,.12);border-radius:12px;padding:9px 11px}
@@ -371,7 +371,7 @@ function vGaragem(){
   const q=norm(S.q);
   const list=D.carros.filter(c=>(S.marca==="Todas"||c.marca===S.marca)&&(!q||norm(`${c.marca} ${c.modelo} ${c.versao} ${c.ano} ${c.cor}`).includes(q)));
   const zer=D.pecas.filter(p=>p.qtd<=0).length, tot=D.pecas.reduce((a,p)=>a+Math.max(0,p.qtd),0);
-  return `<header class="hd"><button class="gear" data-act="ajustes" aria-label="Ajustes">${ic("gear",1.6)}</button><div class="brand"><span class="logo">${LOGO}</span><div><div class="ov">Coleção</div><h1>${esc(D.nome)}</h1></div></div>
+  return `<header class="hd"><button class="gear" data-act="ajustes" aria-label="Ajustes">${ic("gear",1.6)}</button><div class="brand"><span class="logo">${LOGO}</span><h1>${esc(D.nome)}</h1></div>
    <div class="stats"><div class="st"><b class="num">${D.carros.length}</b><span>carros</span></div><div class="st"><b class="num">${tot}</b><span>peças em casa</span></div><div class="st ${zer?"alert":""}" data-go="compras" style="cursor:pointer"><b class="num">${zer}</b><span>zeradas</span></div></div></header>
   <div class="wrap"><div class="search">${ic("search")}<input id="q" placeholder="Buscar carro, ano ou cor" value="${esc(S.q)}" autocomplete="off"></div>
    <div class="chips">${marcas.map(m=>`<button class="chip ${S.marca===m?"on":""}" data-marca="${esc(m)}">${esc(m)}</button>`).join("")}</div>
