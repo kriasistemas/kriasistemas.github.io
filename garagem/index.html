@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#1F2A24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Garagem">
-<title>Garagem · coleção e peças</title>
+<meta name="apple-mobile-web-app-title" content="Garagem do Diógenes">
+<title>Garagem do Diógenes</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -36,6 +36,9 @@ a{color:inherit;text-decoration:none}
 .hd{background:var(--green);color:#F3EDE0;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;position:relative;overflow:hidden}
 .hd::after{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;border:1px solid rgba(243,237,224,.12);box-shadow:0 0 0 26px rgba(243,237,224,.03),0 0 0 56px rgba(243,237,224,.02)}
 .hd .ov{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.6}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:14px;position:relative;z-index:1;padding-right:44px}
+.brand .logo{width:54px;height:54px;flex:none;border-radius:16px;background:rgba(243,237,224,.1);display:grid;place-items:center}.brand .logo svg{width:50px;height:50px}
+.brand h1{margin:2px 0 0!important}
 .hd h1{font-family:var(--f-disp);font-weight:600;font-size:30px;margin:4px 0 14px;line-height:1.05;letter-spacing:-.01em}
 .stats{display:flex;gap:8px;position:relative;z-index:1}
 .st{flex:1;background:rgba(243,237,224,.09);border:1px solid rgba(243,237,224,.12);border-radius:12px;padding:9px 11px}
@@ -236,6 +239,12 @@ const I={
 };
 const ic=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]||""}</svg>`;
 
+const LOGO=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M33 15 C45 6 63 8 69.5 20 C71.5 24.5 71.5 29 70.5 33 C71.5 34.5 73.5 35.5 73.5 37.5 C72.5 38.5 72.5 39.5 73.5 41 L79.5 49.5 C80.5 51.5 79 53 76 53.2 C77 54.6 78.6 55.6 78.6 57.6 C82.5 62 85 72 81.5 81 C79 88 73 94 66 98.5 C63 96.5 59.5 95.5 56 95.5 C52 94.5 49 92 46.5 89 L46 96 C44 100 40 100 36 100 L13 100 C16 91 22 85 28 81.5 C26.5 76 25.5 70 26.5 64 C21.5 52 21 27 33 15 Z"/>
+<path d="M38 50 C41.5 47.5 45 50 44 54.5 C43.5 57 41 58 39.5 57" stroke="#1F3B2D" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>
+<path d="M64 60 C69 61.5 74 61 78.6 57.8" stroke="#1F3B2D" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M70 67 C73 75 72 84 67 91 M61 66 C63 75 62 84 58 91 M52 68 C54 76 53 82 50 87" stroke="#1F3B2D" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".38"/>
+<path d="M30 22 C38 15 50 13 60 15" stroke="#1F3B2D" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".25"/>
+</svg>`;
 /* ================= ilustrações dos carros ================= */
 const BODY={
  sedan:{b:"M12 70 L14 57 Q16 50 30 49 L62 47 L82 30 Q86 27 94 27 L142 27 Q150 27 156 33 L172 47 L200 50 Q208 51 209 58 L209 69 Q209 74 204 74 L184 74 A17 17 0 0 0 152 74 L68 74 A17 17 0 0 0 36 74 L16 74 Q12 74 12 70 Z", w:["M87 46 L97 33 L119 33 L119 46 Z","M125 46 L125 33 L145 33 Q149 33 152 36 L161 46 Z"]},
@@ -334,13 +343,14 @@ function demo(){
   });
   const d=new Date(); for(let i=0;i<14;i++){ const p=pecas[Math.floor(r()*pecas.length)]; const dd=new Date(d); dd.setDate(d.getDate()-Math.floor(r()*60)-1); mov.push({id:uid(),pecaId:p.id,carroId:p.carroId,nome:p.nome,tipo:r()<.6?"uso":"entrada",qtd:1+Math.floor(r()*2),data:`${dd.getFullYear()}-${pad(dd.getMonth()+1)}-${pad(dd.getDate())}`,obs:""}); }
   const lojas=LOJAS0.map(l=>({...l,carros: l.carros==="todos"?carros.map(c=>c.id):carros.filter(c=>grupo(c)===l.carros).map(c=>c.id)}));
-  return {v:1,nome:"Garagem do Seu Antônio",carros,pecas,lojas,mov:mov.sort((a,b)=>b.data.localeCompare(a.data))};
+  return {v:1,nome:"Garagem do Diógenes",carros,pecas,lojas,mov:mov.sort((a,b)=>b.data.localeCompare(a.data))};
 }
 
 /* ================= estado e armazenamento ================= */
 const KEY="kria-garagem-v3";
 let D; try{ D=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
 if(!D||!D.carros) D=demo();
+if(D.nome==="Garagem do Seu Antônio") D.nome="Garagem do Diógenes";
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} };
 save();
 const S={view:"garagem",carro:null,tab:"pecas",q:"",marca:"Todas",bq:"",bOnly:false};
@@ -366,7 +376,7 @@ function vGaragem(){
   const q=norm(S.q);
   const list=D.carros.filter(c=>(S.marca==="Todas"||c.marca===S.marca)&&(!q||norm(`${c.marca} ${c.modelo} ${c.versao} ${c.ano} ${c.cor}`).includes(q)));
   const zer=D.pecas.filter(p=>p.qtd<=0).length, tot=D.pecas.reduce((a,p)=>a+Math.max(0,p.qtd),0);
-  return `<header class="hd"><button class="gear" data-act="ajustes" aria-label="Ajustes">${ic("gear",1.6)}</button><div class="ov">Coleção</div><h1>${esc(D.nome)}</h1>
+  return `<header class="hd"><button class="gear" data-act="ajustes" aria-label="Ajustes">${ic("gear",1.6)}</button><div class="brand"><span class="logo">${LOGO}</span><div><div class="ov">Coleção</div><h1>${esc(D.nome)}</h1></div></div>
    <div class="stats"><div class="st"><b class="num">${D.carros.length}</b><span>carros</span></div><div class="st"><b class="num">${tot}</b><span>peças em casa</span></div><div class="st ${zer?"alert":""}" data-go="compras" style="cursor:pointer"><b class="num">${zer}</b><span>zeradas</span></div></div></header>
   <div class="wrap"><div class="search">${ic("search")}<input id="q" placeholder="Buscar carro, ano ou cor" value="${esc(S.q)}" autocomplete="off"></div>
    <div class="chips">${marcas.map(m=>`<button class="chip ${S.marca===m?"on":""}" data-marca="${esc(m)}">${esc(m)}</button>`).join("")}</div>
