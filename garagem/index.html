@@ -183,6 +183,15 @@ a{color:inherit;text-decoration:none}
 .prev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;margin-bottom:12px}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:.2s;z-index:60;max-width:88vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.ml-btn{background:#FFE600;border-color:#E8D100;color:#2D3277}
+.ml{display:flex;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:9px;align-items:center}
+.ml .th{width:64px;height:64px;flex:none;border-radius:10px;background:#F4F1EA;display:grid;place-items:center;overflow:hidden}
+.ml .th svg{width:40px;height:40px;color:#B9AF9C}
+.ml .t{font-size:14px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ml .pr{font-family:var(--f-disp);font-size:20px;font-weight:600;margin-top:3px}
+.ml .sm{font-size:12px;color:var(--muted)}
+.ml .fr{color:#00A650;font-weight:700;font-size:12px}
+.ml-tag{display:inline-block;font-size:11px;font-weight:700;background:#FFE600;color:#2D3277;border-radius:6px;padding:2px 7px;margin-bottom:8px}
 .kria{text-align:center;font-size:11px;color:var(--muted);padding:18px 0 4px;letter-spacing:.04em}
 .kria b{color:var(--ink2)}
 </style>
@@ -222,6 +231,7 @@ const I={
  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
  hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+ ml:'<path d="M3 13c3-5 15-5 18 0"/><path d="M3 13c0 4 4 7 9 7s9-3 9-7"/><path d="M8 12.5l2.5 1.6c.9.6 2.1.6 3 0l2.5-1.6"/>',
  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
 };
 const ic=(k,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]||""}</svg>`;
@@ -305,7 +315,7 @@ const LOJAS0=[
  {id:"l2",nome:"Casa do Opala",endereco:"Rua Padre Mororó, 455 · Centro · Fortaleza",tel:"(85) 98800-4552",link:"",obs:"Peças de Opala, Caravan, Veraneio e C10. Tem retífica parceira.",carros:"chevr"},
  {id:"l3",nome:"V8 Clássicos",endereco:"Rua Guilherme Rocha, 980 · Centro · Fortaleza",tel:"(85) 98800-9803",link:"",obs:"Maverick, Galaxie, Landau, Dodge. Encomenda peça de São Paulo em 5 dias.",carros:"v8"},
  {id:"l4",nome:"Ferro-velho do Zé (Maracanaú)",endereco:"Av. Mendel Steinbruch, km 2 · Maracanaú",tel:"(85) 98800-2020",link:"",obs:"Bom para frisos, emblemas e peças de lata. Ligar antes.",carros:"todos"},
- {id:"l5",nome:"Mercado Livre · loja Antigos SP",endereco:"Compra online · entrega em 7 dias",tel:"",link:"https://www.mercadolivre.com.br",obs:"Melhor preço em kit de borrachas e vedação.",carros:"importado"},
+ {id:"l5",nome:"Mercado Livre",endereco:"Compra online",tel:"",link:"https://www.mercadolivre.com.br",obs:"Onde ele compra a maioria das peças. Use o botão Mercado Livre em cada peça para ver 3 opções.",carros:"todos"},
  {id:"l6",nome:"Willys Peças Nordeste",endereco:"Rua Jaime Benévolo, 310 · Fátima · Fortaleza",tel:"(85) 98800-3105",link:"",obs:"Jeep, Rural e Aero. Também tem peças de Gurgel.",carros:"willys"},
 ];
 function grupo(c){ if(AR.includes(c.modelo)) return "ar"; if(c.marca==="Willys"||c.marca==="Gurgel"||c.marca==="DKW-Vemag"||c.marca==="Simca") return "willys"; if(["Maverick","Charger","Dart","Galaxie","Landau"].includes(c.modelo)) return "v8"; if(["Bel Air","Mustang","Impala"].includes(c.modelo)) return "importado"; if(c.marca==="Chevrolet") return "chevr"; return "ford"; }
@@ -319,7 +329,7 @@ function demo(){
     lista.slice(0,8+Math.floor(r()*9)).forEach(n=>{
       const min=r()<.8?1:2; let q=1+Math.floor(r()*4); if(r()<.09) q=0;
       const lj=LOJAS0.find(l=>l.carros===g)||LOJAS0[3];
-      pecas.push({id:uid(),carroId:c.id,nome:n,codigo:"",qtd:q,min,local:LOCAIS[Math.floor(r()*LOCAIS.length)],preco:Math.round((20+r()*260)/5)*5,lojaId:r()<.85?lj.id:"l4",obs:""});
+      pecas.push({id:uid(),carroId:c.id,nome:n,codigo:"",qtd:q,min,local:LOCAIS[Math.floor(r()*LOCAIS.length)],preco:Math.round((20+r()*260)/5)*5,lojaId:r()<.6?"l5":r()<.8?lj.id:"l4",obs:""});
     });
   });
   const d=new Date(); for(let i=0;i<14;i++){ const p=pecas[Math.floor(r()*pecas.length)]; const dd=new Date(d); dd.setDate(d.getDate()-Math.floor(r()*60)-1); mov.push({id:uid(),pecaId:p.id,carroId:p.carroId,nome:p.nome,tipo:r()<.6?"uso":"entrada",qtd:1+Math.floor(r()*2),data:`${dd.getFullYear()}-${pad(dd.getMonth()+1)}-${pad(dd.getDate())}`,obs:""}); }
@@ -328,7 +338,7 @@ function demo(){
 }
 
 /* ================= estado e armazenamento ================= */
-const KEY="kria-garagem-v2";
+const KEY="kria-garagem-v3";
 let D; try{ D=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
 if(!D||!D.carros) D=demo();
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} };
@@ -380,7 +390,7 @@ function vCarro(){
     body=`${z?`<div class="note"><b style="color:var(--red)">${z} peça${z>1?"s":""} zerada${z>1?"s":""}.</b> Já estão na lista de compras.</div>`:""}
      ${ps.map(p=>`<div class="part"><div class="q ${sit(p)}"><b class="num">${p.qtd}</b><small>${p.qtd<=0?"ZERADA":p.qtd===1?"UNID.":"UNID."}</small></div>
        <div class="i" data-pe="${p.id}" style="cursor:pointer"><div class="n">${esc(p.nome)}</div><div class="s">${esc(p.local)}${p.lojaId&&loja(p.lojaId)?` · ${esc(loja(p.lojaId).nome)}`:""}</div></div>
-       <div class="acts"><button class="btn use" data-usar="${p.id}" ${p.qtd<=0?"disabled":""}>${ic("wrench",1.8)}Usei</button><button class="btn sm" data-entrada="${p.id}">${ic("plus",2)}Chegou</button></div></div>`).join("")||`<div class="empty">Nenhuma peça cadastrada para este carro ainda.</div>`}
+       <div class="acts"><button class="btn use" data-usar="${p.id}" ${p.qtd<=0?"disabled":""}>${ic("wrench",1.8)}Usei</button><button class="btn sm" data-entrada="${p.id}">${ic("plus",2)}Chegou</button><button class="btn sm ml-btn" data-ml="${p.id}">${ic("search",2)}Mercado Livre</button></div></div>`).join("")||`<div class="empty">Nenhuma peça cadastrada para este carro ainda.</div>`}
      <button class="btn p w" data-act="novaPeca" style="margin-top:6px">${ic("plus",2)}Adicionar peça ao estoque</button>`;
   } else if(T==="lojas"){
     body=`<div class="note">Onde comprar peças para o ${esc(c.modelo)}. O endereço abre no mapa e o telefone no WhatsApp.</div>${ls.map(shopCard).join("")||`<div class="empty">Nenhuma loja salva para este carro.</div>`}
@@ -438,7 +448,7 @@ function vCompras(){
    <div class="wrap"><div class="note">Entra aqui sozinha toda peça que zerou ou ficou abaixo do mínimo. Quando comprar, toque em <b>Comprei</b> e o estoque volta.</div>
    ${Object.entries(by).map(([k,ps])=>{ const l=k==="_"?null:loja(k);
      return `<div class="res"><div class="h"><span>${l?esc(l.nome):"Sem loja definida"}</span>${l?`<button class="btn sm" data-sharel="${k}">${ic("wa")}Pedir</button>`:""}</div>
-      ${ps.map(p=>{ const c=carro(p.carroId); return `<div class="buy"><span class="pill ${sit(p)}" style="min-width:58px;justify-content:center">${p.qtd<=0?"zerada":"resta "+p.qtd}</span><div class="i"><div style="font-weight:600">${esc(p.nome)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(nomeCarro(c))}${p.preco?` · último preço ${brl(p.preco)}`:""}</div></div><button class="btn sm p" data-entrada="${p.id}">Comprei</button></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Nada para comprar. Estoque em dia.</div>`}
+      ${ps.map(p=>{ const c=carro(p.carroId); return `<div class="buy"><span class="pill ${sit(p)}" style="min-width:58px;justify-content:center">${p.qtd<=0?"zerada":"resta "+p.qtd}</span><div class="i"><div style="font-weight:600">${esc(p.nome)}</div><div style="font-size:12.5px;color:var(--muted)">${esc(nomeCarro(c))}${p.preco?` · último preço ${brl(p.preco)}`:""}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm ml-btn" data-ml="${p.id}">${ic("search",2)}Buscar</button><button class="btn sm p" data-entrada="${p.id}">Comprei</button></div></div>`; }).join("")}</div>`; }).join("")||`<div class="empty">Nada para comprar. Estoque em dia.</div>`}
    <button class="btn w" data-act="shareAll" style="margin-top:4px">${ic("share")}Mandar a lista completa no WhatsApp</button></div>`;
 }
 function vLojas(){
@@ -504,6 +514,29 @@ function lojaSheet(id){
    <div class="fld"><label>Carros que essa loja atende</label><div class="chips" style="flex-wrap:wrap;padding-top:2px">${D.carros.map(c=>`<button class="chip ${l.carros.includes(c.id)?"on":""}" data-lc="${c.id}">${esc(c.modelo)} ${c.ano}</button>`).join("")}</div></div>
    <button class="btn p w" data-salvaloja="${id||""}">Salvar loja</button>${id?`<button class="btn w" data-delloja="${id}" style="margin-top:8px;color:var(--red)">Remover loja</button>`:""}`);
 }
+/* ---------- Mercado Livre ----------
+   Na versão final, ML_PROXY aponta para um servidor da Kria (Cloudflare Worker) que consulta o Mercado Livre
+   e devolve as 3 melhores opções. Sem ele, o protótipo mostra resultados de exemplo com o link real da busca. */
+const ML_PROXY = window.ML_PROXY || "";
+const mlTermo = p => { const c=carro(p.carroId); return `${p.nome} ${c.modelo} ${c.ano}`; };
+const mlBusca = t => "https://lista.mercadolivre.com.br/" + encodeURIComponent(norm(t).replace(/[^a-z0-9 ]/g," ").trim().replace(/\s+/g,"-"));
+async function mlResultados(p){
+  const termo=mlTermo(p);
+  if(ML_PROXY){ try{ const r=await fetch(ML_PROXY+"?q="+encodeURIComponent(termo)); if(r.ok){ const j=await r.json(); return {real:true,itens:(j.itens||[]).slice(0,3)}; } }catch(e){} }
+  const r=rng(p.id+termo), base=p.preco||Math.round(40+r()*160), c=carro(p.carroId);
+  const vend=["Antigos Peças SP","Retrô Auto Parts","Garagem Clássica","Loja do Colecionador","Peças Raras BR"];
+  const itens=[0,1,2].map(i=>({titulo:`${p.nome} ${c.marca} ${c.modelo} ${c.ano-1-i}-${c.ano+2+i}${i===0?" original":i===1?" 1ª linha":" kit"}`,preco:Math.round(base*(0.82+i*0.17+r()*0.12)*100)/100,vendedor:vend[Math.floor(r()*vend.length)],frete:i!==2,link:mlBusca(termo)}));
+  return {real:false,itens};
+}
+async function mlSheet(id){
+  const p=peca(id), c=carro(p.carroId), termo=mlTermo(p);
+  sheet(`<span class="ml-tag">MERCADO LIVRE</span><h3>${esc(p.nome)}</h3><div class="sub">Para ${esc(nomeCarro(c))} · você tem ${Math.max(0,p.qtd)} em casa</div><div id="mlRes"><div class="empty">Procurando as melhores opções…</div></div>`);
+  const res=await mlResultados(p); const box=$("#mlRes"); if(!box) return;
+  box.innerHTML=`${res.real?"":`<div class="note" style="margin-top:0">Resultados de exemplo. Na versão final, estas 3 opções vêm do Mercado Livre na hora, com foto, preço e frete reais.</div>`}
+   ${res.itens.map(x=>`<div class="ml"><div class="th">${x.foto?`<img src="${esc(x.foto)}" alt="" style="width:100%;height:100%;object-fit:cover">`:ic("box",1.4)}</div><div style="flex:1;min-width:0"><div class="t">${esc(x.titulo)}</div><div class="pr num">${brl(x.preco)}</div><div class="sm">${x.frete?`<span class="fr">Frete grátis</span> · `:""}${esc(x.vendedor||"")}</div>
+     <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><a class="btn sm ml-btn" href="${esc(x.link)}" target="_blank" rel="noopener">Ver no Mercado Livre</a><button class="btn sm" data-mlcompra="${p.id}|${String(x.preco).replace(".",",")}">Comprei esse</button></div></div></div>`).join("")}
+   <a class="btn w" href="${esc(mlBusca(termo))}" target="_blank" rel="noopener" style="margin-top:4px">${ic("search",2)}Ver todos os resultados no Mercado Livre</a>`;
+}
 function ajustesSheet(){
   sheet(`<h3>Ajustes</h3><div class="sub">Os dados ficam salvos neste celular.</div>
    <div class="fld"><label>Nome da garagem</label><input id="aNome" value="${esc(D.nome)}"></div>
@@ -516,7 +549,7 @@ const lojaMsg=(ps,l)=>`Olá${l?", "+l.nome:""}! Preciso cotar:\n`+ps.map(p=>`•
 /* ================= eventos ================= */
 document.addEventListener("click",e=>{
   if(e.target.id==="scrim"){ close(); return; }
-  const t=e.target.closest("[data-go],[data-car],[data-tab],[data-marca],[data-act],[data-usar],[data-entrada],[data-pe],[data-step],[data-confirmuso],[data-confirmentrada],[data-salvapeca],[data-delpeca],[data-tipo],[data-cor],[data-salvacarro],[data-editloja],[data-lc],[data-salvaloja],[data-delloja],[data-sug],[data-bonly],[data-sharel]");
+  const t=e.target.closest("[data-go],[data-car],[data-tab],[data-marca],[data-act],[data-usar],[data-entrada],[data-pe],[data-step],[data-confirmuso],[data-confirmentrada],[data-salvapeca],[data-delpeca],[data-tipo],[data-cor],[data-salvacarro],[data-editloja],[data-lc],[data-salvaloja],[data-delloja],[data-sug],[data-bonly],[data-sharel],[data-ml],[data-mlcompra]");
   if(!t) return; const d=t.dataset;
   if(d.go){ S.view=d.go; close(); render(); scrollTo(0,0); return; }
   if(d.car){ S.carro=d.car; S.view="carro"; S.tab=d.tabgo||"pecas"; render(); scrollTo(0,0); return; }
@@ -524,6 +557,8 @@ document.addEventListener("click",e=>{
   if(d.marca){ S.marca=d.marca; render(); return; }
   if(d.sug){ S.bq=d.sug; S.focusBq=true; render(); return; }
   if(d.bonly!==undefined){ S.bOnly=d.bonly==="1"; render(); return; }
+  if(d.ml){ mlSheet(d.ml); return; }
+  if(d.mlcompra){ const [pid,pr]=d.mlcompra.split("|"); entradaSheet(pid); const ml=D.lojas.find(l=>/mercado livre/i.test(l.nome)); setTimeout(()=>{ if($("#ePreco")) $("#ePreco").value=pr; if(ml&&$("#eLoja")) $("#eLoja").value=ml.id; },0); return; }
   if(d.usar){ usarSheet(d.usar); return; }
   if(d.entrada){ entradaSheet(d.entrada); return; }
   if(d.pe){ pecaSheet(d.pe); return; }
