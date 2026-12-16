@@ -351,7 +351,7 @@ details p{margin:0 0 26px;color:var(--ink2);max-width:640px}
    <div class="cinfo"><div><small>Endereço</small><span>Av. Viena Weyne, 560 · Loja 5</span></div><div><small>Horários</small><span>Seg a sex, 6h às 21h · Sáb, 7h às 12h</span></div><div><small>Instagram</small><a href="https://www.instagram.com/amovi.studio/" target="_blank" rel="noopener">@amovi.studio</a></div>
     <div class="mapbox"><iframe loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20Viena%20Weyne%2C%20560&output=embed"></iframe></div></div></div>
   <div class="giant" id="giant"><span>A</span><span>M</span><span>O</span><span>V</span><span>I</span></div>
-  <div class="foot"><span>Fisioterapia · Pilates · Bem-estar</span><span><a href="https://www.instagram.com/amovi.studio/" target="_blank" rel="noopener">Instagram</a> · <a href="#" data-agendar>Agendar</a></span><span>Site e sistema por Kria</span></div>
+  <div class="foot"><span>Fisioterapia · Pilates · Bem-estar</span><span><a href="https://www.instagram.com/amovi.studio/" target="_blank" rel="noopener">Instagram</a> · <a href="#" data-agendar>Agendar</a></span><span><a href="sistema/">Acesso do studio</a> · Site e sistema por Kria</span></div>
 </div></section>
 <button class="wa" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/><path d="M9 9c0 3 2.5 6 6 6"/></svg></button>
 <div class="ov" id="ov"><div class="bk" id="bk"></div></div>
@@ -479,7 +479,7 @@ document.addEventListener("click",e=>{
   if(d.d){ B.dia=d.d; B.hora=""; render(); return; }
   if(d.h){ B.hora=d.h; render(); return; }
   if(d.back!==undefined){ if(B.step===2){ B.nome=$("#bN").value; B.tel=$("#bT").value; B.obs=$("#bO").value; } B.step--; render(); return; }
-  if(d.next!==undefined){ if(B.step===2){ B.nome=$("#bN").value.trim(); B.tel=$("#bT").value.trim(); B.obs=$("#bO").value.trim(); if(!B.nome||B.tel.replace(/\D/g,"").length<10){ $("#bN").style.borderColor=B.nome?"":"#B5362A"; $("#bT").style.borderColor="#B5362A"; return; } } B.step++; render(); return; }
+  if(d.next!==undefined){ if(B.step===2){ B.nome=$("#bN").value.trim(); B.tel=$("#bT").value.trim(); B.obs=$("#bO").value.trim(); if(!B.nome||B.tel.replace(/\D/g,"").length<10){ $("#bN").style.borderColor=B.nome?"":"#B5362A"; $("#bT").style.borderColor="#B5362A"; return; } try{ const k="amovi-agendamentos-site"; const L=JSON.parse(localStorage.getItem(k)||"[]"); const dd=new Date(B.dia); L.push({id:Date.now(),mod:B.mod,dia:`${dd.getFullYear()}-${pad(dd.getMonth()+1)}-${pad(dd.getDate())}`,hora:B.hora,nome:B.nome,tel:B.tel,obs:B.obs,criado:new Date().toISOString()}); localStorage.setItem(k,JSON.stringify(L)); }catch(e){} } B.step++; render(); return; }
 });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") fechar(); });
 const iniciar=()=>{ intro(); if(ST) setTimeout(()=>ST.refresh(),900); };
