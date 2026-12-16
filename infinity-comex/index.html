@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0B">
+<title>Infinity Comex · Gestão de importação</title>
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0A0A0B; --bg2:#0F0F11; --card:#141417; --card2:#1A1A1E; --line:#26262B; --line2:#1E1E22;
+  --ink:#F2EFE8; --ink2:#C4C0B7; --muted:#86827A;
+  --gold:#D4AF5A; --gold2:#A9832F; --gold-bg:rgba(212,175,90,.1); --silver:#C9CDD3;
+  --gold-grad:linear-gradient(135deg,#F3D58A 0%,#D4AF5A 40%,#9C7A2C 100%);
+  --silver-grad:linear-gradient(135deg,#F4F5F7 0%,#BFC4CA 50%,#7E848C 100%);
+  --ok:#5DBB8A; --ok-bg:rgba(93,187,138,.12); --wn:#E3A64A; --wn-bg:rgba(227,166,74,.12); --bd:#E0675C; --bd-bg:rgba(224,103,92,.12); --bl:#6FA4E0; --bl-bg:rgba(111,164,224,.12);
+  --f-ui:'Manrope',system-ui,sans-serif; --f-disp:'Jost',system-ui,sans-serif; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.gold{color:var(--gold)}
+svg.i{width:18px;height:18px;flex:none}
+/* layout */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#0E0E10,#09090A);border-right:1px solid var(--line2);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.side .brand{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px 22px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.side .brand img{width:150px}
+.side .brand span{font-family:var(--f-disp);font-weight:300;letter-spacing:.42em;font-size:10.5px;color:var(--muted);margin-top:6px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--ink2);cursor:pointer;font-weight:600;font-size:14px;border:0;background:none;width:100%;text-align:left}
+.nav:hover{background:var(--card)}
+.nav.on{background:var(--gold-bg);color:var(--gold)}
+.nav .b{margin-left:auto;font-size:11px;background:var(--card2);color:var(--ink2);padding:1px 7px;border-radius:99px}
+.side .foot{margin-top:auto;border-top:1px solid var(--line2);padding-top:14px;display:flex;gap:10px;align-items:center}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--gold-grad);color:#1a1405;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.main{min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 30px 6px;flex-wrap:wrap}
+.top h1{font-family:var(--f-disp);font-weight:400;font-size:28px;letter-spacing:.02em;margin:0}
+.top .sub{color:var(--muted);font-size:13.5px;margin-top:3px}
+.top .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.content{padding:16px 30px 50px}
+.fx{display:flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--ink2)}
+.fx b{color:var(--ink);font-weight:700}
+.fx .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(93,187,138,.2)}
+/* botões, campos */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#3a3a40}
+.btn.p{background:var(--gold-grad);border-color:transparent;color:#1B1404}
+.btn.p:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.btn.wa{background:#1F8F55;border-color:#1F8F55;color:#fff}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:700}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none}
+.fld input:focus,.fld select:focus{border-color:var(--gold2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+/* cards e kpis */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.card .ch{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line2)}
+.card .ch h3{margin:0;font-family:var(--f-disp);font-weight:500;font-size:16px;letter-spacing:.02em}
+.card .cb{padding:16px 18px}
+.kpi{padding:16px 18px;position:relative;overflow:hidden}
+.kpi .l{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi .v{font-family:var(--f-disp);font-size:28px;font-weight:400;margin-top:6px;letter-spacing:.01em}
+.kpi .d{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.kpi.hl{border-color:rgba(212,175,90,.35);background:linear-gradient(160deg,rgba(212,175,90,.12),var(--card) 55%)}
+.kpi.hl .v{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--ink2);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.wn{background:var(--wn-bg);color:var(--wn)}.tag.bd{background:var(--bd-bg);color:var(--bd)}.tag.bl{background:var(--bl-bg);color:var(--bl)}.tag.gd{background:var(--gold-bg);color:var(--gold)}
+/* kanban */
+.kb{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity}
+.col{flex:0 0 262px;background:var(--bg2);border:1px solid var(--line2);border-radius:var(--r);display:flex;flex-direction:column;max-height:calc(100vh - 290px);min-height:360px;scroll-snap-align:start}
+.col.over{border-color:var(--gold2);background:#121108}
+.col .hd{padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line2)}
+.col .hd .n{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold2);color:var(--gold);display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.col .hd b{font-size:13.5px}
+.col .hd .c{margin-left:auto;color:var(--muted);font-size:12px}
+.col .bd{padding:10px;display:flex;flex-direction:column;gap:9px;overflow-y:auto}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;cursor:pointer;transition:border-color .15s,transform .15s}
+.pc:hover{border-color:rgba(212,175,90,.45);transform:translateY(-1px)}
+.pc.drag{opacity:.4}
+.pc .car{margin:-2px -4px 2px}
+.pc .car svg{width:100%;height:auto;display:block}
+.pc .t{font-weight:700;font-size:14px;line-height:1.2}
+.pc .s{font-size:12px;color:var(--muted);margin-top:2px}
+.pc .r{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:6px}
+.bar{height:4px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;background:var(--gold-grad)}
+/* tabelas */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#17171a}
+.tbl .r{text-align:right}
+.tbl tfoot td{font-weight:800;border-top:1px solid var(--line);border-bottom:0}
+.mini{width:70px}.mini svg{width:100%;height:auto;display:block}
+/* gaveta do processo */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:.2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100vw);background:var(--bg2);border-left:1px solid var(--line);z-index:41;transform:translateX(100%);transition:transform .25s;overflow-y:auto}
+.drawer.on{transform:none}
+.dw-hero{position:relative;padding:22px 26px 0;background:radial-gradient(ellipse at 70% 0%,rgba(212,175,90,.16),transparent 60%)}
+.dw-hero .car{max-width:420px;margin:0 auto}.dw-hero .car svg{width:100%;height:auto}
+.x{position:absolute;right:18px;top:18px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;z-index:2}
+.dw-title{padding:6px 26px 0}
+.dw-title .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.dw-title h2{font-family:var(--f-disp);font-weight:400;font-size:28px;margin:4px 0 2px}
+.dw-tabs{display:flex;gap:4px;padding:16px 26px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2);z-index:1;overflow-x:auto}
+.dw-tabs button{border:0;background:none;padding:10px 12px;color:var(--muted);font-weight:700;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.dw-tabs button.on{color:var(--gold);border-color:var(--gold)}
+.dw-body{padding:20px 26px 40px}
+.steps{display:flex;gap:0;margin:16px 0 6px}
+.steps .st{flex:1;position:relative;text-align:center;font-size:10.5px;color:var(--muted);padding-top:22px}
+.steps .st::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:var(--line)}
+.steps .st:first-child::before{left:50%}.steps .st:last-child::before{right:50%}
+.steps .st i{position:absolute;top:1px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--bg2);border:2px solid var(--line);z-index:1}
+.steps .st.done::before,.steps .st.cur::before{background:var(--gold2)}
+.steps .st.done i{background:var(--gold);border-color:var(--gold)}
+.steps .st.cur i{background:var(--bg2);border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,90,.2)}
+.steps .st.cur{color:var(--gold);font-weight:700}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .e{position:relative;padding:0 0 18px}
+.tl .e::before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--line)}
+.tl .e.done::before{background:var(--gold);border-color:var(--gold)}
+.tl .e.cur::before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,90,.18)}
+.tl .e b{font-size:14px}.tl .e .s{font-size:12.5px;color:var(--muted)}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.info dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.info dd{margin:3px 0 0;font-weight:600}
+.linkbox{display:flex;gap:8px;align-items:center;background:var(--card);border:1px dashed var(--gold2);border-radius:12px;padding:12px 14px;margin-top:14px;flex-wrap:wrap}
+.linkbox code{flex:1;min-width:200px;font-size:12.5px;color:var(--gold);word-break:break-all}
+/* orçamento */
+.orc{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;align-items:start}
+.res{position:sticky;top:16px}
+.res .tot{padding:18px;border-bottom:1px solid var(--line2)}
+.res .tot .v{font-family:var(--f-disp);font-size:34px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 18px;font-size:13.5px}
+.ln span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.ln.h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:800;padding-top:14px}
+.ln.st{border-top:1px solid var(--line2);font-weight:800;margin-top:4px;padding-top:10px}
+.stack{display:flex;height:10px;border-radius:9px;overflow:hidden;margin:12px 0 6px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;color:var(--ink2);font-weight:700;cursor:pointer}
+.seg button.on{background:var(--card2);color:var(--gold)}
+/* gráfico */
+.bars{display:flex;align-items:flex-end;gap:14px;height:190px;padding:10px 4px 0}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bars .pair{display:flex;gap:4px;align-items:flex-end;width:100%;justify-content:center;flex:1}
+.bars .pair i{width:38%;max-width:26px;border-radius:5px 5px 0 0}
+.bars .b small{color:var(--muted);font-size:11.5px}
+/* login */
+.login{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr}
+.login .art{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:44px 52px;background:radial-gradient(ellipse at 30% 30%,rgba(212,175,90,.13),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(201,205,211,.08),transparent 50%),#070708}
+.login .art .lg{width:min(420px,80%);margin:auto}
+.login .art .q{font-family:var(--f-disp);font-weight:300;font-size:22px;letter-spacing:.02em;color:var(--ink2);max-width:460px}
+.login .art .routes{position:absolute;inset:0;opacity:.35;pointer-events:none}
+.login .form{display:flex;align-items:center;justify-content:center;padding:40px;background:var(--bg2);border-left:1px solid var(--line2)}
+.login .form>div{width:100%;max-width:360px}
+.login h2{font-family:var(--f-disp);font-weight:400;font-size:30px;margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--card2);border:1px solid var(--gold2);color:var(--ink);padding:12px 18px;border-radius:12px;z-index:60;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:50;background:rgba(0,0,0,.65);padding:16px}
+.modal.on{display:grid}
+.modal .box{background:var(--bg2);border:1px solid var(--line);border-radius:18px;width:min(520px,100%);max-height:90vh;overflow-y:auto;padding:22px}
+.modal h3{font-family:var(--f-disp);font-weight:400;font-size:22px;margin:0 0 4px}
+.wa-msg{background:#0B1D14;border:1px solid #1E4A33;border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:13.5px;color:#D8F0E2;margin:12px 0}
+.mbar{display:none}
+@media (max-width:1100px){ .orc{grid-template-columns:1fr} .res{position:static} .g4{grid-template-columns:1fr 1fr} }
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .mbar{display:flex;position:sticky;top:0;z-index:20;background:#09090A;border-bottom:1px solid var(--line2);padding:10px 14px;gap:8px;align-items:center;overflow-x:auto}
+  .mbar img{height:26px;margin-right:6px}
+  .mbar .nav{width:auto;padding:8px 12px;font-size:13px;white-space:nowrap}
+  .top,.content{padding-left:16px;padding-right:16px}
+  .g2,.g3{grid-template-columns:1fr}
+  .login{grid-template-columns:1fr}.login .art{min-height:300px;padding:28px}
+  .col{flex-basis:240px}
+  .kpi .v{font-size:21px!important}.kpi{padding:13px 14px}.top h1{font-size:24px}
+  .dw-hero,.dw-title,.dw-body{padding-left:18px;padding-right:18px}.dw-tabs{padding:12px 18px 0}
+  .tbl .hm{display:none}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .side,.mbar,.top .acts,.noprint,.toast{display:none!important}
+  .app{display:block}.content{padding:0}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="dados.js"></script>
+<script>
+(function(){
+"use strict";
+const {ETAPAS,ORIGENS,calcular,carSVG,brl,brl0,moeda,fmtD,fmtDC,fmtDE,diasAte,esc,iso,addD,HOJE}=IC;
+const $=s=>document.querySelector(s);
+let D=IC.load(); IC.save(D);
+const S={logado:false,view:"painel",proc:null,dtab:"geral",orc:null,orcPerfil:null,finMes:0,q:"",cliSel:null};
+const I={
+ painel:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ orc:'<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/>',
+ custo:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+ fin:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+ cli:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.3 3.3 0 0 1 0 6.4M18 14.7c1.8.7 3 2.4 3.5 5.3"/>',
+ aliq:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+ ship:'<path d="M3 16l1.5 4h15L21 16H3z"/><path d="M6 16V9h12v7M9 9V5h6v4"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>', link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ wa:'<path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/>', next:'<path d="M5 12h14M13 6l6 6-6 6"/>', print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2"/><rect x="6" y="14" width="12" height="7"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>', doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>', refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>', out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>', eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+};
+const ic=(k,w=1.7)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]||""}</svg>`;
+const cli=id=>D.clientes.find(c=>c.id===id);
+const proc=id=>D.processos.find(p=>p.id===id);
+const perfil=id=>D.perfis.find(p=>p.id===id)||D.perfis[0];
+const first=s=>/^(Grupo|Clube|Auto|Loja)\b/i.test(s)?s:s.replace(/^(Dra?\.)\s*/,"").split(" ")[0];
+const nomeCarro=p=>`${p.marca} ${p.modelo} ${p.ano}`;
+const pago=p=>p.pagamentos.filter(x=>x.pago).reduce((a,x)=>a+x.valor,0);
+const aberto=p=>p.venda-pago(p);
+const custoReal=p=>p.custos.reduce((a,c)=>a+(c.real??0),0);
+const custoPrev=p=>p.custos.reduce((a,c)=>a+c.previsto,0);
+const custoProj=p=>p.custos.reduce((a,c)=>a+(c.real??c.previsto),0);
+const linkCli=p=>new URL("acompanhar.html#"+p.token,location.href).href;
+function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),2800); }
+const save=()=>IC.save(D);
+
+/* ---------------- telas ---------------- */
+const NAV=[["painel","Processos","painel"],["orc","Orçamento","orc"],["custos","Custos","custo"],["fin","Financeiro","fin"],["clientes","Clientes","cli"],["aliq","Alíquotas e câmbio","aliq"]];
+function render(){
+  if(!S.logado){ $("#root").innerHTML=vLogin(); return; }
+  const v=S.view; const ativos=D.processos.filter(p=>p.etapa<7).length;
+  const navs=NAV.map(([k,l,i])=>`<button class="nav ${v===k?"on":""}" data-v="${k}">${ic(i)}${l}${k==="painel"?`<span class="b">${ativos}</span>`:""}</button>`).join("");
+  $("#root").innerHTML=`<div class="app"><aside class="side"><div class="brand"><img src="logo-t.png" alt="Infinity Comex"></div>${navs}
+    <div class="foot"><span class="avatar">IC</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px">Diretoria</div><div class="muted" style="font-size:12px">Infinity Comex BR</div></div><button class="btn ghost sm" data-act="sair" title="Sair">${ic("out")}</button></div></aside>
+   <main class="main"><div class="mbar"><img src="simbolo-t.png" alt="">${navs}</div>${({painel:vPainel,orc:vOrc,custos:vCustos,fin:vFin,clientes:vClientes,aliq:vAliq}[v]||vPainel)()}
+    <div class="muted noprint" style="text-align:center;font-size:11.5px;padding:0 0 26px;letter-spacing:.04em">Protótipo desenvolvido pela <b style="color:var(--ink2)">Kria</b> · dados de exemplo</div></main></div>`;
+  if(v==="painel") bindDnD();
+  if(v==="orc") calcOrc();
+}
+function top(t,sub,acts=""){ return `<div class="top"><div><h1>${t}</h1><div class="sub">${sub}</div></div><div class="acts">${fxBox()}${acts}</div></div>`; }
+function fxBox(){ return `<span class="fx" title="${D.cotEm?"Cotação de "+esc(D.cotEm):"Cotação de referência"}"><span class="dot"></span>Dólar <b class="num">${brl(D.cot.USD)}</b> · Euro <b class="num">${brl(D.cot.EUR)}</b> · Iene <b class="num">${(D.cot.JPY).toLocaleString("pt-BR",{minimumFractionDigits:4})}</b></span>`; }
+
+function vLogin(){
+  return `<div class="login"><div class="art"><svg class="routes" viewBox="0 0 600 600" preserveAspectRatio="none"><g fill="none" stroke="#D4AF5A" stroke-width=".8" stroke-dasharray="3 6"><path d="M40 420 C180 260 360 240 560 120"/><path d="M20 260 C200 340 380 380 580 330"/><path d="M60 560 C220 420 420 470 590 520"/></g><g fill="#D4AF5A"><circle cx="40" cy="420" r="3"/><circle cx="560" cy="120" r="3"/><circle cx="580" cy="330" r="3"/><circle cx="590" cy="520" r="3"/></g></svg>
+   <div></div><img class="lg" src="logo-t.png" alt="Infinity Comex"><div class="q">Do leilão lá fora até a garagem do cliente, com cada etapa sob controle.</div></div>
+   <div class="form"><div><h2>Bem-vindo</h2><p class="muted" style="margin:0 0 24px">Acesse a gestão de importações.</p>
+    <div class="fld"><label>E-mail</label><input value="diretoria@infinitycomex.com.br"></div><div class="fld"><label>Senha</label><input type="password" value="••••••••••"></div>
+    <button class="btn p" style="width:100%;justify-content:center;padding:13px" data-act="entrar">Entrar</button>
+    <p class="muted" style="font-size:12px;text-align:center;margin-top:16px">Protótipo de demonstração · dados fictícios</p></div></div></div>`;
+}
+
+/* ---------- painel / kanban ---------- */
+function vPainel(){
+  const ativos=D.processos.filter(p=>p.etapa<7), mar=D.processos.filter(p=>p.etapa===3||p.etapa===2);
+  const receber=ativos.reduce((a,p)=>a+aberto(p),0), lucro=ativos.reduce((a,p)=>a+(p.venda-custoProj(p)),0);
+  const prox=ativos.map(p=>({p,d:diasAte(p.entrega)})).sort((a,b)=>a.d-b.d).slice(0,1)[0];
+  const q=S.q.toLowerCase();
+  const list=D.processos.filter(p=>!q||`${nomeCarro(p)} ${cli(p.clienteId).nome} ${p.cod} ${p.origem}`.toLowerCase().includes(q));
+  return top("Processos",`${ativos.length} importações em andamento · ${D.processos.filter(p=>p.etapa===7).length} entregues`,`<button class="btn p" data-v="orc">${ic("plus",2)}Novo orçamento</button>`)+
+  `<div class="content"><div class="g4" style="margin-bottom:18px">
+    <div class="card kpi"><div class="l">Em andamento</div><div class="v num">${ativos.length}</div><div class="d">${mar.length} entre o porto e o mar agora</div></div>
+    <div class="card kpi"><div class="l">A receber dos clientes</div><div class="v num">${brl0(receber)}</div><div class="d">${ativos.filter(p=>p.pagamentos.some(x=>!x.pago&&diasAte(x.venc)<0)).length} com parcela vencida</div></div>
+    <div class="card kpi hl"><div class="l">Lucro previsto em carteira</div><div class="v num">${brl0(lucro)}</div><div class="d">margem média ${Math.round(lucro/ativos.reduce((a,p)=>a+p.venda,0)*100)}%</div></div>
+    <div class="card kpi"><div class="l">Próxima entrega</div><div class="v" style="font-size:20px;margin-top:10px">${prox?esc(prox.p.marca+" "+prox.p.modelo):"—"}</div><div class="d">${prox?`${esc(first(cli(prox.p.clienteId).nome))} · ${prox.d<=0?"hoje":"em "+prox.d+" dias"}`:""}</div></div></div>
+   <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap"><div class="fld" style="margin:0;flex:1;min-width:220px;max-width:360px"><input id="q" placeholder="Buscar carro, cliente ou código" value="${esc(S.q)}"></div><span class="muted" style="font-size:12.5px">Arraste o card para mudar a etapa. O cliente é avisado no WhatsApp.</span></div>
+   <div class="kb">${ETAPAS.map((e,i)=>{ const ps=list.filter(p=>p.etapa===i);
+     return `<div class="col" data-col="${i}"><div class="hd"><span class="n">${i+1}</span><b>${e.l}</b><span class="c">${ps.length}</span></div><div class="bd">${ps.map(cardP).join("")||`<div class="muted" style="font-size:12.5px;text-align:center;padding:20px 6px">Nenhum carro aqui</div>`}</div></div>`; }).join("")}</div></div>`;
+}
+function cardP(p){
+  const c=cli(p.clienteId), O=ORIGENS[p.origem], pct=Math.round(pago(p)/p.venda*100), d=diasAte(p.entrega), venc=p.pagamentos.some(x=>!x.pago&&diasAte(x.venc)<0);
+  return `<div class="pc" draggable="true" data-p="${p.id}"><div class="car">${carSVG(p.tipo,p.cor)}</div><div class="t">${esc(p.marca)} ${esc(p.modelo)}</div><div class="s">${p.ano} · ${O.band} ${esc(p.origem)} · ${esc(p.cod)}</div>
+   <div class="r"><span style="font-size:12.5px;font-weight:600">${esc(c.nome)}</span>${p.etapa<7?`<span class="tag ${d<0?"bd":d<15?"gd":""}">${d<0?"atrasado":"chega "+fmtDE(p.entrega)}</span>`:`<span class="tag ok">entregue</span>`}</div>
+   <div class="bar"><i style="width:${pct}%"></i></div><div class="r" style="margin-top:5px"><span class="muted" style="font-size:11.5px">${pct}% pago</span>${venc?`<span class="tag bd">parcela vencida</span>`:""}</div></div>`;
+}
+function bindDnD(){
+  document.querySelectorAll(".pc").forEach(el=>{
+    el.addEventListener("dragstart",e=>{ e.dataTransfer.setData("text/plain",el.dataset.p); el.classList.add("drag"); });
+    el.addEventListener("dragend",()=>el.classList.remove("drag"));
+  });
+  document.querySelectorAll(".col").forEach(c=>{
+    c.addEventListener("dragover",e=>{ e.preventDefault(); c.classList.add("over"); });
+    c.addEventListener("dragleave",()=>c.classList.remove("over"));
+    c.addEventListener("drop",e=>{ e.preventDefault(); c.classList.remove("over"); const p=proc(e.dataTransfer.getData("text/plain")); const to=Number(c.dataset.col); if(p&&p.etapa!==to) moverEtapa(p,to); });
+  });
+}
+function moverEtapa(p,to){
+  const de=p.etapa; p.etapa=to;
+  p.hist=p.hist.filter(h=>ETAPAS.findIndex(e=>e.k===h.k)<to); p.hist.push({k:ETAPAS[to].k,data:iso(HOJE)});
+  if(to===7) p.entrega=iso(HOJE);
+  else { let d=new Date(HOJE); p.prev=[]; for(let k=to+1;k<ETAPAS.length;k++){ d=addD(d,ETAPAS[k-1].dias); p.prev.push({k:ETAPAS[k].k,data:iso(d)}); } p.entrega=p.prev[p.prev.length-1].data; }
+  p.docs.forEach((d,i)=>{ const e=[0,1,2,1,2,5,5,6,6,7][i]; d.ok=to>=e; });
+  save(); render(); if(S.proc===p.id) openProc(p.id);
+  avisar(p, to>de);
+}
+function msgEtapa(p){
+  const c=cli(p.clienteId), e=ETAPAS[p.etapa];
+  const extra={arrematado:"Seu carro foi arrematado! Agora vamos cuidar de tudo até ele chegar aí.",pago:"O pagamento ao leilão foi feito e a documentação de origem está liberada.",origem:"Ele já está no porto de origem, inspecionado e fotografado, aguardando o navio.",transito:`Ele embarcou e está navegando até o Brasil${p.navio?" no "+p.navio:""}. Previsão de entrega: ${fmtD(p.entrega)}.`,chegou:"Ele chegou ao Brasil! Agora começa a liberação na alfândega.",desembaraco:"Estamos na liberação aduaneira: impostos pagos e conferência da Receita.",documentacao:"Liberado! Agora é a parte de homologação, nota fiscal e emplacamento.",entregue:"Ele está pronto para ser entregue. Parabéns pela conquista!"}[e.k];
+  return `Olá, ${first(c.nome)}! Novidade sobre o seu ${p.marca} ${p.modelo} ${p.ano}:\n\n${extra}\n\nAcompanhe cada etapa pelo seu link exclusivo:\n${linkCli(p)}\n\nInfinity Comex BR`;
+}
+function avisar(p,frente=true){
+  const c=cli(p.clienteId); const tel=c.tel.replace(/\D/g,"");
+  modal(`<h3>${frente?"Etapa atualizada":"Etapa alterada"}</h3><div class="muted">${esc(nomeCarro(p))} agora está em <b class="gold">${ETAPAS[p.etapa].l}</b>. O link do cliente já mostra a mudança.</div>
+   <div class="wa-msg">${esc(msgEtapa(p))}</div>
+   <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" data-close>Agora não</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/55${tel}?text=${encodeURIComponent(msgEtapa(p))}">${ic("wa")}Enviar para ${esc(first(c.nome))}</a></div>`);
+}
+
+/* ---------- gaveta do processo ---------- */
+function openProc(id){ S.proc=id; const p=proc(id); const c=cli(p.clienteId), O=ORIGENS[p.origem];
+  const T=S.dtab; let body="";
+  if(T==="geral"){
+    const done=new Set(p.hist.map(h=>h.k)), datas=Object.fromEntries([...p.hist,...p.prev].map(h=>[h.k,h.data]));
+    body=`<div class="info"><div><dt>Cliente</dt><dd>${esc(c.nome)}</dd></div><div><dt>Leilão</dt><dd>${esc(p.leilao)}</dd></div><div><dt>Lote</dt><dd>${esc(p.lote)}</dd></div><div><dt>${p.ano<"1981"?"Chassi":"VIN"}</dt><dd style="font-size:12.5px">${esc(p.vin)}</dd></div><div><dt>Porto de origem</dt><dd>${O.band} ${esc(O.porto)}</dd></div><div><dt>${p.navio?"Navio":"Destino"}</dt><dd>${esc(p.navio||"Porto do Pecém · CE")}</dd></div><div><dt>Enquadramento</dt><dd>${esc(perfil(p.perfilId).nome)}</dd></div><div><dt>Entrega prevista</dt><dd>${fmtD(p.entrega)}</dd></div></div>
+     <h4 style="margin:22px 0 12px;font-family:var(--f-disp);font-weight:500;font-size:16px">Linha do tempo</h4>
+     <div class="tl">${ETAPAS.map((e,i)=>`<div class="e ${i<p.etapa?"done":i===p.etapa?"cur done":""}"><b>${e.l}</b> <span class="muted" style="font-size:12.5px">· ${i<=p.etapa?fmtD(datas[e.k]):"previsto "+fmtD(datas[e.k])}</span><div class="s">${e.d}</div></div>`).join("")}</div>
+     <div class="linkbox">${ic("link")}<code>${esc(linkCli(p))}</code><button class="btn sm" data-copy="${esc(linkCli(p))}">Copiar</button><a class="btn sm" href="${esc(linkCli(p))}" target="_blank" rel="noopener">${ic("eye")}Ver como o cliente</a></div>`;
+  } else if(T==="custos"){
+    const grp={origem:"Compra e transporte",trib:"Impostos e taxas",br:"Despesas no Brasil"};
+    body=`<table class="tbl"><thead><tr><th>Item</th><th class="r">Previsto</th><th class="r">Realizado</th><th class="r hm">Diferença</th></tr></thead><tbody>${Object.entries(grp).map(([g,l])=>`<tr><td colspan="4" style="color:var(--gold);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;padding-top:16px">${l}</td></tr>`+p.custos.filter(x=>x.grupo===g).map(x=>{ const df=x.real==null?null:x.real-x.previsto; return `<tr><td>${esc(x.nome)}</td><td class="r num">${brl0(x.previsto)}</td><td class="r num">${x.real==null?`<span class="muted">a lançar</span>`:brl0(x.real)}</td><td class="r num hm" style="color:${df==null?"":df>0?"var(--bd)":"var(--ok)"}">${df==null?"":(df>0?"+":"")+brl0(df)}</td></tr>`; }).join("")).join("")}</tbody>
+     <tfoot><tr><td>Total</td><td class="r num">${brl0(custoPrev(p))}</td><td class="r num">${brl0(custoReal(p))}</td><td class="r hm"></td></tr></tfoot></table>
+     <div class="g3" style="margin-top:16px"><div class="card kpi"><div class="l">Venda ao cliente</div><div class="v num" style="font-size:22px">${brl0(p.venda)}</div></div><div class="card kpi"><div class="l">Custo projetado</div><div class="v num" style="font-size:22px">${brl0(custoProj(p))}</div></div><div class="card kpi hl"><div class="l">Lucro projetado</div><div class="v num" style="font-size:22px">${brl0(p.venda-custoProj(p))}</div><div class="d">${Math.round((p.venda-custoProj(p))/p.venda*100)}% de margem</div></div></div>`;
+  } else if(T==="pag"){
+    body=`<table class="tbl"><thead><tr><th>Parcela</th><th>Vencimento</th><th class="r">Valor</th><th>Situação</th></tr></thead><tbody>${p.pagamentos.map((x,i)=>{ const d=diasAte(x.venc); return `<tr><td>${esc(x.desc)}</td><td>${fmtD(x.venc)}</td><td class="r num">${brl0(x.valor)}</td><td>${x.pago?`<span class="tag ok">pago ${fmtDC(x.pagoEm)}</span>`:d<0?`<span class="tag bd">vencida há ${-d}d</span> <button class="btn sm" data-baixa="${i}">Recebi</button>`:`<span class="tag wn">em aberto</span> <button class="btn sm" data-baixa="${i}">Recebi</button>`}</td></tr>`; }).join("")}</tbody>
+     <tfoot><tr><td colspan="2">Recebido ${brl0(pago(p))} de ${brl0(p.venda)}</td><td class="r num">${brl0(aberto(p))}</td><td>em aberto</td></tr></tfoot></table>`;
+  } else {
+    body=`<div class="muted" style="margin-bottom:12px;font-size:13px">O cliente vê no link quais documentos já estão prontos.</div>${p.docs.map((d,i)=>`<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)"><span style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:${d.ok?"var(--ok-bg)":"var(--card2)"};color:${d.ok?"var(--ok)":"var(--muted)"}">${ic(d.ok?"check":"doc",2)}</span><span style="flex:1">${esc(d.nome)}</span>${d.ok?`<span class="tag ok">recebido</span>`:`<button class="btn sm" data-doc="${i}">Marcar recebido</button>`}</div>`).join("")}`;
+  }
+  $("#drawer").innerHTML=`<button class="x" data-closedw aria-label="Fechar">${ic("x",2)}</button><div class="dw-hero"><div class="car">${carSVG(p.tipo,p.cor)}</div></div>
+   <div class="dw-title"><div class="k">${esc(p.cod)} · ${O.band} ${esc(p.origem)}</div><h2>${esc(p.marca)} ${esc(p.modelo)} <span class="muted">${p.ano}</span></h2>
+    <div class="steps">${ETAPAS.map((e,i)=>`<div class="st ${i<p.etapa?"done":i===p.etapa?"cur":""}"><i></i>${i===p.etapa?e.l:""}</div>`).join("")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${p.etapa<7?`<button class="btn p" data-avancar>${ic("next",2)}Avançar para "${ETAPAS[p.etapa+1].l}"</button>`:""}<button class="btn" data-enviarlink>${ic("wa")}Enviar link ao cliente</button></div></div>
+   <div class="dw-tabs">${[["geral","Acompanhamento"],["custos","Custos"],["pag","Pagamentos do cliente"],["docs","Documentos"]].map(([k,l])=>`<button class="${T===k?"on":""}" data-dtab="${k}">${l}</button>`).join("")}</div><div class="dw-body">${body}</div>`;
+  $("#drawer").classList.add("on"); $("#scrim").classList.add("on");
+}
+const closeDw=()=>{ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); S.proc=null; };
+function modal(h){ $("#mbox").innerHTML=h; $("#modal").classList.add("on"); }
+const closeModal=()=>$("#modal").classList.remove("on");
+
+/* ---------- orçamento ---------- */
+function orcBase(){ return {cliente:"",carro:"",ano:"",origem:"EUA",moeda:"USD",cotacao:D.cot.USD,lance:45000,taxaLeilao:3600,transpOrigem:650,frete:ORIGENS.EUA.frete,seguroPct:1.5,margem:18,perfilId:"col",precoVenda:"",desp:Object.assign({},D.desp)}; }
+function vOrc(){
+  if(!S.orc) S.orc=orcBase(); const o=S.orc;
+  const f=(k,l,ph="",t="number",ex="")=>`<div class="fld"><label>${l}</label><input data-o="${k}" type="${t}" ${t==="number"?'step="any" inputmode="decimal"':""} value="${esc(o[k])}" placeholder="${ph}" ${ex}></div>`;
+  const fd=(k,l)=>`<div class="fld"><label>${l}</label><input data-od="${k}" type="number" step="any" inputmode="decimal" value="${esc(o.desp[k])}"></div>`;
+  return top("Orçamento","Lance do leilão → custo final em reais, com todos os impostos e o câmbio do dia",`<button class="btn" data-act="imprimir">${ic("print")}PDF para o cliente</button><button class="btn p" data-act="converter">${ic("next",2)}Virar processo</button>`)+
+  `<div class="content"><div class="orc"><div>
+   <div class="card" style="margin-bottom:14px"><div class="ch"><h3>Cliente e veículo</h3></div><div class="cb"><div class="g3">
+     <div class="fld"><label>Cliente</label><input data-o="cliente" list="dlc" value="${esc(o.cliente)}" placeholder="Nome do cliente"><datalist id="dlc">${D.clientes.map(c=>`<option value="${esc(c.nome)}">`).join("")}</datalist></div>
+     ${f("carro","Veículo","Ex.: Ford Mustang Fastback","text")}${f("ano","Ano","1967","text")}</div>
+     <div class="g2"><div class="fld"><label>Origem do leilão</label><select data-o="origem">${Object.keys(ORIGENS).map(k=>`<option ${o.origem===k?"selected":""}>${k}</option>`).join("")}</select></div>
+     <div class="fld"><label>Enquadramento fiscal</label><select data-o="perfilId">${D.perfis.map(p=>`<option value="${p.id}" ${o.perfilId===p.id?"selected":""}>${esc(p.nome)}</option>`).join("")}</select></div></div></div></div>
+   <div class="card" style="margin-bottom:14px"><div class="ch"><h3>Compra lá fora</h3><span class="tag gd">${o.moeda}</span></div><div class="cb">
+     <div class="g3"><div class="fld"><label>Moeda</label><select data-o="moeda">${["USD","EUR","JPY"].map(m=>`<option ${o.moeda===m?"selected":""}>${m}</option>`).join("")}</select></div>${f("cotacao","Cotação (R$)")}${f("lance","Valor do arremate")}</div>
+     <div class="g3">${f("taxaLeilao","Taxa do leilão")}${f("transpOrigem","Transporte até o porto")}${f("frete","Frete internacional")}</div>
+     <div class="g3">${f("seguroPct","Seguro (% do valor)")}${f("margem","Margem da Infinity (%)")}${f("precoVenda","Preço fechado (opcional, R$)","Deixe vazio para usar a margem")}</div></div></div>
+   <div class="card"><div class="ch"><h3>Despesas no Brasil</h3><label style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2)"><input type="checkbox" data-odc="afrmm" ${o.desp.afrmm?"checked":""}> Cobrar AFRMM</label></div><div class="cb"><div class="g3">${fd("siscomex","Taxa Siscomex")}${fd("despachante","Despachante")}${fd("armazenagem","Armazenagem e capatazia")}${fd("homolog","Homologação / adequação")}${fd("emplacamento","Emplacamento e documentos")}${fd("freteNacional","Frete até o cliente")}</div></div></div>
+  </div><div class="card res" id="res"></div></div></div>`;
+}
+function calcOrc(){
+  const o=S.orc, p=perfil(o.perfilId), c=calcular(o,p,o.desp); const el=$("#res"); if(!el) return;
+  const pc=v=>Math.max(0.5,v/c.custo*100);
+  el.innerHTML=`<div class="tot"><div class="muted" style="font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800">Preço ao cliente</div><div class="v num">${brl0(c.venda)}</div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span class="muted">Custo total <b style="color:var(--ink)" class="num">${brl0(c.custo)}</b></span><span class="gold">Lucro <b class="num">${brl0(c.lucro)}</b></span></div>
+    <div class="stack"><i style="width:${pc(c.cif)}%;background:#C9CDD3"></i><i style="width:${pc(c.tributos)}%;background:#D4AF5A"></i><i style="width:${pc(c.brasil)}%;background:#6FA4E0"></i></div>
+    <div class="leg"><span><i style="background:#C9CDD3"></i>Carro + frete ${Math.round(c.cif/c.custo*100)}%</span><span><i style="background:#D4AF5A"></i>Impostos ${Math.round(c.tributos/c.custo*100)}%</span><span><i style="background:#6FA4E0"></i>Brasil ${Math.round(c.brasil/c.custo*100)}%</span></div></div>
+   <div style="padding:6px 0 14px">${[["origem","Compra e transporte · CIF"],["trib",`Impostos · ${esc(p.nome)}`],["br","Despesas no Brasil"]].map(([g,l])=>`<div class="ln h"><span>${l}</span></div>`+c.linhas.filter(x=>x[2]===g).map(([n,v])=>`<div class="ln"><span class="muted">${n}${g==="trib"&&n.startsWith("Imposto")?` <small>(${p.ii}%)</small>`:g==="trib"&&n==="IPI"?` <small>(${p.ipi}%)</small>`:g==="trib"&&n==="ICMS"?` <small>(${p.icms}%)</small>`:""}</span><span>${brl0(v)}</span></div>`).join("")+`<div class="ln st"><span>Subtotal</span><span>${brl0(g==="origem"?c.cif:g==="trib"?c.tributos:c.brasil)}</span></div>`).join("")}</div>
+   <div style="padding:12px 18px;border-top:1px solid var(--line2);font-size:12px" class="muted">Cálculo em cascata: IPI sobre CIF + II; PIS e COFINS sobre o CIF; ICMS por dentro. Alíquotas editáveis em <b>Alíquotas e câmbio</b>. Estimativa: o valor final depende da DUIMP.</div>`;
+}
+
+/* ---------- custos ---------- */
+function vCustos(){
+  const ps=D.processos; const tp=ps.reduce((a,p)=>a+custoPrev(p),0), tr=ps.reduce((a,p)=>a+custoReal(p),0);
+  const estouro=ps.filter(p=>p.custos.some(c=>c.real!=null&&c.real>c.previsto*1.05));
+  return top("Custos","Previsto no orçamento × realizado em cada importação")+`<div class="content">
+   <div class="g4" style="margin-bottom:18px"><div class="card kpi"><div class="l">Custo previsto (carteira)</div><div class="v num">${brl0(tp)}</div></div><div class="card kpi"><div class="l">Já realizado</div><div class="v num">${brl0(tr)}</div><div class="d">${Math.round(tr/tp*100)}% do previsto</div></div>
+   <div class="card kpi"><div class="l">Processos com estouro</div><div class="v num">${estouro.length}</div><div class="d">algum item 5% acima do orçado</div></div><div class="card kpi hl"><div class="l">Impostos pagos</div><div class="v num">${brl0(ps.reduce((a,p)=>a+p.custos.filter(c=>c.grupo==="trib").reduce((s,c)=>s+(c.real||0),0),0))}</div></div></div>
+   <div class="card"><table class="tbl"><thead><tr><th>Processo</th><th class="hm">Etapa</th><th class="r">Previsto</th><th class="r">Realizado</th><th class="r hm">Projeção final</th><th class="r">Lucro projetado</th></tr></thead><tbody>
+   ${ps.map(p=>{ const proj=custoProj(p), dif=proj-custoPrev(p), l=p.venda-proj; return `<tr class="click" data-p="${p.id}" data-tabgo="custos"><td><div style="display:flex;gap:12px;align-items:center"><span class="mini">${carSVG(p.tipo,p.cor)}</span><div><b>${esc(p.marca)} ${esc(p.modelo)}</b><div class="muted" style="font-size:12px">${esc(p.cod)} · ${esc(cli(p.clienteId).nome)}</div></div></div></td><td class="hm"><span class="tag">${ETAPAS[p.etapa].l}</span></td><td class="r num">${brl0(custoPrev(p))}</td><td class="r num">${brl0(custoReal(p))}</td><td class="r num hm">${brl0(proj)} <small style="color:${dif>0?"var(--bd)":"var(--ok)"}">${dif>0?"+":""}${brl0(dif)}</small></td><td class="r num" style="color:var(--gold);font-weight:700">${brl0(l)}</td></tr>`; }).join("")}
+   </tbody></table></div></div>`;
+}
+
+/* ---------- financeiro ---------- */
+function vFin(){
+  const meses=[]; for(let m=5;m>=0;m--){ const d=new Date(HOJE.getFullYear(),HOJE.getMonth()-m,1); meses.push({k:`${d.getFullYear()}-${IC.pad(d.getMonth()+1)}`,l:["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][d.getMonth()],e:0,s:0}); }
+  const add=(data,v,t)=>{ const m=meses.find(x=>data&&data.startsWith(x.k)); if(m) m[t]+=v; };
+  D.processos.forEach(p=>{ p.pagamentos.forEach(x=>{ if(x.pago) add(x.pagoEm,x.valor,"e"); }); const dd=Object.fromEntries(p.hist.map(h=>[h.k,h.data]));
+    p.custos.forEach(c=>{ if(c.real!=null) add(c.grupo==="origem"?dd.pago:c.grupo==="trib"?dd.desembaraco:(dd.documentacao||dd.desembaraco),c.real,"s"); }); });
+  D.lanc.forEach(l=>add(l.data,l.valor,l.tipo==="entrada"?"e":"s"));
+  const cur=meses[5], mx=Math.max(...meses.map(m=>Math.max(m.e,m.s)),1);
+  const receber=[]; D.processos.forEach(p=>p.pagamentos.forEach((x,i)=>{ if(!x.pago) receber.push({p,x,i}); })); receber.sort((a,b)=>a.x.venc.localeCompare(b.x.venc));
+  const pagar=[]; D.processos.filter(p=>p.etapa<7).forEach(p=>p.custos.filter(c=>c.real==null).forEach(c=>pagar.push({p,c})));
+  const pagarG={}; pagar.forEach(({p,c})=>{ const k=c.grupo==="origem"?"Leilão e frete":c.grupo==="trib"?"Impostos na liberação":"Despachante, pátio e documentos"; (pagarG[k]=pagarG[k]||{v:0,n:new Set()}).v+=c.previsto; pagarG[k].n.add(p.id); });
+  return top("Financeiro","Entradas dos clientes, pagamentos de leilão, impostos e despesas")+`<div class="content">
+   <div class="g4" style="margin-bottom:18px"><div class="card kpi"><div class="l">Entradas em ${cur.l}</div><div class="v num" style="color:var(--ok)">${brl0(cur.e)}</div></div><div class="card kpi"><div class="l">Saídas em ${cur.l}</div><div class="v num" style="color:var(--bd)">${brl0(cur.s)}</div></div>
+    <div class="card kpi hl"><div class="l">Saldo do mês</div><div class="v num">${brl0(cur.e-cur.s)}</div></div><div class="card kpi"><div class="l">A receber</div><div class="v num">${brl0(receber.reduce((a,r)=>a+r.x.valor,0))}</div><div class="d">${receber.filter(r=>diasAte(r.x.venc)<0).length} parcela(s) vencida(s)</div></div></div>
+   <div class="g2" style="grid-template-columns:1.3fr 1fr;margin-bottom:18px"><div class="card"><div class="ch"><h3>Últimos 6 meses</h3><div class="leg"><span><i style="background:var(--ok)"></i>Entradas</span><span><i style="background:var(--bd)"></i>Saídas</span></div></div><div class="cb"><div class="bars">${meses.map(m=>`<div class="b"><div class="pair"><i style="height:${m.e/mx*100}%;background:var(--ok)" title="${brl0(m.e)}"></i><i style="height:${m.s/mx*100}%;background:var(--bd)" title="${brl0(m.s)}"></i></div><small>${m.l}</small></div>`).join("")}</div></div></div>
+    <div class="card"><div class="ch"><h3>A pagar até as entregas</h3></div><div class="cb">${Object.entries(pagarG).map(([k,x])=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line2)"><div><b>${k}</b><div class="muted" style="font-size:12px">${x.n.size} processos</div></div><b class="num">${brl0(x.v)}</b></div>`).join("")}
+     <div style="display:flex;justify-content:space-between;padding:12px 0 0"><span class="muted">Total previsto</span><b class="num gold">${brl0(pagar.reduce((a,x)=>a+x.c.previsto,0))}</b></div></div></div></div>
+   <div class="card"><div class="ch"><h3>A receber dos clientes</h3><span class="muted" style="font-size:12.5px">Toque em "Cobrar" para mandar a mensagem pronta</span></div><table class="tbl"><thead><tr><th>Cliente</th><th class="hm">Veículo</th><th>Parcela</th><th>Vencimento</th><th class="r">Valor</th><th></th></tr></thead><tbody>
+   ${receber.map(({p,x})=>{ const d=diasAte(x.venc), c=cli(p.clienteId); const msg=`Olá, ${first(c.nome)}! Tudo bem? Passando para lembrar da parcela "${x.desc}" do seu ${p.marca} ${p.modelo}, no valor de ${brl(x.valor)}, com vencimento em ${fmtD(x.venc)}. Qualquer dúvida estou à disposição. Infinity Comex BR`;
+     return `<tr><td><b>${esc(c.nome)}</b></td><td class="hm">${esc(p.marca)} ${esc(p.modelo)}</td><td>${esc(x.desc)}</td><td>${d<0?`<span class="tag bd">${fmtD(x.venc)}</span>`:fmtD(x.venc)}</td><td class="r num">${brl0(x.valor)}</td><td class="r"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/55${c.tel.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}">${ic("wa")}Cobrar</a></td></tr>`; }).join("")}</tbody></table></div></div>`;
+}
+
+/* ---------- clientes ---------- */
+function vClientes(){
+  const q=S.q.toLowerCase();
+  return top("Clientes",`${D.clientes.length} clientes · ${D.processos.length} importações`,`<button class="btn p" data-act="novoCli">${ic("plus",2)}Novo cliente</button>`)+`<div class="content"><div class="card"><table class="tbl"><thead><tr><th>Cliente</th><th class="hm">Contato</th><th>Importações</th><th class="r">Total negociado</th><th class="r">Em aberto</th></tr></thead><tbody>
+  ${D.clientes.map(c=>{ const ps=D.processos.filter(p=>p.clienteId===c.id); return `<tr class="click" data-cli="${c.id}"><td><div style="display:flex;gap:12px;align-items:center"><span class="avatar" style="background:var(--silver-grad)">${esc(c.nome.replace(/^(Dra?\.)\s*/,"").split(" ").map(x=>x[0]).slice(0,2).join(""))}</span><div><b>${esc(c.nome)}</b><div class="muted" style="font-size:12px">${esc(c.cidade)}</div></div></div></td><td class="hm">${esc(c.tel)}<div class="muted" style="font-size:12px">${esc(c.email)}</div></td><td>${ps.map(p=>`<span class="tag ${p.etapa===7?"ok":"gd"}" style="margin:2px">${esc(p.modelo)}</span>`).join("")||`<span class="muted">—</span>`}</td><td class="r num">${brl0(ps.reduce((a,p)=>a+p.venda,0))}</td><td class="r num">${brl0(ps.reduce((a,p)=>a+aberto(p),0))}</td></tr>`; }).join("")}
+  </tbody></table></div></div>`;
+}
+function cliModal(id){
+  const c=cli(id), ps=D.processos.filter(p=>p.clienteId===id);
+  modal(`<h3>${esc(c.nome)}</h3><div class="muted">${esc(c.cidade)} · cliente desde ${fmtD(c.desde)}</div>
+   <div class="info" style="margin:16px 0"><div><dt>WhatsApp</dt><dd>${esc(c.tel)}</dd></div><div><dt>E-mail</dt><dd style="font-size:12.5px">${esc(c.email)}</dd></div></div>
+   ${ps.map(p=>`<div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line2);cursor:pointer" data-p="${p.id}"><span class="mini">${carSVG(p.tipo,p.cor)}</span><div style="flex:1"><b>${esc(nomeCarro(p))}</b><div class="muted" style="font-size:12px">${ETAPAS[p.etapa].l} · ${brl0(p.venda)}</div></div><span class="tag gd">Abrir</span></div>`).join("")||`<div class="muted">Sem importações ainda.</div>`}
+   <div style="display:flex;justify-content:flex-end;margin-top:14px;gap:8px"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/55${c.tel.replace(/\D/g,"")}">${ic("wa")}WhatsApp</a><button class="btn" data-close>Fechar</button></div>`);
+}
+
+/* ---------- alíquotas e câmbio ---------- */
+function vAliq(){
+  return top("Alíquotas e câmbio","Cada perfil guarda as alíquotas de um tipo de veículo. Todo orçamento usa estes números.",`<button class="btn" data-act="cotacao">${ic("refresh")}Atualizar cotação</button>`)+`<div class="content">
+   <div class="g3" style="margin-bottom:18px">${[["USD","Dólar"],["EUR","Euro"],["JPY","Iene"]].map(([k,l])=>`<div class="card kpi"><div class="l">${l}</div><div class="fld" style="margin:8px 0 0"><input type="number" step="any" data-cot="${k}" value="${D.cot[k]}"></div><div class="d">${D.cotEm?"cotação de "+esc(D.cotEm):"valor de referência · toque em Atualizar"}</div></div>`).join("")}</div>
+   <div class="card"><div class="ch"><h3>Perfis de alíquota</h3><span class="muted" style="font-size:12.5px">Valores de exemplo: confirmar com o despachante</span></div><table class="tbl"><thead><tr><th>Enquadramento</th><th class="r">II %</th><th class="r">IPI %</th><th class="r">PIS %</th><th class="r">COFINS %</th><th class="r">ICMS %</th></tr></thead><tbody>
+   ${D.perfis.map((p,i)=>`<tr><td><b>${esc(p.nome)}</b>${p.obs?`<div class="muted" style="font-size:12px">${esc(p.obs)}</div>`:""}</td>${["ii","ipi","pis","cofins","icms"].map(k=>`<td class="r"><input data-perf="${i}|${k}" type="number" step="any" value="${p[k]}" style="width:74px;text-align:right;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:6px 8px"></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+   <div class="card" style="margin-top:16px"><div class="ch"><h3>Despesas padrão no Brasil</h3></div><div class="cb"><div class="g3">${[["siscomex","Taxa Siscomex"],["despachante","Despachante"],["armazenagem","Armazenagem e capatazia"],["homolog","Homologação / adequação"],["emplacamento","Emplacamento e documentos"],["freteNacional","Frete até o cliente"]].map(([k,l])=>`<div class="fld"><label>${l}</label><input type="number" step="any" data-desp="${k}" value="${D.desp[k]}"></div>`).join("")}</div></div></div></div>`;
+}
+
+/* ---------- impressão do orçamento ---------- */
+function imprimir(){
+  const o=S.orc, p=perfil(o.perfilId), c=calcular(o,p,o.desp);
+  const w=open("","_blank"); if(!w){ toast("Libere pop-ups para gerar o PDF"); return; }
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Proposta · ${esc(o.carro||"Importação")}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Manrope:wght@400;600;700&display=swap">
+  <style>body{font-family:Manrope,sans-serif;color:#18181b;margin:0;padding:40px 48px;font-size:13px}header{display:flex;justify-content:space-between;align-items:center;background:#0A0A0B;margin:-40px -48px 30px;padding:26px 48px}header img{height:92px}header div{color:#D4AF5A;text-align:right;font-family:Jost;letter-spacing:.2em;font-size:11px}h1{font-family:Jost;font-weight:400;font-size:28px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:18px}td{padding:8px 0;border-bottom:1px solid #eee}td:last-child{text-align:right;font-variant-numeric:tabular-nums}tr.h td{color:#9C7A2C;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:0;padding-top:16px}.tot{margin-top:24px;background:#0A0A0B;color:#fff;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}.tot b{font-family:Jost;font-size:30px;font-weight:400;color:#E8C873}.m{color:#777}small{color:#999}</style></head><body>
+  <header><img src="${new URL("logo-t.png",location.href).href}"><div>PROPOSTA DE IMPORTAÇÃO<br>${fmtD(iso(HOJE))}</div></header>
+  <h1>${esc(o.carro||"Veículo")} ${esc(o.ano)}</h1><div class="m">Para ${esc(o.cliente||"cliente")} · Origem: ${esc(o.origem)} · Cotação ${o.moeda} ${brl(o.cotacao)}</div>
+  <table>${[["origem","Veículo e transporte internacional"],["trib","Impostos e taxas de importação"],["br","Despesas no Brasil"]].map(([g,l])=>`<tr class="h"><td colspan="2">${l}</td></tr>`+c.linhas.filter(x=>x[2]===g&&x[1]>0).map(([n,v])=>`<tr><td>${n}</td><td>${brl(v)}</td></tr>`).join("")).join("")}<tr class="h"><td colspan="2">Serviço Infinity Comex</td></tr><tr><td>Assessoria, compra no leilão e acompanhamento porta a porta</td><td>${brl(c.lucro)}</td></tr></table>
+  <div class="tot"><span>Valor total do carro na sua garagem</span><b>${brl0(c.venda)}</b></div>
+  <p class="m" style="margin-top:18px">Condições: 30% na assinatura, 40% no embarque e 30% na liberação. Valores estimados com a cotação do dia; impostos sujeitos à confirmação na declaração de importação. Validade: 3 dias.</p>
+  <p><small>Infinity Comex BR · gerado pelo sistema de gestão</small></p><script>setTimeout(()=>print(),700)<\/script></body></html>`); w.document.close();
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-v],[data-act],[data-p],[data-closedw],[data-dtab],[data-avancar],[data-enviarlink],[data-copy],[data-baixa],[data-doc],[data-close],[data-cli]");
+  if(e.target.id==="scrim"){ closeDw(); return; } if(e.target.id==="modal"){ closeModal(); return; }
+  if(!t) return; const d=t.dataset;
+  if(d.v){ S.view=d.v; S.q=""; closeDw(); render(); scrollTo(0,0); return; }
+  if(d.p&&!t.classList.contains("drag")){ closeModal(); S.dtab=d.tabgo||"geral"; openProc(d.p); return; }
+  if(d.cli){ cliModal(d.cli); return; }
+  if(d.closedw!==undefined){ closeDw(); return; }
+  if(d.close!==undefined){ closeModal(); return; }
+  if(d.dtab){ S.dtab=d.dtab; openProc(S.proc); return; }
+  if(d.avancar!==undefined){ const p=proc(S.proc); moverEtapa(p,p.etapa+1); return; }
+  if(d.enviarlink!==undefined){ const p=proc(S.proc), c=cli(p.clienteId); const m=`Olá, ${first(c.nome)}! Este é o seu link exclusivo para acompanhar a importação do seu ${p.marca} ${p.modelo} ${p.ano}, etapa por etapa:\n${linkCli(p)}\n\nInfinity Comex BR`;
+    modal(`<h3>Link do cliente</h3><div class="muted">${esc(c.nome)} acompanha tudo por aqui, sem precisar perguntar.</div><div class="wa-msg">${esc(m)}</div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" data-copy="${esc(linkCli(p))}">${ic("link")}Copiar link</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/55${c.tel.replace(/\D/g,"")}?text=${encodeURIComponent(m)}">${ic("wa")}Enviar no WhatsApp</a></div>`); return; }
+  if(d.copy){ (navigator.clipboard?navigator.clipboard.writeText(d.copy):Promise.reject()).then(()=>toast("Link copiado"),()=>toast("Copie o link: "+d.copy)); return; }
+  if(d.baixa){ const p=proc(S.proc), x=p.pagamentos[Number(d.baixa)]; x.pago=true; x.pagoEm=iso(HOJE); save(); openProc(p.id); toast(`Recebimento de ${brl0(x.valor)} registrado`); return; }
+  if(d.doc){ const p=proc(S.proc); p.docs[Number(d.doc)].ok=true; save(); openProc(p.id); toast("Documento marcado como recebido"); return; }
+  const a=d.act;
+  if(a==="entrar"){ S.logado=true; render(); }
+  if(a==="sair"){ S.logado=false; render(); }
+  if(a==="imprimir") imprimir();
+  if(a==="cotacao") atualizarCot(true);
+  if(a==="novoCli") modal(`<h3>Novo cliente</h3><div class="fld" style="margin-top:14px"><label>Nome</label><input id="ncN"></div><div class="g2"><div class="fld"><label>WhatsApp</label><input id="ncT" inputmode="tel"></div><div class="fld"><label>Cidade</label><input id="ncC" value="Fortaleza · CE"></div></div><div class="fld"><label>E-mail</label><input id="ncE"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-close>Cancelar</button><button class="btn p" data-act="salvaCli">Salvar</button></div>`);
+  if(a==="salvaCli"){ const n=$("#ncN").value.trim(); if(!n){ toast("Coloque o nome"); return; } D.clientes.push({id:"cl"+Date.now(),nome:n,tel:$("#ncT").value,cidade:$("#ncC").value,email:$("#ncE").value,desde:iso(HOJE)}); save(); closeModal(); render(); toast("Cliente cadastrado"); }
+  if(a==="converter"){ const o=S.orc; if(!o.carro){ toast("Preencha o veículo antes"); return; }
+    let c=D.clientes.find(x=>x.nome.toLowerCase()===o.cliente.trim().toLowerCase()); if(!c){ c={id:"cl"+Date.now(),nome:o.cliente.trim()||"Cliente novo",tel:"(85) 90000-0000",cidade:"Fortaleza · CE",email:"",desde:iso(HOJE)}; D.clientes.push(c); }
+    const pf=perfil(o.perfilId), cc=calcular(o,pf,o.desp), venda=Math.round(cc.venda/100)*100, [marca,...rest]=o.carro.split(" ");
+    const cod="IC"+String(o.ano).slice(-2)+String(2000+D.processos.length), sinal=Math.round(venda*.3), parc=Math.round(venda*.4);
+    let dd=new Date(HOJE); const prev=[]; for(let k=1;k<ETAPAS.length;k++){ dd=addD(dd,ETAPAS[k-1].dias+(k===4?ORIGENS[o.origem].dias-32:0)); prev.push({k:ETAPAS[k].k,data:iso(dd)}); }
+    const p={id:"p"+Date.now(),cod,token:(cod+"-"+Math.random().toString(36).slice(2,7)).toLowerCase(),clienteId:c.id,marca,modelo:rest.join(" ")||"",ano:String(o.ano||""),origem:o.origem,leilao:"A definir",lote:"—",vin:"—",tipo:/picape|f-150|ram|hilux|tundra/i.test(o.carro)?"picape":/cruiser|bronco|jeep|suv|lx|range/i.test(o.carro)?"suv":"coupe",cor:"#8C8F94",perfilId:o.perfilId,orc:{...o},venda,etapa:0,hist:[{k:"arrematado",data:iso(HOJE)}],prev,entrega:prev[prev.length-1].data,
+      pagamentos:[{desc:"Sinal na assinatura (30%)",valor:sinal,venc:iso(HOJE),pago:false},{desc:"Parcela no embarque (40%)",valor:parc,venc:prev[1].data,pago:false},{desc:"Saldo na liberação (30%)",valor:venda-sinal-parc,venc:prev[4].data,pago:false}],
+      custos:cc.linhas.map(([n,v,g])=>({nome:n,grupo:g,previsto:Math.round(v),real:null})),docs:proc("p0").docs.map(x=>({nome:x.nome,ok:false})),navio:"",obs:"",fotos:0};
+    D.processos.push(p); save(); S.view="painel"; render(); S.dtab="geral"; openProc(p.id); toast("Processo criado na etapa Arrematado"); }
+});
+document.addEventListener("input",e=>{
+  const t=e.target, d=t.dataset;
+  if(t.id==="q"){ S.q=t.value; const pos=t.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); return; }
+  if(d.o!==undefined){ const o=S.orc; o[d.o]=t.type==="number"?(t.value===""?"":Number(t.value)):t.value;
+    const conv=(nm)=>{ const f=(Number(o.cotacao)||1)/D.cot[nm]; ["lance","taxaLeilao","transpOrigem","frete"].forEach(k=>{ o[k]=nm==="JPY"?Math.round((Number(o[k])||0)*f/1000)*1000:Math.round((Number(o[k])||0)*f); }); o.moeda=nm; o.cotacao=D.cot[nm]; };
+    if(d.o==="origem"){ const nm=ORIGENS[o.origem].moeda; if(nm!==o.moeda) conv(nm); else o.cotacao=D.cot[nm]; o.frete=nm==="JPY"?ORIGENS[o.origem].frete*150:ORIGENS[o.origem].frete; render(); return; }
+    if(d.o==="moeda"){ const nm=t.value; o.moeda=S.orc._m||o.moeda; conv(nm); render(); return; }
+    calcOrc(); return; }
+  if(d.od!==undefined){ S.orc.desp[d.od]=Number(t.value)||0; calcOrc(); return; }
+  if(d.odc!==undefined){ S.orc.desp[d.odc]=t.checked; calcOrc(); return; }
+  if(d.cot){ D.cot[d.cot]=Number(t.value)||D.cot[d.cot]; save(); return; }
+  if(d.perf){ const [i,k]=d.perf.split("|"); D.perfis[Number(i)][k]=Number(t.value)||0; save(); return; }
+  if(d.desp){ D.desp[d.desp]=Number(t.value)||0; save(); return; }
+});
+document.addEventListener("change",e=>{ if(e.target.dataset.o==="perfilId"||e.target.dataset.odc){ calcOrc(); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDw(); closeModal(); } });
+async function atualizarCot(manual){
+  const c=await IC.cotacaoAoVivo();
+  if(c){ D.cot={USD:c.USD,EUR:c.EUR,JPY:c.JPY}; D.cotEm=c.em; save(); if(S.orc){ S.orc.cotacao=D.cot[S.orc.moeda]; } if(S.logado) render(); if(manual) toast("Cotação atualizada: dólar "+brl(c.USD)); }
+  else if(manual) toast("Não foi possível buscar a cotação agora");
+}
+render(); atualizarCot(false);
+})();
+</script>
+</body>
+</html>
