@@ -4,326 +4,475 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#381708">
+<meta name="theme-color" content="#F6EFE6">
 <title>AMOVI Studio · Fisioterapia e Pilates</title>
 <meta name="description" content="AMOVI Studio: fisioterapia, pilates e bem-estar. Movimento que transforma. Av. Viena Weyne, 560 · Loja 5.">
 <link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant:ital,wght@0,400;0,500;1,400;1,500&family=Urbanist:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <style>
 :root{
-  --choc:#381708; --choc2:#4A2414; --cocoa:#6B3F28; --caramel:#B98A62; --nude:#E8D7C3; --sand:#F2E8DB; --cream:#FAF5EE; --ink:#2A1309; --ink2:#5E4232; --muted:#977C69; --line:#E3D3C0;
-  --f-disp:'Italiana',Georgia,serif; --f-serif:'Cormorant',Georgia,serif; --f-ui:'Urbanist',system-ui,sans-serif;
+  --choc:#3A1808; --choc2:#4E2513; --cocoa:#7A4A30; --caramel:#9A6A45; --nude:#E6D3BD; --sand:#EFE4D6; --cream:#F6EFE6; --paper:#FBF7F1;
+  --ink:#2B140A; --ink2:#3F2A1E; --muted:#7D6656; --line:rgba(58,24,8,.14);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.8,.18,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.loading{overflow:hidden}
 a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.eyebrow{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--caramel);font-weight:600}
-.disp{font-family:var(--f-disp);font-weight:400;letter-spacing:.01em;line-height:1.02}
-.it{font-family:var(--f-serif);font-style:italic}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:15px 28px;font-weight:600;font-size:14.5px;letter-spacing:.04em;cursor:pointer;border:1px solid transparent;transition:.25s;font-family:var(--f-ui)}
-.btn.dk{background:var(--choc);color:var(--cream)}.btn.dk:hover{background:var(--cocoa)}
-.btn.lt{background:var(--cream);color:var(--choc)}.btn.lt:hover{background:var(--nude)}
-.btn.ol{border-color:currentColor;background:transparent}
-.btn svg{width:16px;height:16px}
+img{display:block;max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:.98}
+em{font-family:var(--serif);font-style:italic;font-weight:500}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--caramel);font-weight:600}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;border-radius:99px;padding:17px 30px;font:600 15px/1 var(--sans);letter-spacing:.02em;cursor:pointer;border:1px solid transparent;overflow:hidden;transition:color .4s var(--ease),border-color .4s;will-change:transform}
+.btn span{position:relative;z-index:1}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease)}
+.btn:hover::before{transform:none}
+.btn.dk{background:var(--choc);color:var(--cream)}.btn.dk::before{background:var(--cocoa)}
+.btn.lt{background:var(--cream);color:var(--choc)}.btn.lt::before{background:var(--nude)}
+.btn.ln{border-color:rgba(58,24,8,.35);color:var(--choc);background:transparent}.btn.ln::before{background:var(--choc)}.btn.ln:hover{color:var(--cream)}
+.btn svg{width:16px;height:16px;position:relative;z-index:1;transition:transform .4s var(--ease)}.btn:hover svg{transform:translateX(4px)}
 
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:.3s}
-nav .in{display:flex;align-items:center;justify-content:space-between;height:84px}
-nav.sc{background:rgba(250,245,238,.93);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
-nav.sc .in{height:70px}
-.logo{display:flex;align-items:center;gap:12px;color:var(--cream)}
+/* ---------- abertura ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:var(--choc);display:grid;place-items:center;color:var(--cream)}
+#intro .in{display:flex;flex-direction:column;align-items:center;gap:22px}
+#intro svg{width:120px;height:auto;overflow:visible}
+#intro svg path{fill:none;stroke:var(--nude);stroke-width:2.2;stroke-dasharray:900;stroke-dashoffset:900}
+#intro .w{font-family:var(--serif);font-size:30px;letter-spacing:.6em;padding-left:.6em;opacity:0}
+#intro .w span{display:inline-block}
+#intro.done{pointer-events:none}
+
+/* ---------- navegação ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .5s,box-shadow .5s,transform .5s var(--ease)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:88px;transition:height .4s}
+nav.sc{background:rgba(246,239,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+nav.sc .in{height:72px}
+nav.hide{transform:translateY(-100%)}
+.logo{display:flex;align-items:center;gap:12px;color:var(--choc)}
 .logo img{height:30px}
-.logo b{font-family:var(--f-disp);font-weight:400;font-size:24px;letter-spacing:.28em}
-.logo small{display:block;font-size:8.5px;letter-spacing:.52em;margin-top:-2px;opacity:.8}
-nav.sc .logo{color:var(--choc)}
-nav .links{display:flex;gap:30px;font-size:14px;letter-spacing:.06em;color:var(--cream)}
-nav.sc .links{color:var(--ink2)}
-nav .links a:hover{opacity:.65}
-nav .cta{padding:11px 22px;font-size:13.5px}
-nav:not(.sc) .cta{background:var(--cream);color:var(--choc)}
-.burger{display:none;background:none;border:0;color:var(--cream);padding:6px}
-nav.sc .burger{color:var(--choc)}
+.logo b{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:.32em}
+nav .links{display:flex;gap:34px;font-size:15px;font-weight:500;color:var(--ink2)}
+nav .links a{position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+nav .cta{padding:13px 22px;font-size:14px}
+.burger{display:none;background:none;border:0;color:var(--choc);padding:8px;cursor:pointer}
 
-/* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:var(--cream);overflow:hidden;background:var(--choc)}
-.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);animation:zoom 18s ease-out forwards}
-@keyframes zoom{to{transform:scale(1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(56,23,8,.55) 0%,rgba(56,23,8,.1) 35%,rgba(42,19,9,.85) 100%)}
-.hero .in{position:relative;z-index:1;width:100%;padding-bottom:70px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
-.hero h1{font-size:clamp(54px,8.6vw,124px);margin:14px 0 0}
-.hero h1 .it{font-size:.82em;display:block;margin-left:.6em;color:var(--nude)}
-.hero p{font-size:18px;max-width:420px;color:rgba(250,245,238,.86);margin:0 0 26px;font-weight:300}
-.hero .badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(250,245,238,.4);border-radius:99px;padding:7px 16px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
-.hero .badge i{width:7px;height:7px;border-radius:50%;background:#E9C59B;box-shadow:0 0 0 4px rgba(233,197,155,.25)}
-.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:1;color:rgba(250,245,238,.6);font-size:11px;letter-spacing:.3em}
+/* ---------- herói ---------- */
+.hero{position:relative;min-height:100vh;padding:130px 0 60px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(64px,9.4vw,150px);margin:22px 0 0;color:var(--choc)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(105%)}
+.hero h1 .ln.ind{padding-left:1.1em}
+.hero h1 em{color:var(--cocoa)}
+.hero .lead{font-size:19px;color:var(--ink2);max-width:440px;margin:30px 0 34px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.arch{position:relative;justify-self:end;width:min(100%,470px)}
+.arch .frame{aspect-ratio:3/4.1;border-radius:400px 400px 14px 14px;overflow:hidden;clip-path:inset(100% 0 0 0 round 400px 400px 14px 14px);background:var(--sand)}
+.arch .frame img{width:100%;height:118%;object-fit:cover;object-position:50% 40%;transform:scale(1.2)}
+.seal{position:absolute;left:-58px;bottom:62px;width:138px;height:138px;border-radius:50%;background:var(--choc);color:var(--nude);display:grid;place-items:center;box-shadow:0 24px 50px -18px rgba(58,24,8,.55)}
+.seal svg.t{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);animation:spin 22s linear infinite}
+.seal img{width:46px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.hero .meta b{color:var(--choc);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C98B5A;margin-right:10px;box-shadow:0 0 0 0 rgba(201,139,90,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(201,139,90,0)}100%{box-shadow:0 0 0 0 rgba(201,139,90,0)}}
 
-/* marquee */
-.mq{background:var(--choc);color:var(--nude);overflow:hidden;padding:20px 0;border-top:1px solid rgba(232,215,195,.12)}
-.mq .tr{display:flex;gap:50px;white-space:nowrap;animation:mq 40s linear infinite;font-family:var(--f-serif);font-style:italic;font-size:28px}
-.mq .tr span::after{content:"✦";font-style:normal;font-size:12px;margin-left:50px;vertical-align:middle;color:var(--caramel)}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- manifesto ---------- */
+.manif{padding:150px 0 140px}
+.manif p{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.4vw,62px);line-height:1.16;color:var(--choc);margin:30px 0 0;max-width:1100px;letter-spacing:-.01em}
+.manif p .w{opacity:.16}
+.manif p em{color:var(--cocoa)}
 
-section{padding:120px 0}
-/* sobre */
-.sobre .in{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:center}
-.sobre h2{font-size:clamp(40px,5vw,66px);margin:16px 0 24px}
-.sobre p{color:var(--ink2);font-size:17px;margin:0 0 16px;max-width:520px}
-.sobre .vis{position:relative;aspect-ratio:4/5;border-radius:240px 240px 18px 18px;overflow:hidden;background:var(--nude)}
-.sobre .vis .ph{position:absolute;inset:0;background-size:cover;background-position:30% center}
-.sobre .vis .tag{position:absolute;left:18px;bottom:18px;background:var(--cream);border-radius:16px;padding:16px 20px;box-shadow:0 20px 40px -20px rgba(56,23,8,.4);max-width:230px}
-.sobre .vis .tag b{font-family:var(--f-disp);font-size:30px;color:var(--choc);font-weight:400;display:block;line-height:1}
-.sobre .vis .tag span{font-size:13px;color:var(--ink2)}
-.pill3{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.pill3 span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13.5px;color:var(--ink2);background:#fff}
+/* ---------- respiração ---------- */
+.breath{background:var(--choc);color:var(--cream);padding:130px 0;position:relative;overflow:hidden}
+.breath .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.breath h2{font-size:clamp(44px,5.6vw,84px);margin:22px 0 20px}
+.breath h2 em{color:var(--nude)}
+.breath p{color:rgba(246,239,230,.82);max-width:440px;font-size:18px}
+.breath .kicker{color:#D9B48E}
+.orb{position:relative;width:min(420px,80vw);aspect-ratio:1;justify-self:center;display:grid;place-items:center}
+.orb i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(230,211,189,.22)}
+.orb i:nth-child(2){inset:12%}.orb i:nth-child(3){inset:24%}
+.orb .core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F1DFC9,#C9A07A 55%,#8C5A38);box-shadow:0 0 80px 10px rgba(217,180,142,.25);transform:scale(.62);transition:transform 4s cubic-bezier(.45,0,.55,1)}
+.orb.in .core{transform:scale(1.55)}
+.orb .lbl{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--choc);transition:opacity .6s}
+.orb .oc{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,239,230,.6)}
 
-/* modalidades */
-.mods{background:var(--sand)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
-.head h2{font-size:clamp(38px,4.6vw,60px);margin:14px 0 0}
-.head p{max-width:400px;color:var(--ink2);margin:0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.mod{background:var(--cream);border-radius:20px;padding:30px 28px 28px;position:relative;overflow:hidden;transition:.3s;border:1px solid transparent}
-.mod:hover{transform:translateY(-4px);border-color:var(--line);box-shadow:0 26px 50px -30px rgba(56,23,8,.35)}
-.mod .n{font-family:var(--f-serif);font-style:italic;color:var(--caramel);font-size:20px}
-.mod h3{font-family:var(--f-disp);font-weight:400;font-size:30px;margin:46px 0 10px;color:var(--choc)}
-.mod p{margin:0;color:var(--ink2);font-size:15px}
-.mod svg.ic{position:absolute;right:24px;top:26px;width:46px;height:46px;color:var(--cocoa);opacity:.75}
-.mod.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;background:var(--choc);color:var(--cream)}
-.mod.big h3{color:var(--cream);font-size:40px}.mod.big p{color:rgba(250,245,238,.78);max-width:520px}.mod.big svg.ic{color:var(--nude)}
-.mod.big .btn{margin-top:24px;align-self:flex-start}
+/* ---------- modalidades (lista editorial) ---------- */
+.mods{padding:140px 0 120px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:60px}
+.sec-h h2{font-size:clamp(46px,5.6vw,86px);margin:18px 0 0;color:var(--choc)}
+.sec-h h2 em{color:var(--cocoa)}
+.sec-h p{max-width:380px;color:var(--ink2);margin:0}
+.list{border-top:1px solid var(--line);position:relative;z-index:0}
+.row{display:grid;grid-template-columns:90px 1.1fr 1fr 60px;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative}
+.row .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--caramel)}
+.row h3{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.4vw,50px);margin:0;color:var(--choc);line-height:1;transition:transform .6s var(--ease)}
+.row p{margin:0;color:var(--ink2);font-size:16px}
+.row .ar{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--choc);transition:.45s var(--ease)}
+.row .ar svg{width:18px;height:18px;transition:transform .45s var(--ease)}
+.row::before{content:"";position:absolute;left:-40px;right:-40px;top:0;bottom:0;background:var(--sand);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
+.row:hover::before{transform:scaleY(1)}
+.row:hover h3{transform:translateX(14px)}
+.row:hover .ar{background:var(--choc);color:var(--cream);border-color:var(--choc)}.row:hover .ar svg{transform:rotate(-45deg)}
+.peek{position:fixed;left:0;top:0;width:260px;height:320px;border-radius:160px 160px 10px 10px;overflow:hidden;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .35s,transform .45s var(--ease);box-shadow:0 30px 60px -25px rgba(58,24,8,.5)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek div{position:absolute;inset:0;background-size:cover;background-position:center}
 
-/* método */
-.met .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-.met .st{padding:34px 26px 10px 0;position:relative}
-.met .st::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--choc)}
-.met .st b{font-family:var(--f-disp);font-weight:400;font-size:26px;display:block;margin:10px 0 8px;color:var(--choc)}
-.met .st span{font-family:var(--f-serif);font-style:italic;color:var(--caramel);font-size:19px}
-.met .st p{color:var(--ink2);font-size:15px;margin:0}
+/* ---------- como funciona (rolagem lateral) ---------- */
+.how{background:var(--sand);overflow:hidden}
+.how .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 0 60px}
+.how .track{display:flex;gap:28px;padding-left:max(40px,calc((100vw - 1280px)/2 + 40px));will-change:transform}
+.how .intro{flex:0 0 430px;padding-right:40px}
+.how .intro h2{font-size:clamp(46px,5vw,78px);margin:18px 0 18px;color:var(--choc)}
+.how .intro p{color:var(--ink2);margin:0}
+.step{flex:0 0 400px;height:min(62vh,520px);border-radius:22px;padding:36px 34px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:var(--paper)}
+.step .big{font-family:var(--serif);font-size:170px;line-height:.75;color:var(--nude);font-weight:500}
+.step h3{font-family:var(--serif);font-weight:500;font-size:42px;margin:0 0 10px;color:var(--choc);line-height:1.05}
+.step p{margin:0;color:var(--ink2)}
+.step.dk{background:var(--choc)}.step.dk .big{color:var(--cocoa)}.step.dk h3{color:var(--cream)}.step.dk p{color:rgba(246,239,230,.82)}
+.step.ph{background-size:cover;background-position:center}.step.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,24,8,0) 30%,rgba(43,20,10,.88))}.step.ph>*{position:relative;z-index:1}.step.ph h3{color:var(--cream)}.step.ph p{color:rgba(246,239,230,.9)}.step.ph .big{color:rgba(246,239,230,.55)}
 
-/* espaço */
-.esp{background:var(--choc);color:var(--cream)}
-.esp .head p{color:rgba(250,245,238,.75)}
-.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:280px 280px;gap:14px}
-.gal div{border-radius:18px;overflow:hidden;background-size:cover;background-position:center;position:relative}
-.gal .g1{grid-row:span 2}
-.gal .tx{display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:linear-gradient(160deg,var(--cocoa),var(--choc2))}
-.gal .tx b{font-family:var(--f-disp);font-weight:400;font-size:28px;line-height:1.1}
-.gal .tx span{font-size:13.5px;opacity:.75;margin-top:6px}
-.gal .tx.l{background:var(--nude);color:var(--choc)}
-.gal .wm{position:absolute;right:-20px;top:-10px;width:150px;opacity:.12}
+/* ---------- espaço ---------- */
+.esp{padding:140px 0}
+.mosaic{display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:auto auto;gap:22px;margin-top:10px}
+.mosaic .a{grid-row:span 2;border-radius:20px;overflow:hidden;position:relative;min-height:620px}
+.mosaic .b,.mosaic .c{border-radius:20px;overflow:hidden;position:relative;min-height:300px}
+.mosaic .px{position:absolute;inset:-12% 0;background-size:cover;background-position:center}
+.mosaic .cap{position:absolute;left:22px;bottom:20px;background:rgba(246,239,230,.92);backdrop-filter:blur(6px);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--choc);z-index:1}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid var(--line)}
+.facts div{padding:30px 30px 0 0}
+.facts b{display:block;font-family:var(--serif);font-weight:500;font-size:64px;line-height:1;color:var(--choc)}
+.facts span{color:var(--ink2)}
 
-/* planos */
-.planos .grid3{align-items:stretch}
-.pl{border:1px solid var(--line);border-radius:22px;padding:34px 30px;background:#fff;display:flex;flex-direction:column}
-.pl .k{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--caramel);font-weight:700}
-.pl h3{font-family:var(--f-disp);font-weight:400;font-size:38px;margin:12px 0 4px;color:var(--choc)}
-.pl .f{font-family:var(--f-serif);font-style:italic;color:var(--ink2);font-size:19px}
-.pl ul{list-style:none;padding:0;margin:22px 0 28px;flex:1}
-.pl li{padding:9px 0;border-bottom:1px solid var(--sand);font-size:15px;color:var(--ink2);display:flex;gap:10px}
-.pl li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--caramel);margin-top:10px;flex:none}
-.pl.dest{background:var(--choc);color:var(--cream);border-color:var(--choc);transform:translateY(-10px)}
-.pl.dest h3{color:var(--cream)}.pl.dest .f,.pl.dest li{color:rgba(250,245,238,.8)}.pl.dest li{border-color:rgba(250,245,238,.12)}
-.pl .btn{justify-content:center}
+/* ---------- planos ---------- */
+.plans{background:var(--paper);padding:140px 0}
+.ptab{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pc{padding:44px 40px 40px;border-left:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.pc:first-child{border-left:0;padding-left:0}
+.pc .k{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--caramel);font-weight:600}
+.pc h3{font-family:var(--serif);font-weight:500;font-size:54px;margin:14px 0 6px;color:var(--choc);line-height:1}
+.pc .f{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--cocoa)}
+.pc ul{list-style:none;padding:0;margin:28px 0 34px;flex:1}
+.pc li{padding:10px 0;color:var(--ink2);display:flex;gap:12px}
+.pc li::before{content:"";width:14px;height:1px;background:var(--caramel);margin-top:14px;flex:none}
+.pc .star{position:absolute;top:44px;right:40px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--choc);color:var(--cream);padding:6px 12px;border-radius:99px}
+.pc .btn{align-self:flex-start}
 
-/* faq + contato */
-.faq{max-width:820px;margin:0 auto}
-.faq details{border-bottom:1px solid var(--line);padding:22px 0}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--f-disp);font-size:24px;color:var(--choc)}
-.faq summary::after{content:"+";font-family:var(--f-ui);font-weight:300;font-size:28px;line-height:1;transition:.2s;color:var(--caramel)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--ink2);margin:12px 0 0}
-.cont{background:var(--sand)}
-.cont .in{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:stretch}
-.cont h2{font-size:clamp(40px,5vw,64px);margin:14px 0 20px}
-.cont .li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
-.cont .li svg{width:22px;height:22px;color:var(--cocoa);flex:none;margin-top:2px}
-.cont .li b{color:var(--choc);display:block;font-weight:600}
-.map{border-radius:22px;overflow:hidden;min-height:400px;background:var(--nude)}
-.map iframe{width:100%;height:100%;min-height:400px;border:0;filter:sepia(.35) saturate(.8)}
-footer{background:var(--choc);color:rgba(250,245,238,.7);padding:60px 0 34px;font-size:14px}
-footer .in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
-footer .big{font-family:var(--f-disp);font-size:clamp(60px,12vw,170px);color:var(--cream);letter-spacing:.2em;line-height:.9;margin:0 0 30px;opacity:.95}
-footer a:hover{color:var(--cream)}
-.kria{font-size:12px;opacity:.6}
-.wa-fl{position:fixed;right:22px;bottom:22px;z-index:25;width:58px;height:58px;border-radius:50%;background:var(--choc);color:var(--cream);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(56,23,8,.6);cursor:pointer;border:0}
-.wa-fl svg{width:26px;height:26px}
+/* ---------- faq / contato / rodapé ---------- */
+.faqs{padding:130px 40px;display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.faqs h2{font-size:clamp(44px,5vw,72px);margin:18px 0 0;color:var(--choc)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:var(--serif);font-weight:500;font-size:28px;color:var(--choc);line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);position:relative;transition:.4s var(--ease)}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.4px;background:var(--choc);transform:translate(-50%,-50%);transition:.4s var(--ease)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i{background:var(--choc)}details[open] summary i::before,details[open] summary i::after{background:var(--cream)}details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+details p{margin:0 0 26px;color:var(--ink2);max-width:640px}
+.contact{background:var(--choc);color:var(--cream);padding:130px 0 0;overflow:hidden}
+.contact .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:70px}
+.contact h2{font-size:clamp(54px,7.4vw,120px);margin:20px 0 34px;line-height:.92}
+.contact h2 em{color:var(--nude)}
+.contact .kicker{color:#D9B48E}
+.cinfo div{padding:20px 0;border-bottom:1px solid rgba(246,239,230,.14)}
+.cinfo small{display:block;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#D9B48E;font-weight:600;margin-bottom:4px}
+.cinfo span,.cinfo a{font-size:19px;color:var(--cream)}
+.mapbox{margin-top:26px;border-radius:18px;overflow:hidden;height:240px;background:var(--choc2)}
+.mapbox iframe{width:100%;height:100%;border:0;filter:grayscale(.5) sepia(.5) brightness(.9)}
+.giant{font-family:var(--serif);font-weight:500;font-size:clamp(90px,23vw,380px);letter-spacing:.06em;line-height:.8;text-align:center;margin:110px 0 0;color:var(--cream);white-space:nowrap;overflow:hidden;padding-top:.05em}
+.giant span{display:inline-block;transform:translateY(60%);opacity:0}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0 30px;border-top:1px solid rgba(246,239,230,.14);font-size:14px;color:rgba(246,239,230,.75)}
+.foot a:hover{color:var(--cream)}
+.wa{position:fixed;right:24px;bottom:24px;z-index:35;width:60px;height:60px;border-radius:50%;background:var(--choc);color:var(--cream);display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 16px 30px -12px rgba(58,24,8,.6);transition:transform .4s var(--ease)}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:26px;height:26px}
+.cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--choc);pointer-events:none;z-index:120;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .3s;mix-blend-mode:multiply;display:none}
+.cursor.big{width:58px;height:58px;background:rgba(122,74,48,.25)}
+@media (hover:hover) and (pointer:fine){.cursor{display:block}}
 
-/* agendamento */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(42,19,9,.55);backdrop-filter:blur(4px);display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:.3s}
+/* ---------- agendamento ---------- */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(43,20,10,.5);backdrop-filter:blur(5px);display:flex;justify-content:flex-end;opacity:0;pointer-events:none;transition:opacity .4s}
 .ov.on{opacity:1;pointer-events:auto}
-.bk{width:min(500px,100%);height:100%;background:var(--cream);overflow-y:auto;transform:translateX(30px);transition:.3s;display:flex;flex-direction:column}
+.bk{width:min(520px,100%);height:100%;background:var(--paper);overflow-y:auto;transform:translateX(40px);transition:transform .5s var(--ease);display:flex;flex-direction:column}
 .ov.on .bk{transform:none}
-.bk .top{padding:26px 30px 20px;background:var(--choc);color:var(--cream);position:relative}
-.bk .top h3{font-family:var(--f-disp);font-weight:400;font-size:34px;margin:8px 0 2px}
-.bk .top .x{position:absolute;right:20px;top:20px;background:rgba(250,245,238,.12);border:0;color:var(--cream);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:20px}
-.bk .prog{display:flex;gap:6px;margin-top:16px}.bk .prog i{flex:1;height:3px;border-radius:3px;background:rgba(250,245,238,.2)}.bk .prog i.on{background:var(--nude)}
-.bk .bd{padding:26px 30px;flex:1}
-.bk h4{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:22px;margin:0 0 14px;color:var(--choc)}
-.opt{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font-family:var(--f-ui);transition:.2s}
-.opt:hover{border-color:var(--caramel)}
-.opt.on{border-color:var(--choc);box-shadow:0 0 0 1px var(--choc)}
-.opt b{display:block;color:var(--choc);font-size:16px}.opt span{font-size:13.5px;color:var(--muted)}
-.opt .pr{margin-left:auto;font-weight:700;color:var(--cocoa);font-size:14px;white-space:nowrap}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
-.day{flex:none;width:64px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 0;text-align:center;cursor:pointer;font-family:var(--f-ui)}
-.day small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.day b{font-family:var(--f-disp);font-size:26px;font-weight:400;color:var(--choc)}
+.bk .top{padding:30px 34px 22px;background:var(--choc);color:var(--cream);position:relative}
+.bk .top h3{font-family:var(--serif);font-weight:500;font-size:40px;margin:10px 0 0;line-height:1}
+.bk .top .kicker{color:#D9B48E}
+.bk .x{position:absolute;right:22px;top:22px;background:rgba(246,239,230,.12);border:0;color:var(--cream);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:22px}
+.bk .prog{display:flex;gap:6px;margin-top:20px}.bk .prog i{flex:1;height:3px;border-radius:3px;background:rgba(246,239,230,.2);transition:background .4s}.bk .prog i.on{background:var(--nude)}
+.bk .bd{padding:28px 34px;flex:1}
+.bk h4{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 14px;color:var(--choc)}
+.opt{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:16px;padding:17px 18px;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;font:inherit;transition:.25s}
+.opt:hover{border-color:var(--caramel)}.opt.on{border-color:var(--choc);box-shadow:0 0 0 1px var(--choc)}
+.opt b{display:block;color:var(--choc);font-size:16.5px;font-weight:600}.opt span{font-size:14px;color:var(--muted)}
+.opt .pr{margin-left:auto;font-weight:600;color:var(--cocoa);font-size:14px;white-space:nowrap}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px}
+.day{flex:none;width:66px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 0;text-align:center;cursor:pointer;font:inherit}
+.day small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.day b{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--choc);line-height:1.2}
 .day.on{background:var(--choc);border-color:var(--choc)}.day.on b,.day.on small{color:var(--cream)}
 .hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.hr{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 0;cursor:pointer;font-weight:600;color:var(--choc);font-family:var(--f-ui)}
+.hr{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 0;cursor:pointer;font:600 15px var(--sans);color:var(--choc)}
 .hr.on{background:var(--choc);color:var(--cream);border-color:var(--choc)}
-.hr:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.fld{margin-bottom:14px}.fld label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600}
-.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;font:inherit;outline:none}
+.hr:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.fld{margin-bottom:16px}.fld label{display:block;font-size:13px;color:var(--ink2);margin-bottom:6px;font-weight:600}
+.fld input,.fld textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;font:inherit;font-size:16px;outline:none;color:var(--ink)}
 .fld input:focus,.fld textarea:focus{border-color:var(--caramel)}
-.bk .ft{padding:18px 30px 26px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--cream);position:sticky;bottom:0}
+.bk .ft{padding:18px 34px 28px;border-top:1px solid var(--line);display:flex;gap:10px;background:var(--paper);position:sticky;bottom:0}
 .bk .ft .btn{flex:1;justify-content:center}
-.resumo{background:var(--sand);border-radius:16px;padding:16px 18px;margin-bottom:18px;font-size:14.5px;color:var(--ink2)}
+.resumo{background:var(--sand);border-radius:16px;padding:16px 18px;margin-bottom:20px;color:var(--ink2)}
 .resumo b{color:var(--choc)}
-.ok{text-align:center;padding:30px 0}
-.ok .c{width:80px;height:80px;border-radius:50%;background:var(--choc);color:var(--cream);display:grid;place-items:center;margin:0 auto 20px}
-.ok h4{font-size:30px}
-.rev{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
-.rev.shown{opacity:1;transform:none}
-@media (max-width:960px){
+.ok{text-align:center;padding:24px 0}
+.ok .c{width:88px;height:88px;border-radius:50%;background:var(--choc);color:var(--cream);display:grid;place-items:center;margin:0 auto 22px}
+.ok h4{font-size:34px}
+
+/* ---------- responsivo ---------- */
+@media (max-width:980px){
+  .wrap{padding:0 24px}
   nav .links,nav .cta{display:none}.burger{display:block}
-  nav.open .links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--cream);color:var(--choc);padding:20px 28px;gap:16px;box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
-  .hero .in{grid-template-columns:1fr}
-  .sobre .in,.cont .in{grid-template-columns:1fr;gap:50px}
-  .grid3{grid-template-columns:1fr}.mod.big{grid-column:auto;grid-row:auto}
-  .met .steps{grid-template-columns:1fr 1fr;row-gap:20px}
-  .gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gal div{min-height:200px}.gal .g1{grid-column:span 2;grid-row:auto;min-height:300px}
-  .pl.dest{transform:none}
-  section{padding:84px 0}
-  .sobre .vis .tag{left:12px}
+  nav.open{background:var(--cream)}
+  nav.open .links{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:10px 24px 26px;gap:18px;font-size:20px;box-shadow:0 20px 30px -20px rgba(0,0,0,.25)}
+  .hero{padding-top:110px}
+  .hero .grid{grid-template-columns:1fr;gap:40px}
+  .arch{justify-self:center;width:min(84vw,420px)}
+  .seal{left:-14px;width:112px;height:112px}
+  .breath .grid,.faqs,.contact .grid{grid-template-columns:1fr;gap:50px}
+  .faqs{padding-left:24px;padding-right:24px}
+  .row{grid-template-columns:44px 1fr 44px;gap:16px}.row p{grid-column:2;grid-row:2}.row .ar{grid-column:3;grid-row:1;width:44px;height:44px}
+  .how .pin{height:auto;padding:100px 0}
+  .how .track{flex-direction:column;padding:0 24px}
+  .how .intro{flex:none;padding:0;margin-bottom:10px}
+  .step{flex:none;height:auto;min-height:300px;gap:30px}
+  .mosaic{grid-template-columns:1fr}.mosaic .a{grid-row:auto;min-height:380px}
+  .ptab{grid-template-columns:1fr}.pc{border-left:0;padding:40px 0;border-top:1px solid var(--line)}.pc .star{right:0}
+  .facts{grid-template-columns:1fr}
+  .manif{padding:110px 0}
+  .mods,.esp,.plans,.faqs{padding-top:100px;padding-bottom:100px}
 }
-@media (max-width:560px){ .wrap{padding:0 20px} .met .steps{grid-template-columns:1fr} .hrs{grid-template-columns:repeat(3,1fr)} .hero p{font-size:16px} }
+@media (max-width:560px){ body{font-size:16px} .hrs{grid-template-columns:repeat(3,1fr)} .hero h1 .ln.ind{padding-left:.5em} summary{font-size:24px} .step .big{font-size:120px} }
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 </style>
 </head>
-<body>
+<body class="loading">
+<div id="intro"><div class="in">
+  <svg viewBox="0 0 420 270"><path id="pA" d="M10 262 C70 258 120 214 160 140 L210 30 L260 140 C300 214 350 258 410 262 M118 214 C150 168 270 168 302 214"/></svg>
+  <div class="w"><span>A</span><span>M</span><span>O</span><span>V</span><span>I</span></div></div></div>
+<div class="cursor" id="cur"></div>
+
 <nav id="nav"><div class="wrap in">
-  <a href="#topo" class="logo"><img src="a-branco.png" alt="" id="navA"><span><b>AMOVI</b><small>STUDIO</small></span></a>
-  <div class="links"><a href="#sobre">O studio</a><a href="#modalidades">Modalidades</a><a href="#metodo">Como funciona</a><a href="#planos">Planos</a><a href="#contato">Contato</a></div>
-  <button class="btn dk cta" data-agendar>Agendar aula experimental</button>
-  <button class="burger" id="burger" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+  <a href="#topo" class="logo"><img src="a-marrom.png" alt=""><b>AMOVI</b></a>
+  <div class="links"><a href="#manifesto">O studio</a><a href="#modalidades">Modalidades</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#contato">Contato</a></div>
+  <button class="btn dk cta" data-agendar data-mag><span>Agendar aula experimental</span></button>
+  <button class="burger" id="burger" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9h16M4 15h16"/></svg></button>
 </div></nav>
 
-<header class="hero" id="topo"><div class="bg" style="background-image:url('hero.jpg')"></div>
-  <div class="wrap in">
-    <div><span class="badge"><i></i>Inauguração em breve</span><h1 class="disp">Movimento<span class="it">que transforma.</span></h1></div>
-    <div><p>Fisioterapia, pilates e bem-estar no mesmo lugar. Um novo jeito de cuidar de você, com atenção de verdade em cada aula.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn lt" data-agendar>Agendar aula experimental <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn ol" href="#modalidades" style="color:var(--cream)">Conhecer o studio</a></div></div>
-  </div><div class="scroll">ROLE</div></header>
+<header class="hero" id="topo"><div class="wrap">
+  <div class="grid">
+    <div>
+      <span class="kicker">Fisioterapia · Pilates · Bem-estar</span>
+      <h1 class="serif"><span class="ln"><span>Movimento</span></span><span class="ln ind"><span><em>que</em> transforma.</span></span></h1>
+      <p class="lead">Um novo jeito de cuidar de você: avaliação de fisioterapeuta, pilates em turmas pequenas e um espaço feito para desacelerar.</p>
+      <div class="ctas"><button class="btn dk" data-agendar data-mag><span>Agendar aula experimental</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn ln" href="#modalidades" data-mag><span>Conhecer o studio</span></a></div>
+    </div>
+    <div class="arch"><div class="frame"><img src="foto-reformer.jpg" alt="Aluna alongando no reformer" id="heroImg"></div>
+      <div class="seal"><svg class="t" viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text font-family="DM Sans" font-size="10.5" letter-spacing="3.2" fill="#E6D3BD"><textPath href="#circ">MOVIMENTO QUE TRANSFORMA · AMOVI STUDIO · </textPath></text></svg><img src="a-branco.png" alt=""></div></div>
+  </div>
+  <div class="meta"><span><i class="dot"></i><b>Inauguração em breve</b>: agende sua aula experimental</span><span>Av. Viena Weyne, 560 · Loja 5</span></div>
+</div></header>
 
-<div class="mq"><div class="tr"><span>Pilates</span><span>Fisioterapia</span><span>Bem-estar</span><span>Postura</span><span>Reabilitação</span><span>Respiração</span><span>Força</span><span>Equilíbrio</span><span>Pilates</span><span>Fisioterapia</span><span>Bem-estar</span><span>Postura</span><span>Reabilitação</span><span>Respiração</span><span>Força</span><span>Equilíbrio</span></div></div>
+<section class="manif" id="manifesto"><div class="wrap">
+  <span class="kicker">O studio</span>
+  <p id="manif">A AMOVI nasceu para quem quer se mexer com segurança. Sair da dor, voltar a treinar, ganhar postura ou simplesmente <em>se sentir bem no próprio corpo.</em> Aqui a fisioterapia e o pilates andam juntos, com atenção de verdade em cada aula.</p>
+</div></section>
 
-<section class="sobre" id="sobre"><div class="wrap in">
-  <div class="rev"><span class="eyebrow">O studio</span><h2 class="disp">Uma nova fase <span class="it">de você.</span></h2>
-    <p>A AMOVI nasceu para quem quer se mexer com segurança: sair da dor, voltar a treinar, ganhar postura ou simplesmente se sentir bem no próprio corpo.</p>
-    <p>Aqui a fisioterapia e o pilates andam juntos. Cada aluno passa por uma avaliação, recebe um plano feito para o seu corpo e treina em turmas pequenas, com o fisioterapeuta perto.</p>
-    <div class="pill3"><span>Turmas reduzidas</span><span>Avaliação individual</span><span>Equipamentos de studio</span><span>Fisioterapeutas</span></div></div>
-  <div class="vis rev"><div class="ph" style="background-image:url('hero.jpg');background-position:62% center"></div><div class="tag"><b>Av. Viena Weyne</b><span>560 · Loja 5. Um espaço pensado para o seu ritmo.</span></div></div>
+<section class="breath"><div class="wrap grid">
+  <div><span class="kicker">Uma pausa</span><h2 class="serif">Antes de continuar, <em>respire.</em></h2><p>O pilates começa pela respiração. Acompanhe o círculo por alguns segundos: inspire enquanto ele cresce, solte o ar enquanto ele diminui.</p></div>
+  <div class="orb" id="orb"><i></i><i></i><i></i><div class="core"></div><span class="lbl" id="orbL">inspire</span><span class="oc" id="orbC">respiração 1</span></div>
 </div></section>
 
 <section class="mods" id="modalidades"><div class="wrap">
-  <div class="head rev"><div><span class="eyebrow">Modalidades</span><h2 class="disp">Cuidado que <span class="it">acompanha você</span></h2></div><p>Do primeiro alongamento à reabilitação completa. Escolha por onde começar e a gente monta o caminho.</p></div>
-  <div class="grid3">
-    <div class="mod big rev"><span class="n">01</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="30" cy="9" r="4"/><path d="M6 40h36M10 40l6-10h14l8-12M16 30l-4-8 12-6 6 4"/></svg><h3>Pilates em aparelhos</h3><p>Reformer, Cadillac, Chair e Barrel em aulas com no máximo três alunos. Fortalece o centro do corpo, melhora a postura e devolve a liberdade de movimento.</p><button class="btn lt" data-agendar data-mod="Pilates em aparelhos">Agendar aula experimental</button></div>
-    <div class="mod rev"><span class="n">02</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M24 6v36M14 12c0 6 20 6 20 12s-20 6-20 12"/></svg><h3>Fisioterapia</h3><p>Ortopédica e traumato: dores na coluna, joelho, ombro, pós-cirúrgico e lesões do dia a dia.</p></div>
-    <div class="mod rev"><span class="n">03</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="10" r="4"/><path d="M24 14v16M16 20l8 4 8-4M18 42l6-12 6 12"/></svg><h3>Postura e RPG</h3><p>Reeducação postural para quem passa o dia sentado ou sente o corpo travado.</p></div>
-    <div class="mod rev"><span class="n">04</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="22" cy="10" r="4"/><path d="M22 14c-4 6-4 12 2 16 6 3 6 8 2 12M22 22c6 0 10 4 10 10"/></svg><h3>Pilates para gestantes</h3><p>Movimento seguro na gestação e no pós-parto, com atenção ao assoalho pélvico.</p></div>
-    <div class="mod rev"><span class="n">05</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 34l10-10 8 6 14-16"/><path d="M32 14h8v8"/></svg><h3>Reabilitação esportiva</h3><p>Volte para a corrida, o beach tennis ou a academia com força e sem medo de nova lesão.</p></div>
-    <div class="mod rev"><span class="n">06</span><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="24" r="14"/><path d="M24 14c-4 4-4 16 0 20M24 14c4 4 4 16 0 20M10 24h28"/></svg><h3>Pilates solo e bem-estar</h3><p>Aulas no mat, alongamento e respiração para equilibrar corpo e mente.</p></div>
-  </div></div></section>
-
-<section class="met" id="metodo"><div class="wrap">
-  <div class="head rev"><div><span class="eyebrow">Como funciona</span><h2 class="disp">Do primeiro dia <span class="it">ao seu melhor</span></h2></div><p>Nada de aula genérica. Antes de começar, a gente entende o seu corpo.</p></div>
-  <div class="steps rev">
-    <div class="st"><span>01</span><b>Avaliação</b><p>Conversa, testes posturais e de mobilidade com o fisioterapeuta.</p></div>
-    <div class="st"><span>02</span><b>Plano</b><p>Objetivos e exercícios definidos para você, não para a turma.</p></div>
-    <div class="st"><span>03</span><b>Aulas</b><p>Turmas pequenas, horários flexíveis e reposição pelo aplicativo.</p></div>
-    <div class="st"><span>04</span><b>Evolução</b><p>Reavaliação periódica para mostrar o quanto você avançou.</p></div>
-  </div></div></section>
-
-<section class="esp" id="espaco"><div class="wrap">
-  <div class="head rev"><div><span class="eyebrow" style="color:var(--nude)">O espaço</span><h2 class="disp">Feito para <span class="it">desacelerar</span></h2></div><p>Luz natural, tons de terra e silêncio. Um ambiente pensado para você chegar, respirar e se movimentar.</p></div>
-  <div class="gal rev"><div class="g1" style="background-image:url('hero.jpg');background-position:8% center"></div>
-   <div class="tx"><img class="wm" src="a-branco.png" alt=""><b>Aparelhos de studio</b><span>Reformer, Cadillac, Chair e Barrel</span></div>
-   <div class="tx l"><b>Até 3 alunos</b><span>por horário, sempre com fisioterapeuta</span></div>
-   <div class="tx l"><b>Sala de fisioterapia</b><span>atendimento individual e reservado</span></div>
-   <div class="tx"><img class="wm" src="a-branco.png" alt=""><b>Diário de obra</b><span>acompanhe a montagem no Instagram</span></div></div>
+  <div class="sec-h"><div><span class="kicker">Modalidades</span><h2 class="serif">Cuidado que <em>acompanha você</em></h2></div><p>Do primeiro alongamento à reabilitação completa. Escolha por onde começar e a gente monta o caminho.</p></div>
+  <div class="list">
+    <div class="row" data-agendar data-mod="Pilates em aparelhos" data-img="foto-reformer.jpg"><span class="n">01</span><h3>Pilates em aparelhos</h3><p>Reformer, Cadillac, Chair e Barrel, com no máximo três alunos por horário.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="row" data-agendar data-mod="Avaliação de fisioterapia" data-img="foto-espaco.jpg"><span class="n">02</span><h3>Fisioterapia</h3><p>Ortopédica e traumato: coluna, joelho, ombro, pós-cirúrgico e lesões do dia a dia.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="row" data-agendar data-mod="Postura e RPG" data-img="foto-studio.jpg"><span class="n">03</span><h3>Postura e RPG</h3><p>Reeducação postural para quem passa o dia sentado ou sente o corpo travado.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="row" data-agendar data-mod="Pilates para gestantes" data-img="foto-planta.jpg"><span class="n">04</span><h3>Gestantes</h3><p>Movimento seguro na gestação e no pós-parto, com atenção ao assoalho pélvico.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="row" data-agendar data-mod="Reabilitação esportiva" data-img="foto-reformer.jpg"><span class="n">05</span><h3>Reabilitação esportiva</h3><p>Voltar à corrida, ao beach tennis ou à academia com força e sem medo.</p><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+  </div>
 </div></section>
+<div class="peek" id="peek"><div id="peekA"></div></div>
 
-<section class="planos" id="planos"><div class="wrap">
-  <div class="head rev"><div><span class="eyebrow">Planos de pilates</span><h2 class="disp">Escolha o seu <span class="it">ritmo</span></h2></div><p>Todos os planos incluem avaliação inicial e reposição de aulas. Valores de inauguração no WhatsApp.</p></div>
-  <div class="grid3">
-    <div class="pl rev"><span class="k">Essencial</span><h3>1x por semana</h3><span class="f">para começar com leveza</span><ul><li>4 aulas por mês</li><li>Avaliação postural inicial</li><li>Reposição de aula</li></ul><button class="btn ol" style="color:var(--choc)" data-agendar data-mod="Pilates em aparelhos">Quero conhecer</button></div>
-    <div class="pl dest rev"><span class="k" style="color:var(--nude)">Mais escolhido</span><h3>2x por semana</h3><span class="f">o ponto ideal de evolução</span><ul><li>8 aulas por mês</li><li>Avaliação e reavaliação trimestral</li><li>Reposição de aula</li><li>Acompanhamento pelo app</li></ul><button class="btn lt" data-agendar data-mod="Pilates em aparelhos">Agendar experimental</button></div>
-    <div class="pl rev"><span class="k">Intensivo</span><h3>3x por semana</h3><span class="f">para quem quer resultado rápido</span><ul><li>12 aulas por mês</li><li>Avaliação e reavaliação mensal</li><li>Reposição de aula</li><li>Prioridade na agenda</li></ul><button class="btn ol" style="color:var(--choc)" data-agendar data-mod="Pilates em aparelhos">Quero conhecer</button></div>
-  </div></div></section>
-
-<section style="padding-top:20px"><div class="wrap"><div class="faq rev"><span class="eyebrow">Dúvidas</span><h2 class="disp" style="font-size:clamp(36px,4.4vw,56px);margin:14px 0 20px;color:var(--choc)">Perguntas <span class="it">frequentes</span></h2>
-  <details><summary>Nunca fiz pilates. Posso começar?</summary><p>Pode e deve. A aula experimental e a avaliação servem justamente para adaptar os exercícios ao seu momento.</p></details>
-  <details><summary>Tenho dor ou lesão. Faço pilates ou fisioterapia?</summary><p>Depois da avaliação, o fisioterapeuta indica o melhor caminho: às vezes começamos pela fisioterapia e depois seguimos para o pilates.</p></details>
-  <details><summary>Quantas pessoas por aula?</summary><p>No máximo três alunos por horário nos aparelhos, sempre com um fisioterapeuta acompanhando.</p></details>
-  <details><summary>E se eu faltar?</summary><p>Avise com antecedência e remarque a aula pelo aplicativo, dentro do mesmo mês.</p></details>
+<section class="how" id="como"><div class="pin" id="pin"><div class="track" id="track">
+  <div class="intro"><span class="kicker">Como funciona</span><h2 class="serif">Do primeiro dia <em>ao seu melhor</em></h2><p>Nada de aula genérica. Antes de começar, a gente entende o seu corpo.</p></div>
+  <div class="step"><span class="big">01</span><div><h3>Avaliação</h3><p>Conversa, testes posturais e de mobilidade com o fisioterapeuta.</p></div></div>
+  <div class="step ph" style="background-image:url('foto-reformer.jpg')"><span class="big">02</span><div><h3>Plano feito para você</h3><p>Objetivos e exercícios pensados para o seu corpo, não para a turma.</p></div></div>
+  <div class="step dk"><span class="big">03</span><div><h3>Aulas em grupo pequeno</h3><p>No máximo três alunos, horários flexíveis e reposição pelo aplicativo.</p></div></div>
+  <div class="step"><span class="big">04</span><div><h3>Evolução que dá para ver</h3><p>Reavaliações periódicas mostram o quanto você avançou.</p></div></div>
 </div></div></section>
 
-<section class="cont" id="contato"><div class="wrap in">
-  <div class="rev"><span class="eyebrow">Contato</span><h2 class="disp">Vamos <span class="it">começar?</span></h2>
-    <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Endereço</b>Av. Viena Weyne, 560 · Loja 5</div></div>
-    <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horários</b>Segunda a sexta, 6h às 21h · Sábado, 7h às 12h</div></div>
-    <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/amovi.studio/" target="_blank" rel="noopener">@amovi.studio</a></div></div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><button class="btn dk" data-agendar>Agendar aula experimental</button><a class="btn ol" style="color:var(--choc)" href="#" data-wa>Falar no WhatsApp</a></div></div>
-  <div class="map rev"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa" src="https://www.google.com/maps?q=Av.%20Viena%20Weyne%2C%20560&output=embed"></iframe></div>
+<section class="esp"><div class="wrap">
+  <div class="sec-h"><div><span class="kicker">O espaço</span><h2 class="serif">Feito para <em>desacelerar</em></h2></div><p>Luz natural, tons de terra e silêncio. Um ambiente pensado para você chegar, respirar e se movimentar.</p></div>
+  <div class="mosaic">
+    <div class="a"><div class="px" data-speed="0.12" style="background-image:url('foto-studio.jpg')"></div><span class="cap">Sala de aparelhos</span></div>
+    <div class="b"><div class="px" data-speed="0.2" style="background-image:url('foto-espaco.jpg')"></div><span class="cap">Luz natural</span></div>
+    <div class="c"><div class="px" data-speed="0.16" style="background-image:url('foto-planta.jpg');background-position:center 30%"></div><span class="cap">Tons de terra</span></div>
+  </div>
+  <div class="facts"><div><b class="cnt" data-to="3">3</b><span>alunos no máximo por horário</span></div><div><b class="cnt" data-to="6">6</b><span>modalidades de cuidado</span></div><div><b><span class="cnt" data-to="100">100</span>%</b><span>das aulas com fisioterapeuta</span></div></div>
 </div></section>
 
-<footer><div class="wrap"><div class="big">AMOVI</div><div class="in"><div>Fisioterapia · Pilates · Bem-estar<br>Av. Viena Weyne, 560 · Loja 5</div><div><a href="https://www.instagram.com/amovi.studio/" target="_blank" rel="noopener">Instagram</a> · <a href="#" data-agendar>Agendar</a></div><div class="kria">Site e sistema por Kria · sistemas sob medida</div></div></div></footer>
-<button class="wa-fl" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/><path d="M9 9c0 3 2.5 6 6 6"/></svg></button>
+<section class="plans" id="planos"><div class="wrap">
+  <div class="sec-h"><div><span class="kicker">Planos de pilates</span><h2 class="serif">Escolha o seu <em>ritmo</em></h2></div><p>Todos os planos incluem avaliação inicial e reposição de aulas. Os valores de inauguração são enviados pelo WhatsApp.</p></div>
+  <div class="ptab">
+    <div class="pc"><span class="k">Essencial</span><h3>1x na semana</h3><span class="f">para começar com leveza</span><ul><li>4 aulas por mês</li><li>Avaliação postural inicial</li><li>Reposição de aula</li></ul><button class="btn ln" data-agendar data-mod="Pilates em aparelhos" data-mag><span>Quero conhecer</span></button></div>
+    <div class="pc"><span class="star">Mais escolhido</span><span class="k">Equilíbrio</span><h3>2x na semana</h3><span class="f">o ponto ideal de evolução</span><ul><li>8 aulas por mês</li><li>Avaliação e reavaliação trimestral</li><li>Reposição de aula</li><li>Acompanhamento pelo app</li></ul><button class="btn dk" data-agendar data-mod="Pilates em aparelhos" data-mag><span>Agendar experimental</span></button></div>
+    <div class="pc"><span class="k">Intensivo</span><h3>3x na semana</h3><span class="f">para resultado mais rápido</span><ul><li>12 aulas por mês</li><li>Reavaliação mensal</li><li>Reposição de aula</li><li>Prioridade na agenda</li></ul><button class="btn ln" data-agendar data-mod="Pilates em aparelhos" data-mag><span>Quero conhecer</span></button></div>
+  </div>
+</div></section>
 
+<section class="faqs" style="max-width:1280px;margin:0 auto"><div><span class="kicker">Dúvidas</span><h2 class="serif">Perguntas <em>frequentes</em></h2></div>
+  <div><details><summary>Nunca fiz pilates. Posso começar?<i></i></summary><p>Pode e deve. A aula experimental e a avaliação servem justamente para adaptar os exercícios ao seu momento.</p></details>
+  <details><summary>Tenho dor ou lesão. Faço pilates ou fisioterapia?<i></i></summary><p>Depois da avaliação, o fisioterapeuta indica o melhor caminho. Às vezes começamos pela fisioterapia e depois seguimos para o pilates.</p></details>
+  <details><summary>Quantas pessoas por aula?<i></i></summary><p>No máximo três alunos por horário nos aparelhos, sempre com um fisioterapeuta acompanhando.</p></details>
+  <details><summary>E se eu faltar?<i></i></summary><p>Avise com antecedência e remarque a aula pelo aplicativo, dentro do mesmo mês.</p></details></div>
+</section>
+
+<section class="contact" id="contato"><div class="wrap">
+  <div class="grid"><div><span class="kicker">Contato</span><h2 class="serif">Vamos <em>começar?</em></h2><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn lt" data-agendar data-mag><span>Agendar aula experimental</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn ln" href="#" data-wa data-mag style="color:var(--cream);border-color:rgba(246,239,230,.4)"><span>Falar no WhatsApp</span></a></div></div>
+   <div class="cinfo"><div><small>Endereço</small><span>Av. Viena Weyne, 560 · Loja 5</span></div><div><small>Horários</small><span>Seg a sex, 6h às 21h · Sáb, 7h às 12h</span></div><div><small>Instagram</small><a href="https://www.instagram.com/amovi.studio/" target="_blank" rel="noopener">@amovi.studio</a></div>
+    <div class="mapbox"><iframe loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.%20Viena%20Weyne%2C%20560&output=embed"></iframe></div></div></div>
+  <div class="giant" id="giant"><span>A</span><span>M</span><span>O</span><span>V</span><span>I</span></div>
+  <div class="foot"><span>Fisioterapia · Pilates · Bem-estar</span><span><a href="https://www.instagram.com/amovi.studio/" target="_blank" rel="noopener">Instagram</a> · <a href="#" data-agendar>Agendar</a></span><span>Site e sistema por Kria</span></div>
+</div></section>
+<button class="wa" data-wa aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/><path d="M9 9c0 3 2.5 6 6 6"/></svg></button>
 <div class="ov" id="ov"><div class="bk" id="bk"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
 "use strict";
 const WHATS=""; // número do studio com DDD, só dígitos. Ex.: "85999990000"
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches, DESK=matchMedia("(min-width: 981px)").matches, FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const G=window.gsap, ST=window.ScrollTrigger;
+if(G&&ST) G.registerPlugin(ST);
+
+/* ---------- rolagem suave ---------- */
+let lenis=null;
+if(window.Lenis&&!RM){ lenis=new Lenis({duration:1.15,smoothWheel:true}); if(G&&ST){ lenis.on("scroll",ST.update); G.ticker.add(t=>lenis.raf(t*1000)); G.ticker.lagSmoothing(0); } else { const raf=t=>{ lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } }
+$$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{ const h=a.getAttribute("href"); if(h.length<2) return; const t=$(h); if(!t) return; e.preventDefault(); $("#nav").classList.remove("open"); lenis?lenis.scrollTo(t,{offset:-70}):t.scrollIntoView({behavior:"smooth"}); }));
+
+/* ---------- abertura ---------- */
+let heroFeito=false;
+function heroIn(){
+  if(heroFeito) return; heroFeito=true;
+  if(!G||RM){ $$(".hero h1 .ln>span").forEach(s=>s.style.transform="none"); $(".arch .frame").style.clipPath="none"; $("#heroImg").style.transform="none"; return; }
+  G.to(".hero h1 .ln>span",{y:0,yPercent:0,duration:1.3,stagger:.12,ease:"expo.out",delay:.15});
+  G.from(".hero .kicker,.hero .lead,.hero .ctas,.hero .meta",{y:24,opacity:0,duration:1,stagger:.1,ease:"power3.out",delay:.45});
+  G.to(".arch .frame",{clipPath:"inset(0% 0 0 0 round 400px 400px 14px 14px)",duration:1.6,ease:"expo.inOut",delay:.1});
+  G.to("#heroImg",{scale:1,duration:2.2,ease:"expo.out",delay:.2});
+  G.from(".seal",{scale:0,rotate:-90,duration:1.1,ease:"back.out(1.6)",delay:1});
+  if(ST) G.to("#heroImg",{yPercent:-10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+}
+function intro(){
+  const el=$("#intro"); if(!el) return;
+  const fim=()=>{ document.body.classList.remove("loading"); el.classList.add("done"); heroIn(); };
+  if(!G||RM){ el.remove(); fim(); return; }
+  const tl=G.timeline();
+  tl.to("#pA",{strokeDashoffset:0,duration:1.25,ease:"power2.inOut"})
+    .to("#intro .w",{opacity:1,duration:.01},"-=.35")
+    .from("#intro .w span",{yPercent:100,opacity:0,stagger:.06,duration:.6,ease:"power3.out"},"<")
+    .to("#intro",{yPercent:-100,duration:1,ease:"expo.inOut",delay:.25,onStart:fim})
+    .add(()=>el.remove());
+}
+
+/* ---------- manifesto: palavras acendem com a rolagem ---------- */
+(function(){
+  const p=$("#manif"); const wrapW=node=>{ [...node.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const s=document.createElement("span"); s.className="w"; s.textContent=t; f.appendChild(s); } }); n.replaceWith(f); } else if(n.nodeType===1) wrapW(n); }); };
+  wrapW(p); const ws=$$("#manif .w");
+  if(G&&ST&&!RM) G.to(ws,{opacity:1,stagger:.08,ease:"none",scrollTrigger:{trigger:p,start:"top 78%",end:"bottom 45%",scrub:.6}});
+  else ws.forEach(w=>w.style.opacity=1);
+})();
+
+/* ---------- respiração ---------- */
+(function(){
+  const o=$("#orb"), l=$("#orbL"), c=$("#orbC"); let n=1, inp=false, t=null;
+  const tick=()=>{ inp=!inp; o.classList.toggle("in",inp); l.style.opacity=0; setTimeout(()=>{ l.textContent=inp?"inspire":"solte"; l.style.opacity=1; },300); if(!inp){ n++; c.textContent="respiração "+n; } };
+  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!t){ tick(); t=setInterval(tick,4000); } else if(!e.isIntersecting&&t){ clearInterval(t); t=null; } }),{threshold:.4}).observe(o);
+})();
+
+/* ---------- prévia de imagem nas modalidades ---------- */
+(function(){
+  if(!FINE) return; const pk=$("#peek"), pa=$("#peekA"); let x=0,y=0,cx=0,cy=0;
+  $$(".row").forEach(r=>{ r.addEventListener("mouseenter",()=>{ pa.style.backgroundImage=`url('${r.dataset.img}')`; pk.classList.add("on"); }); r.addEventListener("mouseleave",()=>pk.classList.remove("on")); });
+  addEventListener("mousemove",e=>{ x=e.clientX+150; y=e.clientY; });
+  const loop=()=>{ cx+=(x-cx)*.12; cy+=(y-cy)*.12; pk.style.left=cx+"px"; pk.style.top=cy+"px"; requestAnimationFrame(loop); }; loop();
+})();
+
+/* ---------- animações de rolagem ---------- */
+if(G&&ST&&!RM){
+  $$(".sec-h,.row,.pc,details,.facts div,.cinfo div,.breath .grid>div:first-child").forEach(el=>G.from(el,{y:50,opacity:0,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}}));
+  $$(".mosaic>div").forEach((el,i)=>G.from(el,{clipPath:"inset(100% 0 0 0)",duration:1.4,ease:"expo.inOut",delay:i*.12,scrollTrigger:{trigger:el,start:"top 85%"}}));
+  $$(".mosaic .px").forEach(el=>G.fromTo(el,{yPercent:-Number(el.dataset.speed)*60},{yPercent:Number(el.dataset.speed)*60,ease:"none",scrollTrigger:{trigger:el.parentNode,start:"top bottom",end:"bottom top",scrub:true}}));
+  $$(".cnt").forEach(el=>{ const to=+el.dataset.to; const o={v:0}; el.textContent="0"; G.to(o,{v:to,duration:1.6,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 90%"},onUpdate:()=>el.textContent=Math.round(o.v)}); });
+  G.to("#giant span",{y:0,yPercent:0,opacity:1,stagger:.08,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:"#giant",start:"top 92%"}});
+  G.from(".orb",{scale:.6,opacity:0,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:".orb",start:"top 85%"}});
+  if(DESK){
+    const tr=$("#track"); const dist=()=>Math.max(0,tr.scrollWidth-innerWidth+80);
+    G.to(tr,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:"#pin",start:"top top",end:()=>"+="+dist(),pin:true,scrub:.8,invalidateOnRefresh:true,anticipatePin:1}});
+  }
+} else { $$("#giant span").forEach(s=>{ s.style.transform="none"; s.style.opacity=1; }); }
+
+/* ---------- navegação, cursor e botões magnéticos ---------- */
+const nav=$("#nav"); let last=0;
+const onS=()=>{ const y=scrollY; nav.classList.toggle("sc",y>40); nav.classList.toggle("hide",y>500&&y>last&&!nav.classList.contains("open")); last=y; };
+addEventListener("scroll",onS,{passive:true}); onS();
+$("#burger").onclick=()=>nav.classList.toggle("open");
+if(FINE){
+  const cur=$("#cur"); let mx=0,my=0,px=0,py=0; addEventListener("mousemove",e=>{ mx=e.clientX; my=e.clientY; });
+  const lp=()=>{ px+=(mx-px)*.22; py+=(my-py)*.22; cur.style.left=px+"px"; cur.style.top=py+"px"; requestAnimationFrame(lp); }; lp();
+  $$("a,button,.row,summary").forEach(el=>{ el.addEventListener("mouseenter",()=>cur.classList.add("big")); el.addEventListener("mouseleave",()=>cur.classList.remove("big")); });
+  if(G) $$("[data-mag]").forEach(b=>{ b.addEventListener("mousemove",e=>{ const r=b.getBoundingClientRect(); G.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.5,ease:"power3.out"}); }); b.addEventListener("mouseleave",()=>G.to(b,{x:0,y:0,duration:.7,ease:"elastic.out(1,.4)"})); });
+}
+
+/* ---------- agendamento ---------- */
 const pad=n=>String(n).padStart(2,"0");
 const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const MODS=[["Pilates em aparelhos","Aula experimental · 50 min","Cortesia"],["Avaliação de fisioterapia","Primeira consulta · 60 min","Avaliação"],["Postura e RPG","Avaliação postural · 50 min","Avaliação"],["Pilates para gestantes","Aula experimental · 50 min","Cortesia"],["Reabilitação esportiva","Avaliação · 60 min","Avaliação"]];
 const B={step:0,mod:"",dia:null,hora:"",nome:"",tel:"",obs:""};
 function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return()=>{h=(h*1103515245+12345)|0;return((h>>>16)&32767)/32767;};}
 function dias(){ const out=[]; const d=new Date(); d.setHours(12); for(let i=1;out.length<12;i++){ const x=new Date(d); x.setDate(d.getDate()+i); if(x.getDay()!==0) out.push(x); } return out; }
-function horas(d){ const sab=d.getDay()===6; const base=sab?["07:00","08:00","09:00","10:00","11:00"]:["06:00","07:00","08:00","09:00","10:00","12:00","15:00","16:00","17:00","18:00","19:00","20:00"]; const r=seed(d.toDateString()+B.mod); return base.map(h=>({h,livre:r()>.32})); }
-function render(){
-  const s=B.step, tit=["Escolha a aula","Dia e horário","Seus dados","Tudo certo!"][s];
-  let body="";
-  if(s===0) body=`<h4>Por onde você quer começar?</h4>${MODS.map(([n,d,p])=>`<button class="opt ${B.mod===n?"on":""}" data-m="${n}"><div><b>${n}</b><span>${d}</span></div><span class="pr">${p}</span></button>`).join("")}`;
-  if(s===1){ const ds=dias(); if(!B.dia) B.dia=ds[0].toDateString(); const d=new Date(B.dia);
-    body=`<h4>Escolha o dia</h4><div class="days">${ds.map(x=>`<button class="day ${x.toDateString()===B.dia?"on":""}" data-d="${x.toDateString()}"><small>${DOW[x.getDay()]}</small><b>${x.getDate()}</b><small>${MES[x.getMonth()]}</small></button>`).join("")}</div>
-      <h4>Horários livres</h4><div class="hrs">${horas(d).map(x=>`<button class="hr ${B.hora===x.h?"on":""}" data-h="${x.h}" ${x.livre?"":"disabled"}>${x.h}</button>`).join("")}</div>`; }
-  if(s===2){ const d=new Date(B.dia); body=`<div class="resumo"><b>${B.mod}</b><br>${DOW[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]} às <b>${B.hora}</b></div>
-      <div class="fld"><label>Nome completo</label><input id="bN" value="${B.nome}" placeholder="Como podemos te chamar?"></div>
-      <div class="fld"><label>WhatsApp</label><input id="bT" inputmode="tel" value="${B.tel}" placeholder="(00) 90000-0000"></div>
-      <div class="fld"><label>Alguma dor, lesão ou objetivo? (opcional)</label><textarea id="bO" rows="3" placeholder="Ex.: dor na lombar, quero melhorar a postura">${B.obs}</textarea></div>`; }
-  if(s===3){ const d=new Date(B.dia); body=`<div class="ok"><div class="c"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h4>Horário reservado!</h4>
-      <p style="color:var(--ink2)">${B.nome.split(" ")[0]||"Você"}, sua ${B.mod.toLowerCase().startsWith("pilates")?"aula":"avaliação"} está marcada para <b>${DOW[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]} às ${B.hora}</b>.</p>
-      <p style="color:var(--muted);font-size:14px">Você vai receber a confirmação no WhatsApp. Venha com roupa confortável e chegue 10 minutos antes.</p></div>`; }
-  const can=s===0?!!B.mod:s===1?!!B.hora:s===2?true:true;
-  $("#bk").innerHTML=`<div class="top"><button class="x" data-close aria-label="Fechar">×</button><span class="eyebrow" style="color:var(--nude)">AMOVI Studio</span><h3>${tit}</h3><div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div></div>
-   <div class="bd">${body}</div>
-   <div class="ft">${s===3?`<button class="btn dk" data-close>Fechar</button><a class="btn ol" style="color:var(--choc)" target="_blank" rel="noopener" href="${wa(`Olá! Acabei de agendar pelo site: ${B.mod}, ${fmt()} às ${B.hora}. Meu nome é ${B.nome}.`)}">Abrir WhatsApp</a>`:`${s>0?`<button class="btn ol" style="color:var(--choc);flex:0 0 auto" data-back>Voltar</button>`:""}<button class="btn dk" data-next ${can?"":"disabled style=\"opacity:.4\""}>${s===2?"Confirmar agendamento":"Continuar"}</button>`}</div>`;
-}
+function horas(d){ const base=d.getDay()===6?["07:00","08:00","09:00","10:00","11:00"]:["06:00","07:00","08:00","09:00","10:00","12:00","15:00","16:00","17:00","18:00","19:00","20:00"]; const r=seed(d.toDateString()+B.mod); return base.map(h=>({h,livre:r()>.32})); }
 const fmt=()=>{ const d=new Date(B.dia); return `${DOW[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}`; };
 const wa=t=>`https://wa.me/${WHATS?"55"+WHATS:""}?text=${encodeURIComponent(t)}`;
-function abrir(mod){ Object.assign(B,{step:mod?1:0,mod:mod||"",dia:null,hora:""}); render(); $("#ov").classList.add("on"); document.body.style.overflow="hidden"; }
-function fechar(){ $("#ov").classList.remove("on"); document.body.style.overflow=""; }
+function render(){
+  const s=B.step, tit=["Escolha a aula","Dia e horário","Seus dados","Tudo certo!"][s]; let body="";
+  if(s===0) body=`<h4>Por onde você quer começar?</h4>${MODS.map(([n,d,p])=>`<button class="opt ${B.mod===n?"on":""}" data-m="${n}"><div><b>${n}</b><span>${d}</span></div><span class="pr">${p}</span></button>`).join("")}`;
+  if(s===1){ const ds=dias(); if(!B.dia) B.dia=ds[0].toDateString(); const d=new Date(B.dia);
+    body=`<h4>Escolha o dia</h4><div class="days">${ds.map(x=>`<button class="day ${x.toDateString()===B.dia?"on":""}" data-d="${x.toDateString()}"><small>${DOW[x.getDay()]}</small><b>${x.getDate()}</b><small>${MES[x.getMonth()]}</small></button>`).join("")}</div><h4>Horários livres</h4><div class="hrs">${horas(d).map(x=>`<button class="hr ${B.hora===x.h?"on":""}" data-h="${x.h}" ${x.livre?"":"disabled"}>${x.h}</button>`).join("")}</div>`; }
+  if(s===2){ const d=new Date(B.dia); body=`<div class="resumo"><b>${B.mod}</b><br>${DOW[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]} às <b>${B.hora}</b></div><div class="fld"><label>Nome completo</label><input id="bN" value="${B.nome}" placeholder="Como podemos te chamar?"></div><div class="fld"><label>WhatsApp</label><input id="bT" inputmode="tel" value="${B.tel}" placeholder="(00) 90000-0000"></div><div class="fld"><label>Alguma dor, lesão ou objetivo? (opcional)</label><textarea id="bO" rows="3" placeholder="Ex.: dor na lombar, quero melhorar a postura">${B.obs}</textarea></div>`; }
+  if(s===3){ const d=new Date(B.dia); body=`<div class="ok"><div class="c"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h4>Horário reservado!</h4><p style="color:var(--ink2)">${B.nome.split(" ")[0]||"Você"}, sua ${B.mod.startsWith("Pilates")?"aula":"avaliação"} está marcada para <b>${DOW[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]} às ${B.hora}</b>.</p><p style="color:var(--muted);font-size:15px">A confirmação chega no seu WhatsApp. Venha com roupa confortável e chegue 10 minutos antes.</p></div>`; }
+  const can=s===0?!!B.mod:s===1?!!B.hora:true;
+  $("#bk").innerHTML=`<div class="top"><button class="x" data-close aria-label="Fechar">×</button><span class="kicker">AMOVI Studio</span><h3>${tit}</h3><div class="prog">${[0,1,2,3].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</div></div><div class="bd">${body}</div>
+   <div class="ft">${s===3?`<button class="btn dk" data-close><span>Fechar</span></button><a class="btn ln" target="_blank" rel="noopener" href="${wa(`Olá! Acabei de agendar pelo site: ${B.mod}, ${fmt()} às ${B.hora}. Meu nome é ${B.nome}.`)}"><span>Abrir WhatsApp</span></a>`:`${s>0?`<button class="btn ln" style="flex:0 0 auto" data-back><span>Voltar</span></button>`:""}<button class="btn dk" data-next ${can?"":'disabled style="opacity:.4;pointer-events:none"'}><span>${s===2?"Confirmar agendamento":"Continuar"}</span></button>`}</div>`;
+}
+function abrir(mod){ Object.assign(B,{step:mod?1:0,mod:mod||"",dia:null,hora:""}); render(); $("#ov").classList.add("on"); lenis&&lenis.stop(); document.body.style.overflow="hidden"; }
+function fechar(){ $("#ov").classList.remove("on"); lenis&&lenis.start(); document.body.style.overflow=""; }
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-agendar],[data-close],[data-m],[data-d],[data-h],[data-next],[data-back],[data-wa]"); if(e.target.id==="ov"){ fechar(); return; } if(!t) return; const d=t.dataset;
-  if(d.agendar!==undefined){ e.preventDefault(); $("#nav").classList.remove("open"); abrir(d.mod); return; }
+  if(e.target.id==="ov"){ fechar(); return; }
+  const t=e.target.closest("[data-agendar],[data-close],[data-m],[data-d],[data-h],[data-next],[data-back],[data-wa]"); if(!t) return; const d=t.dataset;
+  if(d.agendar!==undefined){ e.preventDefault(); nav.classList.remove("open"); abrir(d.mod); return; }
   if(d.wa!==undefined){ e.preventDefault(); open(wa("Olá! Vi o site da AMOVI e quero saber mais sobre as aulas."),"_blank","noopener"); return; }
   if(d.close!==undefined){ fechar(); return; }
   if(d.m){ B.mod=d.m; render(); return; }
@@ -333,13 +482,9 @@ document.addEventListener("click",e=>{
   if(d.next!==undefined){ if(B.step===2){ B.nome=$("#bN").value.trim(); B.tel=$("#bT").value.trim(); B.obs=$("#bO").value.trim(); if(!B.nome||B.tel.replace(/\D/g,"").length<10){ $("#bN").style.borderColor=B.nome?"":"#B5362A"; $("#bT").style.borderColor="#B5362A"; return; } } B.step++; render(); return; }
 });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") fechar(); });
-$("#burger").onclick=()=>$("#nav").classList.toggle("open");
-document.querySelectorAll(".links a").forEach(a=>a.addEventListener("click",()=>$("#nav").classList.remove("open")));
-const nav=$("#nav"), navA=$("#navA");
-const onS=()=>{ const sc=scrollY>60; nav.classList.toggle("sc",sc); navA.src=sc?"a-marrom.png":"a-branco.png"; };
-addEventListener("scroll",onS,{passive:true}); onS();
-const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("shown"); io.unobserve(x.target); } }),{threshold:.12});
-document.querySelectorAll(".rev").forEach(el=>io.observe(el));
+const iniciar=()=>{ intro(); if(ST) setTimeout(()=>ST.refresh(),900); };
+if(document.readyState==="complete") iniciar(); else addEventListener("load",iniciar);
+setTimeout(()=>{ const el=$("#intro"); if(el&&!el.classList.contains("done")){ el.remove(); document.body.classList.remove("loading"); heroIn(); } },6000);
 })();
 </script>
 </body>
