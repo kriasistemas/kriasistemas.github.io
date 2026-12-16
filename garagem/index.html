@@ -197,6 +197,50 @@ a{color:inherit;text-decoration:none}
 .ml-tag{display:inline-block;font-size:11px;font-weight:700;background:#FFE600;color:#2D3277;border-radius:6px;padding:2px 7px;margin-bottom:8px}
 .kria{text-align:center;font-size:11px;color:var(--muted);padding:18px 0 4px;letter-spacing:.04em}
 .kria b{color:var(--ink2)}
+
+/* ================= computador ================= */
+.nav-brand{display:none}
+@media (min-width:900px){
+  body{padding:0!important;background:var(--bg)!important}
+  .app{max-width:none;margin:0 0 0 250px;border-radius:0!important;box-shadow:none;min-height:100vh!important;padding-bottom:48px;overflow:visible!important}
+  .nav{top:0;bottom:0!important;left:0;transform:none;width:250px;max-width:none;flex-direction:column;justify-content:flex-start;gap:4px;padding:22px 14px;border-radius:0!important;background:rgba(31,59,45,1)}
+  .nav-brand{display:flex;align-items:center;gap:10px;color:#F3EDE0;padding:4px 8px 22px;margin-bottom:8px;border-bottom:1px solid rgba(243,237,224,.12)}
+  .nav-brand img{width:46px!important;height:46px!important}
+  .nav-brand b{font-family:var(--f-disp);font-size:19px;font-weight:600;line-height:1.1}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px;width:100%;min-width:0}
+  .nav button.on{background:rgba(243,237,224,.12)}
+  .nav .bdg{position:static;margin-left:auto;font-size:11px;line-height:18px;min-width:20px;text-align:center}
+  .hd{padding:32px 44px 30px}
+  .hd .gear{right:28px;top:28px}
+  .brand h1{font-size:40px!important}
+  .stats{max-width:620px}
+  .wrap{padding:24px 44px;max-width:1320px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .car:hover{box-shadow:0 10px 24px -14px rgba(0,0,0,.35);transform:translateY(-2px)}
+  .add-car{min-height:230px}
+  /* carro */
+  .v-carro .hero{padding:50px 44px 10px}
+  .v-carro .hero svg{max-width:620px;display:block;margin:0 auto}
+  .v-carro .back{left:28px;top:20px}.v-carro .back.r{left:auto;right:28px}
+  .cinfo{padding:4px 44px}
+  .cinfo h1{font-size:40px}
+  .tabs{margin:18px 44px 0;max-width:720px}
+  .v-carro .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:10px;align-items:start}
+  .v-carro .wrap>.note,.v-carro .wrap>.btn.w,.v-carro .wrap>.empty,.v-carro .wrap>.res,.v-carro .wrap>.row2{grid-column:1/-1}
+  .v-carro .wrap>.btn.w{max-width:360px}
+  .v-carro .part,.v-carro .shop{margin-bottom:0}
+  .v-carro .wrap>.res,.v-carro .wrap>.row2{max-width:720px}
+  /* busca, compras, lojas */
+  .v-busca .wrap,.v-compras .wrap{max-width:900px}
+  .v-busca .hd .search{max-width:640px}
+  .v-lojas .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px;align-items:start}
+  .v-lojas .shop{margin-bottom:0}.v-lojas .wrap>.btn.w{grid-column:1/-1;max-width:360px}
+  /* janelas */
+  .scrim{align-items:center}
+  .sheet{max-width:540px;border-radius:24px;max-height:88vh}
+  .sheet .grab{display:none}
+  .toast{left:calc(50% + 125px);bottom:32px}
+}
 </style>
 </head>
 <body>
@@ -361,9 +405,10 @@ const pic=(c,o)=>carSVG(c.tipo,c.hex,{whitewall:c.whitewall,...o});
 /* ================= telas ================= */
 function render(){
   const app=$("#app"); const v=S.view;
+  app.className="app v-"+v;
   app.innerHTML = v==="carro"?vCarro():v==="busca"?vBusca():v==="compras"?vCompras():v==="lojas"?vLojas():vGaragem();
   const zer=D.pecas.filter(p=>p.qtd<=0).length;
-  $("#nav").innerHTML=[["garagem","car","Garagem"],["busca","search","Tenho em casa?"],["compras","cart","Comprar"],["lojas","pin","Lojas"]].map(([k,i,l])=>`<button class="${(v===k||(k==="garagem"&&v==="carro"))?"on":""}" data-go="${k}">${ic(i)}${l}${k==="compras"&&zer?`<span class="bdg">${falta().length}</span>`:""}</button>`).join("");
+  $("#nav").innerHTML=`<div class="nav-brand">${LOGO}<b>${esc(D.nome)}</b></div>`+[["garagem","car","Garagem"],["busca","search","Tenho em casa?"],["compras","cart","Comprar"],["lojas","pin","Lojas"]].map(([k,i,l])=>`<button class="${(v===k||(k==="garagem"&&v==="carro"))?"on":""}" data-go="${k}">${ic(i)}${l}${k==="compras"&&zer?`<span class="bdg">${falta().length}</span>`:""}</button>`).join("");
   const q=$("#bq"); if(q&&S.focusBq){ q.focus(); q.setSelectionRange(q.value.length,q.value.length); S.focusBq=false; }
 }
 function vGaragem(){
