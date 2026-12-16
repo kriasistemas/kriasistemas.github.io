@@ -93,7 +93,7 @@ if(p.etapa<3) navio=0; else if(p.etapa>=4) navio=100; else { const tot=(new Date
 const pagos=p.pagamentos.filter(x=>x.pago).reduce((a,x)=>a+x.valor,0);
 const nome=/^(Grupo|Clube|Auto|Loja)\b/i.test(c.nome)?c.nome:c.nome.replace(/^(Dra?\.)\s*/,"").split(" ")[0];
 app.innerHTML=`<header><img src="logo-t.png" alt="Infinity Comex"></header><div class="hello">Olá, ${esc(nome)}! Este é o acompanhamento da sua importação.</div>
- <div class="hero">${carSVG(p.tipo,p.cor)}</div>
+ <div class="hero">${p.foto?`<img src="${p.foto}" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;display:block">`:carSVG(p.tipo,p.cor)}</div>
  <div class="car-t"><h1>${esc(p.marca)} ${esc(p.modelo)}</h1><div class="s">${esc(p.ano)} · ${O.band} ${esc(p.origem)} · processo ${esc(p.cod)}</div></div>
  <div class="status"><div class="k">Etapa ${p.etapa+1} de 8</div><h2>${e.l}</h2><p>${e.d}${p.etapa===3&&p.navio?` Navio: ${esc(p.navio)}.`:""}</p>
   <div class="prog"><i style="width:${pct}%"></i></div><div class="row"><span>Atualizado em ${fmtD(p.hist[p.hist.length-1].data)}</span><span>${pct}% do caminho</span></div></div>
@@ -102,7 +102,7 @@ app.innerHTML=`<header><img src="logo-t.png" alt="Infinity Comex"></header><div 
   <div class="lb"><span>${O.band} ${esc(O.porto)}</span><span>🇧🇷 Porto do Pecém · CE</span></div></div>
  <h3>Linha do tempo</h3>
  <div class="tl">${ETAPAS.map((x,i)=>`<div class="e ${i<p.etapa?"done":i===p.etapa?"cur":"fut"}"><span class="dt">${i<=p.etapa?fmtD(datas[x.k]):"prev. "+fmtD(datas[x.k])}</span><div class="t">${x.l}</div><div class="d">${x.d}</div></div>`).join("")}</div>
- ${p.etapa>=2?`<h3>Fotos do seu carro</h3><div class="fotos">${["Inspeção no porto","Lateral","Embarque","Detalhes","Painel","No pátio"].slice(0,Math.min(6,p.fotos)).map(l=>`<div>${carSVG(p.tipo,p.cor)}<span>${l}</span></div>`).join("")}</div>`:""}
+ ${(p.galeria&&p.galeria.length)?`<h3>Fotos do seu carro</h3><div class="fotos">${p.galeria.map(f=>`<div><img src="${f.src}" alt="" style="width:100%;height:100%;object-fit:cover"><span>${esc(f.etapa)}</span></div>`).join("")}</div>`:p.etapa>=2?`<h3>Fotos do seu carro</h3><div class="fotos">${["Inspeção no porto","Lateral","Embarque","Detalhes","Painel","No pátio"].slice(0,Math.min(6,p.fotos)).map(l=>`<div>${carSVG(p.tipo,p.cor)}<span>${l}</span></div>`).join("")}</div>`:""}
  <h3>Documentos</h3><div class="list">${p.docs.map(d=>`<div class="it"><span class="ic ${d.ok?"ok":"pend"}">${d.ok?ck:dot}</span>${esc(d.nome)}<span class="v" style="font-weight:600;font-size:12.5px;color:${d.ok?"var(--ok)":"var(--muted)"}">${d.ok?"pronto":"aguardando"}</span></div>`).join("")}</div>
  <h3>Pagamentos</h3><div class="list">${p.pagamentos.map(x=>{ const d=diasAte(x.venc); return `<div class="it"><span class="ic ${x.pago?"ok":"pend"}">${x.pago?ck:dot}</span><div>${esc(x.desc)}<div style="font-size:12px;color:var(--muted)">${x.pago?"pago em "+fmtD(x.pagoEm):"vence "+fmtD(x.venc)}${!x.pago&&d<0?' <span class="tag" style="background:rgba(224,103,92,.15);color:#E0675C">em atraso</span>':""}</div></div><span class="v">${brl0(x.valor)}</span></div>`; }).join("")}
   <div class="it" style="background:#16161a"><span style="color:var(--muted)">Pago até agora</span><span class="v" style="color:var(--gold)">${brl0(pagos)} de ${brl0(p.venda)}</span></div></div>
