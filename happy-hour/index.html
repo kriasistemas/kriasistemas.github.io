@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4a5e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Happy Hour">
+<title>Happy Hour Fortaleza</title>
+<meta name="description" content="Onde tem happy hour hoje em Fortaleza: promoções, valores, horário, avaliação, comida, música ao vivo e como chegar.">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--orange:#ff6b1a;--orange-d:#e5550a;--yellow:#ffd23f;--sea:#0b4a5e;--sea2:#11657e;--sea-d:#073646;--sand:#fff7ec;--paper:#ffffff;--ink:#14262e;--ink2:#4b5f68;--muted:#8a9aa1;--line:rgba(11,74,94,.12);--ok:#1f9d55;--disp:'Paytone One',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+svg.i{width:18px;height:18px;flex:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+/* topo */
+.top{background:linear-gradient(180deg,var(--sea-d),var(--sea) 60%,var(--sea2));color:#fff;padding:18px 0 26px;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;left:50%;bottom:-160px;width:520px;height:320px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,.55),rgba(255,210,63,.18) 45%,transparent 70%)}
+.top .wrap{position:relative}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:58px;height:58px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.brand h1{font-family:var(--disp);font-weight:400;font-size:25px;line-height:1;margin:0;letter-spacing:.01em}
+.brand h1 span{color:var(--yellow)}
+.brand small{display:block;opacity:.75;font-size:12.5px;margin-top:4px}
+.today{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 14px;flex-wrap:wrap}
+.today .n{font-family:var(--disp);font-size:46px;line-height:.95;color:var(--yellow)}
+.today .t{font-weight:700;font-size:17px}
+.today .d{opacity:.75;font-size:13.5px}
+.upd{font-size:12px;opacity:.65}
+.pick{background:#fff;color:var(--ink);border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 18px 40px -20px rgba(0,0,0,.55);position:relative;overflow:hidden;cursor:pointer}
+.pick::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.45),transparent 70%)}
+.pick .badge{position:absolute;top:12px;right:12px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.04em;z-index:1}
+.pick .em{width:58px;height:58px;border-radius:18px;background:linear-gradient(160deg,var(--orange),var(--yellow));display:grid;place-items:center;font-size:30px;flex:none}
+.pick .k{padding-right:120px;font-size:11.5px;font-weight:800;color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
+.pick h2{font-family:var(--disp);font-weight:400;font-size:22px;margin:2px 0 3px;line-height:1.1;padding-right:70px}
+.pick p{margin:0;font-size:13.5px;color:var(--ink2)}
+/* filtros */
+.filters{position:sticky;top:0;z-index:20;background:rgba(255,247,236,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px;margin-bottom:8px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:11px;font-weight:700;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--sea);color:#fff}
+.frow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.frow::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.sel{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;flex:none;appearance:none;-webkit-appearance:none;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234b5f68' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+/* lista */
+main{padding:16px 0 70px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+.sec h3{font-family:var(--disp);font-weight:400;font-size:20px;margin:0;color:var(--sea)}
+.sec span{font-size:12.5px;color:var(--muted);font-weight:600}
+.card{background:var(--paper);border-radius:22px;border:1px solid var(--line);margin-bottom:12px;overflow:hidden;box-shadow:0 10px 26px -22px rgba(11,74,94,.6)}
+.ch{display:flex;gap:12px;align-items:flex-start;padding:16px 16px 10px}
+.ch .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:none;background:#fff1e4}
+.ch .gr{flex:1;min-width:0}
+.ch h4{margin:0;font-size:17px;font-weight:800;line-height:1.2}
+.ch .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.fav{border:0;background:none;cursor:pointer;padding:4px;color:#c9d2d6;flex:none}
+.fav.on{color:#ff3d6e}
+.fav svg{width:24px;height:24px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.tag{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:#eef5f7;color:var(--sea);display:inline-flex;align-items:center;gap:4px}
+.tag.hoje{background:var(--ok);color:#fff}
+.tag.or{background:#fff1e4;color:var(--orange-d)}
+.tag.ye{background:#fff6d3;color:#8a6a00}
+.tag.cf{background:#f3f4f5;color:var(--muted)}
+.promo{margin:0 16px 10px;background:linear-gradient(135deg,#fff3e6,#fff9e0);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14.5px;color:#7a3a07}
+.rows{padding:0 16px 6px}
+.row{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.row:first-child{border-top:0}
+.row .k{width:22px;flex:none;text-align:center}
+.row .v{flex:1;color:var(--ink2)}
+.row .v b{color:var(--ink);font-weight:700}
+.acts{display:flex;gap:8px;padding:10px 16px 16px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:13px;padding:11px;font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.btn.p{background:var(--sea);border-color:var(--sea);color:#fff}
+.stars{color:#f5a300;letter-spacing:1px}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty b{display:block;font-family:var(--disp);font-weight:400;font-size:20px;color:var(--sea);margin-bottom:6px}
+.mini{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.mini:first-child{border-top:0}
+.mini .gr{flex:1;min-width:0}
+.mini b{display:block;font-size:14.5px}
+.mini span{font-size:12.5px;color:var(--muted)}
+.mini .btn{flex:none;padding:8px 11px;font-size:12.5px}
+.nov{background:linear-gradient(135deg,var(--sea),var(--sea2));color:#fff;border:0}
+.nov .mini{border-color:rgba(255,255,255,.14)}
+.nov .mini span{color:rgba(255,255,255,.75)}
+.nov .btn{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:22px;line-height:1.6}
+.loading{text-align:center;padding:60px 0;color:var(--muted)}
+@media (min-width:700px){.brand h1{font-size:30px}.brand .logo{width:70px;height:70px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><svg class="logo" id="logo" viewBox="0 0 512 512" aria-hidden="true"></svg><div><h1>Happy Hour <span>Fortaleza</span></h1><small>Onde tem happy hour hoje</small></div></div>
+ <div class="today"><div><div class="n" id="nHoje">–</div><div class="t" id="tHoje">bares com happy hour hoje</div><div class="d" id="dHoje"></div></div><div class="upd" id="upd"></div></div>
+ <div id="pick"></div>
+</div></header>
+<div class="filters"><div class="wrap">
+ <div class="seg"><button data-modo="hoje" class="on">Hoje</button><button data-modo="todos">Todos</button></div>
+ <div class="frow"><button class="chip" data-f="musica">🎤 Música ao vivo</button><button class="chip" data-f="fav">❤️ Favoritos</button><select class="sel" id="bairro"><option value="">Todos os bairros</option></select><select class="sel" id="ordem"><option value="nota">Melhor avaliados</option><option value="recentes">Mais recentes</option><option value="nome">Nome</option></select></div>
+</div></div>
+<main><div class="wrap" id="lista"><div class="loading">Carregando os bares de hoje…</div></div></main>
+<script>
+(function(){
+"use strict";
+const DOW=["domingo","segunda","terça","quarta","quinta","sexta","sábado"],DW=["dom","seg","ter","qua","qui","sex","sáb"],MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const pad=n=>String(n).padStart(2,"0");
+const agora=new Date(); const HJ=`${agora.getFullYear()}-${pad(agora.getMonth()+1)}-${pad(agora.getDate())}`; const DIA=agora.getDay();
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtD=s=>{if(!s)return"";const[y,m,d]=s.split("-");return `${d}/${m}`;};
+const safe=u=>/^https:\/\//.test(u||"")?u:"";
+const vazio=v=>!v||/^a confirmar$|não informado/i.test(String(v).trim());
+const S={modo:"hoje",musica:false,fav:false,bairro:"",ordem:"nota"};
+let BARES=[]; let FAVS={}; try{FAVS=JSON.parse(localStorage.getItem("hh-favs")||"{}");}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("hh-favs",JSON.stringify(FAVS));}catch(e){}};
+const I={pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',heart:'<path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7 3.9 4 7.1 4c2 0 3.6 1.1 4.9 2.8C13.3 5.1 14.9 4 16.9 4c3.2 0 5.5 3 4.3 6.6C19.5 15.4 12 20 12 20z"/>'};
+const ic=(k,f)=>`<svg class="i" viewBox="0 0 24 24" fill="${f?"currentColor":"none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const temHoje=b=>(b.dias||[]).includes(DIA)||(b.datas||[]).includes(HJ);
+const semDia=b=>!(b.dias||[]).length&&!(b.datas||[]).some(d=>d>=HJ);
+const emoji=b=>b.tipo==="petisco"?"🍢":b.tipo==="novidade"?"✨":b.musica?"🎶":"🍺";
+const mapa=b=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((b.endereco||b.name+" "+(b.bairro||""))+(b.endereco&&/fortaleza/i.test(b.endereco)?"":" Fortaleza CE"))}`;
+const nota=b=>b.avaliacao!=null?`<span class="stars">★</span> <b>${String(b.avaliacao).replace(".",",")}</b>${b.avaliacoes?` · ${Number(b.avaliacoes).toLocaleString("pt-BR")} avaliações`:""}${b.avaliacaoFonte?` (${esc(b.avaliacaoFonte)})`:""}`:"";
+const diasLbl=b=>{const d=(b.dias||[]);if(d.length===7)return "Todo dia";if(d.length)return [...d].sort((a,c)=>((a+6)%7)-((c+6)%7)).map(x=>DW[x]).join(", ");if((b.datas||[]).length)return b.datas.map(fmtD).join(", ");return "A confirmar";};
+function pickHoje(L){
+  const h=L.filter(temHoje); if(!h.length) return null;
+  const marcado=h.find(b=>b.pick===HJ); if(marcado) return marcado;
+  const ontem=new Date(agora);ontem.setDate(ontem.getDate()-1);const ON=`${ontem.getFullYear()}-${pad(ontem.getMonth()+1)}-${pad(ontem.getDate())}`;
+  const sc=b=>(b.avaliacao||3.5)*2+(b.musica?1.5:0)+(b.confirmar?0:1.5)-(b.pick===ON?10:0);
+  return [...h].sort((a,c)=>sc(c)-sc(a))[0];
+}
+function card(b){
+  const hoje=temHoje(b); const fav=!!FAVS[b.id];
+  const tags=[hoje?`<span class="tag hoje">● hoje</span>`:"",b.musica?`<span class="tag or">🎤 música ao vivo</span>`:b.musica===false?`<span class="tag cf">sem música ao vivo</span>`:"",b.tipo==="petisco"?`<span class="tag ye">🍢 petisco</span>`:"",b.confirmar?`<span class="tag cf">valores a confirmar</span>`:""].join("");
+  const rows=[["🗓️",`<b>${esc(diasLbl(b))}</b>${!vazio(b.horario)?` · ${esc(b.horario)}`:""}${b.diasTexto&&!vazio(b.diasTexto)?`<br>${esc(b.diasTexto)}`:""}`],
+    !vazio(b.valor)?["💰",esc(b.valor)]:null, !vazio(b.comida)?["🍽️",esc(b.comida)]:null,
+    b.musicaTexto?["🎤",esc(b.musicaTexto)]:null, b.funciona?["🕒",`Funciona: ${esc(b.funciona)}`]:null,
+    nota(b)?["⭐",nota(b)]:null, ["📍",b.endereco?esc(b.endereco):`${esc(b.bairro||"Fortaleza")} · endereço a confirmar`]].filter(Boolean);
+  const f=safe(b.fonte);
+  return `<article class="card" id="b-${esc(b.id)}"><div class="ch"><span class="ic">${emoji(b)}</span><div class="gr"><h4>${esc(b.name)}</h4><div class="sub">${esc(b.bairro||"Fortaleza")}${b.handle?` · ${esc(b.handle)}`:""}</div></div><button class="fav ${fav?"on":""}" data-fav="${esc(b.id)}" aria-label="Favoritar">${ic("heart",fav)}</button></div>
+   <div class="tags">${tags}</div>${!vazio(b.promo)?`<div class="promo">${esc(b.promo)}</div>`:""}
+   <div class="rows">${rows.map(([k,v])=>`<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join("")}</div>
+   <div class="acts"><a class="btn p" href="${mapa(b)}" target="_blank" rel="noopener">${ic("pin")}Como chegar</a>${f?`<a class="btn" href="${esc(f)}" target="_blank" rel="noopener">${ic(/instagram/.test(f)?"ig":"link")}Ver post</a>`:""}</div>
+   ${b.fonteData?`<div style="padding:0 16px 14px;font-size:11.5px;color:var(--muted)">Informação de ${fmtD(b.fonteData)} · confira no perfil antes de ir</div>`:""}</article>`;
+}
+function ordenar(L){ const o=S.ordem; return [...L].sort((a,c)=>o==="nome"?a.name.localeCompare(c.name):o==="recentes"?(c.fonteData||"").localeCompare(a.fonteData||""):((c.avaliacao??-1)-(a.avaliacao??-1))||(temHoje(c)-temHoje(a))||a.name.localeCompare(c.name)); }
+function render(){
+  const ativos=BARES.filter(b=>b.status!=="arquivado"&&b.status!=="novidade");
+  const nov=BARES.filter(b=>b.status==="novidade"&&(!b.ate||b.ate>=HJ));
+  const hoje=ativos.filter(temHoje);
+  document.getElementById("nHoje").textContent=hoje.length;
+  document.getElementById("tHoje").textContent=hoje.length===1?"bar com happy hour hoje":"bares com happy hour hoje";
+  document.getElementById("dHoje").textContent=`${DOW[DIA][0].toUpperCase()+DOW[DIA].slice(1)}, ${agora.getDate()} de ${MES[agora.getMonth()]}`;
+  const upd=BARES.reduce((m,b)=>(b.updated||"")>m?b.updated:m,""); document.getElementById("upd").textContent=upd?`Atualizado em ${fmtD(upd)}`:"";
+  const p=pickHoje(ativos);
+  document.getElementById("pick").innerHTML=p?`<div class="pick" data-go="${esc(p.id)}"><span class="badge">DESTAQUE DE HOJE</span><span class="em">${emoji(p)}</span><div><div class="k">${esc(p.bairro||"Fortaleza")}${!vazio(p.horario)?` · ${esc(p.horario)}`:""}</div><h2>${esc(p.name)}</h2><p>${esc(p.promo||"")}${p.musica?" · 🎤 música ao vivo":""}${p.avaliacao!=null?` · ★ ${String(p.avaliacao).replace(".",",")}`:""}</p></div></div>`:"";
+  // bairros
+  const sb=document.getElementById("bairro"); const bs=[...new Set(ativos.map(b=>b.bairro).filter(Boolean))].sort();
+  if(sb.options.length!==bs.length+1){ sb.innerHTML=`<option value="">Todos os bairros</option>`+bs.map(b=>`<option>${esc(b)}</option>`).join(""); sb.value=S.bairro; }
+  let L=ativos;
+  if(S.musica) L=L.filter(b=>b.musica); if(S.fav) L=L.filter(b=>FAVS[b.id]); if(S.bairro) L=L.filter(b=>b.bairro===S.bairro);
+  let principal, outros=[];
+  if(S.modo==="hoje"){ principal=ordenar(L.filter(temHoje)); outros=ordenar(L.filter(b=>!temHoje(b)&&semDia(b))); }
+  else principal=ordenar(L);
+  let h="";
+  h+=`<div class="sec"><h3>${S.modo==="hoje"?`Happy hour hoje, ${DOW[DIA]}`:"Todos os bares"}</h3><span>${principal.length} ${principal.length===1?"bar":"bares"}</span></div>`;
+  h+=principal.length?principal.map(card).join(""):`<div class="card empty"><b>${S.fav?"Nenhum favorito aqui":"Nenhum bar com esse filtro hoje"}</b>${S.fav?"Toque no coração de um bar para salvar.":"Tente tirar um filtro ou ver todos os bares."}</div>`;
+  if(S.modo==="hoje"&&outros.length){ h+=`<div class="sec"><h3>Sem dia informado: vale conferir no perfil</h3><span>${outros.length}</span></div><div class="card">${outros.map(b=>`<div class="mini"><span style="font-size:22px">${emoji(b)}</span><div class="gr"><b>${esc(b.name)}</b><span>${esc(b.bairro||"Fortaleza")} · ${esc(b.promo||"")}${b.musica?" · 🎤":""}</span></div>${safe(b.fonte)?`<a class="btn" href="${esc(safe(b.fonte))}" target="_blank" rel="noopener">Ver post</a>`:""}</div>`).join("")}</div>`; }
+  if(nov.length&&!S.fav){ h+=`<div class="sec"><h3>Novidades para ficar de olho</h3><span>${nov.length}</span></div><div class="card nov">${nov.map(b=>`<div class="mini"><span style="font-size:22px">✨</span><div class="gr"><b>${esc(b.name)} ${b.quando?`· ${esc(b.quando)}`:""}</b><span>${esc(b.bairro||"")}${b.promo?` · ${esc(b.promo)}`:""}${!vazio(b.valor)?` · ${esc(b.valor)}`:""}</span></div>${safe(b.fonte)?`<a class="btn" href="${esc(safe(b.fonte))}" target="_blank" rel="noopener">Ver</a>`:""}</div>`).join("")}</div>`; }
+  h+=`<p class="note">Dados coletados dos perfis dos bares e atualizados todo dia às 14h30.<br>Preços e horários podem mudar: confira no perfil antes de ir. 🍻</p><p class="note" style="margin-top:8px">Um app <a href="https://kriasistemas.github.io/" style="font-weight:700;color:var(--sea)">Kria Sistemas</a></p>`;
+  document.getElementById("lista").innerHTML=h;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-modo],[data-f],[data-fav],[data-go]"); if(!t) return; const d=t.dataset;
+  if(d.modo){S.modo=d.modo;document.querySelectorAll("[data-modo]").forEach(b=>b.classList.toggle("on",b===t));render();}
+  if(d.f){S[d.f]=!S[d.f];t.classList.toggle("on",S[d.f]);render();}
+  if(d.fav){FAVS[d.fav]?delete FAVS[d.fav]:FAVS[d.fav]=1;saveFav();render();}
+  if(d.go){const el=document.getElementById("b-"+d.go);if(el){el.scrollIntoView({behavior:"smooth",block:"start"});el.style.boxShadow="0 0 0 3px var(--orange)";setTimeout(()=>el.style.boxShadow="",1800);}}
+});
+document.getElementById("bairro").addEventListener("change",e=>{S.bairro=e.target.value;render();});
+document.getElementById("ordem").addEventListener("change",e=>{S.ordem=e.target.value;render();});
+fetch("logo.svg").then(r=>r.text()).then(t=>{const m=t.match(/<svg[^>]*>([\s\S]*)<\/svg>/);if(m)document.getElementById("logo").innerHTML=m[1];}).catch(()=>{});
+fetch("bares.json?v="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{BARES=Array.isArray(d)?d:(d.bares||[]);render();})
+ .catch(()=>{document.getElementById("lista").innerHTML=`<div class="card empty"><b>Não deu para carregar os bares</b>Verifique a internet e tente de novo.</div>`;});
+})();
+</script>
+</body>
+</html>
