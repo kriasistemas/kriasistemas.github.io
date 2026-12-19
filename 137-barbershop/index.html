@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2B2626">
 <title>137 Barbershop · Gestão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="stylesheet" href="../estetica/app.css?v=7">
 <link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
@@ -53,13 +53,13 @@ window.CLINICA = {
  "planos": [
   {
    "nome": "Clube 137 · Corte ilimitado",
-   "preco": 89,
+   "preco": 149,
    "usos": 6,
    "desc": "Corte quantas vezes quiser no mês"
   },
   {
    "nome": "Clube 137 · Corte + barba",
-   "preco": 139,
+   "preco": 249,
    "usos": 6,
    "desc": "Corte e barba ilimitados"
   }
@@ -228,17 +228,26 @@ window.CLINICA = {
   },
   {
    "k": "bar",
-   "l": "Barba",
+   "l": "Barba e rosto",
    "cor": "#A8803B"
+  },
+  {
+   "k": "pel",
+   "l": "Cuidados e estética",
+   "cor": "#6E8B6B"
+  },
+  {
+   "k": "qui",
+   "l": "Química e cor",
+   "cor": "#8A5A3B"
   }
  ],
  "procedimentos": [
   {
    "nome": "Corte",
    "cat": "cab",
-   "preco": 30,
-   "dur": 30,
-   "retorno": 20,
+   "preco": 60,
+   "dur": 40,
    "area": "cabelo",
    "freq": 6,
    "prof": [
@@ -246,43 +255,29 @@ window.CLINICA = {
     "Caio Mendes",
     "Vitor Nunes",
     "Breno Costa"
-   ]
-  },
-  {
-   "nome": "Corte + barba",
-   "cat": "cab",
-   "preco": 50,
-   "dur": 50,
-   "retorno": 20,
-   "area": "cabelo",
-   "freq": 4,
-   "prof": [
-    "Rodrigo Alves",
-    "Caio Mendes",
-    "Vitor Nunes",
-    "Breno Costa"
-   ]
+   ],
+   "retorno": 20
   },
   {
    "nome": "Barba",
    "cat": "bar",
-   "preco": 25,
-   "dur": 25,
-   "retorno": 14,
+   "preco": 60,
+   "dur": 30,
    "area": "cabelo",
-   "freq": 2.5,
+   "freq": 3,
    "prof": [
     "Rodrigo Alves",
     "Caio Mendes",
     "Vitor Nunes",
     "Breno Costa"
-   ]
+   ],
+   "retorno": 14
   },
   {
-   "nome": "Pezinho",
-   "cat": "cab",
-   "preco": 10,
-   "dur": 10,
+   "nome": "Barba Express",
+   "cat": "bar",
+   "preco": 40,
+   "dur": 20,
    "area": "cabelo",
    "freq": 1.5,
    "prof": [
@@ -290,14 +285,145 @@ window.CLINICA = {
     "Caio Mendes",
     "Vitor Nunes",
     "Breno Costa"
+   ],
+   "retorno": 10
+  },
+  {
+   "nome": "Corte infantil",
+   "cat": "cab",
+   "preco": 60,
+   "dur": 30,
+   "area": "cabelo",
+   "freq": 1,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ],
+   "retorno": 30
+  },
+  {
+   "nome": "Acabamento",
+   "cat": "cab",
+   "preco": 30,
+   "dur": 15,
+   "area": "cabelo",
+   "freq": 1.5,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ],
+   "retorno": 10
+  },
+  {
+   "nome": "Sobrancelha",
+   "cat": "bar",
+   "preco": 25,
+   "dur": 10,
+   "area": "cabelo",
+   "freq": 1.2,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
    ]
   },
   {
-   "nome": "Luzes",
-   "cat": "cab",
+   "nome": "Barboterapia",
+   "cat": "bar",
+   "preco": 100,
+   "dur": 45,
+   "area": "cabelo",
+   "freq": 0.6,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ],
+   "retorno": 21
+  },
+  {
+   "nome": "Hidratação",
+   "cat": "pel",
+   "preco": 50,
+   "dur": 30,
+   "area": "cabelo",
+   "freq": 0.6,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ]
+  },
+  {
+   "nome": "Lavagem especial",
+   "cat": "pel",
+   "preco": 30,
+   "dur": 15,
+   "area": "cabelo",
+   "freq": 0.8,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ]
+  },
+  {
+   "nome": "Limpeza de pele / argila verde",
+   "cat": "pel",
+   "preco": 50,
+   "dur": 40,
+   "area": "cabelo",
+   "freq": 0.4,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ],
+   "retorno": 30
+  },
+  {
+   "nome": "Limpeza de pele / argila e máscara black",
+   "cat": "pel",
    "preco": 80,
-   "dur": 90,
-   "retorno": 45,
+   "dur": 50,
+   "area": "cabelo",
+   "freq": 0.3,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ],
+   "retorno": 30
+  },
+  {
+   "nome": "Depilação nariz",
+   "cat": "bar",
+   "preco": 30,
+   "dur": 10,
+   "area": "cabelo",
+   "freq": 0.8,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ]
+  },
+  {
+   "nome": "Depilação orelha",
+   "cat": "bar",
+   "preco": 30,
+   "dur": 10,
    "area": "cabelo",
    "freq": 0.5,
    "prof": [
@@ -308,18 +434,94 @@ window.CLINICA = {
    ]
   },
   {
-   "nome": "Sobrancelha",
-   "cat": "bar",
-   "preco": 10,
-   "dur": 10,
+   "nome": "Pigmentação",
+   "cat": "qui",
+   "preco": 40,
+   "dur": 30,
    "area": "cabelo",
-   "freq": 1.2,
+   "freq": 0.5,
    "prof": [
     "Rodrigo Alves",
     "Caio Mendes",
     "Vitor Nunes",
     "Breno Costa"
-   ]
+   ],
+   "retorno": 20,
+   "precoTxt": "a partir de R$ 40"
+  },
+  {
+   "nome": "Disfarce dos brancos no cabelo",
+   "cat": "qui",
+   "preco": 40,
+   "dur": 30,
+   "area": "cabelo",
+   "freq": 0.5,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ],
+   "retorno": 25,
+   "precoTxt": "a partir de R$ 40"
+  },
+  {
+   "nome": "Disfarce dos brancos na barba",
+   "cat": "qui",
+   "preco": 40,
+   "dur": 25,
+   "area": "cabelo",
+   "freq": 0.4,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes",
+    "Vitor Nunes",
+    "Breno Costa"
+   ],
+   "retorno": 25,
+   "precoTxt": "a partir de R$ 40"
+  },
+  {
+   "nome": "Coloração",
+   "cat": "qui",
+   "preco": 80,
+   "dur": 60,
+   "area": "cabelo",
+   "freq": 0.2,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes"
+   ],
+   "retorno": 40,
+   "precoTxt": "a partir de R$ 80"
+  },
+  {
+   "nome": "Luzes",
+   "cat": "qui",
+   "preco": 150,
+   "dur": 90,
+   "area": "cabelo",
+   "freq": 0.2,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes"
+   ],
+   "retorno": 45,
+   "precoTxt": "a partir de R$ 150"
+  },
+  {
+   "nome": "Selagem",
+   "cat": "qui",
+   "preco": 140,
+   "dur": 90,
+   "area": "cabelo",
+   "freq": 0.15,
+   "prof": [
+    "Rodrigo Alves",
+    "Caio Mendes"
+   ],
+   "retorno": 60,
+   "precoTxt": "a partir de R$ 140"
   }
  ],
  "loja": [
@@ -399,10 +601,11 @@ window.CLINICA = {
    "unid": "pct",
    "custo": 28
   }
- ]
+ ],
+ "bookMax": 30
 };
 window.CLINICA.logo = function(d,cp,ce){ const src=d?'logo-creme.png':'logo-escuro.png'; const w=cp?120:(ce?240:190); return `<div style="display:flex;${ce?'justify-content:center;':''}align-items:center"><img src="${src}" alt="137 Barbershop" style="width:${w}px;max-width:100%;height:auto;display:block"></div>`; };
 </script>
-<script src="../estetica/app.js?v=6"></script>
+<script src="../estetica/app.js?v=7"></script>
 </body>
 </html>

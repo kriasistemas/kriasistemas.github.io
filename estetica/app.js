@@ -536,7 +536,7 @@ function vRel(){
 
 /* ---------- AGENDAMENTO ONLINE (visão da cliente) ---------- */
 function renderBooking(){
-  const b=S.book; const svcs=PROC.filter(p=>p.online!==false).slice(0,8);
+  const b=S.book; const svcs=PROC.filter(p=>p.online!==false).slice(0,C.bookMax||8);
   const days=[]; for(let i=0,d=new Date(TODAY);days.length<12;i++){ d=addD(TODAY,i); if(d.getDay()!==0) days.push(d); }
   const r=rng(C.slug+"bk"+b.dia);
   const ESCPROF=(C.seg==="barbearia"||C.seg==="salao")&&PROF.length>1;
@@ -556,7 +556,7 @@ function renderBooking(){
     ${b.svc!=null&&temProf?`<h4>${2+nProf}. Escolha o dia</h4><div class="days">${days.map((d,i)=>`<div class="dy ${b.dia===i?"on":""}" data-book="dia|${i}"><small>${DOW[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></div>`).join("")}</div>
     <h4>${3+nProf}. Escolha o horário</h4><div class="hrs">${hrs.map(x=>`<div class="hr ${x.off?"off":""} ${b.hora===x.h?"on":""}" data-book="hora|${x.h}">${x.h}</div>`).join("")}</div>`:""}
     ${b.hora?`<h4>${4+nProf}. Seus dados</h4><div class="fld"><label>Nome</label><input placeholder="Seu nome completo"></div>${PETSEG?`<div class="fld"><label>Nome e raça do pet</label><input placeholder="Ex.: Thor, Shih-tzu"></div>`:""}${C.recursos.taxi?`<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:-2px 0 14px"><input type="checkbox"> Quero táxi dog (buscamos e levamos)</label>`:""}<div class="fld"><label>WhatsApp</label><input placeholder="(85) 9 0000-0000" inputmode="tel"></div><button class="btn p w" data-book="ok">Confirmar agendamento</button>`:""}`}
-    <p class="muted" style="text-align:center;font-size:12px;margin-top:26px">${esc(C.endereco||"")}</p></div></div>`;
+    <p class="muted" style="text-align:center;font-size:12px;margin-top:26px">${esc(C.endereco||"")}</p>${PUB()?`<div style="text-align:center;margin-top:18px;padding-bottom:20px"><a class="btn s" href="#" data-gestao="1">${ic("left")}Acesso da equipe (gestão)</a></div>`:""}</div></div>`;
 }
 
 /* ---------- LOGIN / CAPA ---------- */
@@ -587,7 +587,10 @@ function renderLogin(){
   const K=C.capa||{}; const c=capa();
   const form = `<div class="lf"><div class="mlogo">${C.logo(false)}</div><h1>${esc(TX.bemvindo)}</h1><p class="s">${esc(K.sub||"Entre para ver a agenda de hoje.")}</p>
     <div class="fld"><label>E-mail</label><input id="lE" value="${esc(C.loginDemo)}" autocomplete="off"></div><div class="fld"><label>Senha</label><input type="password" value="••••••••"></div>
-    <button class="btn p w" data-act="entrar">Entrar</button><div class="demo-note">Protótipo de demonstração · dados fictícios</div></div>`;
+    <button class="btn p w" data-act="entrar">Entrar</button>
+    <div class="or-sep"><span>é ${esc((C.termoPaciente&&C.termoPaciente.singular||"cliente").toLowerCase())}?</span></div>
+    <a class="btn w cli-btn" href="#agendar">${ic("online")}Agendar meu horário</a>
+    <div class="demo-note">Protótipo de demonstração · dados fictícios</div></div>`;
   if(c.L==="centro"){
     $("#root").innerHTML = `<div class="login L-centro"><div class="cc-mk">${K.marca||""}</div><div class="cc-in"><div class="cc-logo">${C.logo(true,false,true)}</div><div class="cc-card">${form}</div><div class="quote">${esc(C.frase||"")}</div></div></div>`;
     return;
@@ -641,6 +644,7 @@ document.addEventListener("click", e=>{
     closeModal(); S.dia=dd; S.view="agenda"; render(); toast("Agendado · confirmação enviada pelo WhatsApp"); }
 });
 document.addEventListener("input", e=>{ if(e.target.id==="q"){ S.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); } });
+document.addEventListener("click", e=>{ const g=e.target.closest("[data-gestao]"); if(!g) return; e.preventDefault(); history.pushState("",document.title,location.pathname); $("#root").innerHTML=""; render(); window.scrollTo(0,0); });
 document.addEventListener("click", async e=>{ const t=e.target.closest("[data-copylink]"); if(!t) return; const u=location.origin+location.pathname+"#agendar"; try{ await navigator.clipboard.writeText(u); t.textContent="Copiado!"; }catch(err){ t.textContent="Copie o link acima"; } setTimeout(()=>t.textContent="Copiar",1800); });
 window.addEventListener("hashchange", ()=>{ $("#root").innerHTML=""; S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); if(e.key==="Enter" && !S.logged) document.querySelector('[data-act="entrar"]')?.click(); });

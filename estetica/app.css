@@ -477,3 +477,8 @@ main{min-width:0;padding:30px 38px 80px}
 .pf.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
 .pf .pfa{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .pf b{display:block;font-size:14px}.pf small{font-size:11.5px;color:var(--muted)}
+
+.or-sep{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--muted);font-size:12px}
+.or-sep::before,.or-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+.cli-btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.cli-btn svg{width:18px;height:18px}
