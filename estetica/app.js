@@ -257,7 +257,9 @@ const NAV = [["hoje","Hoje","hoje"],["agenda","Agenda","agenda"],["pacientes",C.
 if(C.recursos.loja) NAV.splice(6,0,["loja","Loja","loja"]);
 const MNAV = ["hoje","agenda","pacientes","fin","rel"];
 
+const PUB=()=>location.hash.startsWith("#agendar");
 function render(){
+  if(PUB()) return renderBooking();
   if(!S.logged) return renderLogin();
   if(S.view==="online") return renderBooking();
   const root=$("#root");
@@ -537,15 +539,23 @@ function renderBooking(){
   const b=S.book; const svcs=PROC.filter(p=>p.online!==false).slice(0,8);
   const days=[]; for(let i=0,d=new Date(TODAY);days.length<12;i++){ d=addD(TODAY,i); if(d.getDay()!==0) days.push(d); }
   const r=rng(C.slug+"bk"+b.dia);
-  const hrs=["08:00","09:00","09:30","10:30","11:00","13:30","14:00","15:00","15:30","16:30","17:00","18:00"].map(h=>({h, off:r()<.35 || (b.dia===0 && Number(h.slice(0,2))<=NOW.getHours())}));
+  const ESCPROF=(C.seg==="barbearia"||C.seg==="salao")&&PROF.length>1;
+  let base=["08:00","09:00","09:30","10:30","11:00","13:30","14:00","15:00","15:30","16:30","17:00","18:00"];
+  if(ESCPROF){ base=[]; for(let m=(C.abreAs||8)*60;m<(C.fechaAs||19)*60;m+=30) base.push(`${String(Math.floor(m/60)).padStart(2,"0")}:${m%60?"30":"00"}`); }
+  const r2=rng(C.slug+"bk"+b.dia+(b.prof||""));
+  const hrs=base.map(h=>({h, off:(ESCPROF?r2():r())<.35 || (b.dia===0 && Number(h.slice(0,2))<=NOW.getHours())}));
   const sv=svcs[b.svc];
-  $("#root").innerHTML = `<button class="btn s book-back" data-v="hoje">${ic("left")}Voltar ao sistema</button>
+  const profs=sv&&ESCPROF?PROF.filter(e=>!sv.prof||sv.prof.includes(e.nome)):[];
+  const nProf=ESCPROF?1:0; const temProf=!ESCPROF||b.prof!=null;
+  const linkCli=location.origin+location.pathname+"#agendar";
+  $("#root").innerHTML = `${PUB()?"":`<button class="btn s book-back" data-v="hoje">${ic("left")}Voltar ao sistema</button><div class="book-link"><div><b>Link de agendamento para os ${esc((C.termoPaciente&&C.termoPaciente.plural||"clientes").toLowerCase())}</b><span>${esc(linkCli)}</span></div><button class="btn s" data-copylink="1">Copiar</button><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Agende seu horário na "+C.nome+" por aqui: "+linkCli)}">WhatsApp</a><a class="btn s" href="#agendar" target="_blank" rel="noopener">Abrir</a></div>`}
   <div class="book"><div class="book-hero">${C.logo(true,false,true)}<div class="tg">${esc(C.frase||"")}</div></div>
-   <div class="book-b">${b.ok?`<div style="text-align:center;padding:30px 6px"><div style="width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px">${ic("check",2.2).replace('<svg','<svg width="30" height="30"')}</div><h2 class="disp" style="margin:0 0 8px">Horário reservado</h2><p class="muted">${esc(sv.nome)} · ${cap(DOW[days[b.dia].getDay()])}, ${fmtD(days[b.dia])} às ${b.hora}</p><p class="muted" style="font-size:13px">${esc(TX.bookOk)}</p><button class="btn" style="margin-top:12px" data-book="reset">Fazer outro agendamento</button></div>`:`
+   <div class="book-b">${b.ok?`<div style="text-align:center;padding:30px 6px"><div style="width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px">${ic("check",2.2).replace('<svg','<svg width="30" height="30"')}</div><h2 class="disp" style="margin:0 0 8px">Horário reservado</h2><p class="muted">${esc(sv.nome)}${b.prof&&b.prof!=="Sem preferência"?` com ${esc(b.prof.split(" ")[0])}`:""} · ${cap(DOW[days[b.dia].getDay()])}, ${fmtD(days[b.dia])} às ${b.hora}</p><p class="muted" style="font-size:13px">${esc(TX.bookOk)}</p><button class="btn" style="margin-top:12px" data-book="reset">Fazer outro agendamento</button></div>`:`
     <h4>1. Escolha o ${esc(TX.procSg.toLowerCase())}</h4>${svcs.map((p,i)=>`<div class="svc ${b.svc===i?"on":""}" data-book="svc|${i}"><div><div class="t">${esc(p.nome)}</div><div class="s">${p.dur} min${p.online==="avaliacao"?" · avaliação gratuita":""}</div></div><div class="num" style="font-weight:600">${p.online==="avaliacao"?"Avaliação":(p.precoTxt||(PETSEG&&p.porte!==false?"a partir de "+brl0(p.preco):brl0(p.preco)))}</div></div>`).join("")}
-    ${b.svc!=null?`<h4>2. Escolha o dia</h4><div class="days">${days.map((d,i)=>`<div class="dy ${b.dia===i?"on":""}" data-book="dia|${i}"><small>${DOW[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></div>`).join("")}</div>
-    <h4>3. Escolha o horário</h4><div class="hrs">${hrs.map(x=>`<div class="hr ${x.off?"off":""} ${b.hora===x.h?"on":""}" data-book="hora|${x.h}">${x.h}</div>`).join("")}</div>`:""}
-    ${b.hora?`<h4>4. Seus dados</h4><div class="fld"><label>Nome</label><input placeholder="Seu nome completo"></div>${PETSEG?`<div class="fld"><label>Nome e raça do pet</label><input placeholder="Ex.: Thor, Shih-tzu"></div>`:""}${C.recursos.taxi?`<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:-2px 0 14px"><input type="checkbox"> Quero táxi dog (buscamos e levamos)</label>`:""}<div class="fld"><label>WhatsApp</label><input placeholder="(85) 9 0000-0000" inputmode="tel"></div><button class="btn p w" data-book="ok">Confirmar agendamento</button>`:""}`}
+    ${b.svc!=null&&ESCPROF?`<h4>2. Escolha o ${C.seg==="salao"?"profissional":"barbeiro"}</h4><div class="profs">${[{nome:"Sem preferência",funcao:"o primeiro livre"},...profs].map((e,i)=>`<div class="pf ${b.prof===e.nome?"on":""}" data-book="prof|${esc(e.nome)}"><span class="pfa" style="background:${e.cor||"var(--tint)"};color:${e.cor?"#fff":"var(--ink)"}">${i?esc(e.nome.split(" ").map(x=>x[0]).slice(0,2).join("")):"★"}</span><div><b>${esc(i?e.nome.split(" ")[0]:e.nome)}</b><small>${esc(e.funcao||"")}</small></div></div>`).join("")}</div>`:""}
+    ${b.svc!=null&&temProf?`<h4>${2+nProf}. Escolha o dia</h4><div class="days">${days.map((d,i)=>`<div class="dy ${b.dia===i?"on":""}" data-book="dia|${i}"><small>${DOW[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></div>`).join("")}</div>
+    <h4>${3+nProf}. Escolha o horário</h4><div class="hrs">${hrs.map(x=>`<div class="hr ${x.off?"off":""} ${b.hora===x.h?"on":""}" data-book="hora|${x.h}">${x.h}</div>`).join("")}</div>`:""}
+    ${b.hora?`<h4>${4+nProf}. Seus dados</h4><div class="fld"><label>Nome</label><input placeholder="Seu nome completo"></div>${PETSEG?`<div class="fld"><label>Nome e raça do pet</label><input placeholder="Ex.: Thor, Shih-tzu"></div>`:""}${C.recursos.taxi?`<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:-2px 0 14px"><input type="checkbox"> Quero táxi dog (buscamos e levamos)</label>`:""}<div class="fld"><label>WhatsApp</label><input placeholder="(85) 9 0000-0000" inputmode="tel"></div><button class="btn p w" data-book="ok">Confirmar agendamento</button>`:""}`}
     <p class="muted" style="text-align:center;font-size:12px;margin-top:26px">${esc(C.endereco||"")}</p></div></div>`;
 }
 
@@ -618,7 +628,7 @@ document.addEventListener("click", e=>{
   if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; closeModal(); S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
   if(d.msg!==undefined){ const m=C.mensagens[Number(d.msg)]; modal(`<div class="mod-h"><div><h3>${esc(m.t)}</h3><div class="muted" style="margin-top:4px">${esc(m.q)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble">${esc(m.txt.replace("{nome}",C.nomeExemplo||"Mariana").replace("{clinica}",C.nome).replace("{pet}","Thor"))}</div></div></div><div class="mod-f"><button class="btn" data-close>Fechar</button></div>`); return; }
   if(d.book){ const [k,v]=d.book.split("|"); const b=S.book;
-    if(k==="svc"){ b.svc=Number(v); b.hora=null; } if(k==="dia"){ b.dia=Number(v); b.hora=null; } if(k==="hora") b.hora=v; if(k==="ok") b.ok=true; if(k==="reset") S.book={svc:null,dia:0,hora:null,ok:false};
+    if(k==="svc"){ b.svc=Number(v); b.hora=null; b.prof=null; } if(k==="prof"){ b.prof=v; b.hora=null; } if(k==="dia"){ b.dia=Number(v); b.hora=null; } if(k==="hora") b.hora=v; if(k==="ok") b.ok=true; if(k==="reset") S.book={svc:null,dia:0,hora:null,ok:false};
     renderBooking(); return; }
   const a=d.act;
   if(a==="entrar"){ S.logged=true; try{ sessionStorage.setItem("kria-est-"+C.slug,"1"); }catch(e){} $("#root").innerHTML=""; render(); }
@@ -631,11 +641,13 @@ document.addEventListener("click", e=>{
     closeModal(); S.dia=dd; S.view="agenda"; render(); toast("Agendado · confirmação enviada pelo WhatsApp"); }
 });
 document.addEventListener("input", e=>{ if(e.target.id==="q"){ S.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); } });
+document.addEventListener("click", async e=>{ const t=e.target.closest("[data-copylink]"); if(!t) return; const u=location.origin+location.pathname+"#agendar"; try{ await navigator.clipboard.writeText(u); t.textContent="Copiado!"; }catch(err){ t.textContent="Copie o link acima"; } setTimeout(()=>t.textContent="Copiar",1800); });
+window.addEventListener("hashchange", ()=>{ $("#root").innerHTML=""; S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); if(e.key==="Enter" && !S.logged) document.querySelector('[data-act="entrar"]')?.click(); });
 
 /* pequeno selo da Kria */
 const k=document.createElement("div"); k.className="kria"; k.innerHTML="Protótipo por <b>Kria</b> · sistemas sob medida"; document.body.appendChild(k);
-const kriaVis=()=>{ k.style.display = S.logged && S.view!=="online" ? "none" : ""; };
+const kriaVis=()=>{ k.style.display = (S.logged && S.view!=="online" && !PUB()) ? "none" : ""; };
 render(); kriaVis();
 document.addEventListener("click",()=>setTimeout(kriaVis,0));
 })();
