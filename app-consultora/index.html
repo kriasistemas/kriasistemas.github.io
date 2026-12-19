@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#8E2C55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Bella · App da consultora</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238E2C55'/%3E%3Cpath d='M32 14c4 8 12 11 12 20a12 12 0 0 1-24 0c0-9 8-12 12-20z' fill='%23F6D9E3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%238E2C55'/%3E%3Cpath d='M30 10c2 12 8 18 19 20-11 2-17 8-19 20-2-12-8-18-19-20 11-2 17-8 19-20z' fill='%23F6D9E3'/%3E%3Cpath d='M47 40c1 4 3 6 7 7-4 1-6 3-7 7-1-4-3-6-7-7 4-1 6-3 7-7z' fill='%23E8C58E'/%3E%3C/svg%3E"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
 <style>
@@ -217,9 +217,12 @@ function gerar(){
   const mural=[{t:"Reunião da unidade",d:"Segunda, 19h30, no espaço de sempre. Tragam uma convidada!",data:iso(addD(HOJE,-1))},{t:"Desafio da semana",d:"3 sessões de beleza até sábado: quem bater ganha um mimo surpresa 🎁",data:iso(addD(HOJE,-2))},{t:"Promoção de Natal",d:"Kits presente com condição especial até dia 24.",data:iso(addD(HOJE,-4))}];
   return {v:1,clientes,vendas,estoque,minimo,sessoes,equipe,mural,meta:4000,enviados:{}};
 }
-const KEY="kria-bella-v2";
+const KEY="kria-bella-v3";
 let D; try{D=JSON.parse(localStorage.getItem(KEY));}catch(e){} if(!D||!D.clientes) D=gerar();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){toast("Sem espaço para mais fotos neste celular");}};
+if(!D.reservas){ D.reservas=[{id:"r1",cli:"cl4",itens:[{id:"c4",q:1,preco:159},{id:"c8",q:1,preco:109}],entrega:iso(addD(HOJE,1)),status:"reservado",pago:false,obs:"Entregar no trabalho",data:HJ},{id:"r2",cli:"cl10",itens:[{id:"k2",q:2,preco:199}],entrega:HJ,status:"reservado",pago:true,obs:"Presentes de Natal",data:HJ}]; D.reservas.forEach(r=>r.itens.forEach(x=>D.estoque[x.id]=Math.max(0,D.estoque[x.id]-x.q))); }
+if(!D.promos){ D.promos=[{id:"p1",titulo:"Semana da pele perfeita",tipo:"pct",valor:15,itens:["c1","c2","c3","c5"],validade:iso(addD(HOJE,6)),ativa:true},{id:"p2",titulo:"Kit Natal Glow",tipo:"kit",valor:229,itens:["m1","m5","m4"],validade:iso(addD(HOJE,6)),ativa:true},{id:"p3",titulo:"Batom: leve 3 pague 2",tipo:"leve",leve:3,pague:2,valor:0,itens:["m5"],validade:iso(addD(HOJE,12)),ativa:true}]; }
+if(!D.naLoja) D.naLoja={}; if(!D.fotos) D.fotos={}; if(!D.extra) D.extra=[]; D.extra.forEach(p=>{if(!CAT.find(x=>x.id===p.id))CAT.push(p);});
 save();
 const cli=id=>D.clientes.find(c=>c.id===id);
 /* ----- cálculos ----- */
@@ -236,13 +239,13 @@ const totalCli=id=>vendasCli(id).reduce((a,v)=>a+v.total,0);
 const faltaEst=()=>CAT.filter(p=>D.estoque[p.id]<D.minimo[p.id]);
 
 /* ----- ui ----- */
-const I={home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',cli:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.3 3.3 0 0 1 0 6.4M18 14.7c1.8.7 3 2.4 3.5 5.3"/>',plus:'<path d="M12 5v14M5 12h14"/>',box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',fin:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>',wa:'<path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/>',left:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4.1 1.3 6L12 16.3 6.6 19.3l1.3-6L3.4 9.2l6-.6z"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10 4 6 5 7.5 8M12 8c2-4 6-3 4.5 0"/>',drop:'<path d="M12 3c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',users:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.6-3 2.8-5 6-5s5.4 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3 3.2 0 5.4 2 6 5"/>'};
+const I={grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',cli:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.3 3.3 0 0 1 0 6.4M18 14.7c1.8.7 3 2.4 3.5 5.3"/>',plus:'<path d="M12 5v14M5 12h14"/>',box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',fin:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>',wa:'<path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/>',left:'<path d="m15 18-6-6 6-6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',star:'<path d="M12 3l2.6 5.6 6 .6-4.5 4.1 1.3 6L12 16.3 6.6 19.3l1.3-6L3.4 9.2l6-.6z"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8C10 4 6 5 7.5 8M12 8c2-4 6-3 4.5 0"/>',drop:'<path d="M12 3c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',users:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.6-3 2.8-5 6-5s5.4 2 6 5M14 15.3c.6-.2 1.3-.3 2-.3 3.2 0 5.4 2 6 5"/>'};
 const ic=(k,w=1.8)=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[k]||""}</svg>`;
 const S={user:null,view:"inicio",q:"",cat:"Todos",cli:null,ctab:"beleza",cart:{},cartCli:"",pay:"pix",parc:2,ftab:"receber",dview:"painel"};
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600);}
 function modal(h){$("#mbox").innerHTML=`<div class="grab"></div>`+h;$("#modal").classList.add("on");}
 const closeM=()=>$("#modal").classList.remove("on");
-const pimg=(p,sz=46)=>`<span class="pimg" style="background:${p.bg};width:${sz}px;height:${sz}px">${p.em}</span>`;
+const pimg=(p,sz=46)=>D.fotos&&D.fotos[p.id]?`<span class="pimg" style="background:#fff;width:${sz}px;height:${sz}px;overflow:hidden"><img src="${D.fotos[p.id]}" alt="" style="width:100%;height:100%;object-fit:cover"></span>`:`<span class="pimg" style="background:${p.bg};width:${sz}px;height:${sz}px">${p.em}</span>`;
 
 function render(){
   const h=location.hash;
@@ -250,17 +253,17 @@ function render(){
   if(h.startsWith("#vitrine")){ $("#root").innerHTML=vVitrine(); return; }
   if(!S.user){ $("#root").innerHTML=vLogin(); return; }
   if(S.user==="diretora"){ $("#root").innerHTML=vDiretora(); return; }
-  const V={inicio:vInicio,clientes:vClientes,cliente:vCliente,venda:vVenda,estoque:vEstoque,fin:vFin,sessoes:vSessoes}[S.view]||vInicio;
-  const nb=[["inicio","Início","home"],["clientes","Clientes","cli"],["__plus"],["estoque","Estoque","box"],["fin","Financeiro","fin"]];
-  $("#root").innerHTML=V()+`<nav class="nav">${nb.map(([k,l,i])=>k==="__plus"?`<button class="plus" data-v="venda" aria-label="Nova venda">${ic("plus",2.4)}</button>`:`<button class="${S.view===k||(k==="clientes"&&S.view==="cliente")?"on":""}" data-v="${k}">${ic(i)}${l}</button>`).join("")}</nav>`;
+  const V={inicio:vInicio,clientes:vClientes,cliente:vCliente,venda:vVenda,estoque:vLoja,loja:vLoja,fin:vFin,sessoes:vSessoes,promos:vPromos,uso:vUso,mais:vMais}[S.view]||vInicio;
+  const nb=[["inicio","Início","home"],["clientes","Clientes","cli"],["__plus"],["loja","Loja","shop"],["mais","Mais","grid"]];
+  $("#root").innerHTML=V()+`<nav class="nav">${nb.map(([k,l,i])=>k==="__plus"?`<button class="plus" data-v="venda" aria-label="Nova venda">${ic("plus",2.4)}</button>`:`<button class="${S.view===k||(k==="clientes"&&S.view==="cliente")||(k==="mais"&&["fin","promos","uso","sessoes"].includes(S.view))?"on":""}" data-v="${k}">${ic(i)}${l}</button>`).join("")}</nav>`;
 }
-const mark=`<span class="m"><svg width="24" height="24" viewBox="0 0 64 64"><path d="M32 8c6 12 18 16 18 30a18 18 0 0 1-36 0C14 24 26 20 32 8z" fill="#8E2C55"/></svg></span>`;
+const mark=`<span class="m"><svg width="26" height="26" viewBox="0 0 64 64"><path d="M30 6c2 13 9 21 22 23-13 2-20 10-22 23-2-13-9-21-22-23 13-2 20-10 22-23z" fill="#8E2C55"/><path d="M50 40c1 5 3 8 8 9-5 1-7 4-8 9-1-5-3-8-8-9 5-1 7-4 8-9z" fill="#C49A5C"/></svg></span>`;
 function vLogin(){
   return `<div class="login"><div class="logo">${mark}${APP.nome}</div>
    <h2>Seu negócio de beleza, <em>organizado</em> na palma da mão.</h2><p>Clientes, vendas, recompras e a sua equipe num lugar só.</p>
    <div class="who"><button data-user="consultora"><span class="av">JR</span><div><b>Entrar como consultora</b><span>Juliana Ribeiro · ${APP.unidade}</span></div></button>
    <button data-user="diretora"><span class="av" style="background:var(--gold-s);color:#8A6326">CM</span><div><b>Entrar como diretora</b><span>Cláudia Martins · painel da unidade</span></div></button>
-   <button data-href="#vitrine"><span class="av" style="background:var(--ok-s);color:var(--ok)">${ic("shop")}</span><div><b>Ver a vitrine da cliente</b><span>o link que a consultora compartilha</span></div></button></div>
+   <button data-href="#vitrine"><span class="av" style="background:var(--ok-s);color:var(--ok)">${ic("shop")}</span><div><b>Ver a loja online da cliente</b><span>o link que a consultora compartilha</span></div></button></div>
    <p style="font-size:12px;opacity:.6;text-align:center;margin:22px 0 0">Protótipo Kria · nome, cores e dados de exemplo</p></div>`;
 }
 
@@ -270,11 +273,11 @@ function vInicio(){
   const ab=parcelasAbertas(); const aRec=ab.reduce((a,x)=>a+x.p.valor,0); const venc=ab.filter(x=>x.p.venc<=iso(addD(HOJE,3)));
   const rc=recompras(); const an=anivMes().filter(c=>c.aniv.slice(8)>=HJ.slice(8)).slice(0,3); const fe=faltaEst(); const ses=D.sessoes.filter(s=>s.status==="agendada");
   const pc=Math.min(100,fat/D.meta*100); const h=new Date().getHours();
-  return `<div class="hdr"><div class="row"><span class="av">JR</span><div style="flex:1"><div class="sub">${h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"},</div><h1>Juliana ✨</h1></div><button class="icbtn" data-act="vitrine" title="Minha vitrine">${ic("shop")}</button><button class="icbtn" data-act="sair" title="Sair">${ic("out")}</button></div></div>
+  return `<div class="hdr"><div class="row"><span class="av">JR</span><div style="flex:1"><div class="sub">${h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"},</div><h1>Juliana ✨</h1></div><button class="icbtn" data-v="uso" title="Como usar">${ic("drop")}</button><button class="icbtn" data-act="sair" title="Sair">${ic("out")}</button></div></div>
   <div class="body">
    <div class="card"><div class="hero-k"><div><div class="lbl">Vendido em ${MES[HOJE.getMonth()]}</div><div class="big num">${brl0(fat)}</div><div class="muted" style="font-size:12.5px">${vm.length} vendas</div></div><div><div class="lbl">Lucro real</div><div class="big num" style="color:var(--ok)">${brl0(lucro)}</div><div class="muted" style="font-size:12.5px">já descontado o custo</div></div></div>
     <div class="goal"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600"><span>Meta do mês · ${brl0(D.meta)}</span><span class="num" style="color:var(--berry2)">${Math.round(pc)}%</span></div><div class="bar"><i style="width:${pc}%"></i></div><div class="muted" style="font-size:12.5px;margin-top:6px">${fat>=D.meta?"Meta batida! 🎉":`Faltam ${brl0(D.meta-fat)} · ${Math.max(1,new Date(HOJE.getFullYear(),HOJE.getMonth()+1,0).getDate()-HOJE.getDate())} dias para fechar o mês`}</div></div></div>
-   <div class="quick"><div class="qa pri" data-v="venda"><span>${ic("plus",2.2)}</span>Nova venda</div><div class="qa" data-v="clientes" data-novo="1"><span>${ic("cli")}</span>Nova cliente</div><div class="qa" data-v="sessoes"><span>${ic("cal")}</span>Sessões</div><div class="qa" data-act="vitrine"><span>${ic("link")}</span>Vitrine</div></div>
+   <div class="quick"><div class="qa pri" data-v="venda"><span>${ic("plus",2.2)}</span>Nova venda</div><div class="qa" data-v="clientes" data-novo="1"><span>${ic("cli")}</span>Nova cliente</div><div class="qa" data-v="sessoes"><span>${ic("cal")}</span>Sessões</div><div class="qa" data-v="promos"><span>${ic("gift")}</span>Promoções</div></div>
 
    <div class="sec"><h2>Recompras da semana</h2><span class="muted" style="font-size:12.5px">${rc.length} clientes</span></div>
    <div class="card">${rc.slice(0,5).map(u=>{const c=cli(u.cli),p=prod(u.pid);const env=D.enviados["rc|"+u.cli+"|"+u.pid];return `<div class="li">${pimg(p,42)}<div class="gr click" data-cli="${c.id}"><div class="t">${esc(first(c.nome))} · ${esc(p.nome)}</div><div class="s">${u.falta<0?`deve ter acabado há ${-u.falta} dias`:u.falta===0?"deve acabar hoje":`deve acabar em ${u.falta} ${u.falta===1?"dia":"dias"}`}</div></div>${env?`<span class="tag ok">avisada</span>`:`<a class="btn sm wa" data-env="rc|${u.cli}|${u.pid}" target="_blank" rel="noopener" href="${wa(c.tel,`Oi, ${first(c.nome)}! Tudo bem? 💖 Pelas minhas contas o seu ${p.nome.toLowerCase()} já deve estar acabando. Quer que eu separe outro pra você? Tenho a pronta entrega!`)}">${ic("wa")}</a>`}</div>`;}).join("")||`<div class="li"><div class="gr muted">Nenhuma recompra prevista para esta semana.</div></div>`}</div>
@@ -287,7 +290,7 @@ function vInicio(){
    <div class="sec"><h2>Aniversariantes</h2></div>
    <div class="card">${an.map(c=>`<div class="li"><span class="av sm">${ini(c.nome)}</span><div class="gr click" data-cli="${c.id}"><div class="t">${esc(c.nome)} 🎂</div><div class="s">${c.aniv.slice(8)===HJ.slice(8)?"é hoje!":fmtD(c.aniv)}</div></div><a class="btn sm" target="_blank" rel="noopener" href="${wa(c.tel,`Feliz aniversário, ${first(c.nome)}! 🎉💖 Desejo um ano lindo, cheio de saúde e autoestima. Tenho um mimo especial te esperando, me chama!`)}">${ic("gift")}Parabéns</a></div>`).join("")||`<div class="li muted">Ninguém nos próximos dias.</div>`}</div>
 
-   ${fe.length?`<div class="sec"><h2>Repor estoque</h2><button data-v="estoque">Estoque</button></div><div class="tip click" data-v="estoque"><span style="font-size:30px">📦</span><div><b>${fe.length} produtos abaixo do mínimo</b><span>${fe.slice(0,3).map(p=>p.nome).join(", ")}${fe.length>3?"…":""}</span></div></div>`:""}
+   ${fe.length?`<div class="sec"><h2>Repor estoque</h2><button data-v="loja">Estoque</button></div><div class="tip click" data-v="loja"><span style="font-size:30px">📦</span><div><b>${fe.length} produtos abaixo do mínimo</b><span>${fe.slice(0,3).map(p=>p.nome).join(", ")}${fe.length>3?"…":""}</span></div></div>`:""}
   </div>`;
 }
 
@@ -341,21 +344,6 @@ function fecharModal(){
    <button class="btn p full" data-act="salvaVenda" ${S.cartCli?"":"disabled"}>${ic("check",2.4)}Registrar venda</button>`);
 }
 
-/* ---------- estoque ---------- */
-function vEstoque(){
-  const fe=faltaEst(); const val=CAT.reduce((a,p)=>a+D.estoque[p.id]*p.custo,0);
-  const mais={}; D.vendas.filter(v=>dias(v.data,HJ)<=60).forEach(v=>v.itens.forEach(x=>mais[x.id]=(mais[x.id]||0)+x.q));
-  const sug=CAT.map(p=>({p,q:Math.max(0,Math.ceil((mais[p.id]||0)/2)+D.minimo[p.id]-D.estoque[p.id])})).filter(x=>x.q>0).sort((a,b)=>b.q-a.q).slice(0,8);
-  return `<div class="top2"><h1>Pronta entrega</h1></div><div class="pg">
-   <div class="card"><div class="hero-k"><div><div class="lbl">Valor em estoque</div><div class="big num">${brl0(val)}</div><div class="muted" style="font-size:12.5px">preço de custo</div></div><div><div class="lbl">Abaixo do mínimo</div><div class="big num" style="color:${fe.length?"var(--wn)":"var(--ok)"}">${fe.length}</div><div class="muted" style="font-size:12.5px">produtos</div></div></div></div>
-   <div class="sec"><h2>Sugestão do próximo pedido</h2></div>
-   <div class="tip" style="margin-bottom:10px"><span style="font-size:28px">💡</span><div><b>Baseado no que mais vendeu</b><span>nos últimos 60 dias e no seu estoque mínimo</span></div></div>
-   <div class="card">${sug.map(x=>`<div class="prod">${pimg(x.p,40)}<div style="flex:1"><div style="font-weight:700">${esc(x.p.nome)}</div><div class="muted" style="font-size:12.5px">tem ${D.estoque[x.p.id]} · vendeu ${mais[x.p.id]||0} em 60 dias</div></div><span class="tag">+${x.q}</span></div>`).join("")}</div>
-   <button class="btn p full" style="margin-top:12px" data-act="copiaPedido">Copiar lista do pedido</button>
-   <div class="sec"><h2>Todos os produtos</h2></div>
-   <div class="card">${CAT.map(p=>{const e=D.estoque[p.id];return `<div class="prod">${pimg(p,40)}<div style="flex:1;min-width:0"><div style="font-weight:700">${esc(p.nome)}</div><div class="muted" style="font-size:12.5px">mínimo ${D.minimo[p.id]}</div></div><div class="qty"><button data-est="${p.id}|-1">−</button><b style="color:${e<D.minimo[p.id]?"var(--wn)":"inherit"}">${e}</b><button data-est="${p.id}|1">+</button></div></div>`;}).join("")}</div></div>`;
-}
-
 /* ---------- financeiro ---------- */
 function vFin(){
   const ab=parcelasAbertas(); const venc=ab.filter(x=>x.p.venc<HJ); const aRec=ab.reduce((a,x)=>a+x.p.valor,0);
@@ -379,16 +367,153 @@ function vSessoes(){
      ${s.status==="agendada"?`<a class="btn wa full" style="margin-top:12px" target="_blank" rel="noopener" href="${wa(a.tel,`Oi, ${first(a.nome)}! 💖 Passando para confirmar nossa sessão de beleza ${DOW[D_(s.data).getDay()]}, ${fmtD(s.data)} às ${s.hora}. Já tem ${s.convidadas} amigas confirmadas? Com 6 ou mais, seu presente vira o kit completo! 🎁`)}">${ic("wa")}Confirmar com a anfitriã</a>`:""}</div>`;}).join("")}</div>`;
 }
 
-/* ---------- vitrine (cliente) ---------- */
+/* ---------- formas de uso ---------- */
+const USO={
+ c1:{q:"Manhã e noite",p:["Molhe o rosto com água morna.","Aplique uma pequena quantidade nas mãos e faça espuma.","Massageie o rosto com movimentos circulares por 30 segundos, evitando a área dos olhos.","Enxágue bem e seque com toalha limpa, sem esfregar."],d:"É o primeiro passo de qualquer rotina. Pele limpa absorve melhor o resto."},
+ c2:{q:"Manhã e noite, depois da limpeza",p:["Coloque o tônico num algodão.","Passe no rosto e no pescoço, de dentro para fora.","Espere secar antes do próximo produto."],d:"Equilibra o pH e prepara a pele para o sérum e o hidratante."},
+ c3:{q:"Pela manhã",p:["Depois do tônico, aplique uma quantidade do tamanho de uma ervilha.","Espalhe no rosto e no pescoço com movimentos para cima.","Aguarde 1 minuto antes da maquiagem."],d:"Tem FPS 30, mas em dias de praia ou sol forte complete com o protetor FPS 50."},
+ c4:{q:"Pela manhã",p:["Depois do tônico, aplique 3 a 4 gotas na palma da mão.","Espalhe no rosto com leves batidinhas.","Em seguida, use o hidratante com FPS."],d:"Vitamina C de manhã + protetor solar = combinação contra manchas."},
+ c5:{q:"À noite",p:["Depois da limpeza e do tônico, aplique no rosto e pescoço.","Massageie de baixo para cima até absorver."],d:"A pele se renova durante o sono: é o melhor momento para o antissinais."},
+ c6:{q:"Manhã e noite",p:["Pegue uma quantidade do tamanho de um grão de arroz.","Aplique com o dedo anelar em batidinhas ao redor dos olhos, do canto interno para fora."],d:"O dedo anelar faz menos pressão e não puxa a pele delicada dos olhos."},
+ c7:{q:"1 a 2 vezes por semana",p:["Com a pele limpa e seca, aplique uma camada uniforme, evitando olhos e boca.","Deixe agir de 10 a 15 minutos.","Retire com água morna e siga com tônico e hidratante."],d:"Ótima para controlar oleosidade e poros na zona T."},
+ c8:{q:"Todo dia, pela manhã",p:["Último passo da rotina, antes da maquiagem.","Aplique o equivalente a uma colher de chá para rosto e pescoço.","Reaplique a cada 2 horas se estiver no sol."],d:"Protetor todo dia, mesmo nublado ou em casa perto da janela."},
+ m1:{q:"Na maquiagem",p:["Comece com o primer para fixar.","Aplique pontos de base na testa, nariz, bochechas e queixo.","Espalhe com pincel ou esponja úmida, de dentro para fora.","Finalize com pó compacto."],d:"Teste a cor no maxilar, nunca no pulso. Peça a ficha de tom para a consultora."},
+ m2:{q:"Na maquiagem, depois da base",p:["Aplique um triângulo invertido abaixo dos olhos.","Esfume com batidinhas usando o dedo ou esponja."],d:"Um tom mais claro que a base ilumina o olhar."},
+ m3:{q:"Para finalizar a maquiagem",p:["Passe a esponja ou pincel no pó.","Aplique na zona T com leves batidinhas."],d:"Leve na bolsa para retocar o brilho ao longo do dia."},
+ m4:{q:"Na maquiagem dos olhos",p:["Encoste o pincel na raiz dos cílios.","Faça movimentos em zigue-zague de baixo para cima.","Aplique uma segunda camada antes de secar."],d:"Troque a máscara a cada 3 meses para evitar irritação."},
+ m5:{q:"Quando quiser",p:["Hidrate os lábios antes.","Aplique do centro para os cantos.","Para mais fixação, retire o excesso com lenço e aplique de novo."],d:"Combine o tom com o blush para uma make harmônica."},
+ m6:{q:"Na maquiagem",p:["Sorria para encontrar a parte mais alta das bochechas.","Aplique o blush com pincel em direção às têmporas."],d:"Menos é mais: comece com pouco e vá construindo a cor."},
+ m7:{q:"Na maquiagem dos olhos",p:["Aplique o tom claro em toda a pálpebra.","Use o tom médio no côncavo, esfumando.","Escureça o canto externo com o tom mais escuro."],d:"Um primer de olhos faz a sombra durar o dia todo."},
+ m8:{q:"Antes da base",p:["Depois do hidratante, aplique uma camada fina no rosto.","Concentre nas áreas com poros aparentes.","Espere 1 minuto e siga com a base."],d:"Deixa a pele lisinha e faz a maquiagem durar mais."},
+ b1:{q:"Depois do banho",p:["Com a pele ainda levemente úmida, aplique no corpo todo.","Massageie até absorver, reforçando cotovelos, joelhos e pés."],d:"Pele úmida segura melhor a hidratação."},
+ b2:{q:"Sempre que lavar as mãos",p:["Aplique uma pequena quantidade.","Massageie também as cutículas."],d:"Deixe um na bolsa e outro perto da pia."},
+ b3:{q:"2 vezes por semana, no banho",p:["Com a pele molhada, massageie em movimentos circulares.","Enxágue bem e aplique a loção corporal."],d:"Não use no mesmo dia da depilação."},
+ f1:{q:"Quando quiser",p:["Borrife nos pontos de pulsação: pulsos, pescoço e atrás das orelhas.","Não esfregue os pulsos, deixe secar naturalmente."],d:"Aplicar depois da loção corporal faz o perfume durar mais."},
+ f2:{q:"Quando quiser",p:["Borrife a 15 cm da pele no pescoço e no peito.","Deixe secar sem esfregar."],d:"Ótima opção de presente para pai, marido ou namorado."},
+ f3:{q:"Depois do banho ou durante o dia",p:["Borrife no corpo e no cabelo de uma distância de 20 cm."],d:"Mais leve que o perfume: dá para reaplicar várias vezes ao dia."},
+ k1:{q:"Rotina completa",p:["Manhã: gel de limpeza, tônico e hidratante com FPS.","Noite: gel de limpeza, tônico e creme antissinais."],d:"O jeito mais fácil de começar uma rotina de cuidados com a pele."},
+ k2:{q:"Presente",p:["Já vem pronto para presentear.","Ofereça junto um cartão com o passo a passo de uso."],d:"Venda campeã de dezembro."}
+};
+const ROTINAS=[
+ {t:"Rotina básica",e:"🌸",d:"Para começar: 3 passos de manhã e 3 à noite.",m:["c1","c2","c3"],n:["c1","c2","c5"]},
+ {t:"Pele oleosa e poros",e:"🍃",d:"Controla o brilho sem ressecar.",m:["c1","c2","c8"],n:["c1","c2","c7"]},
+ {t:"Pele seca",e:"💧",d:"Hidratação reforçada para o dia todo.",m:["c1","c3","c6"],n:["c1","c5","b1"]},
+ {t:"Manchas e viço",e:"🍊",d:"Vitamina C de dia, proteção sempre.",m:["c1","c4","c8"],n:["c1","c2","c5"]},
+ {t:"Make do dia a dia",e:"💄",d:"Pele bonita em 5 minutos.",m:["m8","m1","m2","m3","m4","m5"],n:[]}
+];
+function vUso(){
+  const q=S.q.toLowerCase(); const L=CAT.filter(p=>USO[p.id]||p.uso).filter(p=>!q||p.nome.toLowerCase().includes(q));
+  const u=p=>USO[p.id]||p.uso;
+  return `<div class="top2"><button class="back" data-v="mais">${ic("left")}</button><h1>Como usar</h1></div><div class="pg">
+   <p class="muted" style="margin:0 0 12px;font-size:13.5px">O passo a passo de cada produto e as rotinas prontas. Toque em "Enviar" para mandar direto para a cliente.</p>
+   <div class="sec" style="margin-top:4px"><h2>Rotinas prontas</h2></div>
+   <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none">${ROTINAS.map((r,i)=>`<div class="card pad click" data-rot="${i}" style="min-width:210px;flex:none"><div style="font-size:28px">${r.e}</div><div style="font-family:var(--disp);font-weight:600;font-size:18px;margin-top:4px">${r.t}</div><div class="muted" style="font-size:12.5px">${r.d}</div></div>`).join("")}</div>
+   <div class="sec"><h2>Por produto</h2></div>
+   <div class="search">${ic("search")}<input id="q" placeholder="Buscar produto" value="${esc(S.q)}"></div>
+   ${L.map(p=>{const x=u(p);const open=S.usoOpen===p.id;return `<div class="card" style="margin-bottom:10px"><div class="prod click" data-uso="${p.id}">${pimg(p,44)}<div style="flex:1;min-width:0"><div style="font-weight:700">${esc(p.nome)}</div><div class="muted" style="font-size:12.5px">🕒 ${esc(x.q)}</div></div><span style="transform:rotate(${open?90:-90}deg);transition:.2s;color:var(--berry)">${ic("left")}</span></div>
+    ${open?`<div style="padding:0 16px 16px"><ol style="margin:4px 0 10px;padding-left:20px;line-height:1.6">${x.p.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><div style="background:var(--gold-s);border-radius:14px;padding:10px 12px;font-size:13.5px">💡 ${esc(x.d)}</div>
+     <a class="btn wa full" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`✨ Como usar: ${p.nome}\n🕒 ${x.q}\n\n${x.p.map((s,i)=>`${i+1}. ${s}`).join("\n")}\n\n💡 ${x.d}`)}">${ic("wa")}Enviar para a cliente</a></div>`:""}</div>`;}).join("")}</div>`;
+}
+function rotModal(i){const r=ROTINAS[i];const bloco=(t,ids)=>ids.length?`<div class="lbl" style="margin:12px 0 6px">${t}</div><div class="card">${ids.map((id,k)=>{const p=prod(id);return `<div class="prod"><b style="width:20px;color:var(--berry)">${k+1}</b>${pimg(p,36)}<div style="flex:1"><div style="font-weight:700">${esc(p.nome)}</div><div class="muted" style="font-size:12px">${esc(USO[id].p[0])}</div></div></div>`;}).join("")}</div>`:"";
+  const txt=`${r.e} Rotina: ${r.t}\n${r.d}\n${r.m.length?`\n☀️ Manhã:\n${r.m.map((id,k)=>`${k+1}. ${prod(id).nome}`).join("\n")}`:""}${r.n.length?`\n\n🌙 Noite:\n${r.n.map((id,k)=>`${k+1}. ${prod(id).nome}`).join("\n")}`:""}`;
+  modal(`<h3>${r.e} ${r.t}</h3><p class="muted" style="margin:0">${r.d}</p>${bloco("☀️ Manhã",r.m)}${bloco("🌙 Noite",r.n)}<a class="btn wa full" style="margin-top:14px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${ic("wa")}Enviar rotina para a cliente</a>`);}
+
+/* ---------- promoções ---------- */
+const hojePromo=pr=>pr.ativa&&(!pr.validade||pr.validade>=HJ);
+const promoDe=pid=>D.promos.find(pr=>hojePromo(pr)&&pr.tipo!=="kit"&&pr.itens.includes(pid));
+function precoFinal(p){const pr=promoDe(p.id);if(!pr)return p.preco;if(pr.tipo==="pct")return Math.round(p.preco*(1-pr.valor/100)*100)/100;if(pr.tipo==="preco")return pr.valor;return p.preco;}
+const promoTag=pr=>pr.tipo==="pct"?`-${pr.valor}%`:pr.tipo==="leve"?`Leve ${pr.leve} pague ${pr.pague}`:pr.tipo==="preco"?"Preço especial":"Kit";
+function promoTxt(pr){const its=pr.itens.map(prod);return `🎉 ${pr.titulo}\n\n${pr.tipo==="kit"?`${its.map(p=>`• ${p.nome}`).join("\n")}\nDe ${brl(its.reduce((a,p)=>a+p.preco,0))} por ${brl(pr.valor)}`:its.map(p=>`• ${p.nome}: ${pr.tipo==="leve"?`leve ${pr.leve} pague ${pr.pague}`:`de ${brl(p.preco)} por ${brl(precoFinal(p))}`}`).join("\n")}${pr.validade?`\n\n⏰ Válido até ${fmtD(pr.validade)}`:""}\n\nVeja na minha loja: ${location.origin+location.pathname}#vitrine`;}
+function vPromos(){
+  return `<div class="top2"><button class="back" data-v="mais">${ic("left")}</button><h1>Promoções</h1><button class="btn p sm" data-act="novaPromo">${ic("plus",2.2)}Nova</button></div><div class="pg">
+   <p class="muted" style="margin:0 0 12px;font-size:13.5px">As promoções ativas aparecem com destaque na sua loja online. Compartilhe no status e nos grupos.</p>
+   ${D.promos.map(pr=>{const its=pr.itens.map(prod);const at=hojePromo(pr);return `<div class="card pad" style="margin-bottom:12px;${at?"":"opacity:.6"}"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><span class="tag ${at?"gd":""}">${promoTag(pr)}</span><div style="font-family:var(--disp);font-weight:600;font-size:20px;margin-top:6px">${esc(pr.titulo)}</div><div class="muted" style="font-size:12.5px">${at?(pr.validade?`até ${fmtD(pr.validade)}`:"sem data para acabar"):"encerrada"}</div></div><button class="btn sm" data-ptog="${pr.id}">${pr.ativa?"Pausar":"Ativar"}</button></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0">${its.map(p=>`<span class="pchip">${p.em} ${esc(p.nome)}${pr.tipo!=="kit"&&pr.tipo!=="leve"?` <b style="color:var(--berry)">${brl0(precoFinal(p))}</b>`:""}</span>`).join("")}</div>
+    ${pr.tipo==="kit"?`<div style="font-size:14px">De <s class="muted">${brl0(its.reduce((a,p)=>a+p.preco,0))}</s> por <b style="color:var(--berry);font-size:18px">${brl0(pr.valor)}</b></div>`:""}
+    <a class="btn wa full" style="margin-top:10px" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(promoTxt(pr))}">${ic("wa")}Divulgar no WhatsApp</a></div>`;}).join("")||`<div class="card pad muted">Nenhuma promoção ainda.</div>`}</div>`;
+}
+function promoModal(){const tp=S.ptipo||"pct";
+  modal(`<h3>Nova promoção</h3><div class="fld" style="margin-top:12px"><label>Nome da promoção</label><input id="pt" placeholder="Ex.: Semana da pele perfeita" value="${esc(S.ptit||"")}"></div>
+   <div class="fld"><label>Tipo</label><div class="pay">${[["pct","% de desconto","％"],["preco","Preço especial","🏷️"],["leve","Leve e pague","🛍️"],["kit","Kit","🎁"]].map(([k,l,e])=>`<button class="${tp===k?"on":""}" data-ptipo="${k}"><span style="font-size:18px">${e}</span>${l}</button>`).join("")}</div></div>
+   ${tp==="leve"?`<div class="row2"><div class="fld"><label>Leve</label><input id="pl" type="number" value="3"></div><div class="fld"><label>Pague</label><input id="pp" type="number" value="2"></div></div>`:`<div class="fld"><label>${tp==="pct"?"Desconto (%)":tp==="kit"?"Preço do kit (R$)":"Preço especial (R$)"}</label><input id="pv" type="number" value="${tp==="pct"?15:tp==="kit"?199:59}"></div>`}
+   <div class="fld"><label>Produtos</label><div style="max-height:190px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:6px 10px;background:#fff">${CAT.map(p=>`<label style="display:flex;gap:10px;align-items:center;padding:6px 0;font-weight:500"><input type="checkbox" class="pck" value="${p.id}" style="width:auto">${p.em} ${esc(p.nome)}</label>`).join("")}</div></div>
+   <div class="fld"><label>Válida até</label><input id="pd" type="date" value="${iso(addD(HOJE,7))}"></div>
+   <button class="btn p full" data-act="salvaPromo">Criar promoção</button>`);}
+
+/* ---------- minha loja ---------- */
+const reservado=pid=>D.reservas.filter(r=>r.status==="reservado").reduce((a,r)=>a+r.itens.filter(x=>x.id===pid).reduce((s,x)=>s+x.q,0),0);
+function vLoja(){
+  const T=S.ltab||"catalogo"; const disp=CAT.filter(p=>D.estoque[p.id]>0&&D.naLoja[p.id]!==false); const res=D.reservas.filter(r=>r.status==="reservado");
+  const link=location.origin+location.pathname+"#vitrine";
+  let body="";
+  if(T==="catalogo") body=`<div class="card">${CAT.map(p=>{const e=D.estoque[p.id],r=reservado(p.id),on=D.naLoja[p.id]!==false;return `<div class="prod"><label style="cursor:pointer;position:relative" title="Trocar foto">${pimg(p,48)}<input type="file" accept="image/*" hidden data-foto="${p.id}"><span style="position:absolute;right:-4px;bottom:-4px;background:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:11px">📷</span></label><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(p.nome)}</div><div class="muted" style="font-size:12px">${brl0(precoFinal(p))}${promoDe(p.id)?` <span class="tag gd" style="font-size:10px">${promoTag(promoDe(p.id))}</span>`:""}${r?` · <b style="color:var(--bl)">${r} reservado${r>1?"s":""}</b>`:""}</div><div style="font-size:11.5px;margin-top:3px">${e>0?(on?`<span style="color:var(--ok);font-weight:700">● na loja</span>`:`<span class="muted">oculto da loja</span>`):`<span style="color:var(--bd);font-weight:700">esgotado · saiu da loja</span>`} · <button class="lk" data-loja="${p.id}" style="border:0;background:none;color:var(--berry2);font-weight:700;padding:0;cursor:pointer;font-size:11.5px">${on?"ocultar":"mostrar"}</button></div></div><div class="qty"><button data-est="${p.id}|-1">−</button><b style="color:${e<D.minimo[p.id]?"var(--wn)":"inherit"}">${e}</b><button data-est="${p.id}|1">+</button></div></div>`;}).join("")}</div>
+   <button class="btn full" style="margin-top:12px" data-act="novoProd">${ic("plus",2.2)}Cadastrar produto</button>`;
+  else if(T==="reservas") body=`<p class="muted" style="margin:0 0 10px;font-size:13px">Produto vendido e ainda não entregue? Reserve: ele sai do estoque e da loja na hora.</p><button class="btn p full" style="margin-bottom:12px" data-act="novaReserva">${ic("plus",2.2)}Nova reserva</button>
+   ${D.reservas.slice().sort((a,b)=>(a.status!=="reservado")-(b.status!=="reservado")||a.entrega.localeCompare(b.entrega)).map(r=>{const c=cli(r.cli);const tot=r.itens.reduce((a,x)=>a+x.q*x.preco,0);return `<div class="card pad" style="margin-bottom:10px;${r.status==="reservado"?"":"opacity:.6"}"><div style="display:flex;gap:10px;align-items:center"><span class="av sm">${ini(c.nome)}</span><div style="flex:1;min-width:0"><b>${esc(c.nome)}</b><div class="muted" style="font-size:12.5px">${r.status==="reservado"?`entrega ${r.entrega===HJ?"hoje":fmtD(r.entrega)}`:r.status==="entregue"?`entregue em ${fmtD(r.feito)}`:"cancelada"}${r.pago?" · já pago":" · a receber"}</div></div><span class="tag ${r.status==="reservado"?"bl":r.status==="entregue"?"ok":""}">${r.status}</span></div>
+    <div style="margin:10px 0 0">${r.itens.map(x=>`<span class="pchip">${prod(x.id).em} ${x.q}x ${esc(prod(x.id).nome)}</span>`).join("")}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b class="num">${brl(tot)}</b>${r.obs?`<span class="muted" style="font-size:12.5px">${esc(r.obs)}</span>`:""}</div>
+    ${r.status==="reservado"?`<div style="display:flex;gap:6px;margin-top:10px"><button class="btn sm" data-rcan="${r.id}">Cancelar</button><a class="btn sm wa" target="_blank" rel="noopener" href="${wa(c.tel,`Oi, ${first(c.nome)}! 💖 Seus produtos já estão separados:\n${r.itens.map(x=>`• ${x.q}x ${prod(x.id).nome}`).join("\n")}\nTotal ${brl(tot)}. Combinamos a entrega para ${r.entrega===HJ?"hoje":fmtD(r.entrega)}?`)}">${ic("wa")}</a><button class="btn sm p" style="flex:1" data-rent="${r.id}">${ic("check",2.4)}Entregue</button></div>`:""}</div>`;}).join("")||`<div class="card pad muted">Nenhuma reserva.</div>`}`;
+  else body=vRepor();
+  return `<div class="top2"><h1>Minha loja</h1><a class="btn sm" href="#vitrine">${ic("shop")}Ver loja</a></div><div class="pg">
+   <div class="tip" style="margin-bottom:12px"><span style="font-size:28px">🛍️</span><div style="flex:1;min-width:0"><b>${disp.length} produtos à venda na sua loja</b><span>A cliente vê só o que você tem em estoque. Esgotou, sai sozinho.</span></div></div>
+   <div style="display:flex;gap:8px;margin-bottom:14px"><a class="btn wa" style="flex:1" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Olha minha loja de beleza 💖 Tudo a pronta entrega! Escolhe o que quiser e me manda o pedido por aqui: "+link)}">${ic("wa")}Compartilhar loja</a><button class="btn" data-act="copiaLink">${ic("link")}Copiar link</button></div>
+   <div class="seg">${[["catalogo","Catálogo"],["reservas",`Reservas${res.length?` (${res.length})`:""}`],["repor","Repor"]].map(([k,l])=>`<button class="${T===k?"on":""}" data-ltab="${k}">${l}</button>`).join("")}</div>${body}</div>`;
+}
+function vRepor(){
+  const mais={}; D.vendas.filter(v=>dias(v.data,HJ)<=60).forEach(v=>v.itens.forEach(x=>mais[x.id]=(mais[x.id]||0)+x.q));
+  const sug=CAT.map(p=>({p,q:Math.max(0,Math.ceil((mais[p.id]||0)/2)+D.minimo[p.id]-D.estoque[p.id])})).filter(x=>x.q>0).sort((a,b)=>b.q-a.q).slice(0,10);
+  const val=CAT.reduce((a,p)=>a+D.estoque[p.id]*p.custo,0);
+  return `<div class="card"><div class="hero-k"><div><div class="lbl">Valor em estoque</div><div class="big num">${brl0(val)}</div><div class="muted" style="font-size:12.5px">preço de custo</div></div><div><div class="lbl">Abaixo do mínimo</div><div class="big num" style="color:var(--wn)">${faltaEst().length}</div><div class="muted" style="font-size:12.5px">produtos</div></div></div></div>
+   <div class="sec"><h2>Sugestão do próximo pedido</h2></div><div class="card">${sug.map(x=>`<div class="prod">${pimg(x.p,40)}<div style="flex:1"><div style="font-weight:700">${esc(x.p.nome)}</div><div class="muted" style="font-size:12.5px">tem ${D.estoque[x.p.id]} · vendeu ${mais[x.p.id]||0} em 60 dias</div></div><span class="tag">+${x.q}</span></div>`).join("")}</div>
+   <button class="btn p full" style="margin-top:12px" data-act="copiaPedido">Copiar lista do pedido</button>`;
+}
+function reservaModal(){const c0=S.cartCli||"";S.rcart=S.rcart||{};const n=Object.values(S.rcart).reduce((a,b)=>a+b,0);
+  modal(`<h3>Nova reserva</h3><p class="muted" style="margin:0 0 12px">O produto sai do estoque e da loja até a entrega.</p>
+   <div class="fld"><label>Cliente</label><select id="rc">${[...D.clientes].sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>`<option value="${c.id}" ${c.id===c0?"selected":""}>${esc(c.nome)}</option>`).join("")}</select></div>
+   <div class="fld"><label>Produtos</label><div class="card" style="max-height:240px;overflow:auto">${CAT.filter(p=>D.estoque[p.id]>0).map(p=>{const q=S.rcart[p.id]||0;return `<div class="prod">${pimg(p,36)}<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px">${esc(p.nome)}</div><div class="muted" style="font-size:12px">${D.estoque[p.id]} em estoque</div></div><div class="qty">${q?`<button data-rq="${p.id}|-1">−</button><b>${q}</b>`:""}<button data-rq="${p.id}|1">+</button></div></div>`;}).join("")}</div></div>
+   <div class="row2"><div class="fld"><label>Entrega</label><input id="re" type="date" value="${iso(addD(HOJE,1))}"></div><div class="fld"><label>Pagamento</label><select id="rp"><option value="0">A receber na entrega</option><option value="1">Já pago</option></select></div></div>
+   <div class="fld"><label>Observação</label><input id="ro" placeholder="Ex.: entregar no trabalho"></div>
+   <button class="btn p full" data-act="salvaReserva" ${n?"":"disabled"}>Reservar ${n?`${n} ${n===1?"item":"itens"}`:""}</button>`);}
+
+/* ---------- mais ---------- */
+function vMais(){
+  const t=[["fin","Financeiro","fin","A receber, lucro real e meses"],["promos","Promoções","gift",`${D.promos.filter(hojePromo).length} ativas`],["uso","Como usar","drop","Passo a passo e rotinas"],["sessoes","Sessões de beleza","cal",`${D.sessoes.filter(s=>s.status==="agendada").length} agendadas`],["loja","Minha loja","shop","Catálogo, reservas e estoque"]];
+  return `<div class="top2"><h1>Mais</h1></div><div class="pg"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${t.map(([k,l,i,s])=>`<div class="card pad click" data-v="${k}"><span style="width:44px;height:44px;border-radius:15px;background:var(--rose2);color:var(--berry);display:grid;place-items:center">${ic(i)}</span><div style="font-family:var(--disp);font-weight:600;font-size:18px;margin-top:10px">${l}</div><div class="muted" style="font-size:12.5px">${s}</div></div>`).join("")}
+   <a class="card pad click" href="#vitrine" style="grid-column:span 2;background:linear-gradient(135deg,var(--berry),#6B1F40);color:#fff;border:0"><div style="font-family:var(--disp);font-weight:600;font-size:18px">🛍️ Abrir minha loja online</div><div style="font-size:12.5px;opacity:.85">Como a sua cliente vê</div></a></div>
+   <button class="btn full" style="margin-top:16px" data-act="sair">${ic("out")}Sair</button></div>`;
+}
+
+/* ---------- loja online (cliente) ---------- */
 function vVitrine(){
-  const L=CAT.filter(p=>p.cat!=="Kits"||true); const sel=S.vit||(S.vit={}); const n=Object.values(sel).reduce((a,b)=>a+b,0); const tot=Object.entries(sel).reduce((a,[id,q])=>a+q*prod(id).preco,0);
-  return `<div class="vit-h"><div class="logo" style="justify-content:center">${mark}${APP.nome}</div><h1>Vitrine da Juliana</h1><div style="opacity:.85;font-size:14px">Escolha seus produtos e finalize pelo WhatsApp 💖</div></div>
-   <div class="body"><div class="tabs">${["Todos",...new Set(CAT.map(p=>p.cat))].map(t=>`<button class="chip ${S.cat===t?"on":""}" data-cat="${t}">${t}</button>`).join("")}</div>
-   <div class="vgrid">${L.filter(p=>S.cat==="Todos"||p.cat===S.cat||!CAT.some(x=>x.cat===S.cat)).map(p=>`<div class="vp">${pimg(p)}<b>${esc(p.nome)}</b><div style="display:flex;justify-content:space-between;align-items:center"><span class="num" style="font-weight:700;color:var(--berry)">${brl0(p.preco)}</span><div class="qty">${sel[p.id]?`<button data-vq="${p.id}|-1">−</button><b>${sel[p.id]}</b>`:""}<button data-vq="${p.id}|1" style="background:var(--berry);color:#fff;border:0">+</button></div></div></div>`).join("")}</div>
-   ${n?`<div class="sum" style="bottom:16px;position:sticky"><div style="flex:1"><div style="font-size:12.5px;opacity:.75">${n} ${n===1?"item":"itens"}</div><div class="big num">${brl(tot)}</div></div><a class="btn wa" target="_blank" rel="noopener" href="${wa("85988000000",`Oi, Juliana! Quero fazer um pedido pela sua vitrine 💖\n\n${Object.entries(sel).filter(([,q])=>q).map(([id,q])=>`• ${q}x ${prod(id).nome} (${brl0(prod(id).preco*q)})`).join("\n")}\n\nTotal: ${brl(tot)}`)}">${ic("wa")}Pedir</a></div>`:""}
-   <p class="muted" style="text-align:center;font-size:12px;margin-top:20px">Produtos e preços de exemplo · Protótipo Kria</p>
+  const sel=S.vit||(S.vit={}); const disp=CAT.filter(p=>D.estoque[p.id]>0&&D.naLoja[p.id]!==false);
+  const kits=D.promos.filter(pr=>hojePromo(pr)&&pr.tipo==="kit"&&pr.itens.every(id=>D.estoque[id]>0));
+  const cats=["Todos",...(D.promos.some(hojePromo)?["Promoções"]:[]),...new Set(disp.map(p=>p.cat))];
+  const cat=cats.includes(S.cat)?S.cat:"Todos";
+  const L=disp.filter(p=>cat==="Todos"||(cat==="Promoções"?!!promoDe(p.id):p.cat===cat));
+  const itens=Object.entries(sel).filter(([,q])=>q>0);
+  const tot=itens.reduce((a,[id,q])=>id.startsWith("kit:")?a+q*D.promos.find(x=>x.id===id.slice(4)).valor:a+q*precoFinal(prod(id)),0);
+  const n=itens.reduce((a,[,q])=>a+q,0);
+  const linha=([id,q])=>{if(id.startsWith("kit:")){const pr=D.promos.find(x=>x.id===id.slice(4));return `• ${q}x ${pr.titulo} (${brl0(pr.valor*q)})`;}const p=prod(id);return `• ${q}x ${p.nome} (${brl0(precoFinal(p)*q)})`;};
+  return `<div class="vit-h"><div class="logo" style="justify-content:center">${mark}${APP.nome}</div><h1>Loja da Juliana</h1><div style="opacity:.85;font-size:14px">Tudo a pronta entrega · finalize pelo WhatsApp 💖</div></div>
+   <div class="body">
+   ${kits.map(pr=>{const its=pr.itens.map(prod);const q=sel["kit:"+pr.id]||0;return `<div class="card pad" style="margin-bottom:12px;background:linear-gradient(135deg,#fff,var(--gold-s))"><span class="tag gd">🎁 Kit promocional${pr.validade?` · até ${fmtD(pr.validade)}`:""}</span><div style="font-family:var(--disp);font-weight:600;font-size:20px;margin:6px 0">${esc(pr.titulo)}</div><div style="display:flex;gap:6px;margin-bottom:8px">${its.map(p=>pimg(p,40)).join("")}</div><div class="muted" style="font-size:12.5px">${its.map(p=>p.nome).join(" + ")}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><div><s class="muted" style="font-size:13px">${brl0(its.reduce((a,p)=>a+p.preco,0))}</s> <b style="color:var(--berry);font-size:20px">${brl0(pr.valor)}</b></div><div class="qty">${q?`<button data-vq="kit:${pr.id}|-1">−</button><b>${q}</b>`:""}<button data-vq="kit:${pr.id}|1" style="background:var(--berry);color:#fff;border:0">+</button></div></div></div>`;}).join("")}
+   <div class="tabs">${cats.map(t=>`<button class="chip ${cat===t?"on":""}" data-cat="${t}">${t==="Promoções"?"🔥 ":""}${t}</button>`).join("")}</div>
+   <div class="vgrid">${L.map(p=>{const pr=promoDe(p.id),pf=precoFinal(p),e=D.estoque[p.id],q=sel[p.id]||0;return `<div class="vp" style="position:relative">${pr?`<span class="tag gd" style="position:absolute;top:18px;left:18px;z-index:1">${promoTag(pr)}</span>`:""}${pimg(p)}<b>${esc(p.nome)}</b>${e<=2?`<span style="font-size:11.5px;color:var(--wn);font-weight:700">${e===1?"última unidade":"últimas unidades"}</span>`:""}<div style="display:flex;justify-content:space-between;align-items:center"><span class="num" style="font-weight:700;color:var(--berry)">${pf<p.preco?`<s class="muted" style="font-weight:500;font-size:12px">${brl0(p.preco)}</s> `:""}${brl0(pf)}</span><div class="qty">${q?`<button data-vq="${p.id}|-1">−</button><b>${q}</b>`:""}${q<e?`<button data-vq="${p.id}|1" style="background:var(--berry);color:#fff;border:0">+</button>`:""}</div></div></div>`;}).join("")||`<div class="muted" style="grid-column:span 2;text-align:center;padding:30px">Nada por aqui agora.</div>`}</div>
+   ${n?`<div class="sum" style="bottom:16px;position:sticky"><div style="flex:1"><div style="font-size:12.5px;opacity:.75">${n} ${n===1?"item":"itens"}</div><div class="big num">${brl(tot)}</div></div><a class="btn wa" target="_blank" rel="noopener" href="${wa("85988000000",`Oi, Juliana! Quero fazer um pedido pela sua loja 💖\n\n${itens.map(linha).join("\n")}\n\nTotal: ${brl(tot)}`)}">${ic("wa")}Finalizar no WhatsApp</a></div>`:""}
+   <p class="muted" style="text-align:center;font-size:12px;margin-top:20px">Estoque atualizado em tempo real · Protótipo Kria</p>
    <div style="text-align:center;margin-top:10px"><a class="btn sm" href="#">Voltar ao app</a></div></div>`;
 }
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-rot],[data-uso],[data-ptog],[data-ptipo],[data-ltab],[data-loja],[data-rcan],[data-rent],[data-rq],[data-act2]"); if(!t) return; const d=t.dataset;
+  if(d.rot){rotModal(+d.rot);return;}
+  if(d.uso){S.usoOpen=S.usoOpen===d.uso?null:d.uso;render();return;}
+  if(d.ptog){const pr=D.promos.find(x=>x.id===d.ptog);pr.ativa=!pr.ativa;if(pr.ativa&&pr.validade&&pr.validade<HJ)pr.validade=iso(addD(HOJE,7));save();render();toast(pr.ativa?"Promoção ativada na loja":"Promoção pausada");return;}
+  if(d.ptipo){S.ptit=$("#pt").value;S.ptipo=d.ptipo;promoModal();return;}
+  if(d.ltab){S.ltab=d.ltab;render();return;}
+  if(d.loja){D.naLoja[d.loja]=D.naLoja[d.loja]===false;save();render();return;}
+  if(d.rcan){const r=D.reservas.find(x=>x.id===d.rcan);r.status="cancelada";r.itens.forEach(x=>D.estoque[x.id]+=x.q);save();render();toast("Reserva cancelada · produto voltou para a loja");return;}
+  if(d.rent){const r=D.reservas.find(x=>x.id===d.rent);r.status="entregue";r.feito=HJ;const tot=r.itens.reduce((a,x)=>a+x.q*x.preco,0);D.vendas.push({id:"v"+Date.now(),cli:r.cli,data:HJ,itens:r.itens.map(x=>({...x})),total:tot,forma:"pix",parcelas:[]});save();render();toast("Entregue! Venda registrada 💖");return;}
+  if(d.rq){const[id,k]=d.rq.split("|");S.rcart[id]=Math.max(0,Math.min(D.estoque[id],(S.rcart[id]||0)+ +k));S.cartCli=$("#rc").value;reservaModal();return;}
+});
 
 /* ---------- diretora ---------- */
 function vDiretora(){
@@ -442,6 +567,13 @@ document.addEventListener("click",async e=>{
     const msg=`Oi, ${first(c.nome)}! 💖 Obrigada pela compra!\n\n${itens.map(x=>`• ${x.q}x ${prod(x.id).nome}`).join("\n")}\n\nTotal: ${brl(tot)}${S.pay==="fiado"?`\nEm ${S.parc}x de ${brl(tot/S.parc)}, a primeira em ${fmtD(v.parcelas[0].venc)}`:""}\n\nQualquer dúvida sobre como usar, me chama!`;
     S.cart={};S.cartCli="";render();
     modal(`<div style="text-align:center;font-size:44px">🎉</div><h3 style="text-align:center">Venda registrada!</h3><p class="muted" style="text-align:center;margin:0">Estoque atualizado e recompra agendada automaticamente.</p><div class="wa-msg">${esc(msg)}</div><a class="btn wa full" target="_blank" rel="noopener" href="${wa(c.tel,msg)}">${ic("wa")}Enviar recibo no WhatsApp</a><button class="btn full" style="margin-top:8px" data-act="x">Fechar</button>`);}
+  if(a==="novaPromo"){S.ptipo="pct";S.ptit="";promoModal();}
+  if(a==="salvaPromo"){const tit=$("#pt").value.trim();const its=[...document.querySelectorAll(".pck:checked")].map(x=>x.value);if(!tit||!its.length){toast("Dê um nome e escolha os produtos");return;}const tp=S.ptipo||"pct";const pr={id:"p"+Date.now(),titulo:tit,tipo:tp,valor:tp==="leve"?0:+$("#pv").value||0,itens:its,validade:$("#pd").value,ativa:true};if(tp==="leve"){pr.leve=+$("#pl").value||3;pr.pague=+$("#pp").value||2;}D.promos.unshift(pr);save();closeM();render();toast("Promoção criada e já aparece na loja");}
+  if(a==="novaReserva"){S.rcart={};S.cartCli="";reservaModal();}
+  if(a==="salvaReserva"){const its=Object.entries(S.rcart||{}).filter(([,q])=>q>0).map(([id,q])=>({id,q,preco:precoFinal(prod(id))}));if(!its.length)return;its.forEach(x=>D.estoque[x.id]=Math.max(0,D.estoque[x.id]-x.q));D.reservas.unshift({id:"r"+Date.now(),cli:$("#rc").value,itens:its,entrega:$("#re").value||HJ,status:"reservado",pago:$("#rp").value==="1",obs:$("#ro").value.trim(),data:HJ});S.rcart={};save();closeM();S.ltab="reservas";render();toast("Reservado! Saiu do estoque e da loja");}
+  if(a==="copiaLink"){try{await navigator.clipboard.writeText(location.origin+location.pathname+"#vitrine");toast("Link da loja copiado");}catch(err){toast("Link: "+location.origin+location.pathname+"#vitrine");}}
+  if(a==="novoProd"){modal(`<h3>Cadastrar produto</h3><div class="fld" style="margin-top:12px"><label>Nome</label><input id="xn"></div><div class="row2"><div class="fld"><label>Preço de venda</label><input id="xp" type="number" step="0.01"></div><div class="fld"><label>Quantidade</label><input id="xq" type="number" value="1"></div></div><div class="fld"><label>Categoria</label><select id="xc">${[...new Set(CAT.map(p=>p.cat))].map(c=>`<option>${c}</option>`).join("")}</select></div><div class="fld"><label>Foto</label><input id="xf" type="file" accept="image/*"></div><button class="btn p full" data-act="salvaProd">Cadastrar</button>`);}
+  if(a==="salvaProd"){const n=$("#xn").value.trim(),pr=+$("#xp").value;if(!n||!pr){toast("Coloque nome e preço");return;}const id="x"+Date.now();const pp={id,nome:n,cat:$("#xc").value,preco:pr,custo:Math.round(pr*.5),dur:60,em:"✨",bg:"#FBEAF0"};CAT.push(pp);D.extra.push(pp);D.estoque[id]=+$("#xq").value||0;D.minimo[id]=1;const f=$("#xf").files[0];if(f)D.fotos[id]=await comprimir(f,360);save();closeM();render();toast("Produto cadastrado na loja");}
   if(a==="novaCli"){novaCli();}
   if(a==="salvaCli"){const n=$("#nn").value.trim();if(!n){toast("Coloque o nome");return;}const c={id:"cl"+Date.now(),nome:n,tel:$("#nt").value||"(85) 90000-0000",aniv:$("#na").value||HJ,pele:$("#np").value,tom:+$("#nto").value,preoc:[...document.querySelectorAll("[data-pre].on")].map(b=>b.dataset.pre),obs:"",origem:"Indicação",desde:HJ};if(!c.preoc.length)c.preoc=["Ressecamento"];D.clientes.unshift(c);save();closeM();S.cli=c.id;S.view="cliente";S.ctab="beleza";render();toast("Cliente cadastrada 💖");}
   if(a==="copiaPedido"){const mais={};D.vendas.filter(v=>dias(v.data,HJ)<=60).forEach(v=>v.itens.forEach(x=>mais[x.id]=(mais[x.id]||0)+x.q));const L=CAT.map(p=>({p,q:Math.max(0,Math.ceil((mais[p.id]||0)/2)+D.minimo[p.id]-D.estoque[p.id])})).filter(x=>x.q>0);const txt="Pedido de reposição:\n"+L.map(x=>`${x.q}x ${x.p.nome}`).join("\n");try{await navigator.clipboard.writeText(txt);toast("Lista copiada");}catch(err){toast("Lista pronta para copiar");}}
@@ -457,6 +589,8 @@ function novaCli(){modal(`<h3>Nova cliente</h3><div class="fld" style="margin-to
  <div class="fld"><label>Preocupações</label><div>${PREOC.map(p=>`<button type="button" class="chip" style="margin:0 6px 6px 0" data-pre="${p}">${p}</button>`).join("")}</div></div><button class="btn p full" data-act="salvaCli">Cadastrar</button>`);}
 document.addEventListener("input",e=>{if(e.target.id==="q"){S.q=e.target.value;const p=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p);}});
 document.addEventListener("change",e=>{if(e.target.id==="vc"){S.cartCli=e.target.value;}});
+function comprimir(f,max){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.75));};im.src=r.result;};r.readAsDataURL(f);});}
+document.addEventListener("change",async e=>{const id=e.target.dataset&&e.target.dataset.foto;if(id&&e.target.files[0]){D.fotos[id]=await comprimir(e.target.files[0],360);save();render();toast("Foto atualizada · já aparece na loja");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM();});
 addEventListener("hashchange",()=>{closeM();render();scrollTo(0,0);});
 render();
