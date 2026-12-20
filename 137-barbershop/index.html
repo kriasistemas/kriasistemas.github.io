@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2B2626">
 <title>137 Barbershop · Gestão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../estetica/app.css?v=7">
+<link rel="stylesheet" href="../estetica/app.css?v=9">
 <link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
@@ -155,7 +155,8 @@ window.CLINICA = {
  "presenteAniv": "o corte do mês com 50% de desconto",
  "recursos": {
   "termos": false,
-  "loja": true
+  "loja": true,
+  "equipe": true
  },
  "txt": {
   "fechado": "Domingo: fechado."
@@ -602,10 +603,11 @@ window.CLINICA = {
    "custo": 28
   }
  ],
- "bookMax": 30
+ "bookMax": 30,
+ "minAg": 30
 };
 window.CLINICA.logo = function(d,cp,ce){ const src=d?'logo-creme.png':'logo-escuro.png'; const w=cp?120:(ce?240:190); return `<div style="display:flex;${ce?'justify-content:center;':''}align-items:center"><img src="${src}" alt="137 Barbershop" style="width:${w}px;max-width:100%;height:auto;display:block"></div>`; };
 </script>
-<script src="../estetica/app.js?v=7"></script>
+<script src="../estetica/app.js?v=9"></script>
 </body>
 </html>

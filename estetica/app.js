@@ -111,6 +111,15 @@ const RACAS = {cao:["Shih-tzu","Shih-tzu","Lhasa Apso","Yorkshire","Poodle","Spi
 const PORTE = r => ({"Golden Retriever":"G","Labrador":"G","Pastor Alemão":"G","Border Collie":"M","Chow Chow":"G","Bulldog Francês":"M","Schnauzer":"M","SRD":pick(["P","M","G"],r)});
 const SN = ["Albuquerque","Bezerra","Cavalcante","Pinheiro","Holanda","Feitosa","Maia","Rocha","Lima","Sampaio","Teixeira","Moreira","Montenegro","Gurgel","Benevides","Arruda","Távora","Fontenele","Queiroz","Ximenes","Diógenes","Bessa","Pontes","Aguiar","Carneiro","Brígido","Mota","Studart","Frota","Leitão"];
 const ORIG = ["Instagram","Instagram","Instagram","Indicação","Indicação","Google","WhatsApp"];
+/* equipe cadastrada pelo usuário (protótipo: salva neste navegador) */
+const EQK="kria-eq-"+C.slug;
+const EQ=(()=>{ try{ return JSON.parse(localStorage.getItem(EQK))||{}; }catch(e){ return {}; } })();
+EQ.add=EQ.add||[]; EQ.pct=EQ.pct||{}; EQ.pago=EQ.pago||{}; EQ.vale=EQ.vale||{};
+const eqSave=()=>{ try{ localStorage.setItem(EQK,JSON.stringify(EQ)); }catch(e){} };
+if(C.recursos.equipe){
+  EQ.add.forEach(n=>{ if(C.equipe.some(e=>e.nome===n.nome)) return; C.equipe.push(Object.assign({},n,{novo:true})); C.procedimentos.forEach(p=>{ if(!p.prof) return; if((n.servs||[]).includes(p.nome)){ if(!p.prof.includes(n.nome)) p.prof.push(n.nome); } }); });
+  Object.entries(EQ.pct).forEach(([n,v])=>{ const e=C.equipe.find(x=>x.nome===n); if(e){ e.comissao=v.s; e.comProd=v.p; } });
+}
 const PROC = C.procedimentos;
 const CAT = Object.fromEntries(C.categorias.map(c=>[c.k,c]));
 const pc = p => (CAT[p.cat]||{}).cor || "var(--primary)";
@@ -160,12 +169,13 @@ function diaAgenda(d){
   const dow=d.getDay(); if(dow===0 && !C.domingo && k!==iso(TODAY)){ AGENDA[k]=list; return list; }
   const fim = dow===0 && C.domingo ? C.domingo*60 : (dow===6||dow===0) && k!==iso(TODAY) ? (C.sabadoAte||13)*60 : (C.fechaAs||19)*60;
   PROF.forEach((pr,pi)=>{
+    if(pr.novo) return;
     let t=(C.abreAs||8)*60 + (pi%2?30:0);
     const proced = PROC.filter(p=>!p.prof || p.prof.includes(pr.nome));
     while(t < fim-30){
       if(r()>(C.ocupacao||.7)){ t+=30; continue; }
       if(t>=12*60 && t<13*60 && r()<.8){ t=13*60; continue; }
-      const pool=proced.length?proced:PROC; const fq=x=>x.freq ?? (x.preco===0?1.5:x.preco>=4000?.5:x.preco>=2500?1:x.preco>=1000?2.2:4); const tw=pool.reduce((a,x)=>a+fq(x),0); let w=r()*tw, p=pool[0]; for(const x of pool){ w-=fq(x); if(w<=0){ p=x; break; } } const dur=p.dur;
+      const pool=proced.length?proced:PROC; const fq=x=>x.freq ?? (x.preco===0?1.5:x.preco>=4000?.5:x.preco>=2500?1:x.preco>=1000?2.2:4); const tw=pool.reduce((a,x)=>a+fq(x),0); let w=r()*tw, p=pool[0]; for(const x of pool){ w-=fq(x); if(w<=0){ p=x; break; } } const dur=Math.max(p.dur, C.minAg||0);
       if(t+dur>fim) break;
       const pac=pick(PAC,r);
       const ap={id:k+"-"+pi+"-"+t, dia:k, ini:t, fim:t+dur, prof:pr.nome, proc:p.nome, pac:pac.id, sala: C.salas ? pick(C.salas,r) : "", valor:precoDe(p,pac), taxi: C.recursos.taxi && r()<.28, origem:pick(["WhatsApp","Instagram","Agendamento online","Recepção"],r)};
@@ -490,7 +500,9 @@ function vFin(){
   const arcs=FIN.formas.map(f=>{ const a0=acc/tot*Math.PI*2, a1=(acc+f.v)/tot*Math.PI*2; acc+=f.v; const r=46, cx=60, cy=60; const p=(a)=>[cx+r*Math.sin(a), cy-r*Math.cos(a)]; const [x0,y0]=p(a0),[x1,y1]=p(a1); return `<path d="M${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}" stroke="${f.c}" stroke-width="16" fill="none"/>`; }).join("");
   const com = PROF.map((pr,i)=>({pr, v:Math.round(FIN.cur*(i===0?.55:.45/(PROF.length-1||1)))})).map(x=>({...x, c:Math.round(x.v*(x.pr.comissao||0))}));
   const desp = Math.round(FIN.cur*.31);
-  return top("Financeiro", `${cap(MES[TODAY.getMonth()])} até o dia ${TODAY.getDate()}`, `<button class="btn" data-toast="Relatório em PDF gerado">Exportar</button><button class="btn p" data-toast="Lançamento aberto">${ic("plus",2)}Lançamento</button>`) + `
+  const ftabs = C.recursos.equipe ? `<div class="card ftabs"><div class="tabs">${[["visao","Visão geral"],["com","Comissões da equipe"]].map(([k,l])=>`<button class="tab ${S.finTab===k?"on":""}" data-ftab="${k}">${l}</button>`).join("")}</div></div>` : "";
+  if(C.recursos.equipe && S.finTab==="com") return top("Financeiro", `Comissões de ${MES[TODAY.getMonth()]} · do dia 1 ao dia ${TODAY.getDate()}`, `<button class="btn" data-toast="Relatório de comissões em PDF gerado">Exportar</button><button class="btn p" data-eqnovo="1">${ic("plus",2)}Cadastrar ${PROFT}</button>`) + ftabs + vComissoes();
+  return top("Financeiro", `${cap(MES[TODAY.getMonth()])} até o dia ${TODAY.getDate()}`, `<button class="btn" data-toast="Relatório em PDF gerado">Exportar</button><button class="btn p" data-toast="Lançamento aberto">${ic("plus",2)}Lançamento</button>`) + ftabs + `
   <div class="g4"><div class="card kpi hl"><div class="l">Faturamento</div><div class="v num">${brl0(FIN.cur)}</div><div class="d"><b>${pct(FIN.cur,FIN.prev)}</b> vs. mês passado</div></div>
    <div class="card kpi"><div class="l">Despesas</div><div class="v num">${brl0(desp)}</div><div class="d">${SEG==="estetica"?"produtos, aluguel e equipe":"produtos, aluguel e comissões"}</div></div>
    <div class="card kpi"><div class="l">Lucro</div><div class="v num">${brl0(FIN.cur-desp)}</div><div class="d">margem de <b>${Math.round((1-desp/FIN.cur)*100)}%</b></div></div>
@@ -499,8 +511,84 @@ function vFin(){
    <div class="card"><div class="ch"><h3>Formas de pagamento</h3></div><div class="cb donut"><svg viewBox="0 0 120 120">${arcs}</svg><div style="flex:1">${FIN.formas.map(f=>`<div class="lg-l"><span><i style="background:${f.c}"></i>${f.l}</span><b class="num">${Math.round(f.v/tot*100)}%</b></div>`).join("")}</div></div></div></div>
   <div class="g2e"><div class="card"><div class="ch"><h3>${esc(TX.procPl)} que mais faturam</h3></div><div class="cb">${FIN.rank.map(x=>`<div class="li"><div class="gr"><div class="t">${esc(x.p.nome)}</div><div class="s">${x.n} realizados no mês</div><div class="prog"><span style="width:${x.v/FIN.rank[0].v*100}%;background:${pc(x.p)}"></span></div></div><b class="num">${brl0(x.v)}</b></div>`).join("")}</div></div>
    <div class="card"><div class="ch"><h3>${C.planos?"Assinaturas a renovar":"Parcelas a receber"}</h3></div><div class="cb">${FIN.receber.map(x=>{ const d=Math.round((x.venc-TODAY)/864e5); return `<div class="li"><div class="gr"><div class="t">${esc(x.pac.nome)}</div><div class="s">${esc(x.desc)}</div></div><div style="text-align:right"><b class="num">${brl(x.valor)}</b><div style="font-size:11.5px;color:${d<0?"var(--bd)":"var(--muted)"};font-weight:600">${d<0?`venceu há ${-d}d`:d===0?"vence hoje":`vence ${fmtD(x.venc)}`}</div></div></div>`; }).join("")}</div></div></div>
-  ${PROF.length>1?`<div class="card"><div class="ch"><h3>Comissões do mês</h3></div><div class="cb tw"><table class="tbl"><thead><tr><th>Profissional</th><th class="r">Produziu</th><th class="r">Comissão</th></tr></thead><tbody>${com.map(x=>`<tr style="cursor:default"><td><div style="display:flex;gap:10px;align-items:center"><span class="av sm" style="background:${x.pr.cor}">${esc(ini(x.pr.nome))}</span>${esc(x.pr.nome)}</div></td><td class="r num">${brl0(x.v)}</td><td class="r num" style="font-weight:600">${x.c?brl0(x.c)+` <span class="muted" style="font-weight:400">(${Math.round(x.pr.comissao*100)}%)</span>`:`<span class="muted">${TX.socio}</span>`}</td></tr>`).join("")}</tbody></table></div></div>`:""}`;
+  ${PROF.length>1&&!C.recursos.equipe?`<div class="card"><div class="ch"><h3>Comissões do mês</h3></div><div class="cb tw"><table class="tbl"><thead><tr><th>Profissional</th><th class="r">Produziu</th><th class="r">Comissão</th></tr></thead><tbody>${com.map(x=>`<tr style="cursor:default"><td><div style="display:flex;gap:10px;align-items:center"><span class="av sm" style="background:${x.pr.cor}">${esc(ini(x.pr.nome))}</span>${esc(x.pr.nome)}</div></td><td class="r num">${brl0(x.v)}</td><td class="r num" style="font-weight:600">${x.c?brl0(x.c)+` <span class="muted" style="font-weight:400">(${Math.round(x.pr.comissao*100)}%)</span>`:`<span class="muted">${TX.socio}</span>`}</td></tr>`).join("")}</tbody></table></div></div>`:""}`;
 }
+
+/* ---------- COMISSÕES E EQUIPE ---------- */
+const PROFT = C.seg==="barbearia" ? "barbeiro" : "profissional";
+function prodMes(nome){ let v=0,n=0; const it=[]; for(let d=1; d<=TODAY.getDate(); d++){ const dd=new Date(TODAY.getFullYear(),TODAY.getMonth(),d); diaAgenda(dd).forEach(a=>{ if(a.prof===nome && a.status!=="faltou" && a.valor>0 && (dd<TODAY||a.status==="atendido"||a.status==="atendimento")){ v+=a.valor; n++; it.push(a); } }); } return {v,n,it}; }
+function comDe(pr){ const p=prodMes(pr.nome); const r=rng(C.slug+"cm"+pr.nome); const prodV = pr.novo?0:Math.round(p.v*(0.05+r()*0.06)/5)*5; const cs=pr.comissao||0, cp=pr.comProd ?? (cs?0.1:0); const vale = EQ.vale[pr.nome] ?? (pr.novo||!cs?0:[0,100,150,200][Math.floor(r()*4)]); const c=Math.round(p.v*cs), c2=Math.round(prodV*cp); return Object.assign({pr,prodV,cs,cp,c,c2,vale,pagar:Math.max(0,c+c2-vale),pago:!!EQ.pago[pr.nome]},p); }
+const pctF = v => Math.round((v||0)*100)+"%";
+function vComissoes(){
+  const L=PROF.map(comDe); const com=L.filter(x=>x.cs);
+  const tProd=L.reduce((a,x)=>a+x.v,0), tC=com.reduce((a,x)=>a+x.c,0), tP=com.reduce((a,x)=>a+x.c2,0), aPagar=com.filter(x=>!x.pago).reduce((a,x)=>a+x.pagar,0), pago=com.filter(x=>x.pago).reduce((a,x)=>a+x.pagar,0);
+  const fech = new Date(TODAY.getFullYear(),TODAY.getMonth()+1,5);
+  return `<div class="g4">
+    <div class="card kpi hl"><div class="l">Produção da equipe</div><div class="v num">${brl0(tProd)}</div><div class="d"><b>${L.reduce((a,x)=>a+x.n,0)}</b> atendimentos no mês</div></div>
+    <div class="card kpi"><div class="l">Comissão de serviços</div><div class="v num">${brl0(tC)}</div><div class="d">calculada a cada atendimento</div></div>
+    <div class="card kpi"><div class="l">Comissão de produtos</div><div class="v num">${brl0(tP)}</div><div class="d">sobre pomadas, óleos e balms vendidos</div></div>
+    <div class="card kpi"><div class="l">A pagar</div><div class="v num">${brl0(aPagar)}</div><div class="d">${pago?`<b>${brl0(pago)}</b> já pagos · `:""}fechamento em ${fmtD(fech)}</div></div></div>
+  <div class="eqg">${L.map(x=>{ const pr=x.pr;
+    return `<div class="card eqc"><div class="eqh"><span class="av" style="background:${pr.cor}">${esc(ini(pr.nome))}</span><div class="gr"><div class="t">${esc(pr.nome)}${pr.novo?` <span class="tag ok">novo</span>`:""}</div><div class="s">${esc(pr.funcao||cap(PROFT))}</div></div>${x.cs?(x.pago?`<span class="tag ok">Pago</span>`:`<span class="tag wn">A pagar</span>`):`<span class="tag">Sócio</span>`}</div>
+      <div class="eqr"><span>Atendimentos</span><b class="num">${x.n}</b></div>
+      <div class="eqr"><span>Produziu em serviços</span><b class="num">${brl0(x.v)}</b></div>
+      ${x.cs?`<div class="eqr"><span>Comissão serviços <i>${pctF(x.cs)}</i></span><b class="num">${brl0(x.c)}</b></div>
+      <div class="eqr"><span>Produtos vendidos ${brl0(x.prodV)} <i>${pctF(x.cp)}</i></span><b class="num">${brl0(x.c2)}</b></div>
+      <div class="eqr"><span>Vales e adiantamentos</span><b class="num" style="color:var(--bd)">${x.vale?"− "+brl0(x.vale):"—"}</b></div>
+      <div class="eqr tot"><span>Total a receber</span><b class="num">${brl0(x.pagar)}</b></div>`
+      :`<div class="eqr"><span>Comissão</span><b class="muted" style="font-weight:500">recebe pelo lucro</b></div>`}
+      <div class="eqb"><button class="btn s" data-eqext="${esc(pr.nome)}">Extrato</button>${x.cs?`<button class="btn s" data-eqedit="${esc(pr.nome)}">Comissão e vale</button>${x.pago?"":`<button class="btn s p" data-eqpagar="${esc(pr.nome)}">Pagar</button>`}`:""}${pr.novo?`<button class="btn s" data-eqdel="${esc(pr.nome)}">Remover</button>`:""}</div></div>`; }).join("")}
+    <button class="card eqadd" data-eqnovo="1">${ic("plus",2)}<b>Cadastrar ${PROFT}</b><span>Ele já entra na agenda e no agendamento online dos clientes</span></button></div>
+  <div class="card"><div class="ch"><h3>Como a comissão funciona</h3></div><div class="cb"><div class="li"><div class="gr"><div class="t">Automática</div><div class="s">Cada atendimento finalizado já soma na comissão do ${PROFT} que atendeu. Faltas e cancelamentos não contam.</div></div></div><div class="li"><div class="gr"><div class="t">Serviços e produtos com percentuais diferentes</div><div class="s">Cada ${PROFT} tem o seu percentual, e dá para mudar quando quiser.</div></div></div><div class="li"><div class="gr"><div class="t">Vales descontados no fechamento</div><div class="s">Adiantamentos lançados durante o mês saem do total na hora de pagar.</div></div></div></div></div>`;
+}
+function eqCadModal(){
+  const grp=C.categorias.map(c=>({c,l:PROC.filter(p=>p.cat===c.k)})).filter(g=>g.l.length);
+  modal(`<div class="mod-h"><div><h3>Cadastrar ${PROFT}</h3><div class="muted" style="margin-top:4px">Ele já aparece na agenda e no agendamento online</div></div><button class="x" data-close>×</button></div>
+  <div class="mod-b"><div class="fld"><label>Nome</label><input id="eqN" placeholder="Ex.: Lucas Ferreira" autocomplete="off"></div>
+   <div class="qa" style="gap:0 14px"><div class="fld" style="border:0;padding:0"><label>WhatsApp</label><input id="eqT" placeholder="(85) 9 0000-0000" inputmode="tel"></div><div class="fld" style="border:0;padding:0"><label>Função</label><select id="eqF"><option>${cap(PROFT)}</option><option>${cap(PROFT)} sênior</option><option>Aprendiz</option></select></div></div>
+   <div class="qa" style="gap:0 14px"><div class="fld" style="border:0;padding:0"><label>Comissão em serviços (%)</label><input id="eqC" type="number" value="40" min="0" max="100"></div><div class="fld" style="border:0;padding:0"><label>Comissão em produtos (%)</label><input id="eqP" type="number" value="10" min="0" max="100"></div></div>
+   <div class="fld"><label>Serviços que ele faz</label><div id="eqS" class="eqs">${grp.map(g=>`<div class="eqsg"><div class="eqst">${esc(g.c.l)}</div>${g.l.map(p=>`<label><input type="checkbox" value="${esc(p.nome)}" ${g.c.k==="qui"?"":"checked"}> ${esc(p.nome)}</label>`).join("")}</div>`).join("")}</div></div></div>
+  <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-eqsalvar="1">Cadastrar</button></div>`, true);
+  setTimeout(()=>$("#eqN")?.focus(),50);
+}
+function eqSalvar(){
+  const nome=($("#eqN").value||"").trim().replace(/\s+/g," "); if(nome.length<3){ toast("Informe o nome"); return; }
+  if(C.equipe.some(e=>e.nome.toLowerCase()===nome.toLowerCase())){ toast("Já existe alguém com esse nome"); return; }
+  const servs=[...document.querySelectorAll("#eqS input:checked")].map(i=>i.value); if(!servs.length){ toast("Marque ao menos um serviço"); return; }
+  const cores=["#4E6E5D","#5B6B7A","#7A5B6B","#8C6D4F","#6B5B8C","#3F6B7A"];
+  const pc_=v=>Math.min(100,Math.max(0,Number(v)||0))/100;
+  const n={nome, funcao:$("#eqF").value, cor:cores[EQ.add.length%cores.length], comissao:pc_($("#eqC").value), comProd:pc_($("#eqP").value), tel:$("#eqT").value, servs, desde:iso(TODAY)};
+  EQ.add.push(n); eqSave();
+  const o=Object.assign({},n,{novo:true}); C.equipe.push(o); PROF.push(o);
+  PROC.forEach(p=>{ const faz=servs.includes(p.nome); if(!p.prof){ if(!faz) p.prof=PROF.filter(x=>x!==o).map(x=>x.nome); } else if(faz && !p.prof.includes(nome)) p.prof.push(nome); });
+  render();
+  modal(`<div class="mod-h"><h3>${esc(first(nome))} foi cadastrado</h3><button class="x" data-close>×</button></div><div class="mod-b"><div class="eqok">${ic("check",2.2)}</div><p style="text-align:center;margin:0 0 6px">${esc(nome)} já aparece na <b>agenda</b> e no <b>agendamento online</b> para os clientes escolherem.</p><p class="muted" style="text-align:center;font-size:13px;margin:0">${servs.length} serviços · comissão de ${pctF(n.comissao)} em serviços e ${pctF(n.comProd)} em produtos</p></div>
+  <div class="mod-f"><button class="btn" data-v="agenda">Ver na agenda</button><a class="btn p" href="#agendar">Abrir agendamento do cliente</a></div>`);
+}
+function eqExtrato(nome){
+  const pr=PROF.find(x=>x.nome===nome); const x=comDe(pr); const it=x.it.slice().reverse();
+  modal(`<div class="mod-h"><div><h3>Extrato de ${esc(first(nome))}</h3><div class="muted" style="margin-top:4px">${x.n} atendimentos em ${MES[TODAY.getMonth()]} · ${brl0(x.v)} produzidos</div></div><button class="x" data-close>×</button></div>
+  <div class="mod-b" style="max-height:60vh;overflow:auto">${it.length?`<table class="tbl"><thead><tr><th>Dia</th><th>${esc(TX.procSg)}</th><th class="r">Valor</th>${x.cs?`<th class="r">Comissão</th>`:""}</tr></thead><tbody>${it.map(a=>`<tr style="cursor:default"><td class="num">${a.dia.slice(8)}/${a.dia.slice(5,7)} <span class="muted">${hm(a.ini)}</span></td><td>${esc(a.proc)}<div class="muted" style="font-size:12px">${esc(nomeCurto(pacById(a.pac)))}</div></td><td class="r num">${brl0(a.valor)}</td>${x.cs?`<td class="r num" style="font-weight:600">${brl(a.valor*x.cs)}</td>`:""}</tr>`).join("")}</tbody></table>`:`<div class="empty" style="padding:30px 0">Nenhum atendimento finalizado este mês ainda.</div>`}</div>
+  <div class="mod-f"><button class="btn" data-close>Fechar</button><button class="btn p" data-toast="Extrato enviado pelo WhatsApp">${ic("wa")}Enviar para ${esc(first(nome))}</button></div>`, true);
+}
+function eqEditModal(nome){
+  const pr=PROF.find(x=>x.nome===nome); const x=comDe(pr);
+  modal(`<div class="mod-h"><h3>${esc(nome)}</h3><button class="x" data-close>×</button></div><div class="mod-b">
+   <div class="qa" style="gap:0 14px"><div class="fld" style="border:0;padding:0"><label>Comissão em serviços (%)</label><input id="eeC" type="number" value="${Math.round(x.cs*100)}"></div><div class="fld" style="border:0;padding:0"><label>Comissão em produtos (%)</label><input id="eeP" type="number" value="${Math.round(x.cp*100)}"></div></div>
+   <div class="fld"><label>Vales e adiantamentos do mês (R$)</label><input id="eeV" type="number" value="${x.vale}"></div></div>
+  <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-eqeditok="${esc(nome)}">Salvar</button></div>`);
+}
+document.addEventListener("click", e=>{
+  const t=e.target.closest("[data-ftab],[data-eqnovo],[data-eqsalvar],[data-eqext],[data-eqedit],[data-eqeditok],[data-eqpagar],[data-eqdel]"); if(!t) return; const d=t.dataset;
+  if(d.ftab){ S.finTab=d.ftab; render(); return; }
+  if(d.eqnovo){ eqCadModal(); return; }
+  if(d.eqsalvar){ eqSalvar(); return; }
+  if(d.eqext){ eqExtrato(d.eqext); return; }
+  if(d.eqedit){ eqEditModal(d.eqedit); return; }
+  if(d.eqeditok){ const pr=PROF.find(x=>x.nome===d.eqeditok); const f=v=>Math.min(100,Math.max(0,Number(v)||0))/100; pr.comissao=f($("#eeC").value); pr.comProd=f($("#eeP").value); EQ.pct[pr.nome]={s:pr.comissao,p:pr.comProd}; EQ.vale[pr.nome]=Math.max(0,Number($("#eeV").value)||0); eqSave(); closeModal(); render(); toast("Comissão atualizada"); return; }
+  if(d.eqpagar){ const x=comDe(PROF.find(y=>y.nome===d.eqpagar)); EQ.pago[d.eqpagar]=true; eqSave(); render(); toast(`${brl0(x.pagar)} pagos a ${first(d.eqpagar)} · recibo enviado pelo WhatsApp`); return; }
+  if(d.eqdel){ const n=d.eqdel; EQ.add=EQ.add.filter(x=>x.nome!==n); delete EQ.pct[n]; delete EQ.vale[n]; delete EQ.pago[n]; eqSave(); [C.equipe,PROF].forEach(arr=>{ const i=arr.findIndex(x=>x.nome===n); if(i>=0) arr.splice(i,1); }); PROC.forEach(p=>{ if(p.prof) p.prof=p.prof.filter(x=>x!==n); }); render(); toast(`${first(n)} removido da equipe`); return; }
+});
 
 /* ---------- ESTOQUE ---------- */
 function vEstoque(){
@@ -551,7 +639,11 @@ function renderBooking(){
   $("#root").innerHTML = `${PUB()?"":`<button class="btn s book-back" data-v="hoje">${ic("left")}Voltar ao sistema</button><div class="book-link"><div><b>Link de agendamento para os ${esc((C.termoPaciente&&C.termoPaciente.plural||"clientes").toLowerCase())}</b><span>${esc(linkCli)}</span></div><button class="btn s" data-copylink="1">Copiar</button><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Agende seu horário na "+C.nome+" por aqui: "+linkCli)}">WhatsApp</a><a class="btn s" href="#agendar" target="_blank" rel="noopener">Abrir</a></div>`}
   <div class="book"><div class="book-hero">${C.logo(true,false,true)}<div class="tg">${esc(C.frase||"")}</div></div>
    <div class="book-b">${b.ok?`<div style="text-align:center;padding:30px 6px"><div style="width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px">${ic("check",2.2).replace('<svg','<svg width="30" height="30"')}</div><h2 class="disp" style="margin:0 0 8px">Horário reservado</h2><p class="muted">${esc(sv.nome)}${b.prof&&b.prof!=="Sem preferência"?` com ${esc(b.prof.split(" ")[0])}`:""} · ${cap(DOW[days[b.dia].getDay()])}, ${fmtD(days[b.dia])} às ${b.hora}</p><p class="muted" style="font-size:13px">${esc(TX.bookOk)}</p><button class="btn" style="margin-top:12px" data-book="reset">Fazer outro agendamento</button></div>`:`
-    <h4>1. Escolha o ${esc(TX.procSg.toLowerCase())}</h4>${svcs.map((p,i)=>`<div class="svc ${b.svc===i?"on":""}" data-book="svc|${i}"><div><div class="t">${esc(p.nome)}</div><div class="s">${p.dur} min${p.online==="avaliacao"?" · avaliação gratuita":""}</div></div><div class="num" style="font-weight:600">${p.online==="avaliacao"?"Avaliação":(p.precoTxt||(PETSEG&&p.porte!==false?"a partir de "+brl0(p.preco):brl0(p.preco)))}</div></div>`).join("")}
+    <h4>1. Escolha o ${esc(TX.procSg.toLowerCase())}</h4>${(()=>{ const card=(p,i)=>`<div class="svc ${b.svc===i?"on":""}" data-book="svc|${i}"><div><div class="t">${esc(p.nome)}</div><div class="s">${p.dur} min${p.online==="avaliacao"?" · avaliação gratuita":""}</div></div><div class="num" style="font-weight:600">${p.online==="avaliacao"?"Avaliação":(p.precoTxt||(PETSEG&&p.porte!==false?"a partir de "+brl0(p.preco):brl0(p.preco)))}</div></div>`;
+      const muitos=svcs.length>8;
+      if(muitos && b.svc!=null) return card(sv,b.svc)+`<button class="lk trocar" data-book="svc|x">Trocar ${esc(TX.procSg.toLowerCase())}</button>`;
+      if(!muitos) return svcs.map(card).join("");
+      return [...C.categorias,{k:null,l:"Outros"}].map(c=>{ const l=svcs.map((p,i)=>[p,i]).filter(([p])=>c.k===null?!CAT[p.cat]:p.cat===c.k); return l.length?`<div class="svct">${esc(c.l)}</div><div class="svcg">${l.map(([p,i])=>card(p,i)).join("")}</div>`:""; }).join(""); })()}
     ${b.svc!=null&&ESCPROF?`<h4>2. Escolha o ${C.seg==="salao"?"profissional":"barbeiro"}</h4><div class="profs">${[{nome:"Sem preferência",funcao:"o primeiro livre"},...profs].map((e,i)=>`<div class="pf ${b.prof===e.nome?"on":""}" data-book="prof|${esc(e.nome)}"><span class="pfa" style="background:${e.cor||"var(--tint)"};color:${e.cor?"#fff":"var(--ink)"}">${i?esc(e.nome.split(" ").map(x=>x[0]).slice(0,2).join("")):"★"}</span><div><b>${esc(i?e.nome.split(" ")[0]:e.nome)}</b><small>${esc(e.funcao||"")}</small></div></div>`).join("")}</div>`:""}
     ${b.svc!=null&&temProf?`<h4>${2+nProf}. Escolha o dia</h4><div class="days">${days.map((d,i)=>`<div class="dy ${b.dia===i?"on":""}" data-book="dia|${i}"><small>${DOW[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b></div>`).join("")}</div>
     <h4>${3+nProf}. Escolha o horário</h4><div class="hrs">${hrs.map(x=>`<div class="hr ${x.off?"off":""} ${b.hora===x.h?"on":""}" data-book="hora|${x.h}">${x.h}</div>`).join("")}</div>`:""}
@@ -631,8 +723,8 @@ document.addEventListener("click", e=>{
   if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; closeModal(); S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
   if(d.msg!==undefined){ const m=C.mensagens[Number(d.msg)]; modal(`<div class="mod-h"><div><h3>${esc(m.t)}</h3><div class="muted" style="margin-top:4px">${esc(m.q)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble">${esc(m.txt.replace("{nome}",C.nomeExemplo||"Mariana").replace("{clinica}",C.nome).replace("{pet}","Thor"))}</div></div></div><div class="mod-f"><button class="btn" data-close>Fechar</button></div>`); return; }
   if(d.book){ const [k,v]=d.book.split("|"); const b=S.book;
-    if(k==="svc"){ b.svc=Number(v); b.hora=null; b.prof=null; } if(k==="prof"){ b.prof=v; b.hora=null; } if(k==="dia"){ b.dia=Number(v); b.hora=null; } if(k==="hora") b.hora=v; if(k==="ok") b.ok=true; if(k==="reset") S.book={svc:null,dia:0,hora:null,ok:false};
-    renderBooking(); return; }
+    if(k==="svc"){ b.svc=v==="x"?null:Number(v); b.hora=null; b.prof=null; } if(k==="prof"){ b.prof=v; b.hora=null; } if(k==="dia"){ b.dia=Number(v); b.hora=null; } if(k==="hora") b.hora=v; if(k==="ok") b.ok=true; if(k==="reset") S.book={svc:null,dia:0,hora:null,ok:false};
+    renderBooking(); if(!(k==="svc"&&v==="x")) requestAnimationFrame(()=>{ const h=[...document.querySelectorAll(".book h4")]; const i={svc:1,prof:2,hora:h.length-1}[k]; if(i!=null&&h[i]) h[i].scrollIntoView({behavior:"smooth",block:"start"}); }); else window.scrollTo(0,0); return; }
   const a=d.act;
   if(a==="entrar"){ S.logged=true; try{ sessionStorage.setItem("kria-est-"+C.slug,"1"); }catch(e){} $("#root").innerHTML=""; render(); }
   if(a==="sair"){ S.logged=false; try{ sessionStorage.removeItem("kria-est-"+C.slug); }catch(e){} $("#root").innerHTML=""; render(); }
