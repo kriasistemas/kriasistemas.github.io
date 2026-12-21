@@ -1,0 +1,22 @@
+name: Catalogo Mary Kay
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+  push:
+    paths: ["tools/mk_catalogo.py", ".github/workflows/mk-catalogo.yml"]
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/mk_catalogo.py
+      - run: |
+          git config user.name "Kria Sistemas"
+          git config user.email "kriasistemas@users.noreply.github.com"
+          git add app-consultora/mk-catalogo.json
+          git diff --cached --quiet || (git commit -m "Catalogo Mary Kay atualizado" && git pull --rebase -q origin main && git push)
