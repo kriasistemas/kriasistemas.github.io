@@ -120,6 +120,20 @@ if(C.recursos.equipe){
   EQ.add.forEach(n=>{ if(C.equipe.some(e=>e.nome===n.nome)) return; C.equipe.push(Object.assign({},n,{novo:true})); C.procedimentos.forEach(p=>{ if(!p.prof) return; if((n.servs||[]).includes(p.nome)){ if(!p.prof.includes(n.nome)) p.prof.push(n.nome); } }); });
   Object.entries(EQ.pct).forEach(([n,v])=>{ const e=C.equipe.find(x=>x.nome===n); if(e){ e.comissao=v.s; e.comProd=v.p; } });
 }
+/* ---------- preços e produtos editados pelo gestor (no protótipo ficam neste navegador) ---------- */
+const PREK="kria-precos-"+C.slug;
+const PRE=(()=>{ try{ return JSON.parse(localStorage.getItem(PREK))||{}; }catch(e){ return {}; } })();
+const BASE0={proc:(window.CLINICA.procedimentos||[]).slice(), loja:(window.CLINICA.loja||[]).slice(), planos:(window.CLINICA.planos||[]).slice(), estoque:(window.CLINICA.estoque||[]).slice()};
+(function aplicaPrecos(){
+  const ed=PRE.proc||{};
+  let L=C.procedimentos.map(p=>{ const o=ed[p.nome]; return o ? (o.off?null:Object.assign({},p,o,{_orig:p.nome})) : Object.assign({},p,{_orig:p.nome}); }).filter(Boolean);
+  (PRE.novos||[]).forEach(n=>L.push(Object.assign({cat:C.categorias[0].k, dur:30, retorno:0, freq:2},n,{_novo:true})));
+  if(!L.length) L=C.procedimentos.slice(0,1);
+  C.procedimentos=L;
+  if(C.loja){ const el=PRE.loja||{}; C.loja=C.loja.map(x=>{ const o=el[x.nome]; return o?(o.off?null:Object.assign({},x,o,{_orig:x.nome})):Object.assign({},x,{_orig:x.nome}); }).filter(Boolean); (PRE.lojaNovos||[]).forEach(n=>C.loja.push(Object.assign({desc:"",est:0},n,{_novo:true}))); }
+  if(C.planos && PRE.planos) C.planos=C.planos.map((pl,i)=>Object.assign({},pl,PRE.planos[i]||{}));
+  if(PRE.estoque) C.estoque=C.estoque.map(e=>Object.assign({},e,PRE.estoque[e.item]||{}));
+})();
 const PROC = C.procedimentos;
 const CAT = Object.fromEntries(C.categorias.map(c=>[c.k,c]));
 const pc = p => (CAT[p.cat]||{}).cor || "var(--primary)";
@@ -225,7 +239,24 @@ const LEADS = (function(){ const r=rng(C.slug+"leads"); const cols={novo:[],aval
 
 /* ---------- estado ---------- */
 const S = { logged:false, view:"hoje", dia:new Date(TODAY), agView:"dia", q:"", filtro:"todas", pac:null, pacTab:"resumo", book:{svc:null, dia:0, hora:null, ok:false}, finTab:"visao" };
-try{ if(sessionStorage.getItem("kria-est-"+C.slug)==="1") S.logged=true; }catch(e){}
+/* ---------- perfis: gestor, recepção, profissional e cliente (pet: gestor, recepção e tutor) ---------- */
+const ROLES = PETSEG ? ["gestor","recepcao","cliente"] : ["gestor","recepcao","prof","cliente"];
+const PROFL = SEG==="barbearia" ? "Barbeiro" : "Profissional";
+const ROLE_L = {gestor:"Gestor", recepcao:"Recepção", prof:PROFL, cliente:PETSEG?"Tutor":(SEG==="estetica"?"Paciente":"Cliente")};
+const ROLE_S = {gestor:"Visão completa: agenda, financeiro, equipe, comissões, preços e produtos.", recepcao:"Agenda do dia, confirmações, chegadas, cadastro e vendas no balcão.", prof:"Sua agenda do dia, seus "+C.termoPaciente.plural.toLowerCase()+" e quanto você já produziu no mês.", cliente:PETSEG?"Os horários do seu pet, o banho ao vivo, a carteirinha de vacinas e o plano.":"Seus horários, seu "+TX.pacote.toLowerCase()+", seu histórico e novos agendamentos."};
+S.role=null; S.profNome=null; S.loginRole="gestor"; S.preTab="serv"; S.preDraft=null;
+const SSK="kria-est-"+C.slug;
+try{ const v=sessionStorage.getItem(SSK); if(v==="1"){ S.logged=true; S.role="gestor"; } else if(v){ const o=JSON.parse(v); if(o&&ROLES.includes(o.role)){ S.logged=true; S.role=o.role; S.profNome=o.prof||null; } } const vw=sessionStorage.getItem("kria-v-"+C.slug); if(vw){ S.view=vw; sessionStorage.removeItem("kria-v-"+C.slug); } }catch(e){}
+const HROLE={"#gestor":"gestor","#recepcao":"recepcao","#profissional":"prof","#barbeiro":"prof","#cliente":"cliente","#paciente":"cliente","#tutor":"cliente"};
+const hashRole=()=>{ const r=HROLE[location.hash]; if(r && ROLES.includes(r)){ S.loginRole=r; if(S.logged && S.role!==r){ S.logged=false; } } };
+hashRole();
+const meProf = () => PROF.find(e=>e.nome===S.profNome) || PROF[0];
+const ROLE_HOME = {gestor:"hoje", recepcao:"hoje", prof:"minha", cliente:"portal"};
+function navFor(){
+  if(S.role==="recepcao") return NAV.filter(n=>["hoje","agenda","pacientes","loja","estoque","rel"].includes(n[0]));
+  if(S.role==="prof") return [["minha","Minha agenda","agenda"],["pacientes","Meus "+C.termoPaciente.plural.toLowerCase(),PETSEG?"pata":"pacientes"],["producao","Minha produção","fin"]];
+  return NAV.concat([["precos","Preços e produtos","doc"]]);
+}
 
 /* ---------- desenho: rosto e corpo ---------- */
 const FACE = `<svg class="base" viewBox="0 0 300 380" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink2)">
@@ -272,20 +303,24 @@ function render(){
   if(PUB()) return renderBooking();
   if(!S.logged) return renderLogin();
   if(S.view==="online") return renderBooking();
+  if(S.role==="cliente") return renderCliente();
+  const NV=navFor(); if(!NV.some(n=>n[0]===S.view) && !(S.view==="paciente")) S.view=ROLE_HOME[S.role]||"hoje";
   const root=$("#root");
   if(!root.querySelector(".app")) root.innerHTML = `<div class="app"><aside class="side" id="side"></aside><main id="main"></main></div><nav class="mbar" id="mbar"></nav>`;
   const alertas = EST.filter(e=>estSit(e)!=="ok").length;
   const pend = diaAgenda(TODAY).filter(a=>a.status==="aguardando").length;
   const bd = k => k==="estoque"&&alertas ? `<span class="bd">${alertas}</span>` : k==="agenda"&&pend ? `<span class="bd">${pend}</span>` : "";
-  const me = C.equipe[0];
+  const me = S.role==="prof" ? meProf() : S.role==="recepcao" ? {nome:"Recepção", funcao:C.loginDemo} : {nome:C.equipe[0].nome, funcao:"Gestor · "+C.equipe[0].funcao};
   $("#side").innerHTML = `<div class="logo">${C.logo(C.lateral!=="clara")}</div>
-    ${NAV.map(([k,l,i])=>`<button class="nav ${S.view===k||(k==="pacientes"&&S.view==="paciente")?"on":""}" data-v="${k}">${ic(i)}${esc(l)}${bd(k)}</button>`).join("")}
-    <div class="navsec">Para ${esc(C.termoPaciente.plural.toLowerCase())}</div>
-    <button class="nav" data-v="online">${ic("online")}Agendamento online</button>
-    <div class="side-kria">Protótipo por <b>Kria</b></div><div class="side-foot"><span class="av" style="background:color-mix(in srgb,var(--side-ink) 18%,transparent);color:var(--side-ink)">${esc(ini(me.nome))}</span><div class="who">${esc(me.nome)}<small>${esc(me.funcao)}</small></div><button class="btn g s" data-act="sair" title="Sair" style="margin-left:auto;color:inherit;padding:6px">${ic("out")}</button></div>`;
-  $("#mbar").innerHTML = MNAV.map(k=>{ const n=NAV.find(x=>x[0]===k); return `<button class="nav ${S.view===k||(k==="pacientes"&&S.view==="paciente")?"on":""}" data-v="${k}">${ic(n[2])}${esc(n[1])}</button>`; }).join("");
-  const V = {hoje:vHoje, agenda:vAgenda, pacientes:vPacientes, paciente:vPaciente, proc:vProc, fin:vFin, estoque:vEstoque, rel:vRel, loja:vLoja};
-  const mtop = `<div class="mtop"><div style="max-width:60%">${C.logo(false,true)}</div><div style="display:flex;gap:6px"><button class="btn s" data-v="estoque">${ic("estoque")}</button><button class="btn s" data-v="online">${ic("online")}</button></div></div>`;
+    <div class="pp-role">Perfil: <b>${esc(ROLE_L[S.role])}</b><button data-act="sair">Trocar</button></div>
+    ${NV.map(([k,l,i])=>`<button class="nav ${S.view===k||(k==="pacientes"&&S.view==="paciente")?"on":""}" data-v="${k}">${ic(i)}${esc(l)}${bd(k)}</button>`).join("")}
+    ${S.role==="prof"?"":`<div class="navsec">Para ${esc(C.termoPaciente.plural.toLowerCase())}</div>
+    <button class="nav" data-v="online">${ic("online")}Agendamento online</button>`}
+    <div class="side-kria">Protótipo por <b>Kria</b></div><div class="side-foot"><span class="av" style="background:color-mix(in srgb,var(--side-ink) 18%,transparent);color:var(--side-ink)">${esc(ini(me.nome))}</span><div class="who">${esc(me.nome)}<small>${esc(me.funcao)}</small></div><button class="btn g s" data-act="sair" title="Sair / trocar perfil" style="margin-left:auto;color:inherit;padding:6px">${ic("out")}</button></div>`;
+  const MN = S.role==="gestor" ? MNAV.map(k=>NAV.find(x=>x[0]===k)).filter(Boolean) : NV.slice(0,5);
+  $("#mbar").innerHTML = MN.map(n=>{ const k=n[0]; return `<button class="nav ${S.view===k||(k==="pacientes"&&S.view==="paciente")?"on":""}" data-v="${k}">${ic(n[2])}${esc(n[1])}</button>`; }).join("");
+  const V = {hoje:vHoje, agenda:vAgenda, pacientes:vPacientes, paciente:vPaciente, proc:vProc, fin:vFin, estoque:vEstoque, rel:vRel, loja:vLoja, minha:vMinha, producao:vProducao, precos:vPrecos};
+  const mtop = `<div class="mtop"><div style="max-width:55%">${C.logo(false,true)}</div><div style="display:flex;gap:6px;align-items:center"><span class="tag pr">${esc(ROLE_L[S.role])}</span>${S.role==="gestor"?`<button class="btn s" data-v="precos" title="Preços e produtos">${ic("doc")}</button>`:""}<button class="btn s" data-act="sair" title="Trocar perfil">${ic("out")}</button></div></div>`;
   $("#main").innerHTML = mtop + (V[S.view]||vHoje)();
   if(S.view==="agenda") requestAnimationFrame(scrollAgenda);
 }
@@ -304,11 +339,11 @@ function vHoje(){
   const est = EST.filter(e=>estSit(e)!=="ok").slice(0,4);
   const prox = ag.filter(a=>a.status!=="atendido"&&a.status!=="faltou").slice(0,8);
   const me=first(C.equipe[0].nome.replace(/^(Dra?\.)\s*/,"$1 "));
-  return top(`${saud}, ${esc(C.saudacao||me)}`, `${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]} · ${ag.length} ${PETSEG?"pets na agenda":"atendimentos na agenda"}`, novoBtn) + `
+  return top(S.role==="recepcao"?`${saud}, recepção`:`${saud}, ${esc(C.saudacao||me)}`, `${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]} · ${ag.length} ${PETSEG?"pets na agenda":"atendimentos na agenda"}`, novoBtn) + `
   <div class="g4">
     <div class="card kpi hl"><div class="l">Faturado hoje</div><div class="v num">${brl0(fat)}</div><div class="d">previsto até o fim do dia <b>${brl0(prev)}</b></div></div>
     <div class="card kpi"><div class="l">Atendimentos</div><div class="v num">${ag.length}</div><div class="d">${C.recursos.taxi?`<b>${ag.filter(a=>a.taxi).length}</b> com táxi dog · `:`<b>${conf}</b> confirmados · `}${ag.filter(a=>a.status==="aguardando").length} aguardando</div></div>
-    <div class="card kpi"><div class="l">Faturamento do mês</div><div class="v num">${brl0(FIN.cur)}</div><div class="d"><b>${pct(FIN.cur,FIN.prev)}</b> vs. mês passado</div></div>
+    ${S.role==="recepcao"?`<div class="card kpi"><div class="l">Para confirmar</div><div class="v num" style="color:${ag.filter(a=>a.status==="aguardando").length?"var(--wn)":"inherit"}">${ag.filter(a=>a.status==="aguardando").length}</div><div class="d">clique no horário e confirme pelo WhatsApp</div></div>`:`<div class="card kpi"><div class="l">Faturamento do mês</div><div class="v num">${brl0(FIN.cur)}</div><div class="d"><b>${pct(FIN.cur,FIN.prev)}</b> vs. mês passado</div></div>`}
     ${C.planos?`<div class="card kpi"><div class="l">${esc(TX.comPacote)}</div><div class="v num">${FIN.assin}</div><div class="d"><b>${brl0(FIN.mrr)}</b> garantidos por mês</div></div>`:`<div class="card kpi"><div class="l">Ticket médio</div><div class="v num">${brl0(FIN.ticket)}</div><div class="d">${FIN.atend} atendimentos no mês</div></div>`}
   </div>
   <div class="g2">
@@ -381,13 +416,18 @@ function novoModal(){
 /* ---------- PACIENTES ---------- */
 function vPacientes(){
   const q=S.q.toLowerCase(); const f=S.filtro;
-  let list=PAC.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.tel.includes(q)||(p.tutor||"").toLowerCase().includes(q));
+  const MEUS = S.role==="prof" ? PAC.filter(p=>p.hist.some(h=>h.prof===meProf().nome) || diaAgenda(TODAY).some(a=>a.pac===p.id&&a.prof===meProf().nome)) : PAC;
+  let list=MEUS.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.tel.includes(q)||(p.tutor||"").toLowerCase().includes(q));
   if(f==="pacote") list=list.filter(p=>p.pacote);
   if(f==="retorno") list=list.filter(p=>p.volta&&p.volta<=addD(TODAY,15));
   if(f==="aniv") list=list.filter(p=>p.nasc.getMonth()===TODAY.getMonth());
   list.sort((a,b)=>b.ult.data-a.ult.data);
   const T=C.termoPaciente;
-  return top(T.plural, `${PAC.length} ${T.plural.toLowerCase()} cadastrad${T.genero}s · ${PAC.filter(p=>p.pacote).length} ${C.planos?"com "+TX.pacote.toLowerCase()+" ativo":"com pacote ativo"}`, `<button class="btn p" data-act="novaPac">${ic("plus",2)}Nov${T.genero} ${T.singular.toLowerCase()}</button>`) + `
+  if(S.role==="prof") return top("Meus "+T.plural.toLowerCase(), `${MEUS.length} ${T.plural.toLowerCase()} já atendid${T.genero}s por você`, "") + pacTabela(list,T,f);
+  return top(T.plural, `${PAC.length} ${T.plural.toLowerCase()} cadastrad${T.genero}s · ${PAC.filter(p=>p.pacote).length} ${C.planos?"com "+TX.pacote.toLowerCase()+" ativo":"com pacote ativo"}`, `<button class="btn p" data-act="novaPac">${ic("plus",2)}Nov${T.genero} ${T.singular.toLowerCase()}</button>`) + pacTabela(list,T,f);
+}
+function pacTabela(list,T,f){
+  return `
   <div class="toolbar"><div class="search">${ic("search")}<input id="q" placeholder="${PETSEG?"Buscar pelo nome do pet ou do tutor":"Buscar por nome ou telefone"}" value="${esc(S.q)}"></div>
    <div class="chips">${[["todas",T.genero==="o"?"Todos":"Todas"],["pacote",TX.comPacote],["retorno",PETSEG?"Banho vencendo":"Retorno próximo"],["aniv","Aniversariantes"]].map(([k,l])=>`<button class="chip ${f===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div></div>
   <div class="card tw"><table class="tbl"><thead><tr><th>${esc(T.singular)}</th><th class="hm">${SEG==="estetica"?"Último procedimento":"Última visita"}</th><th class="hm">${PETSEG?"Próximo banho":"Próximo retorno"}</th><th class="hm">${esc(TX.pacote)}</th><th class="r">${esc(TX.total)}</th></tr></thead><tbody>
@@ -401,10 +441,10 @@ function vPacientes(){
 
 function vPaciente(){
   const p=pacById(S.pac); if(!p){ S.view="pacientes"; return vPacientes(); }
-  const tabs=[["resumo","Resumo"],["anamnese",TX.anamnese],...(C.recursos.vacinas?[["vacinas","Vacinas"]]:[]),["prontuario",TX.pront],...(C.recursos.mapaFacial?[["mapa","Mapa facial"]]:[]),...(C.recursos.mapaCorporal?[["medidas","Medidas"]]:[]),["fotos",TX.fotos],...(C.recursos.termos?[["termos","Termos"]]:[]),["fin","Financeiro"]];
+  const tabs=[["resumo","Resumo"],["anamnese",TX.anamnese],...(C.recursos.vacinas?[["vacinas","Vacinas"]]:[]),["prontuario",TX.pront],...(C.recursos.mapaFacial?[["mapa","Mapa facial"]]:[]),...(C.recursos.mapaCorporal?[["medidas","Medidas"]]:[]),["fotos",TX.fotos],...(C.recursos.termos?[["termos","Termos"]]:[]),...(S.role==="prof"?[]:[["fin","Financeiro"]])];
   const idade = TODAY.getFullYear()-p.nasc.getFullYear();
   const T = {resumo:pResumo, anamnese:pAnamnese, vacinas:pVacinas, prontuario:pPront, mapa:pMapa, medidas:pMedidas, fotos:pFotos, termos:pTermos, fin:pFin}[S.pacTab] || pResumo;
-  return `<button class="btn g s" data-v="pacientes" style="margin:-6px 0 12px -10px">${ic("left")}${esc(C.termoPaciente.plural)}</button>
+  return `<button class="btn g s" data-v="${S.role==="prof"&&S.voltar==="minha"?"minha":"pacientes"}" style="margin:-6px 0 12px -10px">${ic("left")}${S.role==="prof"&&S.voltar==="minha"?"Minha agenda":esc(S.role==="prof"?"Meus "+C.termoPaciente.plural.toLowerCase():C.termoPaciente.plural)}</button>
   <div class="card"><div class="pf-head">${avatar(p,"lg")}<div style="flex:1;min-width:220px"><h2>${esc(p.nome)}</h2><div class="meta">${p.tutor?`<span>${esc(p.especie)} · ${esc(p.raca)}</span><span>${idade} ${idade===1?"ano":"anos"} · ${p.peso} kg · porte ${p.porte}</span><span>Tutor${NF.includes(first(p.tutor))?"a":""}: ${esc(p.tutor)} · ${esc(p.tel)}</span>`:`<span>${idade} anos</span><span>${esc(p.tel)}</span>`}<span>Desde ${fmtDL(p.desde)}</span><span>Veio pelo ${esc(p.origem)}</span></div>
     ${p.alergia?`<div class="tag bd" style="margin-top:9px">Alergia: ${esc(p.alergia)}</div>`:""}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-wa="contato|${p.id}">${ic("wa")}${p.tutor?"WhatsApp do tutor":"WhatsApp"}</button><button class="btn p" data-act="novo">${ic("plus",2)}Agendar</button></div></div>
@@ -636,7 +676,7 @@ function renderBooking(){
   const profs=sv&&ESCPROF?PROF.filter(e=>!sv.prof||sv.prof.includes(e.nome)):[];
   const nProf=ESCPROF?1:0; const temProf=!ESCPROF||b.prof!=null;
   const linkCli=location.origin+location.pathname+"#agendar";
-  $("#root").innerHTML = `${PUB()?"":`<button class="btn s book-back" data-v="hoje">${ic("left")}Voltar ao sistema</button><div class="book-link"><div><b>Link de agendamento para os ${esc((C.termoPaciente&&C.termoPaciente.plural||"clientes").toLowerCase())}</b><span>${esc(linkCli)}</span></div><button class="btn s" data-copylink="1">Copiar</button><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Agende seu horário na "+C.nome+" por aqui: "+linkCli)}">WhatsApp</a><a class="btn s" href="#agendar" target="_blank" rel="noopener">Abrir</a></div>`}
+  $("#root").innerHTML = `${PUB()?"":S.role==="cliente"?`<button class="btn s book-back" data-v="portal">${ic("left")}Minha área</button>`:`<button class="btn s book-back" data-v="hoje">${ic("left")}Voltar ao sistema</button><div class="book-link"><div><b>Link de agendamento para os ${esc((C.termoPaciente&&C.termoPaciente.plural||"clientes").toLowerCase())}</b><span>${esc(linkCli)}</span></div><button class="btn s" data-copylink="1">Copiar</button><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Agende seu horário na "+C.nome+" por aqui: "+linkCli)}">WhatsApp</a><a class="btn s" href="#agendar" target="_blank" rel="noopener">Abrir</a></div>`}
   <div class="book"><div class="book-hero">${C.logo(true,false,true)}<div class="tg">${esc(C.frase||"")}</div></div>
    <div class="book-b">${b.ok?`<div style="text-align:center;padding:30px 6px"><div style="width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px">${ic("check",2.2).replace('<svg','<svg width="30" height="30"')}</div><h2 class="disp" style="margin:0 0 8px">Horário reservado</h2><p class="muted">${esc(sv.nome)}${b.prof&&b.prof!=="Sem preferência"?` com ${esc(b.prof.split(" ")[0])}`:""} · ${cap(DOW[days[b.dia].getDay()])}, ${fmtD(days[b.dia])} às ${b.hora}</p><p class="muted" style="font-size:13px">${esc(TX.bookOk)}</p><button class="btn" style="margin-top:12px" data-book="reset">Fazer outro agendamento</button></div>`:`
     <h4>1. Escolha o ${esc(TX.procSg.toLowerCase())}</h4>${(()=>{ const card=(p,i)=>`<div class="svc ${b.svc===i?"on":""}" data-book="svc|${i}"><div><div class="t">${esc(p.nome)}</div><div class="s">${p.dur} min${p.online==="avaliacao"?" · avaliação gratuita":""}</div></div><div class="num" style="font-weight:600">${p.online==="avaliacao"?"Avaliação":(p.precoTxt||(PETSEG&&p.porte!==false?"a partir de "+brl0(p.preco):brl0(p.preco)))}</div></div>`;
@@ -649,6 +689,125 @@ function renderBooking(){
     <h4>${3+nProf}. Escolha o horário</h4><div class="hrs">${hrs.map(x=>`<div class="hr ${x.off?"off":""} ${b.hora===x.h?"on":""}" data-book="hora|${x.h}">${x.h}</div>`).join("")}</div>`:""}
     ${b.hora?`<h4>${4+nProf}. Seus dados</h4><div class="fld"><label>Nome</label><input placeholder="Seu nome completo"></div>${PETSEG?`<div class="fld"><label>Nome e raça do pet</label><input placeholder="Ex.: Thor, Shih-tzu"></div>`:""}${C.recursos.taxi?`<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:-2px 0 14px"><input type="checkbox"> Quero táxi dog (buscamos e levamos)</label>`:""}<div class="fld"><label>WhatsApp</label><input placeholder="(85) 9 0000-0000" inputmode="tel"></div><button class="btn p w" data-book="ok">Confirmar agendamento</button>`:""}`}
     <p class="muted" style="text-align:center;font-size:12px;margin-top:26px">${esc(C.endereco||"")}</p>${PUB()?`<div style="text-align:center;margin-top:18px;padding-bottom:20px"><a class="btn s" href="#" data-gestao="1">${ic("left")}Acesso da equipe (gestão)</a></div>`:""}</div></div>`;
+}
+
+/* ---------- PROFISSIONAL: minha agenda ---------- */
+function vMinha(){
+  const me=meProf(); const d=S.dia; const isT=iso(d)===iso(TODAY);
+  const ag=diaAgenda(d).filter(a=>a.prof===me.nome);
+  const feitos=ag.filter(a=>a.status==="atendido").length;
+  const prox=ag.find(a=>a.status==="atendimento") || ag.find(a=>a.status==="confirmado"||a.status==="aguardando");
+  const pm=prodMes(me.nome); const cm=me.comissao?comDe(me):null;
+  const h=NOW.getHours(); const saud=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  return top(`${saud}, ${esc(first(me.nome.replace(/^(Dra?\.)\s*/,"")))}`, `${esc(me.funcao)} · ${cap(DOW[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]}`, `<div class="pp-dias"><button class="btn s" data-dia="-1">${ic("left")}</button><button class="btn s ${isT?"p":""}" data-dia="0">Hoje</button><button class="btn s" data-dia="1" style="transform:scaleX(-1)">${ic("left")}</button></div>`) + `
+  <div class="g4">
+   <div class="card kpi hl"><div class="l">${isT?"Hoje":"No dia"}</div><div class="v num">${ag.length}</div><div class="d">${feitos} feito${feitos===1?"":"s"} · ${ag.length-feitos} pela frente</div></div>
+   <div class="card kpi"><div class="l">${prox&&prox.status==="atendimento"?"Atendendo agora":"Próximo"}</div><div class="v" style="font-size:20px">${prox?esc(nomeCurto(pacById(prox.pac))):"—"}</div><div class="d">${prox?`${hm(prox.ini)} · ${esc(prox.proc)}`:"agenda livre"}</div></div>
+   <div class="card kpi"><div class="l">Produção do mês</div><div class="v num">${brl0(pm.v)}</div><div class="d">${pm.n} atendimentos</div></div>
+   <div class="card kpi"><div class="l">${cm?"Sua comissão":"Ticket médio"}</div><div class="v num">${cm?brl0(cm.c+cm.c2):brl0(pm.v/Math.max(1,pm.n))}</div><div class="d">${cm?`${Math.round(cm.cs*100)}% dos serviços${cm.vale?` · vale ${brl0(cm.vale)}`:""}`:"por atendimento"}</div></div>
+  </div>
+  <div class="card"><div class="ch"><h3>${isT?"Minha agenda de hoje":"Minha agenda"}</h3><span class="muted" style="font-size:12.5px">toque no ${esc(C.termoPaciente.singular.toLowerCase())} para abrir a ${esc(TX.ficha)}</span></div>
+   <div class="cb tl">${ag.length?ag.map(a=>{ const p=pacById(a.pac); const pr=procByNome(a.proc)||{}; const now=a.status==="atendimento";
+     const bt = a.status==="atendimento" ? `<button class="btn xs p" data-fin="${a.id}">${ic("check",2)}Finalizar</button>` : (a.status==="confirmado"||a.status==="aguardando") && isT ? `<button class="btn xs" data-start="${a.id}">Iniciar</button>` : stTag(a.status);
+     return `<div class="tl-i ${now?"now":""}" style="--c:${pc(pr)}"><div class="h">${hm(a.ini)}<small>${a.fim-a.ini} min</small></div><div class="bar click" data-pac="${p.id}"><div class="t">${esc(p.nome)}${p.alergia?` <span class="tag bd" style="font-size:10.5px">alergia</span>`:""}</div><div class="s">${p.tutor?`${esc(p.raca)} · `:""}${esc(a.proc)}${a.sala?` · ${esc(a.sala)}`:""}${p.pacote?` · ${esc(TX.pacote)} ${p.pacote.usadas+1}/${p.pacote.total}`:""}</div></div><div style="display:flex;gap:6px;align-items:center">${bt}</div></div>`; }).join("") : `<div class="empty">Nenhum atendimento seu neste dia.</div>`}</div></div>`;
+}
+/* ---------- PROFISSIONAL: minha produção / comissão ---------- */
+function vProducao(){
+  const me=meProf(); const pm=prodMes(me.nome); const cm=comDe(me);
+  const it=pm.it.slice().sort((a,b)=>b.dia.localeCompare(a.dia)||b.ini-a.ini);
+  return top("Minha produção", `${cap(MES[TODAY.getMonth()])} · do dia 1 ao dia ${TODAY.getDate()}`, `<button class="btn" data-toast="Extrato enviado para o seu WhatsApp">${ic("wa")}Receber extrato</button>`) + `
+  <div class="g4">
+   <div class="card kpi hl"><div class="l">Você produziu</div><div class="v num">${brl0(pm.v)}</div><div class="d">${pm.n} atendimentos</div></div>
+   <div class="card kpi"><div class="l">Comissão dos serviços</div><div class="v num">${brl0(cm.c)}</div><div class="d">${Math.round(cm.cs*100)}% de ${brl0(pm.v)}</div></div>
+   <div class="card kpi"><div class="l">Comissão de produtos</div><div class="v num">${brl0(cm.c2)}</div><div class="d">${Math.round(cm.cp*100)}% de ${brl0(cm.prodV)} vendidos</div></div>
+   <div class="card kpi"><div class="l">A receber</div><div class="v num" style="color:var(--ok)">${brl0(cm.pagar)}</div><div class="d">${cm.vale?`já descontado vale de ${brl0(cm.vale)}`:"sem vales no mês"}${cm.pago?" · pago":""}</div></div>
+  </div>
+  ${cm.cs?"":`<div class="card" style="margin-bottom:16px"><div class="cb muted" style="font-size:13px">Você não tem comissão cadastrada. O gestor define o percentual de cada profissional em Financeiro › Comissões.</div></div>`}
+  <div class="card tw"><div class="ch"><h3>Atendimentos do mês</h3><span class="muted" style="font-size:12.5px">${it.length} registros</span></div><table class="tbl"><thead><tr><th>Dia</th><th>${esc(C.termoPaciente.singular)}</th><th class="hm">${esc(TX.procSg)}</th><th class="r">Valor</th><th class="r hm">Sua parte</th></tr></thead><tbody>
+   ${it.slice(0,40).map(a=>{ const p=pacById(a.pac); const [y,m,d]=a.dia.split("-"); return `<tr data-pac="${p.id}"><td class="num">${d}/${m}<div class="muted" style="font-size:11.5px">${hm(a.ini)}</div></td><td style="font-weight:600">${esc(nomeCurto(p))}</td><td class="hm">${esc(a.proc)}</td><td class="r num">${brl0(a.valor)}</td><td class="r hm num">${brl0(a.valor*cm.cs)}</td></tr>`; }).join("")}
+  </tbody></table></div>`;
+}
+/* ---------- GESTOR: preços e produtos ---------- */
+function preDraft(){
+  if(S.preDraft) return S.preDraft;
+  S.preDraft={serv:C.procedimentos.map(p=>({...p})), loja:(C.loja||[]).map(x=>({...x})), planos:(C.planos||[]).map(x=>({...x})), estoque:C.estoque.map(e=>({...e}))};
+  return S.preDraft;
+}
+function vPrecos(){
+  const D=preDraft(); const T=S.preTab;
+  const tabs=[["serv",TX.procPl],...(C.loja?[["loja","Produtos à venda"]]:[]),...(C.planos?[["planos",TX.pacote==="Clube"?"Clube":"Planos"]]:[]),["estoque","Estoque e custos"]];
+  const inp=(t,i,k,v,cls="",ty="text",ex="")=>`<input class="pp-in ${cls}" data-pe="${t}|${i}|${k}" value="${esc(v??"")}" type="${ty}" ${ex}>`;
+  const money=(t,i,k,v)=>`<div class="pp-money"><span>R$</span>${inp(t,i,k,v,"num","text",'inputmode="decimal"')}</div>`;
+  const del=(t,i,x)=>`<button class="btn xs g pp-del" data-prem="${t}|${i}" title="${x.off?"Voltar":"Remover"}">${x.off?"Desfazer":"✕"}</button>`;
+  let body="";
+  if(T==="serv") body=`<table class="tbl pp-tbl"><thead><tr><th>${esc(TX.procSg)}</th><th class="hm">Categoria</th><th>Valor${PETSEG?" (porte P)":""}</th><th class="hm">Duração</th><th class="hm">Retorno</th><th></th></tr></thead><tbody>
+    ${D.serv.map((x,i)=>`<tr class="${x.off?"pp-off":""}"><td>${inp("serv",i,"nome",x.nome,"w")}</td><td class="hm"><select class="pp-in" data-pe="serv|${i}|cat">${C.categorias.map(c=>`<option value="${esc(c.k)}" ${x.cat===c.k?"selected":""}>${esc(c.l)}</option>`).join("")}</select></td><td>${money("serv",i,"preco",x.preco)}</td><td class="hm"><div class="pp-money">${inp("serv",i,"dur",x.dur,"num s","text",'inputmode="numeric"')}<span>min</span></div></td><td class="hm"><div class="pp-money">${inp("serv",i,"retorno",x.retorno||"","num s","text",'inputmode="numeric" placeholder="—"')}<span>dias</span></div></td><td class="r">${del("serv",i,x)}</td></tr>`).join("")}
+    </tbody></table><div class="pp-add"><button class="btn s" data-padd="serv">${ic("plus",2)}Novo ${esc(TX.procSg.toLowerCase())}</button>${PETSEG?`<span class="muted" style="font-size:12px">Porte M e G são calculados sozinhos (+30% e +65%).</span>`:""}</div>`;
+  if(T==="loja") body=`<table class="tbl pp-tbl"><thead><tr><th>Produto</th><th class="hm">Descrição</th><th>Preço</th><th>Estoque</th><th></th></tr></thead><tbody>
+    ${D.loja.map((x,i)=>`<tr class="${x.off?"pp-off":""}"><td>${inp("loja",i,"nome",x.nome,"w")}</td><td class="hm">${inp("loja",i,"desc",x.desc,"w")}</td><td>${money("loja",i,"preco",x.preco)}</td><td><div class="pp-money">${inp("loja",i,"est",x.est,"num s","text",'inputmode="numeric"')}<span>un</span></div></td><td class="r">${del("loja",i,x)}</td></tr>`).join("")}
+    </tbody></table><div class="pp-add"><button class="btn s" data-padd="loja">${ic("plus",2)}Novo produto</button></div>`;
+  if(T==="planos") body=`<table class="tbl pp-tbl"><thead><tr><th>Nome</th><th class="hm">O que inclui</th><th>Mensalidade</th><th>Usos no mês</th></tr></thead><tbody>
+    ${D.planos.map((x,i)=>`<tr><td>${inp("planos",i,"nome",x.nome,"w")}</td><td class="hm">${inp("planos",i,"desc",x.desc,"w")}</td><td>${money("planos",i,"preco",x.preco)}</td><td>${inp("planos",i,"usos",x.usos,"num s","text",'inputmode="numeric"')}</td></tr>`).join("")}
+    </tbody></table>`;
+  if(T==="estoque") body=`<table class="tbl pp-tbl"><thead><tr><th>Produto</th><th>Custo</th><th>Quantidade</th><th>Mínimo</th></tr></thead><tbody>
+    ${D.estoque.map((x,i)=>`<tr><td><div style="font-weight:600">${esc(x.item)}</div><div class="muted" style="font-size:12px">${esc(x.cat||"")}</div></td><td>${money("estoque",i,"custo",x.custo)}</td><td><div class="pp-money">${inp("estoque",i,"qtd",x.qtd,"num s","text",'inputmode="numeric"')}<span>${esc(x.unid)}</span></div></td><td>${inp("estoque",i,"min",x.min,"num s","text",'inputmode="numeric"')}</td></tr>`).join("")}
+    </tbody></table>`;
+  const mexido=Object.keys(PRE).length>0;
+  return top("Preços e produtos", `Edite ${TX.procPl.toLowerCase()}, valores${C.loja?", produtos":""}${C.planos?", "+(TX.pacote==="Clube"?"clube":"planos"):""} e custos. Vale na hora para a agenda e o agendamento online.`, `${mexido?`<button class="btn" data-act="preReset">Voltar ao original</button>`:""}<button class="btn p" data-act="preSalvar">${ic("check",2)}Salvar alterações</button>`) + `
+   <div class="card ftabs"><div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${T===k?"on":""}" data-ptab2="${k}">${esc(l)}</button>`).join("")}</div></div>
+   <div class="card tw" style="margin-top:14px">${body}</div>
+   <div class="muted" style="font-size:12px;margin-top:10px">No sistema de verdade isso fica salvo no banco e muda para toda a equipe. Neste protótipo, as mudanças ficam salvas neste navegador.</div>`;
+}
+function preSalvar(){
+  const D=preDraft(); const out={};
+  const nume=v=>{ const t=String(v??"").trim().replace(/\s/g,""); if(!t) return 0; const n=t.includes(",")?Number(t.replace(/\./g,"").replace(",",".")):Number(t); return isFinite(n)?n:0; };
+  const proc={}, novos=[];
+  D.serv.forEach(x=>{ const o={nome:String(x.nome||"").trim()||"Sem nome", preco:nume(x.preco), dur:Math.max(5,Math.round(nume(x.dur))||30), retorno:Math.round(nume(x.retorno))||0, cat:x.cat};
+    if(x._orig){ const b=BASE0.proc.find(p=>p.nome===x._orig)||{}; if(x.off) proc[x._orig]={off:true}; else if(o.nome!==b.nome||o.preco!==b.preco||o.dur!==b.dur||(o.retorno||0)!==(b.retorno||0)||o.cat!==b.cat){ proc[x._orig]=o; if(o.preco!==b.preco) o.precoTxt=""; } }
+    else if(!x.off) novos.push(o); });
+  BASE0.proc.forEach(b=>{ if(!D.serv.some(x=>x._orig===b.nome)) proc[b.nome]={off:true}; });
+  if(Object.keys(proc).length) out.proc=JSON.parse(JSON.stringify(proc)); if(novos.length) out.novos=novos;
+  if(C.loja){ const lj={}, ln=[]; D.loja.forEach(x=>{ const o={nome:String(x.nome||"").trim()||"Produto", desc:x.desc||"", preco:nume(x.preco), est:Math.round(nume(x.est))};
+      if(x._orig){ const b=BASE0.loja.find(p=>p.nome===x._orig)||{}; if(x.off) lj[x._orig]={off:true}; else if(o.nome!==b.nome||o.desc!==(b.desc||"")||o.preco!==b.preco||o.est!==b.est) lj[x._orig]=o; } else if(!x.off) ln.push(o); });
+    if(Object.keys(lj).length) out.loja=lj; if(ln.length) out.lojaNovos=ln; }
+  if(C.planos){ const pl={}; D.planos.forEach((x,i)=>{ const b=BASE0.planos[i]||{}; const o={nome:String(x.nome||"").trim()||b.nome, desc:x.desc||"", preco:nume(x.preco), usos:Math.round(nume(x.usos))||b.usos}; if(o.nome!==b.nome||o.desc!==(b.desc||"")||o.preco!==b.preco||o.usos!==b.usos) pl[i]=o; }); if(Object.keys(pl).length) out.planos=pl; }
+  const es={}; D.estoque.forEach(x=>{ const b=BASE0.estoque.find(e=>e.item===x.item)||{}; const o={custo:nume(x.custo), qtd:Math.round(nume(x.qtd)), min:Math.round(nume(x.min))}; if(o.custo!==b.custo||o.qtd!==b.qtd||o.min!==b.min) es[x.item]=o; }); if(Object.keys(es).length) out.estoque=es;
+  try{ if(Object.keys(out).length) localStorage.setItem(PREK,JSON.stringify(out)); else localStorage.removeItem(PREK); sessionStorage.setItem("kria-v-"+C.slug,"precos"); sessionStorage.setItem("kria-toast-"+C.slug,"Preços e produtos salvos"); }catch(e){}
+  location.reload();
+}
+/* ---------- CLIENTE / TUTOR: minha área ---------- */
+function cliDemo(){
+  if(S.cliPac && pacById(S.cliPac)) return pacById(S.cliPac);
+  const hoje=diaAgenda(TODAY); let a = PETSEG ? hoje.find(x=>x.status==="atendimento") : null;
+  a = a || hoje.find(x=>x.ini>nowMin && (x.status==="aguardando"||x.status==="confirmado")) || diaAgenda(addD(TODAY,1)).find(x=>x.status==="aguardando") || diaAgenda(addD(TODAY,1))[0] || hoje[0];
+  S.cliPac = a ? a.pac : PAC[0].id; return pacById(S.cliPac);
+}
+function proxDo(p){ for(let i=0;i<10;i++){ const d=addD(TODAY,i); const a=diaAgenda(d).find(x=>x.pac===p.id && x.status!=="atendido" && x.status!=="faltou" && (i>0||x.fim>nowMin)); if(a) return {a,d}; } return null; }
+const pnome = n => /^Dra?\./.test(n) ? n.split(" ").slice(0,2).join(" ") : first(n);
+function renderCliente(){
+  const p=cliDemo(); const px=proxDo(p); const nm=first(p.tutor||p.nome); const a=px&&px.a; const pr=a&&procByNome(a.proc);
+  const quando = px ? (iso(px.d)===iso(TODAY)?"Hoje":iso(px.d)===iso(addD(TODAY,1))?"Amanhã":cap(DOW[px.d.getDay()])+", "+fmtD(px.d)) : "";
+  const live = PETSEG && a && a.status==="atendimento";
+  const passos=["Recebido","Banho","Secagem","Pronto"]; const at=live?Math.min(2,1+Math.floor(((nowMin-a.ini)/(a.fim-a.ini))*2)):0;
+  const hist=p.hist.slice().reverse().slice(0,6);
+  const endMaps=`https://www.google.com/maps/search/${encodeURIComponent((C.nome||"")+" "+(C.endereco||""))}`;
+  const pacote=p.pacote;
+  $("#root").innerHTML = `<div class="book pp-cli"><div class="book-hero">${C.logo(true,false,true)}<div class="tg">Olá, ${esc(nm)}!${PETSEG?` Esta é a área d${p.sx} ${esc(p.nome)}.`:""}</div></div><div class="book-b">
+   ${a?`<div class="pp-card pp-next ${live?"live":""}"><div class="pp-k">${live?"Agora":"Próximo horário"}</div>
+      <div class="pp-big">${live?`${esc(p.nome)} ${["chegou","está no banho","está na secagem","está pront"+p.sx][at]}`:`${quando} às ${hm(a.ini)}`}</div>
+      <div class="pp-s">${esc(a.proc)} · com ${esc(pnome(a.prof))}${a.valor?` · ${brl0(a.valor)}`:""}${a.taxi?` · táxi dog`:""}</div>
+      ${live?`<div class="pp-steps">${passos.map((x,i)=>`<div class="${i<at?"ok":i===at?"cur":""}"><i></i><span>${x}</span></div>`).join("")}</div><div class="pp-s" style="margin-top:10px">Você recebe uma foto pelo WhatsApp assim que ${p.sx==="a"?"ela":"ele"} ficar pront${p.sx}.</div>`
+      :`<div class="pp-btns">${a.status==="aguardando"?`<button class="btn p s" data-cli="confirmar|${a.id}">${ic("check",2)}Confirmar presença</button>`:`<span class="tag ok">${ic("check",2)}Confirmado</span>`}<button class="btn s" data-v="online">Remarcar</button><button class="btn s" data-cli="cancelar|${a.id}">Cancelar</button><a class="btn s" href="${esc(endMaps)}" target="_blank" rel="noopener">Como chegar</a></div>`}
+    </div>`:`<div class="pp-card"><div class="pp-k">Próximo horário</div><div class="pp-big">Nenhum horário marcado</div></div>`}
+   <button class="btn p w" data-v="online" style="margin:4px 0 18px">${ic("plus",2)}Agendar ${PETSEG?"banho ou consulta":"novo horário"}</button>
+   ${pacote?`<div class="pp-card"><div class="pp-k">Meu ${esc(TX.pacote.toLowerCase())}</div><div class="pp-row"><b>${esc(pacote.proc)}</b><span class="num">${pacote.usadas}/${pacote.total} usados</span></div><div class="prog" style="margin:8px 0 6px"><span style="width:${pacote.usadas/pacote.total*100}%"></span></div><div class="pp-s">${pacote.plano?`Renova todo mês · ${brl0(pacote.valor)}`:(pacote.total-pacote.usadas===1?"Resta 1 sessão":`Restam ${pacote.total-pacote.usadas} sessões`)}</div></div>`
+     :C.planos?`<div class="pp-card"><div class="pp-k">${esc(TX.pacote==="Clube"?"Clube":"Planos")} da ${esc(C.nome)}</div>${C.planos.slice(0,3).map(pl=>`<div class="pp-row" style="padding:8px 0;border-top:1px solid var(--line2)"><div><b>${esc(pl.nome)}</b><div class="pp-s">${esc(pl.desc||"")}</div></div><button class="btn xs" data-toast="Pedido enviado · a ${esc(C.nome)} vai te chamar no WhatsApp">${brl0(pl.preco)}/mês</button></div>`).join("")}</div>`:""}
+   ${PETSEG?`<div class="pp-card"><div class="pp-k">Carteirinha d${p.sx} ${esc(p.nome)}</div><div class="pp-s" style="margin-bottom:8px">${esc(p.especie)} · ${esc(p.raca)} · ${p.peso} kg${p.alergia?` · <b style="color:var(--bd)">alergia: ${esc(p.alergia)}</b>`:""}</div>${pVacinas(p).replace(/<button[^>]*data-wa[^>]*>[\s\S]*?<\/button>/,"").replace("O sistema avisa o tutor pelo WhatsApp","Você recebe um aviso pelo WhatsApp").replace(`Carteirinha d${p.sx} ${esc(p.nome)}`,"Vacinas")}</div>`:""}
+   <div class="pp-card"><div class="pp-k">${PETSEG?"Histórico d"+p.sx+" "+esc(p.nome):"Meu histórico"}</div>${hist.map(h=>`<div class="pp-row" style="padding:8px 0;border-top:1px solid var(--line2)"><div><b>${esc(h.proc)}</b><div class="pp-s">${fmtDL(h.data)} · com ${esc(pnome(h.prof))}</div></div><span class="num muted">${brl0(h.valor)}</span></div>`).join("")}
+    ${SEG==="estetica"&&p.fotos?`<div class="pp-s" style="margin-top:8px">${p.fotos} fotos de antes e depois guardadas no seu histórico.</div>`:""}</div>
+   ${C.loja&&C.loja.length?`<div class="pp-card"><div class="pp-k">Reserve e retire aqui</div>${C.loja.slice(0,3).map(x=>`<div class="pp-row" style="padding:8px 0;border-top:1px solid var(--line2)"><div><b>${esc(x.nome)}</b><div class="pp-s">${esc(x.desc||"")}</div></div><button class="btn xs" data-toast="Reservado · retire no balcão">${brl(x.preco)}</button></div>`).join("")}</div>`:""}
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/${String(C.whatsapp||"").replace(/\D/g,"").replace(/^(?=\d{10,11}$)/,"55")}">${ic("wa")}Falar com a ${esc(C.nome)}</a><button class="btn s g" data-act="sair">Sair</button></div>
+   <p class="muted" style="text-align:center;font-size:12px;margin-top:18px">${esc(C.endereco||"")}</p></div></div>`;
 }
 
 /* ---------- LOGIN / CAPA ---------- */
@@ -677,12 +836,20 @@ function capa(){
 }
 function renderLogin(){
   const K=C.capa||{}; const c=capa();
-  const form = `<div class="lf"><div class="mlogo">${C.logo(false)}</div><h1>${esc(TX.bemvindo)}</h1><p class="s">${esc(K.sub||"Entre para ver a agenda de hoje.")}</p>
-    <div class="fld"><label>E-mail</label><input id="lE" value="${esc(C.loginDemo)}" autocomplete="off"></div><div class="fld"><label>Senha</label><input type="password" value="••••••••"></div>
-    <button class="btn p w" data-act="entrar">Entrar</button>
-    <div class="or-sep"><span>é ${esc((C.termoPaciente&&C.termoPaciente.singular||"cliente").toLowerCase())}?</span></div>
-    <a class="btn w cli-btn" href="#agendar">${ic("online")}Agendar meu horário</a>
-    <div class="demo-note">Protótipo de demonstração · dados fictícios</div></div>`;
+  const LR=S.loginRole; const dom=String(C.loginDemo||"recepcao@clinica.com.br").split("@")[1]||"clinica.com.br";
+  const cp=LR==="cliente"?cliDemo():null;
+  const campos = LR==="cliente"
+    ? `<div class="fld"><label>Seu WhatsApp</label><input value="${esc(cp.tel)}" inputmode="tel"></div><div class="fld"><label>Código recebido por SMS</label><input value="4 8 2 1" inputmode="numeric"></div>`
+    : LR==="prof"
+    ? `<div class="fld"><label>Quem é você?</label><select id="lP">${PROF.filter(e=>!e.novo).map(e=>`<option ${e.nome===(S.profNome||(PROF.find(x=>x.comissao>0&&!x.novo)||PROF[0]).nome)?"selected":""}>${esc(e.nome)}</option>`).join("")}</select></div><div class="fld"><label>Senha</label><input type="password" value="••••••••"></div>`
+    : `<div class="fld"><label>E-mail</label><input id="lE" value="${esc(LR==="gestor"?"gestor@"+dom:C.loginDemo)}" autocomplete="off"></div><div class="fld"><label>Senha</label><input type="password" value="••••••••"></div>`;
+  const form = `<div class="lf"><div class="mlogo">${C.logo(false)}</div>
+    <div class="pp-roles">${ROLES.map(r=>`<button class="${LR===r?"on":""}" data-role="${r}">${esc(ROLE_L[r])}</button>`).join("")}</div>
+    <h1>${LR==="cliente"?(PETSEG?"Área do tutor":"Área d"+(GN==="a"&&SEG==="estetica"?"a paciente":"o cliente")):esc(TX.bemvindo)}</h1><p class="s">${esc(ROLE_S[LR])}</p>
+    ${campos}
+    <button class="btn p w" data-act="entrar">Entrar${LR==="cliente"?"":" como "+esc(ROLE_L[LR].toLowerCase())}</button>
+    ${LR==="cliente"?`<a class="btn w cli-btn" href="#agendar" style="margin-top:10px">${ic("online")}Agendar sem cadastro</a>`:`<div class="or-sep"><span>é ${esc((C.termoPaciente&&C.termoPaciente.singular||"cliente").toLowerCase())}?</span></div><a class="btn w cli-btn" href="#agendar">${ic("online")}Agendar meu horário</a>`}
+    <div class="demo-note">Protótipo de demonstração · dados fictícios · escolha o perfil acima</div></div>`;
   if(c.L==="centro"){
     $("#root").innerHTML = `<div class="login L-centro"><div class="cc-mk">${K.marca||""}</div><div class="cc-in"><div class="cc-logo">${C.logo(true,false,true)}</div><div class="cc-card">${form}</div><div class="quote">${esc(C.frase||"")}</div></div></div>`;
     return;
@@ -706,13 +873,20 @@ function waModal(kind,pid){
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e=>{
-  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book]");
+  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd]");
   if(!t) return;
   const d=t.dataset;
   if(d.close!==undefined){ closeModal(); return; }
-  if(d.v){ closeModal(); S.view=d.v; if(d.v!=="online") S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); return; }
+  if(d.role){ S.loginRole=d.role; renderLogin(); return; }
+  if(d.fin){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.fin); a.status="atendido"; render(); toast(PETSEG?"Pronto · o tutor recebeu a foto pelo WhatsApp":"Atendimento finalizado · a comanda foi para a recepção"); return; }
+  if(d.cli){ const [k,id]=d.cli.split("|"); const a=Object.values(AGENDA).flat().find(x=>x.id===id); if(k==="confirmar"){ a.status="confirmado"; toast("Presença confirmada. Até lá!"); } if(k==="cancelar"){ a.status="faltou"; toast("Horário cancelado · a recepção foi avisada"); } render(); return; }
+  if(d.ptab2){ S.preTab=d.ptab2; render(); return; }
+  if(d.prem){ const [t,i]=d.prem.split("|"); const x=preDraft()[t][Number(i)]; if(x._novo||!x._orig) preDraft()[t].splice(Number(i),1); else x.off=!x.off; render(); return; }
+  if(d.padd){ const D=preDraft(); if(d.padd==="serv") D.serv.push({nome:"", cat:C.categorias[0].k, preco:"", dur:30, retorno:"", _novo:true}); else D.loja.push({nome:"", desc:"", preco:"", est:0, _novo:true}); render(); requestAnimationFrame(()=>{ const ins=document.querySelectorAll(`[data-pe^="${d.padd}|"][data-pe$="|nome"]`); ins[ins.length-1]?.focus(); }); return; }
+  if(d.pe) return;
+  if(d.v){ closeModal(); if(d.v!=="paciente") S.voltar=S.view; S.view=d.v; if(d.v!=="online") S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); return; }
   if(d.ap){ apModal(d.ap); return; }
-  if(d.pac){ closeModal(); S.pac=d.pac; S.pacTab="resumo"; S.view="paciente"; render(); window.scrollTo(0,0); return; }
+  if(d.pac){ closeModal(); S.voltar=S.view; S.pac=d.pac; S.pacTab="resumo"; S.view="paciente"; render(); window.scrollTo(0,0); return; }
   if(d.dia!==undefined){ const n=Number(d.dia); S.dia = n===0? new Date(TODAY) : addD(S.dia,n); render(); return; }
   if(d.f){ S.filtro=d.f; render(); return; }
   if(d.ptab){ S.pacTab=d.ptab; render(); return; }
@@ -720,14 +894,16 @@ document.addEventListener("click", e=>{
   if(d.toast){ toast(d.toast); return; }
   if(d.sent!==undefined){ closeModal(); toast("Mensagem enviada pelo WhatsApp"); return; }
   if(d.confirm){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.confirm); a.status="confirmado"; closeModal(); toast("Confirmação enviada e horário confirmado"); render(); return; }
-  if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; closeModal(); S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
+  if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; closeModal(); S.voltar=S.view; S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
   if(d.msg!==undefined){ const m=C.mensagens[Number(d.msg)]; modal(`<div class="mod-h"><div><h3>${esc(m.t)}</h3><div class="muted" style="margin-top:4px">${esc(m.q)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble">${esc(m.txt.replace("{nome}",C.nomeExemplo||"Mariana").replace("{clinica}",C.nome).replace("{pet}","Thor"))}</div></div></div><div class="mod-f"><button class="btn" data-close>Fechar</button></div>`); return; }
   if(d.book){ const [k,v]=d.book.split("|"); const b=S.book;
     if(k==="svc"){ b.svc=v==="x"?null:Number(v); b.hora=null; b.prof=null; } if(k==="prof"){ b.prof=v; b.hora=null; } if(k==="dia"){ b.dia=Number(v); b.hora=null; } if(k==="hora") b.hora=v; if(k==="ok") b.ok=true; if(k==="reset") S.book={svc:null,dia:0,hora:null,ok:false};
     renderBooking(); if(!(k==="svc"&&v==="x")) requestAnimationFrame(()=>{ const h=[...document.querySelectorAll(".book h4")]; const i={svc:1,prof:2,hora:h.length-1}[k]; if(i!=null&&h[i]) h[i].scrollIntoView({behavior:"smooth",block:"start"}); }); else window.scrollTo(0,0); return; }
   const a=d.act;
-  if(a==="entrar"){ S.logged=true; try{ sessionStorage.setItem("kria-est-"+C.slug,"1"); }catch(e){} $("#root").innerHTML=""; render(); }
-  if(a==="sair"){ S.logged=false; try{ sessionStorage.removeItem("kria-est-"+C.slug); }catch(e){} $("#root").innerHTML=""; render(); }
+  if(a==="entrar"){ S.role=S.loginRole; S.profNome = S.role==="prof" ? ($("#lP")?.value||PROF[0].nome) : null; S.logged=true; S.view=ROLE_HOME[S.role]; S.dia=new Date(TODAY); S.q=""; try{ sessionStorage.setItem(SSK,JSON.stringify({role:S.role,prof:S.profNome})); }catch(e){} if(HROLE[location.hash]) history.replaceState("",document.title,location.pathname); $("#root").innerHTML=""; render(); window.scrollTo(0,0); }
+  if(a==="sair"){ S.logged=false; S.loginRole=S.role||"gestor"; S.role=null; S.preDraft=null; try{ sessionStorage.removeItem(SSK); }catch(e){} $("#root").innerHTML=""; render(); window.scrollTo(0,0); }
+  if(a==="preSalvar") preSalvar();
+  if(a==="preReset"){ try{ localStorage.removeItem(PREK); sessionStorage.setItem("kria-v-"+C.slug,"precos"); sessionStorage.setItem("kria-toast-"+C.slug,"Preços originais restaurados"); }catch(e){} location.reload(); }
   if(a==="novo") novoModal();
   if(a==="novaPac") toast("Cadastro aberto · o link da anamnese vai junto pelo WhatsApp");
   if(a==="salvarAg"){ const pid=$("#nPac").value, pn=$("#nProc").value, pr=$("#nProf").value, dia=$("#nDia").value, [hh,mm]=$("#nHora").value.split(":").map(Number);
@@ -735,15 +911,17 @@ document.addEventListener("click", e=>{
     list.push({id:"n"+Date.now(), dia, ini, fim:ini+p.dur, prof:pr, proc:pn, pac:pid, sala:C.salas?C.salas[0]:"", valor:precoDe(p,pacById(pid)), origem:"Recepção", status:"aguardando"}); list.sort((x,y)=>x.ini-y.ini);
     closeModal(); S.dia=dd; S.view="agenda"; render(); toast("Agendado · confirmação enviada pelo WhatsApp"); }
 });
-document.addEventListener("input", e=>{ if(e.target.id==="q"){ S.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); } });
+document.addEventListener("input", e=>{ const pe=e.target.dataset&&e.target.dataset.pe; if(pe){ const [t,i,k]=pe.split("|"); preDraft()[t][Number(i)][k]=e.target.value; return; } if(e.target.id==="q"){ S.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); } });
 document.addEventListener("click", e=>{ const g=e.target.closest("[data-gestao]"); if(!g) return; e.preventDefault(); history.pushState("",document.title,location.pathname); $("#root").innerHTML=""; render(); window.scrollTo(0,0); });
 document.addEventListener("click", async e=>{ const t=e.target.closest("[data-copylink]"); if(!t) return; const u=location.origin+location.pathname+"#agendar"; try{ await navigator.clipboard.writeText(u); t.textContent="Copiado!"; }catch(err){ t.textContent="Copie o link acima"; } setTimeout(()=>t.textContent="Copiar",1800); });
-window.addEventListener("hashchange", ()=>{ $("#root").innerHTML=""; S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); });
+window.addEventListener("hashchange", ()=>{ hashRole(); $("#root").innerHTML=""; S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); });
+document.addEventListener("change", e=>{ const pe=e.target.dataset&&e.target.dataset.pe; if(pe){ const [t,i,k]=pe.split("|"); preDraft()[t][Number(i)][k]=e.target.value; } });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); if(e.key==="Enter" && !S.logged) document.querySelector('[data-act="entrar"]')?.click(); });
 
 /* pequeno selo da Kria */
 const k=document.createElement("div"); k.className="kria"; k.innerHTML="Protótipo por <b>Kria</b> · sistemas sob medida"; document.body.appendChild(k);
-const kriaVis=()=>{ k.style.display = (S.logged && S.view!=="online" && !PUB()) ? "none" : ""; };
+const kriaVis=()=>{ k.style.display = (S.logged && S.role!=="cliente" && S.view!=="online" && !PUB()) ? "none" : ""; };
 render(); kriaVis();
+try{ const tt=sessionStorage.getItem("kria-toast-"+C.slug); if(tt){ sessionStorage.removeItem("kria-toast-"+C.slug); toast(tt); } }catch(e){}
 document.addEventListener("click",()=>setTimeout(kriaVis,0));
 })();

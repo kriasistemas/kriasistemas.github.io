@@ -505,3 +505,44 @@ main{min-width:0;padding:30px 38px 80px}
 @media(min-width:900px){.book{max-width:640px}.book-link{max-width:640px}.svcg{display:grid;grid-template-columns:1fr 1fr;gap:9px}.svcg .svc{margin:0}.profs{grid-template-columns:repeat(3,1fr)!important}.hrs{grid-template-columns:repeat(6,1fr)!important}}
 .trocar{border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px 0;font-weight:600}
 .scrim .mod{max-height:92vh;display:flex;flex-direction:column}.scrim .mod .mod-b{overflow:auto;min-height:0}
+
+/* ---------- perfis (gestor, recepção, profissional, cliente/tutor) ---------- */
+.pp-roles{display:flex;gap:4px;padding:4px;background:var(--tint);border-radius:calc(var(--r) + 4px);margin:4px 0 22px;flex-wrap:wrap}
+.pp-roles button{flex:1 1 auto;border:0;background:none;padding:9px 10px;border-radius:var(--r);font-weight:600;font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.pp-roles button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pp-role{display:flex;align-items:center;gap:8px;margin:-6px 12px 14px;font-size:11.5px;color:color-mix(in srgb,var(--side-ink) 70%,transparent)}
+.pp-role b{color:var(--side-ink);font-weight:700}
+.pp-role button{margin-left:auto;border:1px solid color-mix(in srgb,var(--side-ink) 30%,transparent);background:none;color:var(--side-ink);border-radius:99px;padding:2px 9px;font-size:11px;cursor:pointer}
+.lat-clara .pp-role,.lat-clara .pp-role b,.lat-clara .pp-role button{color:var(--ink2)}
+.pp-dias{display:flex;gap:6px}
+.pp-tbl td{padding-top:8px;padding-bottom:8px}
+.pp-in{border:1px solid var(--line2);background:transparent;border-radius:var(--r-sm);padding:7px 8px;width:100%;min-width:0;font:inherit;color:inherit}
+.pp-in:hover{border-color:var(--line)}
+.pp-in:focus{outline:none;border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 14%,transparent)}
+.pp-in.w{min-width:150px;font-weight:600}
+.pp-in.s{width:64px}
+.pp-in.num{text-align:right;font-variant-numeric:tabular-nums}
+select.pp-in{cursor:pointer;min-width:120px}
+.pp-money{display:flex;align-items:center;gap:2px;color:var(--muted);font-size:12px;white-space:nowrap}
+.pp-money .pp-in{width:92px}
+.pp-money .pp-in.s{width:60px}
+.pp-off td{opacity:.45;text-decoration:line-through}
+.pp-off td:last-child{opacity:1;text-decoration:none}
+.pp-add{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.pp-cli .book-b{padding-top:22px}
+.pp-card{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);padding:16px 16px 14px;margin-bottom:14px;background:var(--surface)}
+.pp-k{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pp-big{font-family:var(--f-disp);font-size:22px;font-weight:var(--w-disp,600);line-height:1.15}
+.pp-s{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.pp-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pp-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pp-next{border-color:color-mix(in srgb,var(--primary) 40%,var(--line));background:color-mix(in srgb,var(--primary) 5%,var(--surface))}
+.pp-next.live{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 6%,var(--surface))}
+.pp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:16px}
+.pp-steps div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);position:relative}
+.pp-steps i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block;z-index:1}
+.pp-steps div::before{content:"";position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--line)}
+.pp-steps div:first-child::before{display:none}
+.pp-steps .ok i,.pp-steps .ok::before,.pp-steps .cur::before{background:var(--ok)}
+.pp-steps .cur i{background:var(--surface);border:3px solid var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)}
+.pp-steps .ok,.pp-steps .cur{color:var(--ink);font-weight:600}
