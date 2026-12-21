@@ -26,6 +26,7 @@ COLS = {  # nome no cabeçalho (sem acento, minúsculo, começo) -> campo
     "empresa": "empresa", "segmento": "segmento", "@ instagram": "instagram", "instagram": "instagram", "link": "link",
     "bairro": "cidade", "seguidores": "seguidores", "sinal": "sinal", "whatsapp": "whatsapp", "telefone": "whatsapp",
     "prioridade": "prioridade", "status": "statusPlanilha", "data": "dataAbordagem", "mensagem": "mensagem",
+    "pasta": "pastaDrive", "cores": "cores", "logo": "logoCapturada",
 }
 
 def norm(s):
@@ -51,8 +52,14 @@ def pastas():
             out.append(d)
     return out
 
+MAPA_AUTO = os.path.join(RAIZ, "tools", "prospeccao-prototipos.json")  # gravado pelo tools/novo_prototipo.py
+
 def acha_prototipo(lead, dirs):
     h = lead["id"]
+    if os.path.exists(MAPA_AUTO):
+        auto = json.load(open(MAPA_AUTO, encoding="utf-8")).get(h)
+        if auto and auto.get("slug") in dirs:
+            return auto["slug"]
     if h in PROTOTIPOS and PROTOTIPOS[h] in dirs:
         return PROTOTIPOS[h]
     texto = norm(lead["empresa"] + " " + h).replace(".", " ").replace("_", " ")

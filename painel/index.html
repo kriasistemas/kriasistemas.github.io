@@ -865,7 +865,7 @@ function pBody(p){
     ${mx!=null?`<div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);font-weight:700;margin-bottom:5px"><span>Maior uso de plataforma</span><span>${fmtN(mx)}%</span></div>${meter(mx)}</div>`:""}
     ${p.tipo==="cliente" && ["implantado","teste","dev"].includes(p.status) && !p.emailCadastro?`<div class="miss">Falta anotar o e-mail de cadastro</div>`:""}
     <div class="pcard" style="padding:0;border:0;box-shadow:none;cursor:default;background:none"><div class="meta" style="border:0;padding:0">${p.tipo==="saas"?`<span>Assinatura <b>${brl(f.precoAssinatura)}</b>/líder</span>`:`<span>Implantação <b>${num(f.implantacao)?brl0(f.implantacao):"sem"}</b></span><span>Mensal <b>${num(f.mensalidade)?brl(f.mensalidade):"—"}</b></span>`}</div></div>
-    <div><button class="btn sm pri" data-open="${esc(p.id)}">Abrir e editar</button> <button class="btn sm" data-open="${esc(p.id)}" data-opentab="contas">Contas e e-mails</button></div>`;
+    <div class="pbtns"><button class="btn sm pri" data-open="${esc(p.id)}">Abrir e editar</button><button class="btn sm" data-open="${esc(p.id)}" data-opentab="contas">Contas e e-mails</button>${href(L.prototipo)?`<button class="btn sm" data-copy="${esc(href(L.prototipo))}">${ICON.copy}Copiar link do protótipo</button><button class="btn sm mint" data-pact="ajuste-proj|${esc(p.id)}">✎ Pedir ajuste ao Claude</button>`:""}</div>`;
 }
 
 /* =================== Prospecção =================== */
@@ -931,7 +931,7 @@ function lrow(l){
   const extra = (l.etapa==="reuniao"||l.etapa==="agendar") && s.reuniao ? `<span class="pill nodot p-dev hide-m">${esc(fmtDT(s.reuniao))}</span>` : "";
   return `<div class="xi ${open?"open":""}"><div class="xh" data-tx="p:${esc(l.id)}">${ARR}<div class="av" style="background:${avColor(l.empresa)}">${esc(initials(l.empresa))}</div>
     <div class="grow"><div class="t">${esc(l.empresa)}</div><div class="s">${esc(sub)}</div></div>
-    <div class="right">${extra}${l.prioridade?`<span class="pill nodot hide-m ${prioCls(l.prioridade)}">${esc(PRIOS[l.prioridade]||l.prioridade)}</span>`:""}${etPill(l.etapa)}</div></div>
+    <div class="right">${extra}${href(l.prototipo)?`<a class="lk hide-m" href="${esc(href(l.prototipo))}" target="_blank" rel="noopener" data-stop>Protótipo ${ICON.ext}</a>`:""}${l.prioridade?`<span class="pill nodot hide-m ${prioCls(l.prioridade)}">${esc(PRIOS[l.prioridade]||l.prioridade)}</span>`:""}${etPill(l.etapa)}</div></div>
     ${open?`<div class="xb">${lBody(l)}</div>`:""}</div>`;
 }
 function lBody(l){
@@ -945,8 +945,8 @@ function lBody(l){
       ${kv("Seguidores", esc(l.seguidores))}${kv("Bairro / cidade", esc(l.cidade))}
       ${kv("Por que oferecer", esc(l.sinal))}${kv("Prioridade", esc(PRIOS[l.prioridade]||l.prioridade))}
       ${kv("Primeira abordagem", esc(s.enviadaEm?fmtDate(s.enviadaEm):l.dataAbordagem))}
-      ${kv("Protótipo", href(l.prototipo)?`<a href="${esc(href(l.prototipo))}" target="_blank" rel="noopener">Abrir protótipo ${ICON.ext}</a>`:"")}
     </div>
+    ${protoBox(l)}
     <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:12.5px">Mensagem sugerida</b><span class="sp" style="flex:1"></span><button class="btn xs ghost" data-pact="editmsg|${id}">${S._editMsg===l.id?"Fechar edição":"Editar"}</button></div>
       ${S._editMsg===l.id?`<textarea class="lf" data-lf="msg|${id}" style="min-height:110px">${esc(msg)}</textarea>`:`<div class="msg ${msg?"":"empty"}">${msg?esc(msg):"O Muse ainda não escreveu a mensagem para esta empresa. Clique em Editar para escrever."}</div>`}
       ${msg?`<div class="pbtns" style="margin-top:8px"><button class="btn sm" data-copy="${esc(msg)}">${ICON.copy}Copiar</button>${wa?`<a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICON.wa}Abrir no WhatsApp</a>`:""}${ig?`<a class="btn sm" href="${esc(ig)}" target="_blank" rel="noopener" data-copyopen="${esc(msg)}">Copiar e abrir o Instagram ${ICON.ext}</a>`:""}</div>`:""}
@@ -960,6 +960,36 @@ function lBody(l){
     <div class="f"><label style="font-size:12.5px;font-weight:800">Anotações</label><textarea class="lf" data-lf="notas|${id}" placeholder="O que ela respondeu, quem é o responsável, próximos passos…">${esc(s.notas||"")}</textarea></div>
     ${(s.hist||[]).length?`<div style="font-size:12px;color:var(--ink3)">${(s.hist||[]).slice().reverse().map(h=>`${fmtDate(h.data)} · ${esc(et(h.etapa).l)}`).join("<br>")}</div>`:""}
     ${l.manual?`<div><button class="btn xs ghost danger" data-pact="remover|${id}">Remover empresa</button></div>`:""}`;
+}
+function protoBox(l){
+  const u=href(l.prototipo); const s=l.st||{}; const wa=waNum(l.whatsapp); const msg=l.mensagem||"";
+  const ult=(s.ajustes||[]).slice(-1)[0];
+  if(!u) return `<div class="box" style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:12.5px">Protótipo</b><span class="sub" style="margin:0;font-size:12.5px;flex:1">${l.logoCapturada&&/^sim/i.test(l.logoCapturada)?"Logo recebida do Muse: o protótipo sai na próxima atualização (seg a sex, 10h).":"Ainda sem protótipo. Ele é criado quando o Muse trouxer a logo e as cores."}</span><button class="btn xs" data-pact="ajuste|${esc(l.id)}">Pedir ao Claude</button></div>`;
+  const comLink = msg ? `${msg}\n\nFiz uma prévia de como ficaria para vocês: ${u}` : `Fiz uma prévia de como ficaria o sistema de vocês: ${u}`;
+  return `<div class="box" style="margin:0;border-color:color-mix(in srgb,var(--mint-d) 45%,var(--line2))">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b style="font-size:12.5px">Protótipo pronto</b><a class="mono" href="${esc(u)}" target="_blank" rel="noopener" style="font-size:12px">${esc(short(u))} ${ICON.ext}</a>${ult?`<span class="pill nodot p-teste">Ajuste pedido em ${esc(fmtDate(ult.data))}</span>`:""}</div>
+    <div class="pbtns"><a class="btn sm pri" href="${esc(u)}" target="_blank" rel="noopener">Abrir protótipo ${ICON.ext}</a><button class="btn sm" data-copy="${esc(u)}">${ICON.copy}Copiar link</button><button class="btn sm" data-copy="${esc(comLink)}">${ICON.copy}Mensagem + link</button>${wa?`<a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(comLink)}" target="_blank" rel="noopener">${ICON.wa}Enviar no WhatsApp</a>`:""}<button class="btn sm mint" data-pact="ajuste|${esc(l.id)}">✎ Pedir ajuste ao Claude</button></div>
+  </div>`;
+}
+/* Pedido de ajuste: abre uma conversa nova no Claude já com todo o contexto do protótipo. */
+function promptAjuste(ctx, pedido){
+  const pasta = (String(ctx.url||"").match(/kriasistemas\.github\.io\/([^\/?#]+)/)||[])[1]||"";
+  return `Ajuste no protótipo da Kria: ${ctx.empresa}${ctx.instagram?` (${ctx.instagram})`:""}.
+Protótipo: ${ctx.url||"(ainda não criado)"}
+${pasta?`Código: repositório kriasistemas/kriasistemas.github.io, pasta ${pasta}/ (index.html com a configuração window.CLINICA e a logo). O motor compartilhado fica em estetica/app.js e não deve ser alterado para um cliente só. Publique no mesmo endereço (git push na main), para o link no Painel Kria continuar valendo.`:`Ainda não existe protótipo. Crie com python3 tools/novo_prototipo.py no repositório kriasistemas/kriasistemas.github.io (logo e cores na pasta do Muse no Drive "Kria — Prospecção | Logos e cores") e rode tools/prospeccao.py para ligar o link no painel.`}
+
+O que eu quero mudar:
+${pedido||"(vou explicar por áudio ou texto a seguir)"}`;
+}
+function ajusteModal(ctx, onSave){
+  modal(`<h3>Pedir ajuste ao Claude</h3><p>${esc(ctx.empresa)}${ctx.url?` · <a href="${esc(ctx.url)}" target="_blank" rel="noopener">${esc(short(ctx.url))}</a>`:""}</p>
+   <div class="f"><label>O que você quer mudar?</label><textarea id="aj" style="min-height:120px" placeholder="Ex.: troca a cor principal pelo dourado da logo, coloca os serviços de depilação a laser e tira a loja."></textarea><span class="hint">Pode ditar pelo microfone do teclado. Se preferir mandar áudio, deixe em branco e fale direto na conversa do Claude que vai abrir.</span></div>
+   <div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn" data-m="copy">Só copiar</button><button class="btn pri" data-m="ok">Abrir no Claude</button></div>`);
+  const go = async (abrir)=>{ const pedido=$("#aj").value.trim(); const txt=promptAjuste(ctx,pedido); try{ await navigator.clipboard.writeText(txt); }catch{}
+    if(abrir) window.open("https://claude.ai/new?q="+encodeURIComponent(txt),"_blank","noopener"); else toast("Pedido copiado: cole numa conversa com o Claude");
+    closeModal(); onSave && onSave(pedido); };
+  $("#mbox").querySelector('[data-m=ok]').onclick=()=>go(true);
+  $("#mbox").querySelector('[data-m=copy]').onclick=()=>go(false);
 }
 async function saveLead(id, patch){
   const cur=(prosCfg().leads||{})[id]||{};
@@ -1357,6 +1387,8 @@ document.addEventListener("click", async ev=>{
   if(t.dataset.pact){ const [a,id]=t.dataset.pact.split("|"); const l=prosLeads().find(x=>x.id===id);
     if(a==="editmsg"){ S._editMsg = S._editMsg===id?null:id; render(); }
     if(a==="valor" && l) fecharModal(l,true);
+    if(a==="ajuste" && l) ajusteModal({empresa:l.empresa, instagram:l.instagram, url:href(l.prototipo)}, pedido=>{ const cur=(prosCfg().leads||{})[id]||{}; saveLead(id,{ajustes:[...(cur.ajustes||[]),{data:today(), pedido}]}); });
+    if(a==="ajuste-proj"){ const p=S.projetos.find(x=>x.id===id); if(p) ajusteModal({empresa:p.empresa, url:href(p.links?.prototipo)}, pedido=>{ const np=clean(p); np.historico=[...(np.historico||[]),{data:today(), texto:`Ajuste pedido ao Claude no protótipo${pedido?": "+pedido:""}`}]; np.atualizadoEm=Date.now(); B.saveProjeto(np).catch(()=>{}); }); }
     if(a==="remover" && l) confirmBox("Remover empresa?",`“${l.empresa}” sai da lista da prospecção.`,"Remover",()=>B.mergeConfig("prospeccao",{manuais:{[id]:{removido:true}}}));
     return; }
   if(t.dataset.m==="no"){ closeModal(); return; }

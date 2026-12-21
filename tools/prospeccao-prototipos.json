@@ -1,0 +1,47 @@
+{
+ "amandahullyof": {
+  "slug": "amanda-hully",
+  "empresa": "Amanda Hully — Estética Avançada",
+  "modelo": "vivianne-braga"
+ },
+ "blades.needles": {
+  "slug": "blades-needles",
+  "empresa": "Blades Needles",
+  "modelo": "divina-barbearia"
+ },
+ "dra.yanacapistrano": {
+  "slug": "yana-capistrano",
+  "empresa": "Dra. Yana Capistrano",
+  "modelo": "vivianne-braga"
+ },
+ "dracamilafontenele": {
+  "slug": "camila-fontenele",
+  "empresa": "Dra. Camila Fontenele",
+  "modelo": "vivianne-braga"
+ },
+ "gioaldeota": {
+  "slug": "gio-estetica",
+  "empresa": "GIO Estética Avançada",
+  "modelo": "vivianne-braga"
+ },
+ "karlabessadermatofuncional": {
+  "slug": "karla-bessa",
+  "empresa": "Karla Bessa",
+  "modelo": "vivianne-braga"
+ },
+ "sacharabelobelezaeestetica": {
+  "slug": "sr-espaco-beleza",
+  "empresa": "SR Espaço de Beleza e Estética (Sacha Rabelo)",
+  "modelo": "paizinha-studio"
+ },
+ "vgesteticaoficial": {
+  "slug": "vg-estetica",
+  "empresa": "VG Estética",
+  "modelo": "vivianne-braga"
+ },
+ "viapetfortaleza": {
+  "slug": "via-pet",
+  "empresa": "Via Pet",
+  "modelo": "pet-ville"
+ }
+}

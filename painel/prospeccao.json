@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21T16:08:47-03:00",
+ "atualizado": "2026-12-21T16:34:40-03:00",
  "fonte": "Planilha Kria — Prospecção (Muse)",
  "leads": [
   {
@@ -238,7 +238,8 @@
    "prioridade": "média",
    "statusPlanilha": "novo",
    "mensagem": "Olá, equipe GIO Estética! Sou o Robson, da Kria, aqui de Fortaleza. Com laser, facial, corporal e injetáveis e horário amplo na semana, o controle de agenda, pacotes e financeiro pede organização, né? Posso mostrar em janeiro, em 15 minutos, como isso fica num sistema sob medida?",
-   "id": "gioaldeota"
+   "id": "gioaldeota",
+   "prototipo": "https://kriasistemas.github.io/gio-estetica/"
   },
   {
    "empresa": "Amanda Hully — Estética Avançada",
@@ -251,7 +252,8 @@
    "prioridade": "média",
    "statusPlanilha": "novo",
    "mensagem": "Oi, Amanda! Sou o Robson, da Kria, aqui de Fortaleza. Você é referência em emagrecimento desde 2017 — o acompanhamento das clientes, os pacotes e o financeiro ficam controlados onde hoje? Te mostro em janeiro, em 15 minutos, como organizar isso num sistema só no celular, sem compromisso.",
-   "id": "amandahullyof"
+   "id": "amandahullyof",
+   "prototipo": "https://kriasistemas.github.io/amanda-hully/"
   },
   {
    "empresa": "Dra. Cária Vasconcelos",
@@ -312,7 +314,8 @@
    "prioridade": "alta",
    "statusPlanilha": "novo",
    "mensagem": "Olá, equipe VG Estética! Sou o Robson, da Kria, aqui de Fortaleza. Vi o trabalho de harmonia facial e estética avançada de vocês. Hoje a agenda, os pacotes e o financeiro ficam controlados onde? Posso mostrar em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só no celular?",
-   "id": "vgesteticaoficial"
+   "id": "vgesteticaoficial",
+   "prototipo": "https://kriasistemas.github.io/vg-estetica/"
   },
   {
    "empresa": "Dra. Camila Fontenele",
@@ -326,7 +329,8 @@
    "prioridade": "alta",
    "statusPlanilha": "novo",
    "mensagem": "Oi, Dra. Camila! Sou o Robson, da Kria, aqui de Fortaleza. Vi que você trabalha com estética, emagrecimento e suplementação, com agendamento pelo WhatsApp. Como ficam hoje os retornos, os pacotes e o financeiro das clientes? Posso te mostrar em janeiro, em 15 minutos, como isso fica organizado num sistema sob medida no celular, sem compromisso?",
-   "id": "dracamilafontenele"
+   "id": "dracamilafontenele",
+   "prototipo": "https://kriasistemas.github.io/camila-fontenele/"
   },
   {
    "empresa": "Larissa Felipio — Estética",
@@ -351,7 +355,8 @@
    "prioridade": "média",
    "statusPlanilha": "novo",
    "mensagem": "Oi, Dra. Yana! Sou o Robson, da Kria, aqui de Fortaleza. Com atendimento em Fortaleza e Quixadá e o método Luminari, imagino que agenda e retornos das pacientes peçam um controle bem organizado. Posso te mostrar em janeiro, em 15 minutos, como isso fica num sistema sob medida no celular?",
-   "id": "dra.yanacapistrano"
+   "id": "dra.yanacapistrano",
+   "prototipo": "https://kriasistemas.github.io/yana-capistrano/"
   },
   {
    "empresa": "SR Espaço de Beleza e Estética (Sacha Rabelo)",
@@ -365,7 +370,8 @@
    "prioridade": "média",
    "statusPlanilha": "novo",
    "mensagem": "Olá, equipe do SR Espaço de Beleza! Sou o Robson, da Kria, aqui de Fortaleza. Com cabelos, unhas, cílios, maquiagem e estética no mesmo espaço, como fica hoje a agenda de cada profissional, os pacotes e o financeiro? Mostro em janeiro, em 15 minutos, como juntar tudo num sistema só.",
-   "id": "sacharabelobelezaeestetica"
+   "id": "sacharabelobelezaeestetica",
+   "prototipo": "https://kriasistemas.github.io/sr-espaco-beleza/"
   },
   {
    "empresa": "Karla Bessa",
@@ -379,7 +385,8 @@
    "prioridade": "média",
    "statusPlanilha": "novo",
    "mensagem": "Oi, Dra. Karla! Sou o Robson, da Kria, aqui de Fortaleza. Com 18 anos de dermatofuncional e a clínica estruturada, como ficam hoje o controle de agenda, pacotes e financeiro? Se fizer sentido, te mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
-   "id": "karlabessadermatofuncional"
+   "id": "karlabessadermatofuncional",
+   "prototipo": "https://kriasistemas.github.io/karla-bessa/"
   },
   {
    "empresa": "Blades Needles",
@@ -393,7 +400,8 @@
    "prioridade": "alta",
    "statusPlanilha": "novo",
    "mensagem": "Oi, pessoal da Blades Needles! Sou o Robson, da Kria, aqui de Fortaleza. Barbearia em shopping, seg a sáb até 20h, tem fluxo grande — como vocês controlam hoje a agenda de cada barbeiro, os pacotes e as comissões? Mostro em janeiro, em 15 minutos, como isso fica num sistema só, sem compromisso.",
-   "id": "blades.needles"
+   "id": "blades.needles",
+   "prototipo": "https://kriasistemas.github.io/blades-needles/"
   },
   {
    "empresa": "Barbearia Petra",
@@ -552,7 +560,8 @@
    "prioridade": "alta",
    "statusPlanilha": "novo",
    "mensagem": "Oi, equipe Via Pet! Sou o Robson, da Kria, aqui de Fortaleza. Vocês juntam banho e tosa com atendimento veterinário — a agenda dos banhos, das consultas, os pacotes e o financeiro ficam onde hoje? Posso mostrar em janeiro, em 15 minutos, um sistema sob medida pra organizar tudo num lugar só?",
-   "id": "viapetfortaleza"
+   "id": "viapetfortaleza",
+   "prototipo": "https://kriasistemas.github.io/via-pet/"
   },
   {
    "empresa": "ParaPatas Clínica Vet e Petshop",

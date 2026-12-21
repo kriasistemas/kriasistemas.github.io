@@ -188,6 +188,69 @@
    "segmento": "Pet shop",
    "sistema": "Sistema do pet shop",
    "url": "https://kriasistemas.github.io/ale-pets/"
+  },
+  {
+   "slug": "gio-estetica",
+   "nome": "GIO Estética Avançada",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/gio-estetica/"
+  },
+  {
+   "slug": "amanda-hully",
+   "nome": "Amanda Hully",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/amanda-hully/"
+  },
+  {
+   "slug": "vg-estetica",
+   "nome": "VG Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/vg-estetica/"
+  },
+  {
+   "slug": "camila-fontenele",
+   "nome": "Dra. Camila Fontenele",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/camila-fontenele/"
+  },
+  {
+   "slug": "yana-capistrano",
+   "nome": "Dra. Yana Capistrano",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/yana-capistrano/"
+  },
+  {
+   "slug": "sr-espaco-beleza",
+   "nome": "SR Espaço de Beleza e Estética",
+   "segmento": "Salão de beleza",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/sr-espaco-beleza/"
+  },
+  {
+   "slug": "karla-bessa",
+   "nome": "Karla Bessa",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/karla-bessa/"
+  },
+  {
+   "slug": "blades-needles",
+   "nome": "Blades Needles",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/blades-needles/"
+  },
+  {
+   "slug": "via-pet",
+   "nome": "Via Pet",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/via-pet/"
   }
  ]
 }
