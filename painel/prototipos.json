@@ -1,0 +1,193 @@
+{
+ "prototipos": [
+  {
+   "slug": "amovi",
+   "nome": "AMOVI Studio",
+   "segmento": "Fisioterapia e pilates",
+   "sistema": "Site e sistema",
+   "url": "https://kriasistemas.github.io/amovi/"
+  },
+  {
+   "slug": "infinity-comex",
+   "nome": "Infinity Comex BR",
+   "segmento": "Importação de veículos",
+   "sistema": "Sistema de importação",
+   "url": "https://kriasistemas.github.io/infinity-comex/"
+  },
+  {
+   "slug": "pequenas-patas",
+   "nome": "Pequenas Patas",
+   "segmento": "Creche e hotel para cães",
+   "sistema": "Sistema da creche",
+   "url": "https://kriasistemas.github.io/pequenas-patas/"
+  },
+  {
+   "slug": "lunt-pet",
+   "nome": "Lunt Pet",
+   "segmento": "Creche escola pet",
+   "sistema": "Sistema da creche",
+   "url": "https://kriasistemas.github.io/lunt-pet/"
+  },
+  {
+   "slug": "app-consultora",
+   "nome": "App para consultoras (Mary Kay)",
+   "segmento": "Consultoras de beleza",
+   "sistema": "App de vendas da consultora",
+   "url": "https://kriasistemas.github.io/app-consultora/"
+  },
+  {
+   "slug": "garagem",
+   "nome": "Garagem do Diógenes",
+   "segmento": "Carros antigos",
+   "sistema": "App de peças",
+   "url": "https://kriasistemas.github.io/garagem/"
+  },
+  {
+   "slug": "eluz",
+   "nome": "Eluz Turismo",
+   "segmento": "Agência de viagens",
+   "sistema": "Sistema de gestão da agência",
+   "url": "https://kriasistemas.github.io/eluz/"
+  },
+  {
+   "slug": "zacati",
+   "nome": "Zacati Móveis Projetados",
+   "segmento": "Móveis planejados",
+   "sistema": "Zacati Gestão",
+   "url": "https://kriasistemas.github.io/zacati/"
+  },
+  {
+   "slug": "distribuidora-agua",
+   "nome": "Distribuidora de Água",
+   "segmento": "Distribuidora de água",
+   "sistema": "Gestão da distribuidora",
+   "url": "https://kriasistemas.github.io/distribuidora-agua/"
+  },
+  {
+   "slug": "137-barbershop",
+   "nome": "137 Barbershop",
+   "segmento": "Barbearia",
+   "sistema": "Gestão e agendamento",
+   "url": "https://kriasistemas.github.io/137-barbershop/"
+  },
+  {
+   "slug": "pjclub",
+   "nome": "PJ Club",
+   "segmento": "Salão e barbearia",
+   "sistema": "Agendamento e gestão",
+   "url": "https://kriasistemas.github.io/pjclub/"
+  },
+  {
+   "slug": "cravo",
+   "nome": "Cravo Studio",
+   "segmento": "Barbearia e estética",
+   "sistema": "App de agendamento",
+   "url": "https://kriasistemas.github.io/cravo/"
+  },
+  {
+   "slug": "sullivan",
+   "nome": "Sullivan Barbershop",
+   "segmento": "Barbearia",
+   "sistema": "Agendamento",
+   "url": "https://kriasistemas.github.io/sullivan/"
+  },
+  {
+   "slug": "divina-barbearia",
+   "nome": "Divina Barbearia",
+   "segmento": "Barbearia",
+   "sistema": "Agendamento e gestão",
+   "url": "https://kriasistemas.github.io/divina-barbearia/"
+  },
+  {
+   "slug": "barbearia-matias",
+   "nome": "Barbearia Matias",
+   "segmento": "Barbearia",
+   "sistema": "Agendamento e gestão",
+   "url": "https://kriasistemas.github.io/barbearia-matias/"
+  },
+  {
+   "slug": "paizinha-studio",
+   "nome": "Paizinha Studio de Beleza",
+   "segmento": "Salão e barbearia",
+   "sistema": "Agendamento e gestão",
+   "url": "https://kriasistemas.github.io/paizinha-studio/"
+  },
+  {
+   "slug": "vivianne-braga",
+   "nome": "Dra. Vivianne Braga",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/vivianne-braga/"
+  },
+  {
+   "slug": "dr-jared",
+   "nome": "Dr. Jared Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/dr-jared/"
+  },
+  {
+   "slug": "spa-nature",
+   "nome": "Spa Nature Cambeba",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/spa-nature/"
+  },
+  {
+   "slug": "nayara-araujo",
+   "nome": "Nayara Araújo Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/nayara-araujo/"
+  },
+  {
+   "slug": "raquel-souza",
+   "nome": "Raquel Souza Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/raquel-souza/"
+  },
+  {
+   "slug": "vanessa-bruno",
+   "nome": "Vanessa Bruno Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/vanessa-bruno/"
+  },
+  {
+   "slug": "harmony-body-face",
+   "nome": "Harmony Body Face",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/harmony-body-face/"
+  },
+  {
+   "slug": "barbara-queiroz",
+   "nome": "Dra. Bárbara Queiroz",
+   "segmento": "Clínica de estética",
+   "sistema": "Sistema da clínica",
+   "url": "https://kriasistemas.github.io/barbara-queiroz/"
+  },
+  {
+   "slug": "pet-ville",
+   "nome": "Pet Ville",
+   "segmento": "Pet shop",
+   "sistema": "Sistema do pet shop",
+   "url": "https://kriasistemas.github.io/pet-ville/"
+  },
+  {
+   "slug": "salao-da-aurora",
+   "nome": "Salão da Aurora",
+   "segmento": "Pet shop",
+   "sistema": "Sistema do pet shop",
+   "url": "https://kriasistemas.github.io/salao-da-aurora/"
+  },
+  {
+   "slug": "ale-pets",
+   "nome": "Alê Pet's",
+   "segmento": "Pet shop",
+   "sistema": "Sistema do pet shop",
+   "url": "https://kriasistemas.github.io/ale-pets/"
+  }
+ ]
+}

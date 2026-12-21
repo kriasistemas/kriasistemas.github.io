@@ -23,3 +23,14 @@ Em **Integrações**, cole o `firebaseConfig` do projeto do Gōta. Depois inform
 ## Senhas
 
 O sistema guarda e-mails, logins e links dos painéis, mas não guarda senhas. Use um gerenciador de senhas e anote em cada projeto onde a senha está.
+
+## Prospecção
+
+- A aba **Prospecção** lê `prospeccao.json`, gerado de segunda a sexta às 10h a partir da planilha "Kria — Prospecção" do Muse (`tools/prospeccao.py`).
+- O andamento de cada empresa (etapa, reunião, anotações, valores fechados) fica no Firestore em `config/prospeccao`, então a atualização diária nunca apaga o que você marcou.
+- Ao marcar **Fechado**, o painel cria (ou atualiza) o projeto com a implantação e a mensalidade.
+
+## Arquivos de apoio
+
+- `prototipos.json`: protótipos publicados no GitHub Pages; o painel oferece adicionar os que faltam em Projetos.
+- Os e-mails das plataformas não ficam no repositório (ele é público): ficam só no Firestore, dentro de cada projeto.
