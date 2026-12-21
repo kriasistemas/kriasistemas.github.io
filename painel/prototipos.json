@@ -251,6 +251,13 @@
    "segmento": "Pet shop",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/via-pet/"
+  },
+  {
+   "slug": "harmon",
+   "nome": "Harmon",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/harmon/"
   }
  ]
 }

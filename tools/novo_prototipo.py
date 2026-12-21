@@ -142,7 +142,7 @@ def main():
               "endereco": a.cidade or "Fortaleza", "loginDemo": f"recepcao@{dominio}.com.br"})
     resp = re.search(r"\(([^)]+)\)", a.empresa)
     if C.get("equipe") and seg != "pet":
-        C["equipe"][0]["nome"] = resp.group(1).strip() if resp else (nome if dra else ("Proprietário" if seg == "barbearia" else "Proprietária"))
+        C["equipe"][0]["nome"] = resp.group(1).strip() if resp else (nome if dra else {"barbearia": "Rafael Lima", "salao": "Ana Paula Rocha"}.get(seg, "Dra. Larissa Melo"))
     v, cores = tema([c for c in re.split(r"[,·;| ]+", a.cores) if c.strip().startswith("#")], C["tema"]["vars"])
     C["tema"]["vars"] = v
     capa = C.get("capa", {})
