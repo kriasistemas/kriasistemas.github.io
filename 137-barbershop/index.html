@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#2B2626">
 <title>137 Barbershop · Gestão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../estetica/app.css?v=9">
+<link rel="stylesheet" href="../estetica/app.css?v=10">
 <link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
@@ -55,16 +55,28 @@ window.CLINICA = {
    "nome": "Clube 137 · Corte ilimitado",
    "preco": 149,
    "usos": 6,
-   "desc": "Corte quantas vezes quiser no mês"
+   "desc": "Corte quantas vezes quiser no mês",
+   "vagas": 80,
+   "dias": "todos os dias"
   },
   {
    "nome": "Clube 137 · Corte + barba",
    "preco": 249,
    "usos": 6,
-   "desc": "Corte e barba ilimitados"
+   "desc": "Corte e barba ilimitados",
+   "vagas": 50,
+   "dias": "todos os dias"
+  },
+  {
+   "nome": "Clube 137 · Seg a Qui",
+   "preco": 119,
+   "usos": 6,
+   "desc": "Corte ilimitado de segunda a quinta",
+   "vagas": 40,
+   "dias": "segunda a quinta"
   }
  ],
- "adesaoPlano": 0.28,
+ "adesaoPlano": 0.34,
  "anamnese": [
   [
    "Corte de sempre",
@@ -156,7 +168,8 @@ window.CLINICA = {
  "recursos": {
   "termos": false,
   "loja": true,
-  "equipe": true
+  "equipe": true,
+  "gestao": true
  },
  "txt": {
   "fechado": "Domingo: fechado."
@@ -604,10 +617,13 @@ window.CLINICA = {
   }
  ],
  "bookMax": 30,
- "minAg": 30
+ "minAg": 30,
+ "clubeNome": "Clube 137",
+ "clubeCurto": "Clube 137",
+ "potePct": 0.4
 };
 window.CLINICA.logo = function(d,cp,ce){ const src=d?'logo-creme.png':'logo-escuro.png'; const w=cp?120:(ce?240:190); return `<div style="display:flex;${ce?'justify-content:center;':''}align-items:center"><img src="${src}" alt="137 Barbershop" style="width:${w}px;max-width:100%;height:auto;display:block"></div>`; };
 </script>
-<script src="../estetica/app.js?v=9"></script>
+<script src="../estetica/app.js?v=10"></script>
 </body>
 </html>
