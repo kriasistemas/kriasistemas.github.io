@@ -9,6 +9,16 @@
   "empresa": "Blades Needles",
   "modelo": "divina-barbearia"
  },
+ "brooklynfortaleza": {
+  "slug": "brooklyn-barbearia",
+  "empresa": "Brooklyn Barbearia",
+  "modelo": "divina-barbearia"
+ },
+ "dra.herliene_alencar": {
+  "slug": "herly-alencar",
+  "empresa": "Clínica Dra. Herly Alencar",
+  "modelo": "vivianne-braga"
+ },
  "dra.yanacapistrano": {
   "slug": "yana-capistrano",
   "empresa": "Dra. Yana Capistrano",
@@ -38,6 +48,11 @@
   "slug": "sr-espaco-beleza",
   "empresa": "SR Espaço de Beleza e Estética (Sacha Rabelo)",
   "modelo": "paizinha-studio"
+ },
+ "topsorrisofortaleza": {
+  "slug": "top-sorriso",
+  "empresa": "Top Sorriso Clínica Odontológica",
+  "modelo": "vivianne-braga"
  },
  "vgesteticaoficial": {
   "slug": "vg-estetica",

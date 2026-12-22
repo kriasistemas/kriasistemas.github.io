@@ -258,6 +258,27 @@
    "segmento": "Barbearia & visagismo",
    "sistema": "Gestão, agenda e visagismo",
    "url": "https://kriasistemas.github.io/harmon/"
+  },
+  {
+   "slug": "brooklyn-barbearia",
+   "nome": "Brooklyn Barbearia",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/brooklyn-barbearia/"
+  },
+  {
+   "slug": "top-sorriso",
+   "nome": "Top Sorriso Clínica Odontológica",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/top-sorriso/"
+  },
+  {
+   "slug": "herly-alencar",
+   "nome": "Clínica Dra. Herly Alencar",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/herly-alencar/"
   }
  ]
 }

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5E1220">
+<title>Clínica Dra. Herly Alencar · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.svg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "herly-alencar",
+ "ocupacao": 0.22,
+ "nome": "Clínica Dra. Herly Alencar",
+ "saudacao": "Dra. Herly",
+ "frase": "Cada paciente com o seu plano de tratamento, da avaliação ao retorno.",
+ "endereco": "Henrique Jorge, Fortaleza",
+ "loginDemo": "recepcao@clinicadraherlyalencar.com.br",
+ "faturamentoBase": 168000,
+ "qtdPacientes": 72,
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F8F4F5",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#E2D4D7",
+   "line2": "#EEE5E7",
+   "tint": "#EFE7E9",
+   "primary": "#5E1220",
+   "on-primary": "#FFFFFF",
+   "accent": "#AE876D",
+   "on-accent": "#FFFFFF",
+   "side": "#5E1220",
+   "side-ink": "#FFFFFF",
+   "r": "6px",
+   "r-sm": "4px",
+   "f-ui": "'Hanken Grotesk',system-ui,sans-serif",
+   "f-disp": "'Cormorant Garamond',Georgia,serif",
+   "w-disp": "500",
+   "h1": "38px",
+   "f-num": "'Hanken Grotesk',sans-serif",
+   "w-num": "600",
+   "ls-disp": "0"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dra. Herly Alencar",
+   "funcao": "Cirurgiã-dentista",
+   "cor": "#1A1614",
+   "comissao": 0
+  },
+  {
+   "nome": "Dr. Henrique Sales",
+   "funcao": "Ortodontista",
+   "cor": "#8C6F4E",
+   "comissao": 0.35
+  },
+  {
+   "nome": "Camila Rocha",
+   "funcao": "Auxiliar de saúde bucal",
+   "cor": "#B08D57",
+   "comissao": 0
+  },
+  {
+   "nome": "Patrícia Lima",
+   "funcao": "Recepção",
+   "cor": "#999",
+   "atende": false
+  }
+ ],
+ "salas": [
+  "Consultório 1",
+  "Consultório 2",
+  "Consultório 3"
+ ],
+ "categorias": [
+  {
+   "k": "cli",
+   "l": "Clínica geral",
+   "cor": "#4F6B73"
+  },
+  {
+   "k": "orto",
+   "l": "Ortodontia",
+   "cor": "#8A6A3B"
+  },
+  {
+   "k": "est",
+   "l": "Estética dental",
+   "cor": "#A0525B"
+  },
+  {
+   "k": "imp",
+   "l": "Implantes e cirurgia",
+   "cor": "#6E7B57"
+  }
+ ],
+ "recursos": {
+  "mapaFacial": false,
+  "mapaCorporal": false
+ },
+ "procedimentos": [
+  {
+   "nome": "Avaliação odontológica",
+   "cat": "cli",
+   "preco": 0,
+   "dur": 30,
+   "retorno": 0,
+   "sessoes": 1,
+   "area": "boca",
+   "precoTxt": "Cortesia",
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Limpeza e profilaxia",
+   "cat": "cli",
+   "preco": 180,
+   "dur": 40,
+   "retorno": 180,
+   "sessoes": 1,
+   "area": "boca",
+   "prof": [
+    "Dra. Herly Alencar",
+    "Dr. Henrique Sales"
+   ],
+   "insumo": "Pasta profilática"
+  },
+  {
+   "nome": "Restauração em resina",
+   "cat": "cli",
+   "preco": 250,
+   "dur": 50,
+   "retorno": 0,
+   "sessoes": 1,
+   "area": "boca",
+   "prof": [
+    "Dra. Herly Alencar"
+   ],
+   "insumo": "Resina composta",
+   "evolucao": [
+    "Restauração classe II no 36, isolamento absoluto; paciente sem sensibilidade.",
+    "Ajuste oclusal feito; orientada sobre higiene interproximal."
+   ]
+  },
+  {
+   "nome": "Tratamento de canal",
+   "cat": "cli",
+   "preco": 900,
+   "dur": 90,
+   "retorno": 30,
+   "sessoes": 2,
+   "area": "boca",
+   "prof": [
+    "Dra. Herly Alencar"
+   ],
+   "termo": true,
+   "insumo": "Limas endodônticas"
+  },
+  {
+   "nome": "Clareamento dental",
+   "cat": "est",
+   "preco": 1200,
+   "dur": 60,
+   "retorno": 365,
+   "sessoes": 2,
+   "area": "boca",
+   "prof": [
+    "Dra. Herly Alencar"
+   ],
+   "termo": true,
+   "insumo": "Gel clareador 35%"
+  },
+  {
+   "nome": "Facetas em resina",
+   "cat": "est",
+   "preco": 650,
+   "dur": 90,
+   "retorno": 365,
+   "sessoes": 1,
+   "area": "boca",
+   "prof": [
+    "Dra. Herly Alencar"
+   ],
+   "termo": true,
+   "insumo": "Resina composta"
+  },
+  {
+   "nome": "Aparelho ortodôntico · instalação",
+   "cat": "orto",
+   "preco": 1500,
+   "dur": 90,
+   "retorno": 30,
+   "sessoes": 1,
+   "area": "boca",
+   "prof": [
+    "Dr. Henrique Sales"
+   ],
+   "termo": true,
+   "insumo": "Kit bráquetes metálicos"
+  },
+  {
+   "nome": "Manutenção ortodôntica",
+   "cat": "orto",
+   "preco": 150,
+   "dur": 30,
+   "retorno": 30,
+   "sessoes": 12,
+   "area": "boca",
+   "prof": [
+    "Dr. Henrique Sales"
+   ]
+  },
+  {
+   "nome": "Extração simples",
+   "cat": "imp",
+   "preco": 300,
+   "dur": 45,
+   "retorno": 7,
+   "sessoes": 1,
+   "area": "boca",
+   "prof": [
+    "Dra. Herly Alencar",
+    "Dr. Henrique Sales"
+   ],
+   "termo": true,
+   "insumo": "Anestésico lidocaína"
+  },
+  {
+   "nome": "Implante dentário",
+   "cat": "imp",
+   "preco": 3500,
+   "dur": 120,
+   "retorno": 180,
+   "sessoes": 2,
+   "area": "boca",
+   "prof": [
+    "Dra. Herly Alencar"
+   ],
+   "termo": true,
+   "insumo": "Implante cone morse"
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Resina composta A2",
+   "cat": "Restauradores",
+   "lote": "R2291",
+   "vence": 220,
+   "qtd": 14,
+   "min": 6,
+   "unid": "un",
+   "custo": 95
+  },
+  {
+   "item": "Anestésico lidocaína 2%",
+   "cat": "Anestésicos",
+   "lote": "L5530",
+   "vence": 120,
+   "qtd": 40,
+   "min": 20,
+   "unid": "tb",
+   "custo": 4
+  },
+  {
+   "item": "Gel clareador 35%",
+   "cat": "Clareamento",
+   "lote": "G0912",
+   "vence": 45,
+   "qtd": 3,
+   "min": 4,
+   "unid": "kit",
+   "custo": 180
+  },
+  {
+   "item": "Limas endodônticas",
+   "cat": "Endodontia",
+   "lote": "E3381",
+   "vence": 600,
+   "qtd": 8,
+   "min": 4,
+   "unid": "cx",
+   "custo": 120
+  },
+  {
+   "item": "Kit bráquetes metálicos",
+   "cat": "Ortodontia",
+   "lote": "O1174",
+   "vence": 900,
+   "qtd": 6,
+   "min": 3,
+   "unid": "kit",
+   "custo": 140
+  },
+  {
+   "item": "Implante cone morse",
+   "cat": "Implantes",
+   "lote": "I7720",
+   "vence": 700,
+   "qtd": 5,
+   "min": 3,
+   "unid": "un",
+   "custo": 650
+  },
+  {
+   "item": "Pasta profilática",
+   "cat": "Prevenção",
+   "lote": "P4410",
+   "vence": 300,
+   "qtd": 10,
+   "min": 4,
+   "unid": "pt",
+   "custo": 25
+  }
+ ],
+ "mensagensExtra": true,
+ "capa": {
+  "layout": "editorial",
+  "letra": "HA",
+  "selo": "Clínica odontológica · Henrique Jorge"
+ },
+ "lateral": "escura",
+ "fundo": "liso",
+ "instagram": "@dra.herliene_alencar",
+ "whatsapp": "(85) 98832-3784",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#17181C', s=d?'#AE876D':'#5E1220', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.svg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:13)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Clínica Dra. Herly Alencar</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">CLÍNICA ODONTOLÓGICA · HENRIQUE JORGE</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+</body>
+</html>
