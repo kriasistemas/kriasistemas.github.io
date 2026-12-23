@@ -4,6 +4,11 @@
   "empresa": "Amanda Hully — Estética Avançada",
   "modelo": "vivianne-braga"
  },
+ "bichomaniaoficial": {
+  "slug": "bichomania",
+  "empresa": "Bichomania Petshop",
+  "modelo": "pet-ville"
+ },
  "blades.needles": {
   "slug": "blades-needles",
   "empresa": "Blades Needles",
@@ -13,6 +18,11 @@
   "slug": "brooklyn-barbearia",
   "empresa": "Brooklyn Barbearia",
   "modelo": "divina-barbearia"
+ },
+ "doggatopetstoremc": {
+  "slug": "doggato",
+  "empresa": "Doggato Pet Store",
+  "modelo": "pet-ville"
  },
  "dra.herliene_alencar": {
   "slug": "herly-alencar",
@@ -44,10 +54,20 @@
   "empresa": "Karla Bessa",
   "modelo": "vivianne-braga"
  },
+ "odontosaude_bemestar": {
+  "slug": "odonto-saude",
+  "empresa": "Odonto Saúde & Bem Estar",
+  "modelo": "vivianne-braga"
+ },
  "sacharabelobelezaeestetica": {
   "slug": "sr-espaco-beleza",
   "empresa": "SR Espaço de Beleza e Estética (Sacha Rabelo)",
   "modelo": "paizinha-studio"
+ },
+ "spadoog_": {
+  "slug": "spa-doog",
+  "empresa": "Spa Doog",
+  "modelo": "pet-ville"
  },
  "topsorrisofortaleza": {
   "slug": "top-sorriso",

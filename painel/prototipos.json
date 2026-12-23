@@ -279,6 +279,34 @@
    "segmento": "Clínica de estética",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/herly-alencar/"
+  },
+  {
+   "slug": "bichomania",
+   "nome": "Bichomania Petshop",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/bichomania/"
+  },
+  {
+   "slug": "spa-doog",
+   "nome": "Spa Doog",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/spa-doog/"
+  },
+  {
+   "slug": "doggato",
+   "nome": "Doggato Pet Store",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/doggato/"
+  },
+  {
+   "slug": "odonto-saude",
+   "nome": "Odonto Saúde & Bem Estar",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/odonto-saude/"
   }
  ]
 }

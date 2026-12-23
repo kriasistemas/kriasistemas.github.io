@@ -1324,5 +1324,96 @@
   "gancho": "Vi que as aulas experimentais são marcadas pelo WhatsApp.",
   "canal": "whatsapp",
   "em": "2026-12-22"
+ },
+ "jancar.servicos_automotivos": {
+  "score": 42,
+  "prioridade": "baixa",
+  "motivo": "Oficina local com WhatsApp celular público, mas bio ainda não verificada e segmento sem agenda de profissionais.",
+  "dores": [
+   "orçamentos e ordens de serviço no papel",
+   "histórico de manutenção por carro",
+   "controle de peças e financeiro"
+  ],
+  "gancho": "Vi que a Jancar atende de segunda a sábado e recebe os clientes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-23"
+ },
+ "autocentersaofrancisco": {
+  "score": 38,
+  "prioridade": "baixa",
+  "motivo": "Oficina local, só telefone fixo público e bio não verificada.",
+  "dores": [
+   "ordens de serviço e orçamentos",
+   "lembrete de revisão dos clientes",
+   "estoque de peças"
+  ],
+  "gancho": "Vi que o Auto Center São Francisco atende na Av. Dom Manuel de segunda a sábado.",
+  "canal": "instagram",
+  "em": "2026-12-23"
+ },
+ "studioxmove": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Academia com horário longo e WhatsApp celular público; bio não verificada.",
+  "dores": [
+   "controle de alunos e planos",
+   "mensalidade atrasada",
+   "frequência e avaliações"
+  ],
+  "gancho": "Vi que a Studio X Move funciona das 5h às 23h e atende pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-23"
+ },
+ "guia_do_corpo": {
+  "score": 40,
+  "prioridade": "baixa",
+  "motivo": "Academia local com só telefone fixo público e bio não verificada.",
+  "dores": [
+   "controle de alunos e planos",
+   "mensalidade atrasada",
+   "matrículas e renovações"
+  ],
+  "gancho": "Vi que a Guia do Corpo abre às 5h e também no sábado.",
+  "canal": "instagram",
+  "em": "2026-12-23"
+ },
+ "clubcosmeticos": {
+  "score": 36,
+  "prioridade": "baixa",
+  "motivo": "Loja de maquiagem com WhatsApp público, mas varejo sem agenda e bio não verificada.",
+  "dores": [
+   "controle de estoque",
+   "vendas pelo WhatsApp sem registro",
+   "fidelização de clientes"
+  ],
+  "gancho": "Vi que a Club Cosméticos vende maquiagem e atende pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-23"
+ },
+ "chickenbrotherss": {
+  "score": 34,
+  "prioridade": "baixa",
+  "motivo": "Restaurante/delivery de poucos dias na semana, bio não verificada e segmento sem agenda.",
+  "dores": [
+   "pedidos de delivery pelo WhatsApp",
+   "controle de caixa",
+   "estoque de insumos"
+  ],
+  "gancho": "Vi que a Chicken Brother's abre de quinta a domingo em frente ao Liceu.",
+  "canal": "whatsapp",
+  "em": "2026-12-23"
+ },
+ "restauranteivan": {
+  "score": 30,
+  "prioridade": "baixa",
+  "motivo": "Self-service com só telefone fixo público, bio não verificada e segmento sem agenda.",
+  "dores": [
+   "controle de caixa do almoço",
+   "estoque e compras",
+   "pedidos para viagem"
+  ],
+  "gancho": "Vi que O Ivan serve self-service com comidas regionais no almoço.",
+  "canal": "instagram",
+  "em": "2026-12-23"
  }
 }
