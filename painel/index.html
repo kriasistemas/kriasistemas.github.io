@@ -905,7 +905,7 @@ function prosLeads(){
   const ids=new Set(); const base=[];
   S.pros.base.forEach(b=>{ if(b.id && !ids.has(b.id)){ ids.add(b.id); base.push(b); } });
   Object.values(man).forEach(m=>{ if(m && m.id && !m.removido && !ids.has(m.id)){ ids.add(m.id); base.push({...m, manual:true}); } });
-  return base.map(b=>{ const s=st[b.id]||{}; return {...b, ...(s.edit||{}), etapa:s.etapa||etapaInicial(b), st:s}; });
+  return base.map(b=>{ const s0=st[b.id]||{}; const s=(!s0.ia && b.ia)?{...s0, ia:b.ia}:s0; return {...b, ...(s0.edit||{}), etapa:s0.etapa||etapaInicial(b), st:s}; });
 }
 const prosCount = k => prosLeads().filter(l=>l.etapa===k).length;
 const ORD = ["reuniao","agendar","respondeu","apresentado","novo","enviada","fechado","perdido","descartado"];
@@ -934,7 +934,7 @@ function vProspeccao(){
   const allOpen = list.length && list.every(l=>S.openP.has(l.id));
   const semIA=all.filter(l=>!l.st?.ia && !["descartado","perdido","fechado"].includes(l.etapa)).length;
   const fus=all.filter(fuDue).length;
-  return header("Prospecção", `Empresas que o Muse encontrou no Instagram · ${upd}`, `<button class="btn ${semIA?"mint":""}" data-act="qualificar" ${S.agBusy.prosp?"disabled":""}>${S.agBusy.prosp?"Qualificando…":`✦ Qualificar com IA${semIA?` (${semIA})`:""}`}</button><a class="btn" href="${PROS_SHEET}" target="_blank" rel="noopener">Planilha ${ICON.ext}</a><button class="btn pri" data-act="pros-novo">${ICON.plus}Adicionar empresa</button>`) + `
+  return header("Prospecção", `Empresas que o Muse encontrou no Instagram · ${upd}`, `${agGratis()?"":`<button class="btn ${semIA?"mint":""}" data-act="qualificar" ${S.agBusy.prosp?"disabled":""}>${S.agBusy.prosp?"Qualificando…":`✦ Qualificar com IA${semIA?` (${semIA})`:""}`}</button>`}<a class="btn" href="${PROS_SHEET}" target="_blank" rel="noopener">Planilha ${ICON.ext}</a><button class="btn pri" data-act="pros-novo">${ICON.plus}Adicionar empresa</button>`) + `
   <div class="kpis">
     <div class="kpi hl"><div class="l">A enviar</div><div class="v">${cnt("novo")}</div><div class="h">${all.filter(l=>l.etapa==="novo"&&l.mensagem).length} com mensagem pronta</div></div>
     <div class="kpi"><div class="l">Aguardando resposta</div><div class="v">${cnt("enviada")}</div><div class="h">mensagens enviadas</div></div>
@@ -1021,6 +1021,40 @@ function ajusteModal(ctx, onSave){
 /* =================== Agentes de IA (servidor kria-agentes no Cloudflare) =================== */
 const AG_URL = "https://kria-agentes.kriasistemas.workers.dev";
 const FU_DIAS = 3, FU_MAX = 3;
+/* Modo grátis: sem chave da API, as mensagens são escritas numa conversa com o Claude (dentro do plano) e a qualificação roda na tarefa das 10h. */
+const agGratis = () => S.mode!=="demo" && S.ag.chave!==true;
+const KRIA_CTX = "Sou o Robson, da Kria (Fortaleza-CE). Faço sistemas sob medida para pequenos negócios: agenda online, controle de clientes e pacotes, comissão, financeiro e área do cliente, com a marca da empresa. Abordo empresas que achei no Instagram e mando as mensagens do meu próprio WhatsApp ou direct.";
+function promptMsg(l, para){
+  const s=l.st||{}; const ia=s.ia;
+  const hist=(s.msgs||[]).slice(-16).map(m=>`${m.de==="eu"?"Eu":"Empresa"} (${fmtDT(m.data)}): ${m.texto}`).join("\n");
+  const tarefa = para==="followup" ? `Escreva um follow-up curto (tentativa ${(s.fu||0)+1} de ${FU_MAX}). Eles estão sem responder há ${diasDesde(ultimoEnvio(l))} dias. Sem cobrança chata; traga um motivo novo para responder. Se não fizer mais sentido insistir, me diga.`
+    : para==="responder" ? `A empresa respondeu (última mensagem dela no histórico). Leia o que ela quer, responda dúvidas ou objeções com honestidade e, se fizer sentido, proponha uma apresentação de 15 minutos num destes horários: ${horariosLivres().slice(0,4).map(h=>h.txt).join(", ")}. Não invente preço; diga que depende do que precisam e que mostro na apresentação.`
+    : `Escreva a primeira mensagem de abordagem. Curta, humana, nada de cara de propaganda, com um gancho específico do negócio deles${l.prototipo?" e o link do protótipo que já fiz com a marca deles":""}.`;
+  return `${KRIA_CTX}
+
+Empresa: ${l.empresa}${l.instagram?` (${l.instagram})`:""}
+Segmento: ${l.segmento||"-"} · ${l.cidade||"Fortaleza"}${l.seguidores?` · ${l.seguidores} seguidores`:""}
+O que o Muse viu no perfil: ${l.sinal||"-"}${ia?`\nAnálise do Prospector (nota ${ia.score}): ${ia.motivo} Dores prováveis: ${(ia.dores||[]).join(", ")}. Gancho: ${ia.gancho}`:""}${l.prototipo?`\nProtótipo: ${l.prototipo}`:""}${l.mensagem&&!(s.msgs||[]).length?`\nSugestão do Muse: ${l.mensagem}`:""}
+Canal: ${waNum(l.whatsapp)?"WhatsApp":"direct do Instagram"}${hist?`\n\nConversa até agora:\n${hist}`:""}
+
+${tarefa}
+Responda só com a mensagem pronta para colar (tom de WhatsApp, português do Brasil, até 4 linhas) e, abaixo, 2 alternativas curtas.`;
+}
+function claudeMsgModal(l, para){
+  const tit={abertura:"Primeira mensagem",responder:"Resposta para a empresa",followup:"Follow-up"}[para]||"Mensagem";
+  const txt=promptMsg(l,para);
+  modal(`<h3>✦ ${tit} com o Claude</h3><p>${esc(l.empresa)} · grátis, dentro do seu plano.</p>
+   <ol style="margin:0 0 12px 18px;padding:0;font-size:13.5px;line-height:1.6"><li>Toque em <b>Abrir no Claude</b>: a conversa já vai com a empresa, o histórico e o pedido.</li><li>Copie a mensagem que eu escrever e cole aqui embaixo.</li></ol>
+   <div class="pbtns" style="margin-bottom:12px"><button class="btn pri" data-m="abrir">Abrir no Claude ${ICON.ext}</button><button class="btn" data-m="copiar">${ICON.copy}Só copiar o pedido</button></div>
+   <div class="f"><label>Mensagem que o Claude escreveu</label><textarea id="cm" style="min-height:110px" placeholder="Cole aqui. Se vierem alternativas, deixe só a que você vai mandar."></textarea></div>
+   <div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn mint" data-m="ok">Usar esta mensagem</button></div>`);
+  const mb=$("#mbox");
+  mb.querySelector('[data-m=abrir]').onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); }catch{} window.open("https://claude.ai/new?q="+encodeURIComponent(txt),"_blank","noopener"); };
+  mb.querySelector('[data-m=copiar]').onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("Pedido copiado: cole numa conversa com o Claude"); }catch{ toast("Não consegui copiar"); } };
+  mb.querySelector('[data-m=ok]').onclick=async()=>{ const m=$("#cm").value.trim(); if(!m) return toast("Cole a mensagem que o Claude escreveu");
+    closeModal(); if(S.rascMem) delete S.rascMem[l.id];
+    await saveLead(l.id,{rascunho:{para, mensagem:m, alternativas:[], analise:"", etapa_sugerida:para==="responder"?"agendar":"", reuniao:para==="responder"?{propor:true}:null, encerrar:false, em:nowISO(), via:"chat"}}); };
+}
 async function agStatus(){ try{ const r=await fetch(AG_URL+"/?t="+Date.now(),{cache:"no-store"}); const j=await r.json(); S.ag={status:"on", chave:!!j.chave}; }catch{ S.ag={status:"off", chave:null}; } if(S.mode!=="login" && $("#root .app")) render(); }
 async function agente(nome, dados){
   if(S.mode==="demo") return agenteDemo(nome,dados);
@@ -1055,6 +1089,7 @@ function leadParaIA(l){ return {id:l.id, empresa:l.empresa, segmento:l.segmento,
 async function qualificarTodos(){
   const fila=prosLeads().filter(l=>!l.st?.ia && !["descartado","perdido","fechado"].includes(l.etapa));
   if(!fila.length) return toast("Todas as empresas já foram qualificadas");
+  if(agGratis()) return toast("A qualificação roda sozinha de segunda a sexta às 10h, junto com a lista do Muse");
   S.agBusy.prosp=true; render(); let feitos=0;
   try{
     for(let i=0;i<fila.length;i+=12){
@@ -1070,6 +1105,7 @@ async function qualificarTodos(){
 }
 async function agMensagem(id, para){
   const l=prosLeads().find(x=>x.id===id); if(!l) return; const s=l.st||{};
+  if(agGratis()) return claudeMsgModal(l, para);
   S.agBusy[id]=true; render();
   try{
     let r;
@@ -1123,8 +1159,7 @@ function agBox(l){
   const semAg = S.mode==="firebase" && S.ag.status==="on" && S.ag.chave===false;
   return `<div class="ag ${busy?"ag-busy":""}">
     <div class="ag-h"><b><span class="ag-spark">✦</span> Agentes</b>${ia?`<span class="score ${sc}">★ ${ia.score}</span><span class="sub" style="margin:0;font-size:12px">${esc(ia.prioridade)}</span>`:""}<span class="sp" style="flex:1"></span>${busy?`<span class="sub" style="margin:0;font-size:12px">pensando…</span>`:""}</div>
-    ${semAg?`<div class="fu-due">A chave da API do Claude ainda não foi colocada no servidor. Veja em Integrações.</div>`:""}
-    ${ia?`<div style="font-size:13px;line-height:1.5"><b>Prospector:</b> ${esc(ia.motivo)}${ia.gancho?`<div class="sub" style="margin:4px 0 0">Gancho: “${esc(ia.gancho)}”</div>`:""}</div>${(ia.dores||[]).length?`<div class="dores">${ia.dores.map(d=>`<span>${esc(d)}</span>`).join("")}</div>`:""}`:`<div class="sub" style="margin:0;font-size:12.5px">Ainda não qualificada. Use “Qualificar com IA” no topo da Prospecção.</div>`}
+    ${ia?`<div style="font-size:13px;line-height:1.5"><b>Prospector:</b> ${esc(ia.motivo)}${ia.gancho?`<div class="sub" style="margin:4px 0 0">Gancho: “${esc(ia.gancho)}”</div>`:""}</div>${(ia.dores||[]).length?`<div class="dores">${ia.dores.map(d=>`<span>${esc(d)}</span>`).join("")}</div>`:""}`:`<div class="sub" style="margin:0;font-size:12.5px">Ainda não qualificada. ${agGratis()?"Entra na qualificação das 10h.":"Use “Qualificar com IA” no topo da Prospecção."}</div>`}
     ${(s.msgs||[]).length?`<div class="conv">${s.msgs.map(m=>`<div class="bal ${m.de==="eu"?"eu":"cli"}">${esc(m.texto)}<small>${m.de==="eu"?(m.tipo==="followup"?"follow-up":"você"):esc(String(l.empresa).split(" ")[0])} · ${esc(fmtDT(m.data))}</small></div>`).join("")}</div>`:""}
     ${due?`<div class="fu-due">Sem resposta há ${dias} dias · follow-up ${(s.fu||0)+1} de ${FU_MAX}<span class="sp" style="flex:1"></span><button class="btn xs pri" data-agf="${id}">✦ Gerar follow-up</button></div>`:""}
     ${r&&r.mensagem?`<div class="rasc">
@@ -1336,13 +1371,14 @@ function vIntegracoes(){
   const c=Gota.cfg(); const custom=!!(S.config.gota&&S.config.gota.firebaseConfig);
   const stTxt={off:"Não configurada",login:"Aguardando login",loading:"Conectando…",on:"Conectado",erro:"Erro"}[S.gota.status]||"—";
   const fld=(k,l,ph,hint="")=>`<div class="f"><label>${l}</label><input data-g="${k}" value="${esc(c[k]??"")}" placeholder="${esc(ph)}">${hint?`<span class="hint">${hint}</span>`:""}</div>`;
-  const agSt = S.ag.status==="off" ? ["f-atrasado","Servidor fora do ar"] : S.ag.chave===false ? ["p-analise","Falta a chave da API"] : S.ag.status==="on" ? ["f-pago","Conectado"] : ["p-analise","Verificando…"];
+  const agSt = S.ag.chave===true ? ["f-pago","API conectada"] : ["f-pago","Modo grátis"]; const _x = S.ag.status==="off" ? ["f-atrasado","Servidor fora do ar"] : S.ag.chave===false ? ["p-analise","Falta a chave da API"] : S.ag.status==="on" ? ["f-pago","Conectado"] : ["p-analise","Verificando…"];
   return header("Integrações","Conexões do sistema Kria com os seus outros sistemas") + `
   <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>✦ Agentes de IA (Claude)</h3><span class="pill ${agSt[0]}">${agSt[1]}</span></div>
    <div class="pad" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.55">
     <div><b>Prospector</b> qualifica e prioriza o que o Muse traz · <b>Mensagens</b> escreve a abordagem, responde dúvidas e objeções e propõe a reunião · <b>Follow-up</b> prepara a próxima mensagem para quem não respondeu em ${FU_DIAS} dias. O <b>Construtor</b> de protótipos roda nas tarefas do Claude, de segunda a sexta às 10h.</div>
     <div class="sub" style="margin:0">Servidor: <span class="mono">${esc(AG_URL)}</span> (Cloudflare, conta da Kria). Ele só atende este painel logado com kriasistemas@gmail.com.</div>
-    ${S.ag.chave===false?`<div class="box" style="margin:0"><b>Para ligar os agentes (uma vez só):</b><ol style="margin:6px 0 0 18px;padding:0"><li>Em <b>console.anthropic.com</b>, entre, coloque crédito em Billing e crie uma chave em <b>API Keys</b>.</li><li>No <b>Cloudflare</b> (conta kriasistemas) abra <b>Workers e Pages › kria-agentes › Settings › Variables and Secrets › Add</b>, tipo <b>Secret</b>, nome <span class="mono">ANTHROPIC_API_KEY</span>, cole a chave e salve.</li><li>Volte aqui e toque em <b>Testar</b>.</li></ol></div>`:""}
+    ${S.ag.chave!==true?`<div class="box" style="margin:0;border-color:color-mix(in srgb,var(--mint-d) 45%,var(--line2))"><b>Modo grátis ativo.</b> O Prospector roda na tarefa das 10h (nota, motivo e gancho de cada empresa). Mensagens e follow-up abrem uma conversa com o Claude já com tudo preenchido; você cola a mensagem de volta e envia do seu WhatsApp. Nada é cobrado à parte.</div>`:""}
+    ${S.ag.chave===false?`<details class="box" style="margin:0"><summary style="cursor:pointer;font-weight:800">Opcional: gerar direto no painel (API paga, ~R$ 30 a 60/mês)</summary><ol style="margin:6px 0 0 18px;padding:0"><li>Em <b>console.anthropic.com</b>, entre, coloque crédito em Billing e crie uma chave em <b>API Keys</b>.</li><li>No <b>Cloudflare</b> (conta kriasistemas) abra <b>Workers e Pages › kria-agentes › Settings › Variables and Secrets › Add</b>, tipo <b>Secret</b>, nome <span class="mono">ANTHROPIC_API_KEY</span>, cole a chave e salve.</li><li>Volte aqui e toque em <b>Testar</b>.</li></ol></details>`:""}
     <div><button class="btn sm" data-act="ag-testar">Testar agentes</button></div>
    </div></div>
   <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Gōta · assinaturas das líderes</h3><span class="pill ${S.gota.status==="on"?"f-pago":S.gota.status==="erro"?"f-atrasado":"p-analise"}">${stTxt}</span></div>

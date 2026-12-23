@@ -105,6 +105,14 @@ def main():
         if p:
             o["prototipo"] = f"https://kriasistemas.github.io/{p}/"
         leads.append(o)
+    # Qualificação do Prospector (feita pelo Claude na tarefa das 10h): nota, motivo, dores, gancho.
+    try:
+        ia = json.load(open(os.path.join(RAIZ, "tools", "prospeccao-ia.json"), encoding="utf-8"))
+    except Exception:
+        ia = {}
+    for o in leads:
+        if o["id"] in ia:
+            o["ia"] = ia[o["id"]]
     agora = datetime.now(timezone(timedelta(hours=-3))).isoformat(timespec="seconds")
     json.dump({"atualizado": agora, "fonte": "Planilha Kria — Prospecção (Muse)", "leads": leads},
               open(SAIDA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
