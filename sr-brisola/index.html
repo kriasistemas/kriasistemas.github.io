@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#27190C">
+<title>Sr. Brisola · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.svg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "sr-brisola",
+ "seg": "barbearia",
+ "ocupacao": 0.62,
+ "nome": "Sr. Brisola",
+ "saudacao": "equipe Sr. Brisola",
+ "frase": "Seu horário, seu barbeiro, seu estilo.",
+ "endereco": "Fortaleza",
+ "loginDemo": "recepcao@srbrisola.com.br",
+ "qtdPacientes": 74,
+ "publicoMasc": 0.96,
+ "abreAs": 8,
+ "fechaAs": 20,
+ "sabadoAte": 19,
+ "fotoTom": 36,
+ "nomeExemplo": "Rafael",
+ "termoPaciente": {
+  "singular": "Cliente",
+  "plural": "Clientes",
+  "genero": "o"
+ },
+ "avatarCores": [
+  "#2B2A27",
+  "#8A6A2B",
+  "#4D4A44",
+  "#6B5531",
+  "#3B3F45",
+  "#7A6A4F",
+  "#1F1E1C"
+ ],
+ "capa": {
+  "layout": "listras",
+  "marca": "<img src=\"logo.svg\" alt=\"\" style=\"width:100%;height:100%;object-fit:cover;border-radius:50%\">",
+  "palavra": "BARBER SHOP"
+ },
+ "lateral": "escura",
+ "fundo": "pontos",
+ "planos": [
+  {
+   "nome": "Clube Sr. Brisola · Corte",
+   "preco": 119,
+   "usos": 4,
+   "desc": "Até 4 cortes por mês"
+  },
+  {
+   "nome": "Clube Sr. Brisola · Corte + Barba",
+   "preco": 199,
+   "usos": 4,
+   "desc": "Até 4 cortes e 4 barbas por mês"
+  },
+  {
+   "nome": "Clube Sr. Brisola · Barba",
+   "preco": 99,
+   "usos": 4,
+   "desc": "Até 4 barbas por mês"
+  }
+ ],
+ "adesaoPlano": 0.34,
+ "anamnese": [
+  [
+   "Corte de sempre",
+   [
+    "Degradê navalhado, zero na lateral",
+    "Social na tesoura",
+    "Low fade com risquinho",
+    "Americano, máquina 2 nas laterais",
+    "Mid fade, topo texturizado"
+   ]
+  ],
+  [
+   "Barba",
+   [
+    "Desenhada na navalha, contorno alto",
+    "Só aparar e alinhar",
+    "Barba cheia, só hidratar",
+    "Não usa barba"
+   ]
+  ],
+  [
+   "Finalização",
+   [
+    "Pomada matte",
+    "Pomada com brilho",
+    "Sem produto",
+    "Pó texturizador"
+   ]
+  ],
+  [
+   "Sobrancelha",
+   [
+    "Faz junto com o corte",
+    "Não faz"
+   ]
+  ],
+  [
+   "Pele",
+   [
+    "Sensível à navalha, pós-barba sem álcool",
+    "Normal",
+    "Foliculite na nuca, cuidado"
+   ]
+  ],
+  [
+   "Enquanto espera",
+   [
+    "Café",
+    "Cerveja gelada",
+    "Água",
+    "Refrigerante"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Degradê navalhado, zero nas laterais e tesoura no topo. Pediu a franja um pouco maior da próxima vez.",
+  "Corte de sempre. Barba desenhada com toalha quente.",
+  "Ajustei o pezinho e o contorno da barba. Volta em 15 dias.",
+  "Pigmentação leve na barba, ficou natural. Cliente aprovou."
+ ],
+ "mensagens": [
+  {
+   "t": "Confirmação do horário",
+   "q": "Um dia antes",
+   "txt": "Fala, {nome}! Amanhã tem horário marcado aqui na {clinica}. Responde SIM pra confirmar. Se não der, avisa que a gente remarca."
+  },
+  {
+   "t": "Tá na hora do corte",
+   "q": "20 dias depois do último corte",
+   "txt": "{nome}, já são uns 20 dias do último corte. Bora deixar na régua? Tenho horário essa semana."
+  },
+  {
+   "t": "Clube · renovação",
+   "q": "3 dias antes de renovar",
+   "txt": "{nome}, seu plano do clube renova dia 10. Qualquer coisa é só chamar."
+  },
+  {
+   "t": "Aniversário",
+   "q": "No dia",
+   "txt": "Parabéns, {nome}! Seu presente tá aqui: a barba desse mês é por nossa conta."
+  },
+  {
+   "t": "Avaliação no Google",
+   "q": "Depois da 1ª visita",
+   "txt": "{nome}, curtiu o corte? Deixa uma avaliação rapidinha no Google, ajuda demais a barbearia."
+  }
+ ],
+ "presenteAniv": "a barba desse mês por nossa conta",
+ "recursos": {
+  "termos": false,
+  "loja": true
+ },
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#FAF8F5",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#EAE1D9",
+   "line2": "#F2EDE8",
+   "tint": "#F3EEEA",
+   "primary": "#8A5A2B",
+   "on-primary": "#FFFFFF",
+   "accent": "#8A5A2B",
+   "on-accent": "#FFFFFF",
+   "side": "#27190C",
+   "side-ink": "#FFFFFF",
+   "r": "6px",
+   "r-sm": "4px",
+   "f-ui": "'Barlow',system-ui,sans-serif",
+   "f-disp": "'Barlow Condensed',sans-serif",
+   "w-disp": "700",
+   "h1": "40px",
+   "f-num": "'Barlow Condensed',sans-serif",
+   "w-num": "700",
+   "ls-disp": ".01em"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Rafael Lima",
+   "funcao": "Barbeiro · dono",
+   "cor": "#151412",
+   "comissao": 0
+  },
+  {
+   "nome": "Wesley Brito",
+   "funcao": "Barbeiro",
+   "cor": "#A97C1E",
+   "comissao": 0.45
+  },
+  {
+   "nome": "Kaio Nogueira",
+   "funcao": "Barbeiro",
+   "cor": "#4D4A44",
+   "comissao": 0.45
+  },
+  {
+   "nome": "Breno Sales",
+   "funcao": "Barbeiro",
+   "cor": "#7A6A4F",
+   "comissao": 0.45
+  }
+ ],
+ "categorias": [
+  {
+   "k": "cab",
+   "l": "Cabelo",
+   "cor": "#151412"
+  },
+  {
+   "k": "bar",
+   "l": "Barba",
+   "cor": "#A97C1E"
+  },
+  {
+   "k": "qui",
+   "l": "Química",
+   "cor": "#6B7A8F"
+  },
+  {
+   "k": "out",
+   "l": "Outros",
+   "cor": "#8A8172"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Corte",
+   "cat": "cab",
+   "preco": 50,
+   "dur": 40,
+   "retorno": 21,
+   "area": "cabelo",
+   "freq": 6
+  },
+  {
+   "nome": "Corte + barba",
+   "cat": "cab",
+   "preco": 85,
+   "dur": 60,
+   "retorno": 21,
+   "area": "cabelo",
+   "freq": 5
+  },
+  {
+   "nome": "Barba",
+   "cat": "bar",
+   "preco": 40,
+   "dur": 30,
+   "retorno": 14,
+   "area": "cabelo",
+   "freq": 3
+  },
+  {
+   "nome": "Corte kids",
+   "cat": "cab",
+   "preco": 45,
+   "dur": 30,
+   "retorno": 30,
+   "area": "cabelo",
+   "freq": 1.5
+  },
+  {
+   "nome": "Pigmentação",
+   "cat": "qui",
+   "preco": 35,
+   "dur": 20,
+   "area": "cabelo",
+   "freq": 1
+  },
+  {
+   "nome": "Luzes / platinado",
+   "cat": "qui",
+   "preco": 150,
+   "dur": 120,
+   "retorno": 45,
+   "area": "cabelo",
+   "freq": 0.5
+  },
+  {
+   "nome": "Selagem",
+   "cat": "qui",
+   "preco": 110,
+   "dur": 60,
+   "retorno": 60,
+   "area": "cabelo",
+   "freq": 0.6
+  },
+  {
+   "nome": "Sobrancelha",
+   "cat": "out",
+   "preco": 20,
+   "dur": 15,
+   "area": "cabelo",
+   "freq": 1.5
+  },
+  {
+   "nome": "Hidratação de barba",
+   "cat": "bar",
+   "preco": 30,
+   "dur": 20,
+   "area": "cabelo",
+   "freq": 1
+  }
+ ],
+ "loja": [
+  {
+   "nome": "Pomada matte",
+   "desc": "Efeito seco, fixação forte",
+   "preco": 55,
+   "est": 18
+  },
+  {
+   "nome": "Óleo para barba",
+   "desc": "Amadeirado · 30 ml",
+   "preco": 45,
+   "est": 12
+  },
+  {
+   "nome": "Minoxidil",
+   "desc": "Para falhas na barba",
+   "preco": 79,
+   "est": 4
+  },
+  {
+   "nome": "Cerveja long neck",
+   "desc": "Gelada, no balcão",
+   "preco": 12,
+   "est": 48
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Lâmina descartável (caixa 100)",
+   "cat": "Uso",
+   "lote": "LM2211",
+   "vence": 700,
+   "qtd": 3,
+   "min": 4,
+   "unid": "cx",
+   "custo": 38
+  },
+  {
+   "item": "Pomada matte (revenda)",
+   "cat": "Revenda",
+   "lote": "PM0716",
+   "vence": 400,
+   "qtd": 18,
+   "min": 8,
+   "unid": "un",
+   "custo": 24
+  },
+  {
+   "item": "Pó descolorante",
+   "cat": "Química",
+   "lote": "PD3390",
+   "vence": 42,
+   "qtd": 2,
+   "min": 2,
+   "unid": "pct",
+   "custo": 36
+  },
+  {
+   "item": "Pós-barba sem álcool",
+   "cat": "Uso",
+   "lote": "PB1002",
+   "vence": 260,
+   "qtd": 6,
+   "min": 3,
+   "unid": "fr",
+   "custo": 22
+  },
+  {
+   "item": "Minoxidil (revenda)",
+   "cat": "Revenda",
+   "lote": "MX7781",
+   "vence": 180,
+   "qtd": 4,
+   "min": 6,
+   "unid": "fr",
+   "custo": 41
+  }
+ ],
+ "instagram": "@sr.brisola_",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#17181C', s=d?'#8A5A2B':'#8A5A2B', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.svg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:18)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Sr. Brisola</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">BARBEARIA · FORTALEZA</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+</body>
+</html>

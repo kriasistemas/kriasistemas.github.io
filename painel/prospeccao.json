@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T10:16:20-03:00",
+ "atualizado": "2026-12-23T14:38:56-03:00",
  "fonte": "Planilha Kria — Prospecção (Muse)",
  "leads": [
   {
@@ -521,6 +521,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "clinicacariavasconcelos_",
+   "prototipo": "https://kriasistemas.github.io/dra-caria-vasconcelos/",
    "ia": {
     "score": 17,
     "prioridade": "baixa",
@@ -548,6 +549,7 @@
    "mensagem": "Olá, equipe Beauty Conceito! Sou o Robson, da Kria, aqui de Fortaleza. Com salão e estética na Aldeota, como fica hoje a agenda de cada profissional, os pacotes e o financeiro? Se fizer sentido, mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "beautyconceito",
+   "prototipo": "https://kriasistemas.github.io/beauty-conceito/",
    "ia": {
     "score": 51,
     "prioridade": "média",
@@ -573,6 +575,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "complexosc_",
+   "prototipo": "https://kriasistemas.github.io/complexo-sc/",
    "ia": {
     "score": 27,
     "prioridade": "baixa",
@@ -598,6 +601,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "darlingclinica",
+   "prototipo": "https://kriasistemas.github.io/darling-instituto/",
    "ia": {
     "score": 27,
     "prioridade": "baixa",
@@ -686,6 +690,7 @@
    "mensagem": "Oi, Larissa! Sou o Robson, da Kria, aqui de Fortaleza. Com o método LF Relax e atendimento só feminino, como você controla hoje a agenda, as sessões dos pacotes e o financeiro? Posso te mostrar em janeiro, em 15 minutos, como isso fica organizado num sistema só?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "larissaf.estetica_",
+   "prototipo": "https://kriasistemas.github.io/larissa-felipio/",
    "ia": {
     "score": 61,
     "prioridade": "média",
@@ -859,6 +864,7 @@
    "mensagem": "Oi, pessoal da Old Cut! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda de cada barbeiro, dos clientes/pacotes e das comissões? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só no celular?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "barbershopoldcut",
+   "prototipo": "https://kriasistemas.github.io/barber-shop-old-cut/",
    "ia": {
     "score": 65,
     "prioridade": "média",
@@ -940,6 +946,7 @@
    "mensagem": "Oi, pessoal da 23 de Julho! Sou o Robson, da Kria, aqui de Fortaleza. No Centro, o fluxo de clientes pede agenda bem controlada — hoje a agenda de cada barbeiro, os pacotes e as comissões ficam onde? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "barbearia23dejulho",
+   "prototipo": "https://kriasistemas.github.io/barbearia-23-de-julho/",
    "ia": {
     "score": 65,
     "prioridade": "média",
@@ -964,6 +971,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "portellasbarbearia",
+   "prototipo": "https://kriasistemas.github.io/portellas-barbearia/",
    "ia": {
     "score": 43,
     "prioridade": "baixa",
@@ -990,6 +998,7 @@
    "mensagem": "Oi, equipe Sr. Brisola! Sou o Robson, da Kria, aqui de Fortaleza. Com equipe de profissionais, como vocês organizam hoje a agenda de cada um, os clientes e o fechamento das comissões? Posso mostrar em janeiro, em 15 minutos, como isso fica num sistema só no celular?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "sr.brisola_",
+   "prototipo": "https://kriasistemas.github.io/sr-brisola/",
    "ia": {
     "score": 61,
     "prioridade": "média",
@@ -1017,6 +1026,7 @@
    "mensagem": "Oi, pessoal da Barber Life! Sou o Robson, da Kria, aqui de Fortaleza. Com a barbearia na Monsenhor Tabosa aberta de segunda a sábado, como vocês controlam hoje a agenda, os pacotes e as comissões? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "barbeariabarberlifefortaleza",
+   "prototipo": "https://kriasistemas.github.io/barber-life-fortaleza/",
    "ia": {
     "score": 43,
     "prioridade": "baixa",
@@ -1044,6 +1054,7 @@
    "mensagem": "Oi, pessoal da Barber Home! Sou o Robson, da Kria, aqui de Fortaleza. Com a barbearia aberta todos os dias, como fica hoje o controle da agenda, dos clientes/pacotes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "barber.home.oficial",
+   "prototipo": "https://kriasistemas.github.io/barber-home/",
    "ia": {
     "score": 39,
     "prioridade": "baixa",
@@ -1069,6 +1080,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "aleclubbarber",
+   "prototipo": "https://kriasistemas.github.io/ale-club-barber/",
    "ia": {
     "score": 39,
     "prioridade": "baixa",
@@ -1093,6 +1105,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "spapetderme",
+   "prototipo": "https://kriasistemas.github.io/spa-pet-derme/",
    "ia": {
     "score": 39,
     "prioridade": "baixa",
@@ -1150,6 +1163,7 @@
    "mensagem": "Olá, equipe ParaPatas! Sou o Robson, da Kria, aqui de Fortaleza. Juntando clínica veterinária e petshop, a agenda de consultas e banhos, os pacotes e o financeiro ficam controlados onde hoje? Mostro em janeiro, em 15 minutos, um sistema sob medida pra organizar tudo num lugar só.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "parapatas.fortal",
+   "prototipo": "https://kriasistemas.github.io/parapatas/",
    "ia": {
     "score": 65,
     "prioridade": "média",
@@ -1176,6 +1190,7 @@
    "mensagem": "Oi, equipe Planeta Animal! Sou o Robson, da Kria, aqui de Fortaleza. Com loja completa e banho e tosa, como fica hoje o controle da agenda, dos pacotes, do estoque e do financeiro? Posso mostrar em janeiro, em 15 minutos, como juntar isso num sistema só?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "planetaanimal.petshop",
+   "prototipo": "https://kriasistemas.github.io/planeta-animal/",
    "ia": {
     "score": 61,
     "prioridade": "média",
@@ -1202,6 +1217,7 @@
    "mensagem": "Olá, equipe Pet Center Oliveira! Sou o Robson, da Kria, aqui de Fortaleza. Com clínica e petshop em Maracanaú, a agenda, os retornos dos pets e o financeiro ficam onde hoje? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo organizado no celular.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "reserva_petcenter",
+   "prototipo": "https://kriasistemas.github.io/pet-center-oliveira/",
    "ia": {
     "score": 61,
     "prioridade": "média",
@@ -1227,6 +1243,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "deboralima_banhoetosa",
+   "prototipo": "https://kriasistemas.github.io/debora-lima-banho-e-tosa/",
    "ia": {
     "score": 39,
     "prioridade": "baixa",
@@ -1252,6 +1269,7 @@
    "prioridade": "baixa",
    "statusPlanilha": "novo",
    "id": "vianaspetshop",
+   "prototipo": "https://kriasistemas.github.io/vianas-pet-shop/",
    "ia": {
     "score": 39,
     "prioridade": "baixa",
@@ -1276,6 +1294,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "allineg_estetica",
+   "prototipo": "https://kriasistemas.github.io/alline-g-estetica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1300,6 +1319,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "draguadalupebessa",
+   "prototipo": "https://kriasistemas.github.io/dra-guadalupe-bessa/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1324,6 +1344,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "evelanesousaestetica",
+   "prototipo": "https://kriasistemas.github.io/evelane-sousa-estetica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1348,6 +1369,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "amandareis.esteticaemicro",
+   "prototipo": "https://kriasistemas.github.io/amanda-reis-estetica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1372,6 +1394,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "dra.alynebernardino",
+   "prototipo": "https://kriasistemas.github.io/dra-alyne-bernardino/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1396,6 +1419,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "drabyancafernandes",
+   "prototipo": "https://kriasistemas.github.io/dra-byanca-fernandes/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1420,6 +1444,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "dra.marinamarinho",
+   "prototipo": "https://kriasistemas.github.io/dra-marina-marinho/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1444,6 +1469,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "dra.robertakmaia",
+   "prototipo": "https://kriasistemas.github.io/dra-roberta-k-maia/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1468,6 +1494,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "dra.luizafigueiredo",
+   "prototipo": "https://kriasistemas.github.io/dra-luiza-figueiredo/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1492,6 +1519,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "dra.leidianecosta",
+   "prototipo": "https://kriasistemas.github.io/dra-leidiane-costa/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1516,6 +1544,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "dra.camilaguiar",
+   "prototipo": "https://kriasistemas.github.io/dra-camila-aguiar/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1540,6 +1569,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "drarenatagioia",
+   "prototipo": "https://kriasistemas.github.io/dra-renata-gioia/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1564,6 +1594,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "hcclinicaestetica",
+   "prototipo": "https://kriasistemas.github.io/hc-clinica-estetica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1588,6 +1619,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinicalmestetica",
+   "prototipo": "https://kriasistemas.github.io/lm-estetica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1612,6 +1644,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinicaiomarasantos",
+   "prototipo": "https://kriasistemas.github.io/clinica-iomara-santos/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1636,6 +1669,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "casarory_belezaintegrativa",
+   "prototipo": "https://kriasistemas.github.io/casa-rory-beleza-integrativa/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1660,6 +1694,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "rpesteticaehair",
+   "prototipo": "https://kriasistemas.github.io/rp-estetica-e-hair/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1684,6 +1719,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinicaesteticadiamonds",
+   "prototipo": "https://kriasistemas.github.io/diamonds-clinica-estetica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1708,6 +1744,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "esteticapaulinamoura",
+   "prototipo": "https://kriasistemas.github.io/estetica-paulina-moura/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1732,6 +1769,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "laralimaestetica",
+   "prototipo": "https://kriasistemas.github.io/lara-lima-estetica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1756,6 +1794,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinicacynthiacmagalhaes",
+   "prototipo": "https://kriasistemas.github.io/clinica-cynthia-magalhaes/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1780,6 +1819,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinica_alanamorais",
+   "prototipo": "https://kriasistemas.github.io/clinica-alana-morais/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1804,6 +1844,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "somosgclinic",
+   "prototipo": "https://kriasistemas.github.io/g-clinic/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1828,6 +1869,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "abesteticamaracanau",
+   "prototipo": "https://kriasistemas.github.io/ab-estetica-maracanau/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1852,6 +1894,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "irissouza_clinic",
+   "prototipo": "https://kriasistemas.github.io/iris-souza-clinic/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1876,6 +1919,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "maitegomes_esteticista",
+   "prototipo": "https://kriasistemas.github.io/maite-gomes-esteticista/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1900,6 +1944,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "madamefoxbeauty",
+   "prototipo": "https://kriasistemas.github.io/madame-fox-beauty/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1924,6 +1969,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "sublimecareclinic",
+   "prototipo": "https://kriasistemas.github.io/sublime-care-clinic/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1948,6 +1994,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinicalunive",
+   "prototipo": "https://kriasistemas.github.io/clinica-lunive/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1972,6 +2019,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinicamanuarruda",
+   "prototipo": "https://kriasistemas.github.io/clinica-manu-arruda/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -1996,6 +2044,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "harmmusclinica",
+   "prototipo": "https://kriasistemas.github.io/harmmus-clinica/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -2020,6 +2069,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "belleclinicc",
+   "prototipo": "https://kriasistemas.github.io/belle-clinic/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -2044,6 +2094,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "faceliftclinic_",
+   "prototipo": "https://kriasistemas.github.io/facelift-clinic/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -2068,6 +2119,7 @@
    "prioridade": "a verificar",
    "statusPlanilha": "novo",
    "id": "clinicadarlingeusebio",
+   "prototipo": "https://kriasistemas.github.io/clinica-darling-eusebio/",
    "ia": {
     "score": 47,
     "prioridade": "média",
@@ -2496,6 +2548,7 @@
    "mensagem": "Oi, João! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da sua agenda, dos clientes/pacotes e do financeiro da barbearia? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só no celular?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "joaobarbeirof",
+   "prototipo": "https://kriasistemas.github.io/barbearia-joao-barbeiro/",
    "ia": {
     "score": 66,
     "prioridade": "média",
@@ -2523,6 +2576,7 @@
    "mensagem": "Oi, equipe Tchutchucao! Sou o Robson, da Kria, aqui de Fortaleza. Com banho e tosa, ração e acessórios, como vocês controlam hoje a agenda dos banhos, os pacotes, o estoque e o financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra juntar tudo num lugar só.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "tchutchucaodrespet",
+   "prototipo": "https://kriasistemas.github.io/tchutchucao-dress-pet-shop/",
    "ia": {
     "score": 66,
     "prioridade": "média",
@@ -2550,6 +2604,7 @@
    "mensagem": "Olá, equipe ZeloPet! Sou o Robson, da Kria, aqui de Fortaleza. Juntando clínica veterinária e pet shop, a agenda de consultas e banhos e o financeiro ficam onde hoje? Posso mostrar em janeiro, em 15 minutos, como organizar tudo num sistema só?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "zelopet_clinic",
+   "prototipo": "https://kriasistemas.github.io/zelopet/",
    "ia": {
     "score": 66,
     "prioridade": "média",
@@ -2577,6 +2632,7 @@
    "mensagem": "Olá, equipe Odonto Risus! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle de agenda, retornos dos pacientes e financeiro da clínica? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só no celular.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "clinica_odontorisus",
+   "prototipo": "https://kriasistemas.github.io/odonto-risus/",
    "ia": {
     "score": 66,
     "prioridade": "média",

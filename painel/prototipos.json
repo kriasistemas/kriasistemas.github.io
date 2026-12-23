@@ -307,6 +307,398 @@
    "segmento": "Clínica de estética",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/odonto-saude/"
+  },
+  {
+   "slug": "dra-caria-vasconcelos",
+   "nome": "Dra. Cária Vasconcelos",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-caria-vasconcelos/"
+  },
+  {
+   "slug": "beauty-conceito",
+   "nome": "Beauty Conceito",
+   "segmento": "Salão de beleza",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/beauty-conceito/"
+  },
+  {
+   "slug": "complexo-sc",
+   "nome": "Complexo SC",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/complexo-sc/"
+  },
+  {
+   "slug": "darling-instituto",
+   "nome": "Darling Instituto",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/darling-instituto/"
+  },
+  {
+   "slug": "larissa-felipio",
+   "nome": "Larissa Felipio",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/larissa-felipio/"
+  },
+  {
+   "slug": "barber-shop-old-cut",
+   "nome": "Barber Shop Old Cut",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barber-shop-old-cut/"
+  },
+  {
+   "slug": "barbearia-23-de-julho",
+   "nome": "Barbearia 23 de Julho",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barbearia-23-de-julho/"
+  },
+  {
+   "slug": "portellas-barbearia",
+   "nome": "Portella's Barbearia",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/portellas-barbearia/"
+  },
+  {
+   "slug": "sr-brisola",
+   "nome": "Sr. Brisola",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/sr-brisola/"
+  },
+  {
+   "slug": "barber-life-fortaleza",
+   "nome": "Barber Life Fortaleza",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barber-life-fortaleza/"
+  },
+  {
+   "slug": "barber-home",
+   "nome": "Barber Home",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barber-home/"
+  },
+  {
+   "slug": "ale-club-barber",
+   "nome": "Ale Club Barber",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/ale-club-barber/"
+  },
+  {
+   "slug": "spa-pet-derme",
+   "nome": "Spa Pet Derme",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/spa-pet-derme/"
+  },
+  {
+   "slug": "parapatas",
+   "nome": "ParaPatas Clínica Vet e Petshop",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/parapatas/"
+  },
+  {
+   "slug": "planeta-animal",
+   "nome": "Planeta Animal",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/planeta-animal/"
+  },
+  {
+   "slug": "pet-center-oliveira",
+   "nome": "Pet Center Oliveira",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/pet-center-oliveira/"
+  },
+  {
+   "slug": "debora-lima-banho-e-tosa",
+   "nome": "Débora Lima Banho e Tosa",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/debora-lima-banho-e-tosa/"
+  },
+  {
+   "slug": "vianas-pet-shop",
+   "nome": "Viana's Pet Shop",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/vianas-pet-shop/"
+  },
+  {
+   "slug": "alline-g-estetica",
+   "nome": "Alline G Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/alline-g-estetica/"
+  },
+  {
+   "slug": "dra-guadalupe-bessa",
+   "nome": "Dra. Guadalupe Bessa",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-guadalupe-bessa/"
+  },
+  {
+   "slug": "evelane-sousa-estetica",
+   "nome": "Evelane Sousa Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/evelane-sousa-estetica/"
+  },
+  {
+   "slug": "amanda-reis-estetica",
+   "nome": "Amanda Reis Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/amanda-reis-estetica/"
+  },
+  {
+   "slug": "dra-alyne-bernardino",
+   "nome": "Dra. Alyne Bernardino",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-alyne-bernardino/"
+  },
+  {
+   "slug": "dra-byanca-fernandes",
+   "nome": "Dra. Byanca Fernandes",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-byanca-fernandes/"
+  },
+  {
+   "slug": "dra-marina-marinho",
+   "nome": "Dra. Marina Marinho",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-marina-marinho/"
+  },
+  {
+   "slug": "dra-roberta-k-maia",
+   "nome": "Dra. Roberta K. Maia",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-roberta-k-maia/"
+  },
+  {
+   "slug": "dra-luiza-figueiredo",
+   "nome": "Dra. Luiza Figueiredo",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-luiza-figueiredo/"
+  },
+  {
+   "slug": "dra-leidiane-costa",
+   "nome": "Dra. Leidiane Costa",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-leidiane-costa/"
+  },
+  {
+   "slug": "dra-camila-aguiar",
+   "nome": "Dra. Camila Aguiar",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-camila-aguiar/"
+  },
+  {
+   "slug": "dra-renata-gioia",
+   "nome": "Dra. Renata Gioia",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dra-renata-gioia/"
+  },
+  {
+   "slug": "hc-clinica-estetica",
+   "nome": "HC Clínica Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/hc-clinica-estetica/"
+  },
+  {
+   "slug": "lm-estetica",
+   "nome": "LM Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/lm-estetica/"
+  },
+  {
+   "slug": "clinica-iomara-santos",
+   "nome": "Clínica Iomara Santos",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-iomara-santos/"
+  },
+  {
+   "slug": "casa-rory-beleza-integrativa",
+   "nome": "Casa Rory Beleza Integrativa",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/casa-rory-beleza-integrativa/"
+  },
+  {
+   "slug": "rp-estetica-e-hair",
+   "nome": "RP Estética e Hair",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/rp-estetica-e-hair/"
+  },
+  {
+   "slug": "diamonds-clinica-estetica",
+   "nome": "Diamonds Clínica Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/diamonds-clinica-estetica/"
+  },
+  {
+   "slug": "estetica-paulina-moura",
+   "nome": "Estética Paulina Moura",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/estetica-paulina-moura/"
+  },
+  {
+   "slug": "lara-lima-estetica",
+   "nome": "Lara Lima Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/lara-lima-estetica/"
+  },
+  {
+   "slug": "clinica-cynthia-magalhaes",
+   "nome": "Clínica Cynthia Magalhães",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-cynthia-magalhaes/"
+  },
+  {
+   "slug": "clinica-alana-morais",
+   "nome": "Clínica Alana Morais",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-alana-morais/"
+  },
+  {
+   "slug": "g-clinic",
+   "nome": "G Clinic",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/g-clinic/"
+  },
+  {
+   "slug": "ab-estetica-maracanau",
+   "nome": "AB Estética Maracanaú",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/ab-estetica-maracanau/"
+  },
+  {
+   "slug": "iris-souza-clinic",
+   "nome": "Iris Souza Clinic",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/iris-souza-clinic/"
+  },
+  {
+   "slug": "maite-gomes-esteticista",
+   "nome": "Maitê Gomes Esteticista",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/maite-gomes-esteticista/"
+  },
+  {
+   "slug": "madame-fox-beauty",
+   "nome": "Madame Fox Beauty",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/madame-fox-beauty/"
+  },
+  {
+   "slug": "sublime-care-clinic",
+   "nome": "Sublime Care Clinic",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/sublime-care-clinic/"
+  },
+  {
+   "slug": "clinica-lunive",
+   "nome": "Clínica Lunive",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-lunive/"
+  },
+  {
+   "slug": "clinica-manu-arruda",
+   "nome": "Clínica Manu Arruda",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-manu-arruda/"
+  },
+  {
+   "slug": "harmmus-clinica",
+   "nome": "Harmmus Clínica",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/harmmus-clinica/"
+  },
+  {
+   "slug": "belle-clinic",
+   "nome": "Belle Clinic",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/belle-clinic/"
+  },
+  {
+   "slug": "facelift-clinic",
+   "nome": "Facelift Clinic",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/facelift-clinic/"
+  },
+  {
+   "slug": "clinica-darling-eusebio",
+   "nome": "Clínica Darling Eusébio",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-darling-eusebio/"
+  },
+  {
+   "slug": "barbearia-joao-barbeiro",
+   "nome": "Barbearia João Barbeiro",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barbearia-joao-barbeiro/"
+  },
+  {
+   "slug": "tchutchucao-dress-pet-shop",
+   "nome": "Tchutchucao Dress Pet Shop",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/tchutchucao-dress-pet-shop/"
+  },
+  {
+   "slug": "zelopet",
+   "nome": "ZeloPet",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/zelopet/"
+  },
+  {
+   "slug": "odonto-risus",
+   "nome": "Clínica Odontológica Odonto Risus",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/odonto-risus/"
   }
  ]
 }

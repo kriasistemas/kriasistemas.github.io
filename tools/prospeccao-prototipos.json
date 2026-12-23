@@ -1,7 +1,57 @@
 {
+ "abesteticamaracanau": {
+  "slug": "ab-estetica-maracanau",
+  "empresa": "AB Estética Maracanaú",
+  "modelo": "vivianne-braga"
+ },
+ "aleclubbarber": {
+  "slug": "ale-club-barber",
+  "empresa": "Ale Club Barber",
+  "modelo": "divina-barbearia"
+ },
+ "allineg_estetica": {
+  "slug": "alline-g-estetica",
+  "empresa": "Alline G Estética",
+  "modelo": "vivianne-braga"
+ },
  "amandahullyof": {
   "slug": "amanda-hully",
   "empresa": "Amanda Hully — Estética Avançada",
+  "modelo": "vivianne-braga"
+ },
+ "amandareis.esteticaemicro": {
+  "slug": "amanda-reis-estetica",
+  "empresa": "Amanda Reis Estética",
+  "modelo": "vivianne-braga"
+ },
+ "barbearia23dejulho": {
+  "slug": "barbearia-23-de-julho",
+  "empresa": "Barbearia 23 de Julho",
+  "modelo": "divina-barbearia"
+ },
+ "barbeariabarberlifefortaleza": {
+  "slug": "barber-life-fortaleza",
+  "empresa": "Barber Life Fortaleza",
+  "modelo": "divina-barbearia"
+ },
+ "barber.home.oficial": {
+  "slug": "barber-home",
+  "empresa": "Barber Home",
+  "modelo": "divina-barbearia"
+ },
+ "barbershopoldcut": {
+  "slug": "barber-shop-old-cut",
+  "empresa": "Barber Shop Old Cut",
+  "modelo": "divina-barbearia"
+ },
+ "beautyconceito": {
+  "slug": "beauty-conceito",
+  "empresa": "Beauty Conceito — Salão & Estética",
+  "modelo": "paizinha-studio"
+ },
+ "belleclinicc": {
+  "slug": "belle-clinic",
+  "empresa": "Belle Clinic",
   "modelo": "vivianne-braga"
  },
  "bichomaniaoficial": {
@@ -19,14 +69,114 @@
   "empresa": "Brooklyn Barbearia",
   "modelo": "divina-barbearia"
  },
+ "casarory_belezaintegrativa": {
+  "slug": "casa-rory-beleza-integrativa",
+  "empresa": "Casa Rory Beleza Integrativa",
+  "modelo": "vivianne-braga"
+ },
+ "clinica_alanamorais": {
+  "slug": "clinica-alana-morais",
+  "empresa": "Clínica Alana Morais",
+  "modelo": "vivianne-braga"
+ },
+ "clinica_odontorisus": {
+  "slug": "odonto-risus",
+  "empresa": "Clínica Odontológica Odonto Risus",
+  "modelo": "vivianne-braga"
+ },
+ "clinicacariavasconcelos_": {
+  "slug": "dra-caria-vasconcelos",
+  "empresa": "Dra. Cária Vasconcelos",
+  "modelo": "vivianne-braga"
+ },
+ "clinicacynthiacmagalhaes": {
+  "slug": "clinica-cynthia-magalhaes",
+  "empresa": "Clínica Cynthia Magalhães",
+  "modelo": "vivianne-braga"
+ },
+ "clinicadarlingeusebio": {
+  "slug": "clinica-darling-eusebio",
+  "empresa": "Clínica Darling Eusébio",
+  "modelo": "vivianne-braga"
+ },
+ "clinicaesteticadiamonds": {
+  "slug": "diamonds-clinica-estetica",
+  "empresa": "Diamonds Clínica Estética",
+  "modelo": "vivianne-braga"
+ },
+ "clinicaiomarasantos": {
+  "slug": "clinica-iomara-santos",
+  "empresa": "Clínica Iomara Santos",
+  "modelo": "vivianne-braga"
+ },
+ "clinicalmestetica": {
+  "slug": "lm-estetica",
+  "empresa": "LM Estética",
+  "modelo": "vivianne-braga"
+ },
+ "clinicalunive": {
+  "slug": "clinica-lunive",
+  "empresa": "Clínica Lunive",
+  "modelo": "vivianne-braga"
+ },
+ "clinicamanuarruda": {
+  "slug": "clinica-manu-arruda",
+  "empresa": "Clínica Manu Arruda",
+  "modelo": "vivianne-braga"
+ },
+ "complexosc_": {
+  "slug": "complexo-sc",
+  "empresa": "Complexo SC",
+  "modelo": "vivianne-braga"
+ },
+ "darlingclinica": {
+  "slug": "darling-instituto",
+  "empresa": "Darling Instituto",
+  "modelo": "vivianne-braga"
+ },
+ "deboralima_banhoetosa": {
+  "slug": "debora-lima-banho-e-tosa",
+  "empresa": "Débora Lima Banho e Tosa",
+  "modelo": "pet-ville"
+ },
  "doggatopetstoremc": {
   "slug": "doggato",
   "empresa": "Doggato Pet Store",
   "modelo": "pet-ville"
  },
+ "dra.alynebernardino": {
+  "slug": "dra-alyne-bernardino",
+  "empresa": "Dra. Alyne Bernardino",
+  "modelo": "vivianne-braga"
+ },
+ "dra.camilaguiar": {
+  "slug": "dra-camila-aguiar",
+  "empresa": "Dra. Camila Aguiar",
+  "modelo": "vivianne-braga"
+ },
  "dra.herliene_alencar": {
   "slug": "herly-alencar",
   "empresa": "Clínica Dra. Herly Alencar",
+  "modelo": "vivianne-braga"
+ },
+ "dra.leidianecosta": {
+  "slug": "dra-leidiane-costa",
+  "empresa": "Dra. Leidiane Costa",
+  "modelo": "vivianne-braga"
+ },
+ "dra.luizafigueiredo": {
+  "slug": "dra-luiza-figueiredo",
+  "empresa": "Dra. Luiza Figueiredo",
+  "modelo": "vivianne-braga"
+ },
+ "dra.marinamarinho": {
+  "slug": "dra-marina-marinho",
+  "empresa": "Dra. Marina Marinho",
+  "modelo": "vivianne-braga"
+ },
+ "dra.robertakmaia": {
+  "slug": "dra-roberta-k-maia",
+  "empresa": "Dra. Roberta K. Maia",
   "modelo": "vivianne-braga"
  },
  "dra.yanacapistrano": {
@@ -34,9 +184,39 @@
   "empresa": "Dra. Yana Capistrano",
   "modelo": "vivianne-braga"
  },
+ "drabyancafernandes": {
+  "slug": "dra-byanca-fernandes",
+  "empresa": "Dra. Byanca Fernandes",
+  "modelo": "vivianne-braga"
+ },
  "dracamilafontenele": {
   "slug": "camila-fontenele",
   "empresa": "Dra. Camila Fontenele",
+  "modelo": "vivianne-braga"
+ },
+ "draguadalupebessa": {
+  "slug": "dra-guadalupe-bessa",
+  "empresa": "Dra. Guadalupe Bessa",
+  "modelo": "vivianne-braga"
+ },
+ "drarenatagioia": {
+  "slug": "dra-renata-gioia",
+  "empresa": "Dra. Renata Gioia",
+  "modelo": "vivianne-braga"
+ },
+ "esteticapaulinamoura": {
+  "slug": "estetica-paulina-moura",
+  "empresa": "Estética Paulina Moura",
+  "modelo": "vivianne-braga"
+ },
+ "evelanesousaestetica": {
+  "slug": "evelane-sousa-estetica",
+  "empresa": "Evelane Sousa Estética",
+  "modelo": "vivianne-braga"
+ },
+ "faceliftclinic_": {
+  "slug": "facelift-clinic",
+  "empresa": "Facelift Clinic",
   "modelo": "vivianne-braga"
  },
  "gioaldeota": {
@@ -44,9 +224,29 @@
   "empresa": "GIO Estética Avançada",
   "modelo": "vivianne-braga"
  },
+ "harmmusclinica": {
+  "slug": "harmmus-clinica",
+  "empresa": "Harmmus Clínica",
+  "modelo": "vivianne-braga"
+ },
  "harmonvisagismo": {
   "slug": "harmon",
   "empresa": "Harmon | Barbearia & Visagismo",
+  "modelo": "divina-barbearia"
+ },
+ "hcclinicaestetica": {
+  "slug": "hc-clinica-estetica",
+  "empresa": "HC Clínica Estética",
+  "modelo": "vivianne-braga"
+ },
+ "irissouza_clinic": {
+  "slug": "iris-souza-clinic",
+  "empresa": "Iris Souza Clinic",
+  "modelo": "vivianne-braga"
+ },
+ "joaobarbeirof": {
+  "slug": "barbearia-joao-barbeiro",
+  "empresa": "Barbearia João Barbeiro",
   "modelo": "divina-barbearia"
  },
  "karlabessadermatofuncional": {
@@ -54,9 +254,54 @@
   "empresa": "Karla Bessa",
   "modelo": "vivianne-braga"
  },
+ "laralimaestetica": {
+  "slug": "lara-lima-estetica",
+  "empresa": "Lara Lima Estética",
+  "modelo": "vivianne-braga"
+ },
+ "larissaf.estetica_": {
+  "slug": "larissa-felipio",
+  "empresa": "Larissa Felipio — Estética",
+  "modelo": "vivianne-braga"
+ },
+ "madamefoxbeauty": {
+  "slug": "madame-fox-beauty",
+  "empresa": "Madame Fox Beauty",
+  "modelo": "vivianne-braga"
+ },
+ "maitegomes_esteticista": {
+  "slug": "maite-gomes-esteticista",
+  "empresa": "Maitê Gomes Esteticista",
+  "modelo": "vivianne-braga"
+ },
  "odontosaude_bemestar": {
   "slug": "odonto-saude",
   "empresa": "Odonto Saúde & Bem Estar",
+  "modelo": "vivianne-braga"
+ },
+ "parapatas.fortal": {
+  "slug": "parapatas",
+  "empresa": "ParaPatas Clínica Vet e Petshop",
+  "modelo": "pet-ville"
+ },
+ "planetaanimal.petshop": {
+  "slug": "planeta-animal",
+  "empresa": "Planeta Animal",
+  "modelo": "pet-ville"
+ },
+ "portellasbarbearia": {
+  "slug": "portellas-barbearia",
+  "empresa": "Portella's Barbearia",
+  "modelo": "divina-barbearia"
+ },
+ "reserva_petcenter": {
+  "slug": "pet-center-oliveira",
+  "empresa": "Pet Center Oliveira",
+  "modelo": "pet-ville"
+ },
+ "rpesteticaehair": {
+  "slug": "rp-estetica-e-hair",
+  "empresa": "RP Estética e Hair",
   "modelo": "vivianne-braga"
  },
  "sacharabelobelezaeestetica": {
@@ -64,9 +309,34 @@
   "empresa": "SR Espaço de Beleza e Estética (Sacha Rabelo)",
   "modelo": "paizinha-studio"
  },
+ "somosgclinic": {
+  "slug": "g-clinic",
+  "empresa": "G Clinic",
+  "modelo": "vivianne-braga"
+ },
  "spadoog_": {
   "slug": "spa-doog",
   "empresa": "Spa Doog",
+  "modelo": "pet-ville"
+ },
+ "spapetderme": {
+  "slug": "spa-pet-derme",
+  "empresa": "Spa Pet Derme",
+  "modelo": "pet-ville"
+ },
+ "sr.brisola_": {
+  "slug": "sr-brisola",
+  "empresa": "Sr. Brisola",
+  "modelo": "divina-barbearia"
+ },
+ "sublimecareclinic": {
+  "slug": "sublime-care-clinic",
+  "empresa": "Sublime Care Clinic",
+  "modelo": "vivianne-braga"
+ },
+ "tchutchucaodrespet": {
+  "slug": "tchutchucao-dress-pet-shop",
+  "empresa": "Tchutchucao Dress Pet Shop",
   "modelo": "pet-ville"
  },
  "topsorrisofortaleza": {
@@ -79,9 +349,19 @@
   "empresa": "VG Estética",
   "modelo": "vivianne-braga"
  },
+ "vianaspetshop": {
+  "slug": "vianas-pet-shop",
+  "empresa": "Viana's Pet Shop",
+  "modelo": "pet-ville"
+ },
  "viapetfortaleza": {
   "slug": "via-pet",
   "empresa": "Via Pet",
+  "modelo": "pet-ville"
+ },
+ "zelopet_clinic": {
+  "slug": "zelopet",
+  "empresa": "ZeloPet — Clínica Veterinária e Pet Shop",
   "modelo": "pet-ville"
  }
 }

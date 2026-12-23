@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#271E16">
+<title>Clínica Cynthia Magalhães · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.svg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "clinica-cynthia-magalhaes",
+ "ocupacao": 0.22,
+ "nome": "Clínica Cynthia Magalhães",
+ "saudacao": "equipe Clínica",
+ "frase": "Cada paciente com o seu plano, do primeiro contato ao retorno.",
+ "endereco": "Maracanaú",
+ "loginDemo": "recepcao@clinicacynthiamagalhaes.com.br",
+ "faturamentoBase": 168000,
+ "qtdPacientes": 72,
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#FAF8F7",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#EAE4DF",
+   "line2": "#F3EFEC",
+   "tint": "#F4F0ED",
+   "primary": "#8C6A4F",
+   "on-primary": "#FFFFFF",
+   "accent": "#8C6A4F",
+   "on-accent": "#FFFFFF",
+   "side": "#271E16",
+   "side-ink": "#FFFFFF",
+   "r": "6px",
+   "r-sm": "4px",
+   "f-ui": "'Hanken Grotesk',system-ui,sans-serif",
+   "f-disp": "'Cormorant Garamond',Georgia,serif",
+   "w-disp": "500",
+   "h1": "38px",
+   "f-num": "'Hanken Grotesk',sans-serif",
+   "w-num": "600",
+   "ls-disp": "0"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dra. Larissa Melo",
+   "funcao": "Biomédica esteta",
+   "cor": "#1A1614",
+   "comissao": 0
+  },
+  {
+   "nome": "Dr. Henrique Sales",
+   "funcao": "Biomédico",
+   "cor": "#8C6F4E",
+   "comissao": 0.35
+  },
+  {
+   "nome": "Camila Rocha",
+   "funcao": "Esteticista · tecnologias",
+   "cor": "#B08D57",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Patrícia Lima",
+   "funcao": "Recepção",
+   "cor": "#999",
+   "atende": false
+  }
+ ],
+ "salas": [
+  "Sala Ouro",
+  "Sala Pérola",
+  "Sala de Tecnologias"
+ ],
+ "categorias": [
+  {
+   "k": "inj",
+   "l": "Injetáveis",
+   "cor": "#8A6A3B"
+  },
+  {
+   "k": "tec",
+   "l": "Tecnologias",
+   "cor": "#4F6B73"
+  },
+  {
+   "k": "bio",
+   "l": "Bioestimuladores",
+   "cor": "#A0525B"
+  },
+  {
+   "k": "corp",
+   "l": "Corporal",
+   "cor": "#6E7B57"
+  }
+ ],
+ "recursos": {
+  "mapaFacial": true,
+  "mapaCorporal": false
+ },
+ "procedimentos": [
+  {
+   "nome": "Avaliação facial",
+   "cat": "inj",
+   "preco": 0,
+   "precoTxt": "Cortesia",
+   "dur": 30,
+   "retorno": 0,
+   "sessoes": 1,
+   "area": "face",
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Toxina botulínica · full face",
+   "cat": "inj",
+   "preco": 1890,
+   "dur": 40,
+   "retorno": 120,
+   "sessoes": 1,
+   "area": "face",
+   "termo": true,
+   "insumo": "Toxina botulínica 100U",
+   "prof": [
+    "Clínica Cynthia Magalhães",
+    "Dr. Henrique Sales"
+   ]
+  },
+  {
+   "nome": "Full Face · ácido hialurônico",
+   "cat": "inj",
+   "preco": 6800,
+   "dur": 90,
+   "retorno": 365,
+   "sessoes": 1,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Clínica Cynthia Magalhães"
+   ],
+   "evolucao": [
+    "Malar, mandíbula, mento e lábios em plano profundo. Resultado natural, paciente muito satisfeita com o espelho.",
+    "Técnica com cânula 22G nos sulcos; edema leve esperado por 48h."
+   ]
+  },
+  {
+   "nome": "Preenchimento labial",
+   "cat": "inj",
+   "preco": 1950,
+   "dur": 50,
+   "retorno": 300,
+   "sessoes": 1,
+   "area": "face",
+   "termo": true,
+   "insumo": "Ácido hialurônico 1 ml",
+   "prof": [
+    "Clínica Cynthia Magalhães",
+    "Dr. Henrique Sales"
+   ]
+  },
+  {
+   "nome": "Fios de PDO · lifting",
+   "cat": "inj",
+   "preco": 3600,
+   "dur": 60,
+   "retorno": 365,
+   "sessoes": 1,
+   "area": "face",
+   "termo": true,
+   "insumo": "Fios PDO espiculados",
+   "prof": [
+    "Clínica Cynthia Magalhães"
+   ]
+  },
+  {
+   "nome": "Sculptra",
+   "cat": "bio",
+   "preco": 3400,
+   "dur": 50,
+   "retorno": 365,
+   "sessoes": 3,
+   "area": "face",
+   "termo": true,
+   "insumo": "Sculptra (ácido poli-L-láctico)",
+   "prof": [
+    "Clínica Cynthia Magalhães",
+    "Dr. Henrique Sales"
+   ]
+  },
+  {
+   "nome": "Full Body · bioestimulador",
+   "cat": "corp",
+   "preco": 5200,
+   "dur": 80,
+   "retorno": 365,
+   "sessoes": 2,
+   "area": "corpo",
+   "termo": true,
+   "insumo": "Bioestimulador de colágeno",
+   "prof": [
+    "Clínica Cynthia Magalhães",
+    "Dr. Henrique Sales"
+   ]
+  },
+  {
+   "nome": "Ultraformer MPT",
+   "cat": "tec",
+   "preco": 3900,
+   "dur": 70,
+   "retorno": 180,
+   "sessoes": 1,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Camila Rocha",
+    "Dr. Henrique Sales"
+   ]
+  },
+  {
+   "nome": "Morpheus8",
+   "cat": "tec",
+   "preco": 2950,
+   "dur": 60,
+   "retorno": 0,
+   "sessoes": 3,
+   "area": "face",
+   "termo": true,
+   "prof": [
+    "Camila Rocha"
+   ]
+  },
+  {
+   "nome": "Laserterapia",
+   "cat": "tec",
+   "preco": 420,
+   "dur": 30,
+   "retorno": 0,
+   "sessoes": 10,
+   "area": "face",
+   "prof": [
+    "Camila Rocha"
+   ]
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Botox 100U",
+   "cat": "Toxina botulínica · Allergan",
+   "lote": "C7845A3",
+   "vence": 138,
+   "qtd": 9,
+   "min": 4,
+   "unid": "fr",
+   "custo": 1150
+  },
+  {
+   "item": "Dysport 300U",
+   "cat": "Toxina botulínica · Galderma",
+   "lote": "X41296",
+   "vence": 31,
+   "qtd": 3,
+   "min": 2,
+   "unid": "fr",
+   "custo": 1480
+  },
+  {
+   "item": "Restylane Lyft 1 ml",
+   "cat": "Ácido hialurônico · Galderma",
+   "lote": "18692-1",
+   "vence": 254,
+   "qtd": 14,
+   "min": 6,
+   "unid": "sr",
+   "custo": 690
+  },
+  {
+   "item": "Juvéderm Volbella 1 ml",
+   "cat": "Ácido hialurônico · Allergan",
+   "lote": "VB22H07",
+   "vence": 41,
+   "qtd": 5,
+   "min": 6,
+   "unid": "sr",
+   "custo": 780
+  },
+  {
+   "item": "Sculptra 2 fr",
+   "cat": "Bioestimulador · Galderma",
+   "lote": "SC0938",
+   "vence": 402,
+   "qtd": 6,
+   "min": 3,
+   "unid": "cx",
+   "custo": 1890
+  },
+  {
+   "item": "Fios PDO espiculados 19G",
+   "cat": "Fios de sustentação",
+   "lote": "PD2251",
+   "vence": 190,
+   "qtd": 22,
+   "min": 10,
+   "unid": "un",
+   "custo": 95
+  },
+  {
+   "item": "Ponteira Ultraformer 4.5 mm",
+   "cat": "Tecnologias",
+   "lote": "UF4512",
+   "vence": 600,
+   "qtd": 1,
+   "min": 1,
+   "unid": "un",
+   "custo": 2300
+  },
+  {
+   "item": "Lidocaína 2% sem vaso",
+   "cat": "Anestésico",
+   "lote": "LD7731",
+   "vence": 88,
+   "qtd": 18,
+   "min": 10,
+   "unid": "amp",
+   "custo": 9
+  }
+ ],
+ "mensagensExtra": true,
+ "capa": {
+  "layout": "editorial",
+  "letra": "CM",
+  "selo": "Clínica de estética · Maracanaú"
+ },
+ "lateral": "escura",
+ "fundo": "liso",
+ "instagram": "@clinicacynthiacmagalhaes",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#17181C', s=d?'#8C6A4F':'#8C6A4F', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.svg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:13)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Clínica Cynthia Magalhães</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">CLÍNICA DE ESTÉTICA · MARACANAÚ</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+</body>
+</html>
