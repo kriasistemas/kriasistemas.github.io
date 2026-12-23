@@ -34,3 +34,12 @@ O sistema guarda e-mails, logins e links dos painéis, mas não guarda senhas. U
 
 - `prototipos.json`: protótipos publicados no GitHub Pages; o painel oferece adicionar os que faltam em Projetos.
 - Os e-mails das plataformas não ficam no repositório (ele é público): ficam só no Firestore, dentro de cada projeto.
+
+## Agentes de IA
+
+- Servidor: Cloudflare Worker `kria-agentes` (conta kriasistemas), código em `agentes/worker.js`. Ele só atende o painel logado com kriasistemas@gmail.com (confere o token do Firebase) e guarda a chave da API do Claude como segredo `ANTHROPIC_API_KEY`.
+- **Prospector** (modelo rápido): qualifica e dá nota de 0 a 100 às empresas do Muse. Botão "Qualificar com IA" na Prospecção.
+- **Mensagens** (SDR): primeira mensagem, resposta a dúvidas e objeções, proposta de reunião (abre o evento na agenda macdowellrobson@gmail.com).
+- **Follow-up**: depois de 3 dias sem resposta, prepara a próxima mensagem (até 3 tentativas).
+- A conversa de cada empresa fica no Firestore (`config/prospeccao`, campo `msgs` de cada empresa). O envio é pelo seu WhatsApp/Instagram; o painel registra.
+- O **Construtor** de protótipos roda na tarefa agendada do Claude (seg a sex, 10h).

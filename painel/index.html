@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>
 /* Cole aqui a configuração do Firebase do projeto da Kria (ou cole em Configurações dentro do sistema). */
-window.KRIA_FIREBASE = {apiKey:"AIzaSyCPd2jq5wBgODG1eA2CPPQtw7dw_vtJYo8", authDomain:"kria-sistema.firebaseapp.com", projectId:"kria-sistema", storageBucket:"kria-sistema.firebasestorage.app", messagingSenderId:"660693274836", appId:"1:660693274836:web:2ff0edf5c4ec0219072b41"};
+window.KRIA_FIREBASE = {apiKey:"AIzaSyCVLUN9NBW-8S5viMCOUap-5CJuAICf-kY", authDomain:"kria-crm.firebaseapp.com", projectId:"kria-crm", storageBucket:"kria-crm.firebasestorage.app", messagingSenderId:"143510876840", appId:"1:143510876840:web:191ffd9475f2feec42489d"};
 </script>
 <style>
 :root{
@@ -298,6 +298,25 @@ textarea.lf{min-height:64px;resize:vertical}
 @media (max-width:1100px){.funnel.pros{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:780px){.xb{padding-left:16px}.funnel.pros{grid-template-columns:repeat(2,1fr)}.xh .hide-m{display:none}}
 
+/* agentes de IA */
+.ag{border:1px solid color-mix(in srgb,var(--blue) 35%,var(--line2));border-radius:12px;padding:14px;background:color-mix(in srgb,var(--blue) 4%,var(--panel));display:flex;flex-direction:column;gap:12px}
+.ag-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ag-h b{font-size:13px}
+.ag-spark{color:var(--blue);font-weight:900}
+.score{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:12px;padding:3px 8px;border-radius:99px}
+.score.s-a{background:var(--soft-ok,#E3F5EC);color:var(--mint-d)} .score.s-m{background:var(--soft-warn);color:var(--warn)} .score.s-b{background:var(--mute);color:var(--ink3)}
+.dores{display:flex;gap:5px;flex-wrap:wrap}.dores span{background:var(--mute);border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.conv{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;padding:2px}
+.bal{max-width:85%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.45;white-space:pre-wrap}
+.bal small{display:block;font-size:10.5px;opacity:.65;margin-top:3px}
+.bal.eu{align-self:flex-end;background:color-mix(in srgb,var(--blue) 14%,var(--panel));border-bottom-right-radius:4px}
+.bal.cli{align-self:flex-start;background:var(--mute);border-bottom-left-radius:4px}
+.rasc{border:1px dashed color-mix(in srgb,var(--blue) 50%,var(--line));border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
+.alts{display:flex;flex-direction:column;gap:6px}.alts button{text-align:left;border:1px solid var(--line2);background:var(--mute);border-radius:8px;padding:7px 10px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.alts button:hover{border-color:var(--blue)}
+.fu-due{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--soft-warn);color:var(--warn);border-radius:10px;padding:9px 12px;font-weight:700;font-size:12.5px}
+.ag-busy{opacity:.6;pointer-events:none}
+
 .mtabs{display:none}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.funnel{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:780px){
@@ -521,6 +540,7 @@ const S = {
   editing:null, tab:"geral", dirty:false,
   pros:{base:[], atualizado:"", status:"off"}, pf:"trabalhar", pseg:"todos", ppri:"todas", openP:new Set(), openX:new Set(),
   protos:[],
+  ag:{status:"?", chave:null}, agBusy:{},
 };
 let B = null; // backend
 
@@ -730,6 +750,7 @@ function alertas(){
   const L=prosLeads(); const amanha=isoDate(new Date(Date.now()+864e5));
   L.filter(l=>l.etapa==="reuniao" && l.st?.reuniao && l.st.reuniao.slice(0,10)>=t && l.st.reuniao.slice(0,10)<=amanha).forEach(l=>a.push({k:"warn", i:"◎", t:`Reunião com ${l.empresa} ${l.st.reuniao.slice(0,10)===t?"hoje":"amanhã"}`, s:`${fmtDT(l.st.reuniao)}${l.st.local?" · "+l.st.local:""}`, go:"view:prospeccao"}));
   const resp=L.filter(l=>l.etapa==="respondeu"||l.etapa==="agendar").length; if(resp) a.push({k:"warn", i:"◎", t:`${resp} empresa(s) da prospecção esperando seu retorno`, s:"Responderam ou estão para agendar a reunião", go:"view:prospeccao"});
+  const fu=L.filter(fuDue).length; if(fu) a.push({k:"warn", i:"✦", t:`${fu} follow-up(s) para enviar hoje`, s:"Empresas sem resposta há "+FU_DIAS+" dias ou mais · o agente escreve a mensagem", go:"view:prospeccao"});
   const novos=L.filter(l=>l.etapa==="novo"&&l.mensagem).length; if(novos) a.push({k:"info", i:"◎", t:`${novos} mensagem(ns) da prospecção prontas para enviar`, s:"Abra Prospecção, copie a mensagem e marque como enviada", go:"view:prospeccao"});
   const order={bad:0,warn:1,info:2}; return a.sort((x,y)=>order[x.k]-order[y.k]);
 }
@@ -784,7 +805,9 @@ function vPainel(al){
   const meses=[...Array(6)].map((_,i)=>addMonths(ym,i-5));
   const vals=meses.map(mm=>{ const man=S.lanc.filter(x=>isReceita(x)&&ymOf(x.data)===mm).reduce((a,x)=>a+num(x.valor),0); return {mm, man, gota:gotaMes(mm).total}; });
   const mx=Math.max(1,...vals.map(v=>v.man+v.gota));
+  const mig = S.mode==="firebase" ? migracaoPendente() : null;
   return header(`Olá, Robson`, `${cap(ymLabel(ym,true))} · visão geral da Kria`, newBtn) + `
+  ${mig?`<div class="banner info"><span class="bt"><b>Painel novo na conta da Kria.</b> Traga os ${(mig.projetos||[]).length} projetos do painel antigo, guardados neste navegador em ${esc(fmtDate(String(mig.em||"").slice(0,10)))}.</span><button class="btn sm pri" data-act="migrar">Trazer os dados</button></div>`:""}
   <div class="kpis">
     <div class="kpi hl"><div class="l">Recebido no mês</div><div class="v">${brl0(rec)}</div><div class="h">${g.total?`inclui ${brl0(g.total)} do Gōta`:"clientes e avulsos"}</div></div>
     <div class="kpi"><div class="l">A receber no mês</div><div class="v">${brl0(aRec)}</div><div class="h">${cobM.filter(c=>c.situacao!=="pago").length} cobrança(s) em aberto</div></div>
@@ -891,6 +914,7 @@ const segOf = l => String(l.segmento||"Outro").replace(/\s*\(a verificar\)/i,"")
 function waNum(t){ const d=String(t||"").replace(/\D/g,""); if(d.length<10) return ""; return d.length<=11?"55"+d:d; }
 function prosMatches(l){
   const f=S.pf;
+  if(f==="followup") return fuDue(l);
   if(f==="trabalhar" && ["fechado","perdido","descartado"].includes(l.etapa)) return false;
   if(f!=="trabalhar" && f!=="todos" && l.etapa!==f) return false;
   if(S.pseg!=="todos" && segOf(l)!==S.pseg) return false;
@@ -904,11 +928,13 @@ function vProspeccao(){
   const conversa=["respondeu","agendar","reuniao","apresentado"].reduce((a,k)=>a+cnt(k),0);
   const fech=all.filter(l=>l.etapa==="fechado");
   const valF=fech.reduce((a,l)=>a+num(l.st?.valor?.implantacao),0), mensF=fech.reduce((a,l)=>a+num(l.st?.valor?.mensalidade),0);
-  const list=all.filter(prosMatches).sort((a,b)=>ORD.indexOf(a.etapa)-ORD.indexOf(b.etapa) || (a.etapa==="reuniao"?String(a.st?.reuniao||"").localeCompare(String(b.st?.reuniao||"")):0) || ((b.mensagem?1:0)-(a.mensagem?1:0)) || (PRIO_ORD.indexOf(a.prioridade)-PRIO_ORD.indexOf(b.prioridade)) || String(a.empresa).localeCompare(String(b.empresa)));
+  const list=all.filter(prosMatches).sort((a,b)=>ORD.indexOf(a.etapa)-ORD.indexOf(b.etapa) || (a.etapa==="reuniao"?String(a.st?.reuniao||"").localeCompare(String(b.st?.reuniao||"")):0) || ((fuDue(b)?1:0)-(fuDue(a)?1:0)) || ((b.st?.ia?.score??-1)-(a.st?.ia?.score??-1)) || ((b.mensagem?1:0)-(a.mensagem?1:0)) || (PRIO_ORD.indexOf(a.prioridade)-PRIO_ORD.indexOf(b.prioridade)) || String(a.empresa).localeCompare(String(b.empresa)));
   const segs=[...new Set(all.map(segOf))].sort();
   const upd = S.pros.atualizado ? `atualizado em ${fmtDT(S.pros.atualizado)}` : (S.pros.status==="erro"?"não consegui ler a lista do Muse":"carregando a lista do Muse…");
   const allOpen = list.length && list.every(l=>S.openP.has(l.id));
-  return header("Prospecção", `Empresas que o Muse encontrou no Instagram · ${upd}`, `<a class="btn" href="${PROS_SHEET}" target="_blank" rel="noopener">Planilha ${ICON.ext}</a><button class="btn pri" data-act="pros-novo">${ICON.plus}Adicionar empresa</button>`) + `
+  const semIA=all.filter(l=>!l.st?.ia && !["descartado","perdido","fechado"].includes(l.etapa)).length;
+  const fus=all.filter(fuDue).length;
+  return header("Prospecção", `Empresas que o Muse encontrou no Instagram · ${upd}`, `<button class="btn ${semIA?"mint":""}" data-act="qualificar" ${S.agBusy.prosp?"disabled":""}>${S.agBusy.prosp?"Qualificando…":`✦ Qualificar com IA${semIA?` (${semIA})`:""}`}</button><a class="btn" href="${PROS_SHEET}" target="_blank" rel="noopener">Planilha ${ICON.ext}</a><button class="btn pri" data-act="pros-novo">${ICON.plus}Adicionar empresa</button>`) + `
   <div class="kpis">
     <div class="kpi hl"><div class="l">A enviar</div><div class="v">${cnt("novo")}</div><div class="h">${all.filter(l=>l.etapa==="novo"&&l.mensagem).length} com mensagem pronta</div></div>
     <div class="kpi"><div class="l">Aguardando resposta</div><div class="v">${cnt("enviada")}</div><div class="h">mensagens enviadas</div></div>
@@ -920,7 +946,7 @@ function vProspeccao(){
     <select class="selx" data-psel="pseg"><option value="todos">Todos os segmentos</option>${segs.map(x=>`<option ${S.pseg===x?"selected":""}>${esc(x)}</option>`).join("")}</select>
     <select class="selx" data-psel="ppri"><option value="todas">Toda prioridade</option>${Object.entries(PRIOS).map(([k,l])=>`<option value="${esc(k)}" ${S.ppri===k?"selected":""}>${l}</option>`).join("")}</select>
     ${list.length?`<button class="btn sm" data-act="${allOpen?"pros-fechar":"pros-abrir"}">${allOpen?"Recolher todos":"Expandir todos"}</button>`:""}</div>
-  <div class="chips"><button class="chip ${S.pf==="trabalhar"?"on":""}" data-pf="trabalhar">Em andamento · ${all.filter(l=>!["fechado","perdido","descartado"].includes(l.etapa)).length}</button><button class="chip ${S.pf==="todos"?"on":""}" data-pf="todos">Todas · ${all.length}</button><button class="chip ${S.pf==="descartado"?"on":""}" data-pf="descartado">Descartadas · ${cnt("descartado")}</button></div>
+  <div class="chips"><button class="chip ${S.pf==="trabalhar"?"on":""}" data-pf="trabalhar">Em andamento · ${all.filter(l=>!["fechado","perdido","descartado"].includes(l.etapa)).length}</button><button class="chip ${S.pf==="todos"?"on":""}" data-pf="todos">Todas · ${all.length}</button><button class="chip ${S.pf==="descartado"?"on":""}" data-pf="descartado">Descartadas · ${cnt("descartado")}</button>${fus?`<button class="chip ${S.pf==="followup"?"on":""}" data-pf="followup" style="border-color:var(--warn);color:var(--warn)">Follow-up hoje · ${fus}</button>`:""}</div>
   ${list.length?`<div class="xlist">${list.map(lrow).join("")}</div>`:`<div class="card"><div class="empty">${all.length?"Nenhuma empresa com esse filtro.":"A lista do Muse ainda não chegou. Ela é atualizada de segunda a sexta às 10h."}</div></div>`}`;
 }
 const fmtDT = s => { if(!s) return ""; const d=new Date(s); if(isNaN(d)) return fmtDate(s); return d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}); };
@@ -931,7 +957,7 @@ function lrow(l){
   const extra = (l.etapa==="reuniao"||l.etapa==="agendar") && s.reuniao ? `<span class="pill nodot p-dev hide-m">${esc(fmtDT(s.reuniao))}</span>` : "";
   return `<div class="xi ${open?"open":""}"><div class="xh" data-tx="p:${esc(l.id)}">${ARR}<div class="av" style="background:${avColor(l.empresa)}">${esc(initials(l.empresa))}</div>
     <div class="grow"><div class="t">${esc(l.empresa)}</div><div class="s">${esc(sub)}</div></div>
-    <div class="right">${extra}${href(l.prototipo)?`<a class="lk hide-m" href="${esc(href(l.prototipo))}" target="_blank" rel="noopener" data-stop>Protótipo ${ICON.ext}</a>`:""}${l.prioridade?`<span class="pill nodot hide-m ${prioCls(l.prioridade)}">${esc(PRIOS[l.prioridade]||l.prioridade)}</span>`:""}${etPill(l.etapa)}</div></div>
+    <div class="right">${fuDue(l)?`<span class="pill nodot" style="background:var(--soft-warn);color:var(--warn)">follow-up</span>`:""}${l.st?.ia?`<span class="score ${l.st.ia.score>=70?"s-a":l.st.ia.score>=45?"s-m":"s-b"} hide-m">★ ${l.st.ia.score}</span>`:""}${extra}${href(l.prototipo)?`<a class="lk hide-m" href="${esc(href(l.prototipo))}" target="_blank" rel="noopener" data-stop>Protótipo ${ICON.ext}</a>`:""}${l.prioridade?`<span class="pill nodot hide-m ${prioCls(l.prioridade)}">${esc(PRIOS[l.prioridade]||l.prioridade)}</span>`:""}${etPill(l.etapa)}</div></div>
     ${open?`<div class="xb">${lBody(l)}</div>`:""}</div>`;
 }
 function lBody(l){
@@ -947,10 +973,11 @@ function lBody(l){
       ${kv("Primeira abordagem", esc(s.enviadaEm?fmtDate(s.enviadaEm):l.dataAbordagem))}
     </div>
     ${protoBox(l)}
-    <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:12.5px">Mensagem sugerida</b><span class="sp" style="flex:1"></span><button class="btn xs ghost" data-pact="editmsg|${id}">${S._editMsg===l.id?"Fechar edição":"Editar"}</button></div>
+    ${agBox(l)}
+    ${(s.msgs||[]).length?"":`<div><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:12.5px">Mensagem do Muse</b><span class="sp" style="flex:1"></span><button class="btn xs ghost" data-pact="editmsg|${id}">${S._editMsg===l.id?"Fechar edição":"Editar"}</button></div>
       ${S._editMsg===l.id?`<textarea class="lf" data-lf="msg|${id}" style="min-height:110px">${esc(msg)}</textarea>`:`<div class="msg ${msg?"":"empty"}">${msg?esc(msg):"O Muse ainda não escreveu a mensagem para esta empresa. Clique em Editar para escrever."}</div>`}
-      ${msg?`<div class="pbtns" style="margin-top:8px"><button class="btn sm" data-copy="${esc(msg)}">${ICON.copy}Copiar</button>${wa?`<a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICON.wa}Abrir no WhatsApp</a>`:""}${ig?`<a class="btn sm" href="${esc(ig)}" target="_blank" rel="noopener" data-copyopen="${esc(msg)}">Copiar e abrir o Instagram ${ICON.ext}</a>`:""}</div>`:""}
-    </div>
+      ${msg?`<div class="pbtns" style="margin-top:8px"><button class="btn sm" data-copy="${esc(msg)}">${ICON.copy}Copiar</button>${wa?`<a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-envio="${id}|mensagem" data-envtxt="${esc(msg)}">${ICON.wa}Abrir no WhatsApp</a>`:""}${ig?`<a class="btn sm" href="${esc(ig)}" target="_blank" rel="noopener" data-copyopen="${esc(msg)}" data-envio="${id}|mensagem" data-envtxt="${esc(msg)}">Copiar e abrir o Instagram ${ICON.ext}</a>`:""}</div>`:""}
+    </div>`}
     <div><b style="font-size:12.5px;display:block;margin-bottom:6px">Etapa</b>
       <div class="etapas">${ETAPAS.map(x=>`<button class="et ${l.etapa===x.k?"on":""}" style="--c:${x.c}" data-pet="${id}|${x.k}">${esc(x.l)}</button>`).join("")}</div>
       ${e.prox?`<div style="margin-top:10px"><button class="btn sm pri" data-pet="${id}|${e.prox}">${esc(e.acao)} →</button></div>`:""}</div>
@@ -968,7 +995,7 @@ function protoBox(l){
   const comLink = msg ? `${msg}\n\nFiz uma prévia de como ficaria para vocês: ${u}` : `Fiz uma prévia de como ficaria o sistema de vocês: ${u}`;
   return `<div class="box" style="margin:0;border-color:color-mix(in srgb,var(--mint-d) 45%,var(--line2))">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px"><b style="font-size:12.5px">Protótipo pronto</b><a class="mono" href="${esc(u)}" target="_blank" rel="noopener" style="font-size:12px">${esc(short(u))} ${ICON.ext}</a>${ult?`<span class="pill nodot p-teste">Ajuste pedido em ${esc(fmtDate(ult.data))}</span>`:""}</div>
-    <div class="pbtns"><a class="btn sm pri" href="${esc(u)}" target="_blank" rel="noopener">Abrir protótipo ${ICON.ext}</a><button class="btn sm" data-copy="${esc(u)}">${ICON.copy}Copiar link</button><button class="btn sm" data-copy="${esc(comLink)}">${ICON.copy}Mensagem + link</button>${wa?`<a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(comLink)}" target="_blank" rel="noopener">${ICON.wa}Enviar no WhatsApp</a>`:""}<button class="btn sm mint" data-pact="ajuste|${esc(l.id)}">✎ Pedir ajuste ao Claude</button></div>
+    <div class="pbtns"><a class="btn sm pri" href="${esc(u)}" target="_blank" rel="noopener">Abrir protótipo ${ICON.ext}</a><button class="btn sm" data-copy="${esc(u)}">${ICON.copy}Copiar link</button><button class="btn sm" data-copy="${esc(comLink)}">${ICON.copy}Mensagem + link</button>${wa?`<a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(comLink)}" target="_blank" rel="noopener" data-envio="${esc(l.id)}|mensagem" data-envtxt="${esc(comLink)}">${ICON.wa}Enviar no WhatsApp</a>`:""}<button class="btn sm mint" data-pact="ajuste|${esc(l.id)}">✎ Pedir ajuste ao Claude</button></div>
   </div>`;
 }
 /* Pedido de ajuste: abre uma conversa nova no Claude já com todo o contexto do protótipo. */
@@ -990,6 +1017,128 @@ function ajusteModal(ctx, onSave){
     closeModal(); onSave && onSave(pedido); };
   $("#mbox").querySelector('[data-m=ok]').onclick=()=>go(true);
   $("#mbox").querySelector('[data-m=copy]').onclick=()=>go(false);
+}
+/* =================== Agentes de IA (servidor kria-agentes no Cloudflare) =================== */
+const AG_URL = "https://kria-agentes.kriasistemas.workers.dev";
+const FU_DIAS = 3, FU_MAX = 3;
+async function agStatus(){ try{ const r=await fetch(AG_URL+"/?t="+Date.now(),{cache:"no-store"}); const j=await r.json(); S.ag={status:"on", chave:!!j.chave}; }catch{ S.ag={status:"off", chave:null}; } if(S.mode!=="login" && $("#root .app")) render(); }
+async function agente(nome, dados){
+  if(S.mode==="demo") return agenteDemo(nome,dados);
+  if(S.mode!=="firebase" || !B.auth?.currentUser) throw new Error("Os agentes funcionam com o painel logado.");
+  const tk=await B.auth.currentUser.getIdToken();
+  const r=await fetch(AG_URL+"/agente",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+tk},body:JSON.stringify({agente:nome,dados})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.erro||("erro "+r.status));
+  return j.resultado||{};
+}
+function agenteDemo(nome,dados){
+  return new Promise(ok=>setTimeout(()=>{
+    if(nome==="prospector") ok({leads:(dados.leads||[]).map((l,i)=>({id:l.id, score:[88,74,61,45,30][i%5], prioridade:["alta","alta","média","média","baixa"][i%5], motivo:"Agenda só pelo WhatsApp e tem equipe; bom encaixe (exemplo de demonstração).", dores:["faltas sem aviso","agenda no caderno","controle de pacotes"], gancho:`Vi que a ${l.empresa} agenda tudo pelo WhatsApp.`, canal:l.whatsapp?"whatsapp":"instagram"}))});
+    else if(nome==="followup") ok({mensagem:`Oi! Passando só pra saber se deu pra ver o protótipo que montei pra ${dados.lead?.empresa||"vocês"}. Posso te mostrar em 15 minutos essa semana?`, alternativa:"Oi! Ficou alguma dúvida sobre o sistema? Se quiser, mando um vídeo curtinho mostrando.", encerrar:false, proximo_em_dias:3});
+    else ok({analise:"Demonstração: a empresa mostrou interesse, mas quer saber o preço.", mensagem:`Que bom que gostou! O valor depende do que vocês precisam, por isso prefiro te mostrar o protótipo da ${dados.lead?.empresa||"empresa"} rapidinho. Pode ser ${dados.horarios_livres?.[0]||"amanhã às 15h"}?`, alternativas:["Te mostro em 15 minutos e já te passo o valor certinho. Que dia fica bom?","Montei uma prévia com a marca de vocês. Quer ver amanhã?"], etapa_sugerida:"agendar", reuniao:{propor:true, horarios:(dados.horarios_livres||[]).slice(0,2)}});
+  },700));
+}
+const nowISO = () => new Date().toISOString();
+const diasDesde = iso => iso ? Math.floor((Date.now()-new Date(iso.length<=10?iso+"T12:00:00":iso).getTime())/864e5) : null;
+function ultimoEnvio(l){ const ms=(l.st?.msgs||[]); const eu=ms.filter(m=>m.de==="eu").slice(-1)[0]; return eu?eu.data:(l.st?.enviadaEm||null); }
+function clienteRespondeuDepois(l){ const ms=(l.st?.msgs||[]); const ue=ultimoEnvio(l); const uc=ms.filter(m=>m.de==="cli").slice(-1)[0]; return !!(uc && (!ue || uc.data>ue)); }
+function fuDue(l){ if(l.etapa!=="enviada") return false; const ue=ultimoEnvio(l); const d=diasDesde(ue); return d!=null && d>=FU_DIAS && (l.st?.fu||0)<FU_MAX && !clienteRespondeuDepois(l); }
+function horariosLivres(){
+  const ocup=new Set(prosLeads().map(l=>l.st?.reuniao).filter(Boolean).map(x=>x.slice(0,13)));
+  const out=[]; const dsem=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+  for(let i=1;out.length<8 && i<12;i++){ const d=new Date(); d.setDate(d.getDate()+i); if(d.getDay()===0||d.getDay()===6) continue;
+    const dl=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    for(const h of [10,15,17]){ const k=`${dl}T${String(h).padStart(2,"0")}`; if(ocup.has(k)) continue; out.push({iso:`${dl}T${String(h).padStart(2,"0")}:00`, txt:`${dsem[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")} às ${h}h`}); if(out.length>=8) break; } }
+  return out;
+}
+function leadParaIA(l){ return {id:l.id, empresa:l.empresa, segmento:l.segmento, instagram:l.instagram, cidade:l.cidade, seguidores:l.seguidores, sinal:l.sinal, whatsapp:l.whatsapp?"sim":"não", prioridade_muse:l.prioridade, mensagem_muse:l.mensagem||"", prototipo:l.prototipo||"", cores:l.cores||""}; }
+async function qualificarTodos(){
+  const fila=prosLeads().filter(l=>!l.st?.ia && !["descartado","perdido","fechado"].includes(l.etapa));
+  if(!fila.length) return toast("Todas as empresas já foram qualificadas");
+  S.agBusy.prosp=true; render(); let feitos=0;
+  try{
+    for(let i=0;i<fila.length;i+=12){
+      const lote=fila.slice(i,i+12);
+      const r=await agente("prospector",{leads:lote.map(leadParaIA)});
+      const cur=prosCfg().leads||{}; const up={};
+      (r.leads||[]).forEach(x=>{ const l=lote.find(y=>y.id===x.id); if(!l) return; up[l.id]={...(cur[l.id]||{}), ia:{score:Math.max(0,Math.min(100,Number(x.score)||0)), prioridade:x.prioridade||"", motivo:x.motivo||"", dores:(x.dores||[]).slice(0,3), gancho:x.gancho||"", canal:x.canal||"", em:nowISO()}}; });
+      if(Object.keys(up).length) await B.mergeConfig("prospeccao",{leads:up});
+      feitos+=Object.keys(up).length; toast(`Prospector: ${feitos} de ${fila.length} qualificadas`);
+    }
+  }catch(e){ toast("Prospector: "+e.message); }
+  S.agBusy.prosp=false; render();
+}
+async function agMensagem(id, para){
+  const l=prosLeads().find(x=>x.id===id); if(!l) return; const s=l.st||{};
+  S.agBusy[id]=true; render();
+  try{
+    let r;
+    if(para==="followup") r=await agente("followup",{lead:leadParaIA(l), historico:(s.msgs||[]).slice(-12), dias_sem_resposta:diasDesde(ultimoEnvio(l)), tentativa:(s.fu||0)+1, prototipo:l.prototipo||""});
+    else r=await agente("mensagens",{pedido:para, lead:leadParaIA(l), analise_prospector:s.ia||null, historico:(s.msgs||[]).slice(-16), etapa_atual:l.etapa, horarios_livres:horariosLivres().map(h=>h.txt), prototipo:l.prototipo||""});
+    const rasc={para, mensagem:r.mensagem||r.resposta||"", alternativas:(r.alternativas||(r.alternativa?[r.alternativa]:[])).filter(Boolean).slice(0,3), analise:r.analise||"", etapa_sugerida:r.etapa_sugerida||"", reuniao:r.reuniao||null, encerrar:!!r.encerrar, em:nowISO()};
+    if(S.rascMem) delete S.rascMem[id]; await saveLead(id,{rascunho:rasc});
+  }catch(e){ toast("Agente: "+e.message); }
+  S.agBusy[id]=false; render();
+}
+async function registrarCliente(id, texto, sugerir){
+  texto=String(texto||"").trim(); if(!texto) return toast("Cole ou escreva o que a empresa respondeu");
+  const l=prosLeads().find(x=>x.id===id); const s=l.st||{};
+  const patch={msgs:[...(s.msgs||[]),{de:"cli",texto,data:nowISO()}]}; if(S.respMem) delete S.respMem[id];
+  if(["novo","enviada"].includes(l.etapa)){ patch.etapa="respondeu"; patch.hist=[...(s.hist||[]),{data:today(),etapa:"respondeu"}]; }
+  await saveLead(id,patch); toast("Resposta registrada");
+  if(sugerir) await agMensagem(id,"responder");
+}
+async function registrarEnvio(id, texto, tipo){
+  const l=prosLeads().find(x=>x.id===id); if(!l) return; const s=l.st||{};
+  const patch={msgs:[...(s.msgs||[]),{de:"eu",texto:String(texto||""),data:nowISO(),tipo:tipo||"mensagem"}]};
+  if(l.etapa==="novo"){ patch.etapa="enviada"; patch.enviadaEm=today(); patch.hist=[...(s.hist||[]),{data:today(),etapa:"enviada"}]; }
+  if(tipo==="followup") patch.fu=(s.fu||0)+1;
+  if(s.rascunho) patch.rascunho=null; if(S.rascMem) delete S.rascMem[id];
+  if(s.rascunho?.etapa_sugerida && ["respondeu","agendar"].includes(s.rascunho.etapa_sugerida) && l.etapa==="respondeu" && s.rascunho.etapa_sugerida==="agendar"){ patch.etapa="agendar"; patch.hist=[...(patch.hist||s.hist||[]),{data:today(),etapa:"agendar"}]; }
+  await saveLead(id,patch);
+}
+function gcalUrl(l, iniIso, local){
+  const ini=new Date(iniIso); const fim=new Date(ini.getTime()+30*60e3);
+  const f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}T${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}00`;
+  const det=`Apresentação do sistema Kria para ${l.empresa}.\nInstagram: ${l.instagram||"-"}\nWhatsApp: ${l.whatsapp||"-"}\nProtótipo: ${l.prototipo||"-"}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Apresentação Kria · "+l.empresa)}&dates=${f(ini)}/${f(fim)}&ctz=America/Fortaleza&details=${encodeURIComponent(det)}&location=${encodeURIComponent(local||"")}&authuser=${encodeURIComponent("macdowellrobson@gmail.com")}`;
+}
+function reuniaoModal(l){
+  const hs=horariosLivres(); const sug=(l.st?.rascunho?.reuniao?.horarios||[]);
+  const pre=hs.find(h=>sug.some(x=>String(x).toLowerCase().includes(h.txt.split(" às ")[0].split(" ")[0]) && String(x).includes(h.txt.split(" às ")[1])))||hs[0];
+  modal(`<h3>Marcar reunião</h3><p>${esc(l.empresa)} · vai para a sua agenda do Google (macdowellrobson@gmail.com).</p>
+   <div class="form"><div class="f"><label>Dia e hora</label><input type="datetime-local" id="rq" value="${esc(l.st?.reuniao||pre?.iso||"")}"></div><div class="f"><label>Local ou link</label><input id="rl" value="${esc(l.st?.local||"")}" placeholder="Na empresa, Google Meet…"></div>
+   <div class="f full"><label>Sugestões livres</label><div class="chips" style="margin:0">${hs.slice(0,6).map(h=>`<button class="chip" data-rqset="${h.iso}">${esc(h.txt)}</button>`).join("")}</div></div></div>
+   <div class="mact"><button class="btn" data-m="no">Cancelar</button><button class="btn pri" data-m="ok">Salvar e abrir a agenda</button></div>`);
+  $("#mbox").querySelectorAll("[data-rqset]").forEach(b=>b.onclick=()=>{ $("#rq").value=b.dataset.rqset; });
+  $("#mbox").querySelector('[data-m=ok]').onclick=async()=>{ const v=$("#rq").value, loc=$("#rl").value.trim(); if(!v) return toast("Escolha o dia e a hora");
+    window.open(gcalUrl(l,v,loc),"_blank","noopener"); closeModal();
+    const s=l.st||{}; await saveLead(l.id,{reuniao:v, local:loc, etapa:"reuniao", hist:[...(s.hist||[]),{data:today(),etapa:"reuniao"}]}); toast("Reunião salva · confirme o evento na agenda que abriu"); };
+}
+function agBox(l){
+  const s=l.st||{}; const id=esc(l.id); const busy=!!S.agBusy[l.id]; const ia=s.ia; const r=s.rascunho; const wa=waNum(l.whatsapp);
+  const ig=href(l.link||(l.instagram?`https://www.instagram.com/${String(l.instagram).replace(/^@/,"")}/`:""));
+  const sc=ia?(ia.score>=70?"s-a":ia.score>=45?"s-m":"s-b"):"";
+  const due=fuDue(l); const dias=diasDesde(ultimoEnvio(l));
+  const semAg = S.mode==="firebase" && S.ag.status==="on" && S.ag.chave===false;
+  return `<div class="ag ${busy?"ag-busy":""}">
+    <div class="ag-h"><b><span class="ag-spark">✦</span> Agentes</b>${ia?`<span class="score ${sc}">★ ${ia.score}</span><span class="sub" style="margin:0;font-size:12px">${esc(ia.prioridade)}</span>`:""}<span class="sp" style="flex:1"></span>${busy?`<span class="sub" style="margin:0;font-size:12px">pensando…</span>`:""}</div>
+    ${semAg?`<div class="fu-due">A chave da API do Claude ainda não foi colocada no servidor. Veja em Integrações.</div>`:""}
+    ${ia?`<div style="font-size:13px;line-height:1.5"><b>Prospector:</b> ${esc(ia.motivo)}${ia.gancho?`<div class="sub" style="margin:4px 0 0">Gancho: “${esc(ia.gancho)}”</div>`:""}</div>${(ia.dores||[]).length?`<div class="dores">${ia.dores.map(d=>`<span>${esc(d)}</span>`).join("")}</div>`:""}`:`<div class="sub" style="margin:0;font-size:12.5px">Ainda não qualificada. Use “Qualificar com IA” no topo da Prospecção.</div>`}
+    ${(s.msgs||[]).length?`<div class="conv">${s.msgs.map(m=>`<div class="bal ${m.de==="eu"?"eu":"cli"}">${esc(m.texto)}<small>${m.de==="eu"?(m.tipo==="followup"?"follow-up":"você"):esc(String(l.empresa).split(" ")[0])} · ${esc(fmtDT(m.data))}</small></div>`).join("")}</div>`:""}
+    ${due?`<div class="fu-due">Sem resposta há ${dias} dias · follow-up ${(s.fu||0)+1} de ${FU_MAX}<span class="sp" style="flex:1"></span><button class="btn xs pri" data-agf="${id}">✦ Gerar follow-up</button></div>`:""}
+    ${r&&r.mensagem?`<div class="rasc">
+       <div class="ag-h"><b style="font-size:12.5px">${{abertura:"Primeira mensagem",responder:"Resposta sugerida",followup:"Follow-up sugerido"}[r.para]||"Sugestão"}</b><span class="sp" style="flex:1"></span><button class="btn xs ghost" data-agx="${id}">Descartar</button></div>
+       ${r.analise?`<div class="sub" style="margin:0;font-size:12.5px"><b>Leitura:</b> ${esc(r.analise)}</div>`:""}
+       <textarea class="lf" data-lf="rasc|${id}" style="min-height:96px">${esc((S.rascMem||{})[l.id]??r.mensagem)}</textarea>
+       ${(r.alternativas||[]).length?`<div class="alts">${r.alternativas.map((a,i)=>`<button data-agalt="${id}|${i}">↺ ${esc(a)}</button>`).join("")}</div>`:""}
+       ${r.encerrar?`<div class="fu-due">O agente sugere encerrar depois desta mensagem.</div>`:""}
+       <div class="pbtns">${wa?`<a class="btn sm pri" href="https://wa.me/${wa}?text=${encodeURIComponent(r.mensagem)}" target="_blank" rel="noopener" data-envio="${id}|${r.para==="followup"?"followup":"mensagem"}">${ICON.wa}Enviar no WhatsApp</a>`:""}${ig?`<a class="btn sm ${wa?"":"pri"}" href="${esc(ig)}" target="_blank" rel="noopener" data-copyopen="${esc(r.mensagem)}" data-envio="${id}|${r.para==="followup"?"followup":"mensagem"}">Copiar e abrir o Instagram ${ICON.ext}</a>`:""}<button class="btn sm" data-copy="${esc(r.mensagem)}">${ICON.copy}Copiar</button><button class="btn sm ghost" data-agenv="${id}|${r.para==="followup"?"followup":"mensagem"}">Já enviei</button>${r.reuniao?.propor||["agendar","reuniao"].includes(r.etapa_sugerida)?`<button class="btn sm mint" data-agreu="${id}">Marcar reunião</button>`:""}</div>
+     </div>`:""}
+    <div class="pbtns">${(s.msgs||[]).length?"":`<button class="btn sm" data-agm="${id}|abertura">✦ Escrever primeira mensagem</button>`}<button class="btn sm ghost" data-agreu="${id}">Marcar reunião</button></div>
+    <div class="f"><label style="font-size:12.5px;font-weight:800">O que a empresa respondeu?</label><textarea class="lf" data-lf="resp|${id}" placeholder="Cole a resposta do WhatsApp/Instagram ou resuma o áudio dela">${esc((S.respMem||{})[l.id]||"")}</textarea>
+      <div class="pbtns" style="margin-top:6px"><button class="btn sm pri" data-agresp="${id}|1">✦ Registrar e sugerir resposta</button><button class="btn sm" data-agresp="${id}|0">Só registrar</button></div></div>
+  </div>`;
 }
 async function saveLead(id, patch){
   const cur=(prosCfg().leads||{})[id]||{};
@@ -1074,6 +1223,18 @@ function planoContas(){
 }
 const contasBanner = () => { const pl=planoContas(); if(!pl.length) return ""; return `<div class="banner info"><span class="bt"><b>E-mails das plataformas encontrados</b> para ${pl.length} projeto(s) (${pl.reduce((a,x)=>a+x.n,0)} informação(ões) em branco). Conferido em ${fmtDate(S.contasAuto?.verificadoEm)}.</span><button class="btn sm pri" data-act="aplicar-contas">Preencher no painel</button></div>`; };
 const slugify = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function migracaoPendente(){ try{ const m=JSON.parse(localStorage.getItem("kria-migracao")||"null"); if(!m||localStorage.getItem("kria-migracao-feita")) return null; return m; }catch{ return null; } }
+async function migrarAntigo(){
+  const m=migracaoPendente(); if(!m) return;
+  try{
+    const ids=new Set(S.projetos.map(p=>p.id)); let n=0;
+    for(const p of (m.projetos||[])){ if(!ids.has(p.id)){ await B.saveProjeto(clean(p)); n++; } }
+    for(const l of (m.lanc||[])) await B.saveLanc(clean(l));
+    if(m.config?.prospeccao) await B.mergeConfig("prospeccao", m.config.prospeccao);
+    localStorage.setItem("kria-migracao-feita", new Date().toISOString());
+    toast(`Migração concluída: ${n} projeto(s) trazidos do painel antigo`); render();
+  }catch(e){ console.error(e); toast("Erro na migração: "+(e.code||e.message||"")); }
+}
 async function loadPros(){
   try{ const r=await fetch("prospeccao.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) throw 0; const d=await r.json(); S.pros={base:Array.isArray(d.leads)?d.leads:[], atualizado:d.atualizado||"", status:"on"}; }
   catch{ S.pros.status="erro"; }
@@ -1175,7 +1336,15 @@ function vIntegracoes(){
   const c=Gota.cfg(); const custom=!!(S.config.gota&&S.config.gota.firebaseConfig);
   const stTxt={off:"Não configurada",login:"Aguardando login",loading:"Conectando…",on:"Conectado",erro:"Erro"}[S.gota.status]||"—";
   const fld=(k,l,ph,hint="")=>`<div class="f"><label>${l}</label><input data-g="${k}" value="${esc(c[k]??"")}" placeholder="${esc(ph)}">${hint?`<span class="hint">${hint}</span>`:""}</div>`;
+  const agSt = S.ag.status==="off" ? ["f-atrasado","Servidor fora do ar"] : S.ag.chave===false ? ["p-analise","Falta a chave da API"] : S.ag.status==="on" ? ["f-pago","Conectado"] : ["p-analise","Verificando…"];
   return header("Integrações","Conexões do sistema Kria com os seus outros sistemas") + `
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>✦ Agentes de IA (Claude)</h3><span class="pill ${agSt[0]}">${agSt[1]}</span></div>
+   <div class="pad" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.55">
+    <div><b>Prospector</b> qualifica e prioriza o que o Muse traz · <b>Mensagens</b> escreve a abordagem, responde dúvidas e objeções e propõe a reunião · <b>Follow-up</b> prepara a próxima mensagem para quem não respondeu em ${FU_DIAS} dias. O <b>Construtor</b> de protótipos roda nas tarefas do Claude, de segunda a sexta às 10h.</div>
+    <div class="sub" style="margin:0">Servidor: <span class="mono">${esc(AG_URL)}</span> (Cloudflare, conta da Kria). Ele só atende este painel logado com kriasistemas@gmail.com.</div>
+    ${S.ag.chave===false?`<div class="box" style="margin:0"><b>Para ligar os agentes (uma vez só):</b><ol style="margin:6px 0 0 18px;padding:0"><li>Em <b>console.anthropic.com</b>, entre, coloque crédito em Billing e crie uma chave em <b>API Keys</b>.</li><li>No <b>Cloudflare</b> (conta kriasistemas) abra <b>Workers e Pages › kria-agentes › Settings › Variables and Secrets › Add</b>, tipo <b>Secret</b>, nome <span class="mono">ANTHROPIC_API_KEY</span>, cole a chave e salve.</li><li>Volte aqui e toque em <b>Testar</b>.</li></ol></div>`:""}
+    <div><button class="btn sm" data-act="ag-testar">Testar agentes</button></div>
+   </div></div>
   <div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Gōta · assinaturas das líderes</h3><span class="pill ${S.gota.status==="on"?"f-pago":S.gota.status==="erro"?"f-atrasado":"p-analise"}">${stTxt}</span></div>
    <div class="pad">
     <p style="margin:0 0 16px;color:var(--ink2);line-height:1.55">Quando você marca no painel do Gōta que uma líder pagou, o pagamento aparece aqui no Financeiro e soma no recebido do mês. O sistema Kria só lê os dados do Gōta, nunca altera nada lá.</p>
@@ -1377,10 +1546,18 @@ function usoModal(pid,uidv){
 
 /* =================== Eventos =================== */
 document.addEventListener("click", async ev=>{
-  const t=ev.target.closest("[data-view],[data-view-close],[data-open],[data-act],[data-fs],[data-fs-go],[data-up],[data-copy],[data-go],[data-ym],[data-pay],[data-unpay],[data-dellanc],[data-upd],[data-tab],[data-addc],[data-delc],[data-addu],[data-delu],[data-dellog],[data-m],[data-stop],[data-tx],[data-pf],[data-pet],[data-pact],[data-copyopen]");
+  const t=ev.target.closest("[data-view],[data-view-close],[data-open],[data-act],[data-fs],[data-fs-go],[data-up],[data-copy],[data-go],[data-ym],[data-pay],[data-unpay],[data-dellanc],[data-upd],[data-tab],[data-addc],[data-delc],[data-addu],[data-delu],[data-dellog],[data-m],[data-stop],[data-tx],[data-pf],[data-pet],[data-pact],[data-copyopen],[data-envio],[data-agm],[data-agf],[data-agx],[data-agalt],[data-agenv],[data-agreu],[data-agresp]");
   if(!t) return;
   if(t.dataset.stop!==undefined){ ev.stopPropagation(); return; }
+  if(t.dataset.envio){ const [id,tipo]=t.dataset.envio.split("|"); if(t.dataset.copyopen) copyTxt(t.dataset.copyopen); const txt=t.dataset.envtxt || (S.rascMem||{})[id] || (prosLeads().find(x=>x.id===id)?.st?.rascunho?.mensagem) || t.dataset.copyopen || ""; setTimeout(()=>registrarEnvio(id,txt,tipo).then(()=>toast("Envio registrado no histórico")),400); return; }
   if(t.dataset.copyopen){ copyTxt(t.dataset.copyopen); return; }
+  if(t.dataset.agm){ const [id,para]=t.dataset.agm.split("|"); agMensagem(id,para); return; }
+  if(t.dataset.agf){ agMensagem(t.dataset.agf,"followup"); return; }
+  if(t.dataset.agx){ if(S.rascMem) delete S.rascMem[t.dataset.agx]; saveLead(t.dataset.agx,{rascunho:null}); return; }
+  if(t.dataset.agalt){ const [id,i]=t.dataset.agalt.split("|"); const l=prosLeads().find(x=>x.id===id); const r=l?.st?.rascunho; if(!r) return; const alts=[...r.alternativas]; const nova=alts[Number(i)]; alts[Number(i)]=(S.rascMem||{})[id]??r.mensagem; if(S.rascMem) delete S.rascMem[id]; saveLead(id,{rascunho:{...r, mensagem:nova, alternativas:alts}}); return; }
+  if(t.dataset.agenv){ const [id,tipo]=t.dataset.agenv.split("|"); const l=prosLeads().find(x=>x.id===id); registrarEnvio(id,(S.rascMem||{})[id]||l?.st?.rascunho?.mensagem||"",tipo).then(()=>toast("Envio registrado no histórico")); return; }
+  if(t.dataset.agreu){ const l=prosLeads().find(x=>x.id===t.dataset.agreu); if(l) reuniaoModal(l); return; }
+  if(t.dataset.agresp){ const [id,sug]=t.dataset.agresp.split("|"); const ta=document.querySelector(`[data-lf="resp|${CSS.escape(id)}"]`); const v=(ta?ta.value:"")||(S.respMem||{})[id]||""; registrarCliente(id, v, sug==="1"); return; }
   if(t.dataset.tx){ const [k,id]=t.dataset.tx.split(/:(.*)/s); const set=k==="p"?S.openP:S.openX; set.has(id)?set.delete(id):set.add(id); if(k==="p"&&!set.has(id)&&S._editMsg===id) S._editMsg=null; render(); return; }
   if(t.dataset.pf){ S.pf=t.dataset.pf; render(); return; }
   if(t.dataset.pet){ const [id,k]=t.dataset.pet.split("|"); setEtapa(id,k); return; }
@@ -1420,6 +1597,9 @@ document.addEventListener("click", async ev=>{
   if(a==="addlog"){ const txt=$("#logTxt").value.trim(); if(!txt) return; e.historico.push({data:$("#logDate").value||today(), texto:txt}); S.dirty=true; drawDrawer(); }
   if(a==="lanc") lancModal();
   if(a==="pros-novo") prosNovoModal();
+  if(a==="qualificar") qualificarTodos();
+  if(a==="ag-testar"){ t.disabled=true; agente("livre",{pergunta:"Responda só: agentes da Kria funcionando."}).then(r=>toast("Agentes: "+(r.resposta||"ok"))).catch(e=>toast("Agentes: "+e.message)).finally(()=>{ t.disabled=false; agStatus(); }); }
+  if(a==="migrar"){ t.disabled=true; migrarAntigo().finally(()=>{ t.disabled=false; }); }
   if(a==="pros-abrir"){ prosLeads().filter(prosMatches).forEach(l=>S.openP.add(l.id)); render(); }
   if(a==="pros-fechar"){ S.openP.clear(); S._editMsg=null; render(); }
   if(a==="proj-abrir"){ S.projetos.filter(matches).forEach(p=>S.openX.add(p.id)); render(); }
@@ -1466,6 +1646,7 @@ document.addEventListener("change", ev=>{ const t=ev.target;
   if(t.dataset.psel){ S[t.dataset.psel]=t.value; render(); return; }
   if(t.dataset.lf){ const [k,id]=t.dataset.lf.split("|"); const cur=(prosCfg().leads||{})[id]||{}; const v=t.value;
     if(k==="msg") saveLead(id,{edit:{...(cur.edit||{}), mensagem:v.trim()}});
+    else if(k==="rasc"||k==="resp"){ /* fica em memória até enviar/registrar, para não redesenhar a tela no meio do clique */ }
     else if(k==="reuniao"){ const patch={reuniao:v}; const l=prosLeads().find(x=>x.id===id); if(v && l && ["novo","enviada","respondeu","agendar"].includes(l.etapa)){ patch.etapa="reuniao"; patch.hist=[...(cur.hist||[]),{data:today(),etapa:"reuniao"}]; } saveLead(id,patch); }
     else saveLead(id,{[k]:v});
     return; } if(t.dataset.g==="modo"){ const g={...(S.config.gota||{}), modo:t.value}; S.config={...S.config, gota:g}; const cfgTxt=$("#gCfg")?.value; render(); if(cfgTxt&&$("#gCfg")) $("#gCfg").value=cfgTxt; } if(S.editing && t.dataset.k==="tipo") drawDrawer(); });
@@ -1474,6 +1655,10 @@ document.addEventListener("keydown", ev=>{
   if(ev.key==="Enter" && ev.target.closest?.(".lbox")){ ev.preventDefault(); document.querySelector('[data-login]')?.click(); }
   if(ev.key==="Escape"){ if($("#modal").classList.contains("on")) closeModal(); else if(S.editing) closeDrawer(); }
   if((ev.metaKey||ev.ctrlKey) && ev.key==="s" && S.editing){ ev.preventDefault(); salvar(); }
+});
+document.addEventListener("input", ev=>{ const lf=ev.target.dataset&&ev.target.dataset.lf; if(!lf) return; const [k,id]=lf.split("|");
+  if(k==="resp") (S.respMem||(S.respMem={}))[id]=ev.target.value;
+  if(k==="rasc"){ (S.rascMem||(S.rascMem={}))[id]=ev.target.value; const box=ev.target.closest(".rasc"); if(box){ box.querySelectorAll("a[data-envio]").forEach(a=>{ if(a.href.includes("wa.me")) a.href=a.href.split("?")[0]+"?text="+encodeURIComponent(ev.target.value); if(a.dataset.copyopen!==undefined) a.dataset.copyopen=ev.target.value; }); box.querySelectorAll("[data-copy]").forEach(b=>b.dataset.copy=ev.target.value); } }
 });
 document.addEventListener("focusout", ev=>{ if(ev.target?.dataset?.lf) setTimeout(()=>{ if(S._pend && !document.activeElement?.dataset?.lf){ S._pend=false; render(); } },60); });
 $("#scrim").onclick=()=>closeDrawer();
@@ -1504,7 +1689,7 @@ async function doLogin(){
 /* =================== Início =================== */
 (async function boot(){
   const cfg = window.KRIA_FIREBASE || safeJSON((()=>{ try{ return localStorage.getItem("kria_fb_config"); }catch{ return null; } })());
-  loadPros();
+  loadPros(); agStatus();
   if(!cfg){ S.mode="demo"; B=LocalBackend; await B.init(); return; }
   try{ await FirebaseBackend.load(cfg); }
   catch(e){ console.error(e); S.mode="demo"; B=LocalBackend; await B.init(); toast("Não consegui carregar o Firebase. Abrindo em modo demonstração."); return; }
