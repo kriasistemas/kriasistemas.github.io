@@ -1,15 +1,20 @@
 rules_version = '2';
 // Regras do Firestore do Kria CRM (projeto kria-crm, conta kriasistemas@gmail.com).
-// O primeiro acesso só pode ser criado pela conta da Kria; depois disso só a dona lê e grava.
+// O primeiro acesso só pode ser criado pela conta da Kria (a dona).
+// A dona pode liberar outros e-mails (sócio) na lista config/geral.membros; eles leem e gravam os dados,
+// mas só a dona muda a lista de acessos.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signed() { return request.auth != null; }
     function kria() { return signed() && request.auth.token.email == 'kriasistemas@gmail.com'; }
-    function dono() {
-      return signed()
-        && exists(/databases/$(database)/documents/config/geral)
-        && get(/databases/$(database)/documents/config/geral).data.dono == request.auth.uid;
+    function geral() { return get(/databases/$(database)/documents/config/geral).data; }
+    function temGeral() { return exists(/databases/$(database)/documents/config/geral); }
+    function dono() { return signed() && temGeral() && geral().dono == request.auth.uid; }
+    function membro() {
+      return signed() && temGeral() && request.auth.token.email != null
+        && request.auth.token.email.lower() in geral().get('membros', []);
     }
+    function acesso() { return dono() || membro(); }
 
     match /config/geral {
       allow get: if signed();
@@ -18,14 +23,14 @@ service cloud.firestore {
       allow delete: if false;
     }
     match /config/{doc} {
-      allow read, write: if dono() && doc != 'geral';
+      allow read, write: if acesso() && doc != 'geral';
     }
-    match /projetos/{id} { allow read, write: if dono(); }
-    match /lanc/{id} { allow read, write: if dono(); }
+    match /projetos/{id} { allow read, write: if acesso(); }
+    match /lanc/{id} { allow read, write: if acesso(); }
     match /leads/{id} {
-      allow read, write: if dono();
-      match /msgs/{m} { allow read, write: if dono(); }
+      allow read, write: if acesso();
+      match /msgs/{m} { allow read, write: if acesso(); }
     }
-    match /agentes/{id} { allow read, write: if dono(); }
+    match /agentes/{id} { allow read, write: if acesso(); }
   }
 }

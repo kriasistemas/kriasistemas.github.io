@@ -580,9 +580,13 @@ const FirebaseBackend = {
   async sair(){ this.unsubs?.forEach(u=>u()); return this.Au.signOut(this.auth); },
   async ensureDono(uid){
     const F=this.F; const ref=F.doc(this.db,"config","geral"); const snap=await F.getDoc(ref);
-    if(!snap.exists()){ await F.setDoc(ref,{dono:uid, criadoEm:Date.now()}); return true; }
-    return snap.data().dono===uid;
+    if(!snap.exists()){ await F.setDoc(ref,{dono:uid, criadoEm:Date.now(), membros:[]}); S.geral={dono:uid, membros:[]}; S.souDono=true; return true; }
+    const g=snap.data(); S.geral=g; S.souDono = g.dono===uid;
+    const email=String(this.auth.currentUser?.email||"").toLowerCase();
+    return S.souDono || (g.membros||[]).map(x=>String(x).toLowerCase()).includes(email);
   },
+  /* Acessos extras (sócio): só a dona altera a lista de e-mails em config/geral. */
+  async setMembros(lista){ const F=this.F; await F.setDoc(F.doc(this.db,"config","geral"), {membros:lista}, {merge:true}); S.geral={...(S.geral||{}), membros:lista}; },
   init(){
     const F=this.F; this.unsubs=[]; let got={p:0,l:0};
     const done=()=>{ if(got.p&&got.l){ S.ready=true; } render(); };
@@ -1413,6 +1417,13 @@ function vConfig(){
      <div class="f" style="margin-bottom:12px"><label>Configuração do Firebase da Kria (firebaseConfig)</label><textarea id="fbCfg" style="font-family:JetBrains Mono,monospace;font-size:12px;min-height:120px" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };'></textarea></div>
      <button class="btn pri" data-act="fb-conectar">Conectar e ir para o login</button>`}
   </div></div>
+  ${S.mode==="firebase"?`<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Acessos</h3><span class="pill nodot">${1+((S.geral?.membros||[]).length)} pessoa(s)</span></div><div class="pad" style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.55">
+   ${S.souDono?`<div>Dona do sistema: <b>${esc(S.user?.email||"")}</b>. Quem estiver na lista abaixo vê e edita tudo (projetos, financeiro e prospecção); só você muda esta lista.</div>
+   ${(S.geral?.membros||[]).length?`<div style="display:flex;flex-direction:column;gap:6px">${S.geral.membros.map(m=>`<div style="display:flex;align-items:center;gap:8px"><span class="mono">${esc(m)}</span><span class="sp" style="flex:1"></span><button class="btn xs ghost danger" data-act="membro-rm" data-email="${esc(m)}">Remover</button></div>`).join("")}</div>`:`<div class="sub" style="margin:0">Nenhum acesso extra ainda.</div>`}
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="novoMembro" type="email" placeholder="e-mail do sócio" style="flex:1;min-width:200px"><button class="btn pri" data-act="membro-add">Dar acesso</button></div>
+   <div class="sub" style="margin:0">Depois de dar o acesso, o sócio abre o painel, toca em <b>Criar acesso</b> com esse mesmo e-mail e escolhe a senha dele.</div>`
+   :`<div>Você entrou como <b>${esc(S.user?.email||"")}</b>, com acesso de sócio. A lista de acessos é gerenciada pela conta da Kria.</div>`}
+  </div></div>`:""}
   <div class="card"><div class="card-h"><h3>Backup</h3></div><div class="pad" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <button class="btn" data-act="exportar">Baixar backup (.json)</button><button class="btn" data-act="copiar-backup">Copiar backup</button><button class="btn" data-act="importar">Importar backup</button>
     ${S.mode==="demo"?`<button class="btn ghost danger" data-act="reset">Restaurar dados de exemplo</button>`:""}
@@ -1634,6 +1645,10 @@ document.addEventListener("click", async ev=>{
   if(a==="lanc") lancModal();
   if(a==="pros-novo") prosNovoModal();
   if(a==="qualificar") qualificarTodos();
+  if(a==="membro-add"){ const e=String($("#novoMembro")?.value||"").trim().toLowerCase(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return toast("Digite um e-mail válido");
+    if(e===String(S.user?.email||"").toLowerCase()) return toast("Esse já é o seu e-mail");
+    const l=[...new Set([...(S.geral?.membros||[]), e])]; B.setMembros(l).then(()=>{ toast("Acesso liberado para "+e); render(); }).catch(err=>toast("Erro: "+(err.code||err.message))); }
+  if(a==="membro-rm"){ const e=t.dataset.email; const l=(S.geral?.membros||[]).filter(x=>x!==e); B.setMembros(l).then(()=>{ toast("Acesso removido"); render(); }).catch(err=>toast("Erro: "+(err.code||err.message))); }
   if(a==="ag-testar"){ t.disabled=true; agente("livre",{pergunta:"Responda só: agentes da Kria funcionando."}).then(r=>toast("Agentes: "+(r.resposta||"ok"))).catch(e=>toast("Agentes: "+e.message)).finally(()=>{ t.disabled=false; agStatus(); }); }
   if(a==="migrar"){ t.disabled=true; migrarAntigo().finally(()=>{ t.disabled=false; }); }
   if(a==="pros-abrir"){ prosLeads().filter(prosMatches).forEach(l=>S.openP.add(l.id)); render(); }
