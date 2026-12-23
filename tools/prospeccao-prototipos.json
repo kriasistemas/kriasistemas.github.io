@@ -24,6 +24,11 @@
   "empresa": "Amanda Reis Estética",
   "modelo": "vivianne-braga"
  },
+ "autocentersaofrancisco": {
+  "slug": "auto-center-sao-francisco",
+  "empresa": "Auto Center São Francisco",
+  "modelo": "modelo-oficina"
+ },
  "barbearia23dejulho": {
   "slug": "barbearia-23-de-julho",
   "empresa": "Barbearia 23 de Julho",
@@ -103,6 +108,11 @@
   "slug": "diamonds-clinica-estetica",
   "empresa": "Diamonds Clínica Estética",
   "modelo": "vivianne-braga"
+ },
+ "clinicahumanafisioo": {
+  "slug": "humana-fisio",
+  "empresa": "Clínica Humana Fisio",
+  "modelo": "modelo-pilates"
  },
  "clinicaiomarasantos": {
   "slug": "clinica-iomara-santos",
@@ -224,6 +234,11 @@
   "empresa": "GIO Estética Avançada",
   "modelo": "vivianne-braga"
  },
+ "guia_do_corpo": {
+  "slug": "academia-guia-do-corpo",
+  "empresa": "Academia Guia do Corpo",
+  "modelo": "modelo-academia"
+ },
  "harmmusclinica": {
   "slug": "harmmus-clinica",
   "empresa": "Harmmus Clínica",
@@ -244,6 +259,11 @@
   "empresa": "Iris Souza Clinic",
   "modelo": "vivianne-braga"
  },
+ "jancar.servicos_automotivos": {
+  "slug": "oficina-jancar",
+  "empresa": "Oficina Jancar Serviços Automotivos",
+  "modelo": "modelo-oficina"
+ },
  "joaobarbeirof": {
   "slug": "barbearia-joao-barbeiro",
   "empresa": "Barbearia João Barbeiro",
@@ -253,6 +273,11 @@
   "slug": "karla-bessa",
   "empresa": "Karla Bessa",
   "modelo": "vivianne-braga"
+ },
+ "korperstudio.pilates": {
+  "slug": "korper-studio-pilates",
+  "empresa": "Korper Studio Pilates",
+  "modelo": "modelo-pilates"
  },
  "laralimaestetica": {
   "slug": "lara-lima-estetica",
@@ -264,6 +289,11 @@
   "empresa": "Larissa Felipio — Estética",
   "modelo": "vivianne-braga"
  },
+ "loungepilates": {
+  "slug": "lounge-pilates",
+  "empresa": "Lounge Pilates",
+  "modelo": "modelo-pilates"
+ },
  "madamefoxbeauty": {
   "slug": "madame-fox-beauty",
   "empresa": "Madame Fox Beauty",
@@ -274,15 +304,40 @@
   "empresa": "Maitê Gomes Esteticista",
   "modelo": "vivianne-braga"
  },
+ "marcozeroct": {
+  "slug": "marco-zero-crossfit",
+  "empresa": "Marco Zero CrossFit",
+  "modelo": "modelo-academia"
+ },
+ "megateamquintinocunha": {
+  "slug": "megateam",
+  "empresa": "Academia MegaTeam Funcional",
+  "modelo": "modelo-academia"
+ },
  "odontosaude_bemestar": {
   "slug": "odonto-saude",
   "empresa": "Odonto Saúde & Bem Estar",
   "modelo": "vivianne-braga"
  },
+ "oficina.marcaocenter": {
+  "slug": "auto-center-marcao",
+  "empresa": "Auto Center Marcão",
+  "modelo": "modelo-oficina"
+ },
  "parapatas.fortal": {
   "slug": "parapatas",
   "empresa": "ParaPatas Clínica Vet e Petshop",
   "modelo": "pet-ville"
+ },
+ "physissaude_": {
+  "slug": "physis-saude",
+  "empresa": "Physis Saúde e Bem-Estar",
+  "modelo": "modelo-pilates"
+ },
+ "pilateskatiamartins": {
+  "slug": "katia-martins-pilates",
+  "empresa": "Studio de Pilates Kátia Martins",
+  "modelo": "modelo-pilates"
  },
  "planetaanimal.petshop": {
   "slug": "planeta-animal",
@@ -303,6 +358,11 @@
   "slug": "rp-estetica-e-hair",
   "empresa": "RP Estética e Hair",
   "modelo": "vivianne-braga"
+ },
+ "rrautocenterofc": {
+  "slug": "rr-auto-center",
+  "empresa": "RR Auto Center",
+  "modelo": "modelo-oficina"
  },
  "sacharabelobelezaeestetica": {
   "slug": "sr-espaco-beleza",
@@ -328,6 +388,16 @@
   "slug": "sr-brisola",
   "empresa": "Sr. Brisola",
   "modelo": "divina-barbearia"
+ },
+ "studiofortespilates": {
+  "slug": "studio-fortes-pilates",
+  "empresa": "Studio Fortes Pilates",
+  "modelo": "modelo-pilates"
+ },
+ "studioxmove": {
+  "slug": "academia-studio-x-move",
+  "empresa": "Academia Studio X Move",
+  "modelo": "modelo-academia"
  },
  "sublimecareclinic": {
   "slug": "sublime-care-clinic",

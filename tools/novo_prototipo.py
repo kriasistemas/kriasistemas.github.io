@@ -24,12 +24,18 @@ MODELOS = {
     "barbearia": ("divina-barbearia", ["Divina Barbearia", "DIVINA", "Divina", "divinabarbearia"], "Barbearia"),
     "salao": ("paizinha-studio", ["Paizinha Studio de Beleza", "Paizinha Studio", "Paizinha", "paizinha"], "Salão de beleza"),
     "pet": ("pet-ville", ["Pet Ville", "PetVille", "petville"], "Pet shop"),
+    "pilates": ("modelo-pilates", ["Studio Lumen Pilates", "Studio Lumen", "STUDIO LUMEN PILATES", "Lumen", "studiolumen"], "Studio de pilates"),
+    "academia": ("modelo-academia", ["Forja Academia", "FORJA ACADEMIA", "Forja", "forjaacademia"], "Academia"),
+    "oficina": ("modelo-oficina", ["Oficina Pistão", "OFICINA PISTÃO", "Pistão", "oficinapistao"], "Oficina mecânica"),
 }
 FRASES = {
     "estetica": "Cada paciente com o seu plano, do primeiro contato ao retorno.",
     "barbearia": "Seu horário, seu barbeiro, seu estilo.",
     "salao": "Agenda, pacotes e clientes de todas as profissionais num lugar só.",
     "pet": "Banho, tosa e cuidado com cada pet, do agendamento à entrega.",
+    "pilates": "Cada aluna com o seu plano, da aula experimental à evolução.",
+    "academia": "Matrícula, treino e mensalidade de cada aluno num lugar só.",
+    "oficina": "Cada carro com o seu histórico, do orçamento à entrega.",
 }
 
 def norm(s):
@@ -42,6 +48,9 @@ def seg_de(segmento):
     n = norm(segmento)
     if "barbear" in n and "salao" not in n: return "barbearia"
     if "pet" in n or "vet" in n or "tosa" in n: return "pet"
+    if "pilates" in n or "fisio" in n: return "pilates"
+    if "academia" in n or "crossfit" in n or "funcional" in n or re.search(r"\bbox\b", n): return "academia"
+    if "oficina" in n or "auto center" in n or "automot" in n or "mecanic" in n: return "oficina"
     if "salao" in n or "beleza" in n or "cabel" in n or "unha" in n: return "salao"
     if "estetic" in n or "clinic" in n or "harmoniz" in n or "derma" in n: return "estetica"
     return None
@@ -100,6 +109,17 @@ def ler_modelo(pasta):
     m = re.search(r"window\.CLINICA = (\{.*?\n\});", s, re.S)
     return s, json.loads(m.group(1)), m
 
+GENERICAS = r"(?i)^(studio|st[uú]dio|cl[ií]nica|academia|oficina|auto|center|barbearia|barber|shop|espa[cç]o|est[eé]tica|pet|petshop|restaurante|instituto|sal[aã]o|odontol[oó]gica|pilates|de|da|do|das|dos|e)$"
+def equipe_de(nome):
+    ws = nome.split()
+    if len(ws) <= 2: return nome
+    i = 0
+    while i < len(ws) - 1 and re.match(GENERICAS, ws[i]): i += 1
+    if i == 0: return ws[0]
+    resto = ws[i:]
+    if len(resto) <= 2 or (len(resto) == 3 and re.match(r"(?i)^(de|da|do|das|dos|e)$", resto[1])): return " ".join(resto)
+    return resto[0]
+
 def curto(nome):
     return re.split(r"\s+[—–-]\s+|\s*\(", nome)[0].strip()
 
@@ -126,7 +146,7 @@ def main():
     bairro = a.cidade.split(",")[0].strip() if a.cidade else "Fortaleza"
     curto_up = nome.upper()
     dra = re.match(r"(?i)^(dra?\.?)\s+(\S+)", nome)
-    saud = f"{dra.group(1).capitalize().rstrip('.')}. {dra.group(2)}" if dra else f"equipe {nome if len(nome.split()) <= 2 else nome.split()[0]}"
+    saud = f"{dra.group(1).capitalize().rstrip('.')}. {dra.group(2)}" if dra else f"equipe {equipe_de(nome)}"
     dominio = re.sub(r"[^a-z0-9]", "", norm(nome))[:24] or slug.replace("-", "")
 
     # troca os nomes do modelo em todos os textos da configuração
@@ -142,7 +162,7 @@ def main():
               "endereco": a.cidade or "Fortaleza", "loginDemo": f"recepcao@{dominio}.com.br"})
     resp = re.search(r"\(([^)]+)\)", a.empresa)
     if C.get("equipe") and seg != "pet":
-        C["equipe"][0]["nome"] = resp.group(1).strip() if resp else (nome if dra else {"barbearia": "Rafael Lima", "salao": "Ana Paula Rocha"}.get(seg, "Dra. Larissa Melo"))
+        C["equipe"][0]["nome"] = resp.group(1).strip() if resp else (nome if dra else {"barbearia": "Rafael Lima", "salao": "Ana Paula Rocha", "pilates": "Camila Rocha", "academia": "Diego Martins", "oficina": "Marcos Silva"}.get(seg, "Dra. Larissa Melo"))
     v, cores = tema([c for c in re.split(r"[,·;| ]+", a.cores) if c.strip().startswith("#")], C["tema"]["vars"])
     C["tema"]["vars"] = v
     capa = C.get("capa", {})

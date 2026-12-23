@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T14:38:56-03:00",
+ "atualizado": "2026-12-23T14:50:27-03:00",
  "fonte": "Planilha Kria — Prospecção (Muse)",
  "leads": [
   {
@@ -2211,6 +2211,7 @@
    "cores": "#A67C52 · #EBD2B8 · fundo #FEE8D0 · texto #A67C52",
    "logoCapturada": "sim — 21/12/2026",
    "id": "studiofortespilates",
+   "prototipo": "https://kriasistemas.github.io/studio-fortes-pilates/",
    "ia": {
     "score": 79,
     "prioridade": "alta",
@@ -2240,6 +2241,7 @@
    "cores": "#35B58A · #1B6FA8 · fundo #FFFFFF · texto #1F8A70",
    "logoCapturada": "sim — 21/12/2026",
    "id": "korperstudio.pilates",
+   "prototipo": "https://kriasistemas.github.io/korper-studio-pilates/",
    "ia": {
     "score": 79,
     "prioridade": "alta",
@@ -2270,6 +2272,7 @@
    "cores": "#E85D04 · #C0C4CC · fundo #000101 · texto #FFFFFF",
    "logoCapturada": "sim — 21/12/2026",
    "id": "rrautocenterofc",
+   "prototipo": "https://kriasistemas.github.io/rr-auto-center/",
    "ia": {
     "score": 79,
     "prioridade": "alta",
@@ -2299,6 +2302,7 @@
    "cores": "#E0A21E · #121110 · fundo #010101 · texto #E0A21E",
    "logoCapturada": "sim — 21/12/2026",
    "id": "megateamquintinocunha",
+   "prototipo": "https://kriasistemas.github.io/megateam/",
    "ia": {
     "score": 79,
     "prioridade": "alta",
@@ -2413,6 +2417,7 @@
    "mensagem": "Oi, pessoal do Auto Center Marcão! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje as ordens de serviço, as peças e o financeiro da oficina? Mostro em janeiro, em 15 minutos, um sistema sob medida pra organizar tudo num lugar só, sem compromisso.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "oficina.marcaocenter",
+   "prototipo": "https://kriasistemas.github.io/auto-center-marcao/",
    "ia": {
     "score": 67,
     "prioridade": "média",
@@ -2439,6 +2444,7 @@
    "mensagem": "Oi, equipe Marco Zero! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle de alunos, turmas, mensalidades e vencimentos do box? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só no celular?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "marcozeroct",
+   "prototipo": "https://kriasistemas.github.io/marco-zero-crossfit/",
    "ia": {
     "score": 58,
     "prioridade": "média",
@@ -2660,6 +2666,7 @@
    "mensagem": "Oi, Kátia! Sou o Robson, da Kria, aqui de Fortaleza. Como você controla hoje os horários das turmas, as mensalidades e as reposições dos alunos? Posso te mostrar em janeiro, em 15 minutos, como organizar isso num sistema só?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 22/12/2026",
    "id": "pilateskatiamartins",
+   "prototipo": "https://kriasistemas.github.io/katia-martins-pilates/",
    "ia": {
     "score": 63,
     "prioridade": "média",
@@ -2811,6 +2818,7 @@
    "mensagem": "Oi, equipe Physis! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os horários das turmas, as mensalidades, as reposições e o financeiro do studio? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só no celular?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "physissaude_",
+   "prototipo": "https://kriasistemas.github.io/physis-saude/",
    "ia": {
     "score": 63,
     "prioridade": "média",
@@ -2838,6 +2846,7 @@
    "mensagem": "Oi, equipe Lounge Pilates! Sou o Robson, da Kria, aqui de Fortaleza. Com aulas de segunda a sábado, como fica hoje o controle de alunos, turmas, mensalidades e reposições? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo organizado num lugar só.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "loungepilates",
+   "prototipo": "https://kriasistemas.github.io/lounge-pilates/",
    "ia": {
     "score": 63,
     "prioridade": "média",
@@ -2865,6 +2874,7 @@
    "mensagem": "Olá, equipe Clínica Humana Fisio! Sou o Robson, da Kria, aqui de Fortaleza. Juntando pilates e fisioterapia, a agenda das sessões, os pacotes e o financeiro ficam onde hoje? Posso mostrar em janeiro, em 15 minutos, como organizar tudo num sistema só?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "clinicahumanafisioo",
+   "prototipo": "https://kriasistemas.github.io/humana-fisio/",
    "ia": {
     "score": 63,
     "prioridade": "média",
@@ -2892,6 +2902,7 @@
    "mensagem": "Oi, pessoal da Jancar! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje as ordens de serviço, as peças, os orçamentos e o financeiro da oficina? Mostro em janeiro, em 15 minutos, um sistema sob medida pra organizar tudo num lugar só, sem compromisso.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "jancar.servicos_automotivos",
+   "prototipo": "https://kriasistemas.github.io/oficina-jancar/",
    "ia": {
     "score": 42,
     "prioridade": "baixa",
@@ -2919,6 +2930,7 @@
    "mensagem": "Oi, pessoal do Auto Center São Francisco! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle das ordens de serviço, das peças e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só no celular?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "autocentersaofrancisco",
+   "prototipo": "https://kriasistemas.github.io/auto-center-sao-francisco/",
    "ia": {
     "score": 38,
     "prioridade": "baixa",
@@ -2946,6 +2958,7 @@
    "mensagem": "Oi, equipe Studio X! Sou o Robson, da Kria, aqui de Fortaleza. Com a academia aberta das 5h às 23h, como fica hoje o controle de alunos, turmas, mensalidades e vencimentos? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo organizado.",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "studioxmove",
+   "prototipo": "https://kriasistemas.github.io/academia-studio-x-move/",
    "ia": {
     "score": 48,
     "prioridade": "média",
@@ -2973,6 +2986,7 @@
    "mensagem": "Oi, equipe Guia do Corpo! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os alunos, as mensalidades, os vencimentos e o financeiro da academia? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só no celular?",
    "logoCapturada": "pendente — rate limit 429 do Instagram em 23/12/2026",
    "id": "guia_do_corpo",
+   "prototipo": "https://kriasistemas.github.io/academia-guia-do-corpo/",
    "ia": {
     "score": 40,
     "prioridade": "baixa",

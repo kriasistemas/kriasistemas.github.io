@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000101">
+<title>RR Auto Center · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.jpg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "rr-auto-center",
+ "seg": "salao",
+ "ocupacao": 0.66,
+ "nome": "RR Auto Center",
+ "saudacao": "equipe RR",
+ "frase": "Cada carro com o seu histórico, do orçamento à entrega.",
+ "endereco": "Canindezinho, Fortaleza",
+ "loginDemo": "recepcao@rrautocenter.com.br",
+ "qtdPacientes": 80,
+ "abreAs": 8,
+ "fechaAs": 18,
+ "sabadoAte": 12,
+ "fotoTom": 205,
+ "publicoMasc": 0.78,
+ "minAg": 60,
+ "termoPaciente": {
+  "singular": "Cliente",
+  "plural": "Clientes",
+  "genero": "o"
+ },
+ "capa": {
+  "layout": "mosaico",
+  "tiles": [
+   "Mecânica",
+   "Freios",
+   "Suspensão",
+   "Elétrica",
+   "Revisão",
+   "Ar-condicionado"
+  ],
+  "sub": "Mecânica geral · Auto center"
+ },
+ "lateral": "escura",
+ "fundo": "liso",
+ "txt": {
+  "procPl": "Serviços",
+  "procSg": "Serviço",
+  "ficha": "ficha do veículo",
+  "anamnese": "Veículo",
+  "pront": "Ordens de serviço",
+  "fotos": "Fotos do veículo",
+  "depois": "Na entrega",
+  "total": "Total gasto",
+  "retornos": "Revisões vencendo",
+  "fechado": "Domingo: oficina fechada.",
+  "bemvindo": "Bem-vindo de volta",
+  "socio": "sócio",
+  "pacote": "Plano de revisão",
+  "comPacote": "Com plano de revisão",
+  "funil": [
+   "Novo contato",
+   "Orçamento enviado",
+   "Aprovou",
+   "Voltou na revisão"
+  ],
+  "novos": "novos",
+  "bookOk": "A confirmação chega no seu WhatsApp. Avisamos quando o orçamento estiver pronto.",
+  "prontNota": "Cada ordem de serviço com o que foi trocado, a quilometragem e o mecânico.",
+  "estSub": "Peças, óleos e filtros com quantidade mínima",
+  "lojaSub": "Peças e acessórios vendidos no balcão",
+  "relSub": "Revisões vencendo, orçamentos parados e as mensagens prontas",
+  "fotoNota": "Fotos do veículo na entrada e na entrega, para o cliente acompanhar."
+ },
+ "planos": [
+  {
+   "nome": "Revisão programada",
+   "preco": 89,
+   "usos": 1,
+   "desc": "Troca de óleo e checagem a cada 5.000 km"
+  },
+  {
+   "nome": "Plano frota",
+   "preco": 390,
+   "usos": 5,
+   "desc": "Até 5 veículos, revisão mensal"
+  }
+ ],
+ "adesaoPlano": 0.2,
+ "anamnese": [
+  [
+   "Veículo",
+   [
+    "Onix 1.0 2019 · prata",
+    "HB20 1.6 2021 · branco",
+    "Strada 1.4 2018 · vermelha",
+    "Corolla 2.0 2020 · preto",
+    "Gol 1.0 2015 · branco"
+   ]
+  ],
+  [
+   "Placa",
+   [
+    "PNX-4B21",
+    "SBF-2E90",
+    "OSR-7731",
+    "RIB-0C55",
+    "HYK-3D12"
+   ]
+  ],
+  [
+   "Quilometragem",
+   [
+    "42.300 km",
+    "18.900 km",
+    "96.400 km",
+    "61.000 km"
+   ]
+  ],
+  [
+   "Óleo usado",
+   [
+    "5W30 sintético",
+    "15W40 semissintético",
+    "0W20 sintético"
+   ]
+  ],
+  [
+   "Última revisão",
+   [
+    "Há 4 meses",
+    "Há 1 ano",
+    "Primeira vez aqui"
+   ]
+  ],
+  [
+   "Observações",
+   [
+    "Barulho na suspensão dianteira",
+    "Luz da injeção acesa",
+    "Ar-condicionado fraco",
+    "Nenhuma"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Troca de óleo 5W30 + filtro de óleo e de ar. Próxima troca com 47.300 km.",
+  "Pastilhas dianteiras trocadas, discos dentro da medida. Fluido de freio completado.",
+  "Diagnóstico com scanner: sonda lambda. Orçamento enviado e aprovado pelo WhatsApp.",
+  "Alinhamento e balanceamento. Pneu traseiro esquerdo com desgaste, cliente vai trocar no mês que vem."
+ ],
+ "mensagens": [
+  {
+   "t": "Orçamento pronto",
+   "q": "Assim que sair",
+   "txt": "Oi, {nome}! O orçamento do seu carro aqui na {clinica} está pronto. Posso te mandar os detalhes por aqui?"
+  },
+  {
+   "t": "Carro pronto",
+   "q": "Na entrega",
+   "txt": "{nome}, seu carro está pronto para retirada na {clinica}! Funcionamos até as 18h."
+  },
+  {
+   "t": "Hora da revisão",
+   "q": "5.000 km ou 6 meses depois",
+   "txt": "{nome}, já está chegando a hora da troca de óleo do seu carro. Quer agendar um horário?"
+  },
+  {
+   "t": "Aniversário",
+   "q": "No dia",
+   "txt": "Parabéns, {nome}! A lavagem simples na próxima revisão é por nossa conta."
+  },
+  {
+   "t": "Avaliação no Google",
+   "q": "Depois do 1º serviço",
+   "txt": "{nome}, ficou satisfeito com o serviço? Uma avaliação no Google ajuda muito a gente."
+  }
+ ],
+ "presenteAniv": "uma lavagem de presente",
+ "recursos": {
+  "termos": true,
+  "loja": true
+ },
+ "equipe": [
+  {
+   "nome": "Marcos Silva",
+   "funcao": "Mecânico · dono",
+   "cor": "#1F2A36",
+   "comissao": 0
+  },
+  {
+   "nome": "Antônio Ferreira",
+   "funcao": "Mecânico",
+   "cor": "#B0413E",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Rafael Sousa",
+   "funcao": "Eletricista automotivo",
+   "cor": "#A86A12",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Jéssica Moura",
+   "funcao": "Recepção e orçamentos",
+   "cor": "#3E7A55",
+   "comissao": 0
+  }
+ ],
+ "categorias": [
+  {
+   "k": "mec",
+   "l": "Mecânica",
+   "cor": "#1F2A36"
+  },
+  {
+   "k": "rev",
+   "l": "Revisão",
+   "cor": "#3E7A55"
+  },
+  {
+   "k": "ele",
+   "l": "Elétrica e diagnóstico",
+   "cor": "#A86A12"
+  },
+  {
+   "k": "pne",
+   "l": "Pneus e alinhamento",
+   "cor": "#B0413E"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Orçamento / avaliação",
+   "cat": "mec",
+   "preco": 0,
+   "precoTxt": "Grátis",
+   "dur": 30,
+   "freq": 2,
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Troca de óleo e filtro",
+   "cat": "rev",
+   "preco": 180,
+   "dur": 40,
+   "retorno": 180,
+   "freq": 6
+  },
+  {
+   "nome": "Revisão completa",
+   "cat": "rev",
+   "preco": 450,
+   "dur": 180,
+   "retorno": 365,
+   "freq": 1.5
+  },
+  {
+   "nome": "Pastilhas de freio",
+   "cat": "mec",
+   "preco": 260,
+   "dur": 90,
+   "retorno": 365,
+   "freq": 2,
+   "termo": true
+  },
+  {
+   "nome": "Suspensão (amortecedores)",
+   "cat": "mec",
+   "preco": 980,
+   "dur": 240,
+   "freq": 0.6,
+   "termo": true
+  },
+  {
+   "nome": "Diagnóstico com scanner",
+   "cat": "ele",
+   "preco": 120,
+   "dur": 45,
+   "freq": 1.5
+  },
+  {
+   "nome": "Higienização do ar-condicionado",
+   "cat": "ele",
+   "preco": 150,
+   "dur": 60,
+   "retorno": 365,
+   "freq": 1
+  },
+  {
+   "nome": "Alinhamento e balanceamento",
+   "cat": "pne",
+   "preco": 120,
+   "dur": 60,
+   "retorno": 180,
+   "freq": 3
+  }
+ ],
+ "loja": [
+  {
+   "nome": "Palheta do limpador",
+   "desc": "Par, instalação grátis",
+   "preco": 69,
+   "est": 12
+  },
+  {
+   "nome": "Aditivo para radiador",
+   "desc": "1 litro",
+   "preco": 29,
+   "est": 20
+  },
+  {
+   "nome": "Lâmpada H4",
+   "desc": "Farol, com instalação",
+   "preco": 45,
+   "est": 16
+  },
+  {
+   "nome": "Cheirinho para carro",
+   "desc": "Balcão",
+   "preco": 15,
+   "est": 40
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Óleo 5W30 sintético",
+   "cat": "Óleos",
+   "lote": "OL5W30",
+   "vence": 700,
+   "qtd": 18,
+   "min": 20,
+   "unid": "l",
+   "custo": 32
+  },
+  {
+   "item": "Filtro de óleo (Onix/Prisma)",
+   "cat": "Filtros",
+   "lote": "FO2210",
+   "vence": 900,
+   "qtd": 6,
+   "min": 4,
+   "unid": "un",
+   "custo": 22
+  },
+  {
+   "item": "Pastilha de freio dianteira (HB20)",
+   "cat": "Freios",
+   "lote": "PF7718",
+   "vence": 900,
+   "qtd": 2,
+   "min": 3,
+   "unid": "jogo",
+   "custo": 95
+  },
+  {
+   "item": "Fluido de freio DOT 4",
+   "cat": "Fluidos",
+   "lote": "FD4001",
+   "vence": 320,
+   "qtd": 5,
+   "min": 3,
+   "unid": "fr",
+   "custo": 24
+  },
+  {
+   "item": "Gás do ar-condicionado R134a",
+   "cat": "Ar-condicionado",
+   "lote": "GR1340",
+   "vence": 900,
+   "qtd": 1,
+   "min": 2,
+   "unid": "cil",
+   "custo": 260
+  }
+ ],
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#FEF8F4",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#FBE2D2",
+   "line2": "#FDEEE4",
+   "tint": "#FDEFE6",
+   "primary": "#C44F03",
+   "on-primary": "#FFFFFF",
+   "accent": "#E85D04",
+   "on-accent": "#FFFFFF",
+   "side": "#000101",
+   "side-ink": "#EE8543",
+   "r": "6px",
+   "r-sm": "4px",
+   "f-ui": "'Barlow',system-ui,sans-serif",
+   "f-disp": "'Barlow Condensed',sans-serif",
+   "w-disp": "700",
+   "h1": "40px",
+   "f-num": "'Barlow Condensed',sans-serif",
+   "w-num": "700",
+   "ls-disp": ".01em"
+  }
+ },
+ "instagram": "@rrautocenterofc",
+ "whatsapp": "(85) 98208-4437",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#EE8543':'#17181C', s=d?'#E85D04':'#C44F03', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.jpg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:18)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">RR Auto Center</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">OFICINA MECÂNICA · CANINDEZINHO</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+<script>/* oficina: troca a silhueta das fotos por um carro */(function(){var S='<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 48v-9c0-3 2-5 5-6l14-4 12-12c2-2 5-3 8-3h26c3 0 6 1 8 3l12 12 10 3c3 1 5 4 5 7v9"/><path d="M40 29h42M58 17v12"/><circle cx="30" cy="50" r="9"/><circle cx="92" cy="50" r="9"/><path d="M39 50h44M8 48h12M101 50h11"/></svg>';function f(){document.querySelectorAll(".ph .img").forEach(function(e){if(!e.dataset.carro){e.dataset.carro=1;e.innerHTML=S;}});}new MutationObserver(f).observe(document.getElementById("root"),{childList:true,subtree:true});f();})();</script>
+</body>
+</html>

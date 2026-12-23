@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#271E16">
+<title>Studio de Pilates Kátia Martins · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.svg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "katia-martins-pilates",
+ "seg": "salao",
+ "ocupacao": 0.62,
+ "nome": "Studio de Pilates Kátia Martins",
+ "saudacao": "equipe Kátia Martins",
+ "frase": "Cada aluna com o seu plano, da aula experimental à evolução.",
+ "endereco": "Fortaleza (Av. Monsenhor Tabosa, 1001)",
+ "loginDemo": "recepcao@studiodepilateskatiamart.com.br",
+ "qtdPacientes": 72,
+ "abreAs": 6,
+ "fechaAs": 21,
+ "sabadoAte": 12,
+ "fotoTom": 150,
+ "publicoMasc": 0.15,
+ "minAg": 50,
+ "termoPaciente": {
+  "singular": "Aluna",
+  "plural": "Alunas",
+  "genero": "a"
+ },
+ "capa": {
+  "layout": "mosaico",
+  "tiles": [
+   "Reformer",
+   "Cadillac",
+   "Chair",
+   "Solo",
+   "Gestantes",
+   "Postural"
+  ],
+  "sub": "Pilates · Fisioterapia"
+ },
+ "lateral": "clara",
+ "fundo": "gradiente",
+ "txt": {
+  "procPl": "Aulas e serviços",
+  "procSg": "Aula",
+  "ficha": "ficha",
+  "anamnese": "Avaliação",
+  "pront": "Evolução",
+  "fotos": "Avaliação postural",
+  "depois": "Reavaliação",
+  "total": "Total investido",
+  "retornos": "Alunas para chamar",
+  "fechado": "Domingo: studio fechado.",
+  "bemvindo": "Bem-vinda de volta",
+  "socio": "sócia",
+  "pacote": "Plano",
+  "comPacote": "Com plano ativo",
+  "funil": [
+   "Novo contato",
+   "Aula experimental",
+   "Proposta enviada",
+   "Matriculou"
+  ],
+  "novos": "novas",
+  "bookOk": "A confirmação da aula chega no seu WhatsApp. Venha com roupa confortável e meia antiderrapante.",
+  "prontNota": "Cada aula com os exercícios, a carga das molas e como a aluna respondeu.",
+  "estSub": "Acessórios, molas e materiais de higiene",
+  "lojaSub": "Meias, garrafas e acessórios vendidos na recepção",
+  "relSub": "Quem faltou, quem está com o plano vencendo e as mensagens prontas",
+  "fotoNota": "Fotos da avaliação postural para comparar a evolução."
+ },
+ "planos": [
+  {
+   "nome": "Plano 2x por semana",
+   "preco": 380,
+   "usos": 8,
+   "desc": "8 aulas por mês, com reposição"
+  },
+  {
+   "nome": "Plano 3x por semana",
+   "preco": 490,
+   "usos": 12,
+   "desc": "12 aulas por mês, com reposição"
+  },
+  {
+   "nome": "Plano 1x por semana",
+   "preco": 240,
+   "usos": 4,
+   "desc": "4 aulas por mês"
+  }
+ ],
+ "adesaoPlano": 0.7,
+ "anamnese": [
+  [
+   "Objetivo",
+   [
+    "Dor nas costas",
+    "Postura",
+    "Fortalecimento",
+    "Gestação",
+    "Reabilitação de joelho",
+    "Flexibilidade"
+   ]
+  ],
+  [
+   "Queixas e lesões",
+   [
+    "Hérnia de disco L4-L5",
+    "Condromalácia no joelho direito",
+    "Nenhuma",
+    "Escoliose leve",
+    "Tendinite no ombro"
+   ]
+  ],
+  [
+   "Liberação médica",
+   [
+    "Entregue",
+    "Pendente",
+    "Não precisa"
+   ]
+  ],
+  [
+   "Nível",
+   [
+    "Iniciante",
+    "Intermediária",
+    "Avançada"
+   ]
+  ],
+  [
+   "Aparelho preferido",
+   [
+    "Reformer",
+    "Cadillac",
+    "Chair",
+    "Solo"
+   ]
+  ],
+  [
+   "Horário preferido",
+   [
+    "Manhã cedo",
+    "Hora do almoço",
+    "Fim da tarde",
+    "Noite"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Reformer com mola vermelha + azul. Footwork, ponte e alongamento de cadeia posterior. Sem dor lombar hoje.",
+  "Cadillac: fortalecimento de core e mobilidade de quadril. Aluna relatou melhora para dormir.",
+  "Chair com foco em glúteo médio. Ajustei a carga, joelho estável.",
+  "Aula de reposição. Solo com bola e faixa elástica; respiração bem encaixada."
+ ],
+ "mensagens": [
+  {
+   "t": "Confirmação da aula",
+   "q": "Um dia antes",
+   "txt": "Oi, {nome}! Sua aula amanhã aqui no {clinica} está confirmada? Responde SIM, ou avisa que a gente remarca a reposição."
+  },
+  {
+   "t": "Sentimos sua falta",
+   "q": "Depois de 2 faltas seguidas",
+   "txt": "{nome}, sentimos sua falta nas últimas aulas! Quer marcar a reposição essa semana?"
+  },
+  {
+   "t": "Plano vencendo",
+   "q": "3 dias antes de renovar",
+   "txt": "{nome}, seu plano renova dia 10. Qualquer dúvida é só chamar."
+  },
+  {
+   "t": "Aniversário",
+   "q": "No dia",
+   "txt": "Feliz aniversário, {nome}! Tem uma aula especial de presente esperando por você no {clinica}."
+  },
+  {
+   "t": "Aula experimental",
+   "q": "Depois da experimental",
+   "txt": "{nome}, gostou da aula experimental? Tenho horário na turma das 18h para você começar."
+  }
+ ],
+ "presenteAniv": "uma aula de presente",
+ "recursos": {
+  "termos": true,
+  "loja": true
+ },
+ "equipe": [
+  {
+   "nome": "Camila Rocha",
+   "funcao": "Fisioterapeuta · responsável",
+   "cor": "#3F6E78",
+   "comissao": 0
+  },
+  {
+   "nome": "Júlia Mendes",
+   "funcao": "Instrutora de pilates",
+   "cor": "#A0526D",
+   "comissao": 0.35
+  },
+  {
+   "nome": "Renata Alves",
+   "funcao": "Instrutora de pilates",
+   "cor": "#6E8B74",
+   "comissao": 0.35
+  },
+  {
+   "nome": "Bruno Lacerda",
+   "funcao": "Fisioterapeuta",
+   "cor": "#8C6A4F",
+   "comissao": 0.4
+  }
+ ],
+ "categorias": [
+  {
+   "k": "apa",
+   "l": "Pilates em aparelhos",
+   "cor": "#3F6E78"
+  },
+  {
+   "k": "solo",
+   "l": "Solo e grupo",
+   "cor": "#A0526D"
+  },
+  {
+   "k": "fis",
+   "l": "Fisioterapia",
+   "cor": "#6E8B74"
+  },
+  {
+   "k": "ava",
+   "l": "Avaliação",
+   "cor": "#8C6A4F"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Aula experimental",
+   "cat": "ava",
+   "preco": 0,
+   "precoTxt": "Cortesia",
+   "dur": 50,
+   "area": "corpo",
+   "freq": 1.5,
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Pilates em aparelhos",
+   "cat": "apa",
+   "preco": 70,
+   "dur": 50,
+   "retorno": 7,
+   "area": "corpo",
+   "freq": 9
+  },
+  {
+   "nome": "Pilates em dupla",
+   "cat": "apa",
+   "preco": 55,
+   "dur": 50,
+   "retorno": 7,
+   "area": "corpo",
+   "freq": 4
+  },
+  {
+   "nome": "Pilates solo em grupo",
+   "cat": "solo",
+   "preco": 40,
+   "dur": 50,
+   "retorno": 7,
+   "area": "corpo",
+   "freq": 3
+  },
+  {
+   "nome": "Pilates para gestantes",
+   "cat": "solo",
+   "preco": 75,
+   "dur": 50,
+   "retorno": 7,
+   "area": "corpo",
+   "freq": 1,
+   "termo": true
+  },
+  {
+   "nome": "Avaliação postural",
+   "cat": "ava",
+   "preco": 120,
+   "dur": 60,
+   "retorno": 90,
+   "area": "corpo",
+   "freq": 1
+  },
+  {
+   "nome": "Sessão de fisioterapia",
+   "cat": "fis",
+   "preco": 110,
+   "dur": 50,
+   "retorno": 7,
+   "area": "corpo",
+   "sessoes": 10,
+   "freq": 2.5,
+   "termo": true
+  },
+  {
+   "nome": "Liberação miofascial",
+   "cat": "fis",
+   "preco": 90,
+   "dur": 40,
+   "retorno": 15,
+   "area": "corpo",
+   "freq": 1
+  },
+  {
+   "nome": "Aula de reposição",
+   "cat": "apa",
+   "preco": 0,
+   "precoTxt": "Do plano",
+   "dur": 50,
+   "area": "corpo",
+   "freq": 1.5,
+   "online": false
+  }
+ ],
+ "loja": [
+  {
+   "nome": "Meia antiderrapante",
+   "desc": "Obrigatória no aparelho",
+   "preco": 35,
+   "est": 24
+  },
+  {
+   "nome": "Garrafa térmica",
+   "desc": "Com a marca do studio",
+   "preco": 59,
+   "est": 10
+  },
+  {
+   "nome": "Faixa elástica",
+   "desc": "Para treinar em casa",
+   "preco": 45,
+   "est": 8
+  },
+  {
+   "nome": "Bola suíça 65 cm",
+   "desc": "Com bomba",
+   "preco": 89,
+   "est": 3
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Molas do reformer (jogo)",
+   "cat": "Aparelhos",
+   "lote": "ML2210",
+   "vence": 900,
+   "qtd": 2,
+   "min": 1,
+   "unid": "jogo",
+   "custo": 480
+  },
+  {
+   "item": "Álcool 70% (5 l)",
+   "cat": "Higiene",
+   "lote": "AL0915",
+   "vence": 300,
+   "qtd": 2,
+   "min": 2,
+   "unid": "gl",
+   "custo": 42
+  },
+  {
+   "item": "Meia antiderrapante (revenda)",
+   "cat": "Revenda",
+   "lote": "MA3301",
+   "vence": 900,
+   "qtd": 24,
+   "min": 12,
+   "unid": "par",
+   "custo": 14
+  },
+  {
+   "item": "Toalhas de rosto",
+   "cat": "Higiene",
+   "lote": "TR1120",
+   "vence": 900,
+   "qtd": 30,
+   "min": 20,
+   "unid": "un",
+   "custo": 9
+  },
+  {
+   "item": "Gel para ultrassom",
+   "cat": "Fisioterapia",
+   "lote": "GU4471",
+   "vence": 45,
+   "qtd": 1,
+   "min": 2,
+   "unid": "l",
+   "custo": 26
+  }
+ ],
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#FAF8F7",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#EAE4DF",
+   "line2": "#F3EFEC",
+   "tint": "#F4F0ED",
+   "primary": "#8C6A4F",
+   "on-primary": "#FFFFFF",
+   "accent": "#8C6A4F",
+   "on-accent": "#FFFFFF",
+   "side": "#271E16",
+   "side-ink": "#FFFFFF",
+   "r": "16px",
+   "r-sm": "10px",
+   "f-ui": "'Inter',system-ui,sans-serif",
+   "f-disp": "'Fraunces',Georgia,serif",
+   "w-disp": "500",
+   "h1": "36px",
+   "f-num": "'Inter',sans-serif",
+   "w-num": "600",
+   "ls-disp": "-.01em"
+  }
+ },
+ "instagram": "@pilateskatiamartins",
+ "whatsapp": "(85) 98829-9817",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#17181C', s=d?'#8C6A4F':'#8C6A4F', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.svg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:13)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Studio de Pilates Kátia Martins</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">STUDIO DE PILATES · FORTALEZA (AV. MONSENHOR TABOSA</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+</body>
+</html>

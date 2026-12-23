@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121110">
+<title>Academia MegaTeam Funcional · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.jpg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "megateam",
+ "seg": "salao",
+ "ocupacao": 0.7,
+ "nome": "Academia MegaTeam Funcional",
+ "saudacao": "equipe MegaTeam Funcional",
+ "frase": "Matrícula, treino e mensalidade de cada aluno num lugar só.",
+ "endereco": "Quintino Cunha, Fortaleza",
+ "loginDemo": "recepcao@academiamegateamfunciona.com.br",
+ "qtdPacientes": 90,
+ "abreAs": 5,
+ "fechaAs": 22,
+ "sabadoAte": 13,
+ "fotoTom": 210,
+ "publicoMasc": 0.55,
+ "minAg": 60,
+ "termoPaciente": {
+  "singular": "Aluno",
+  "plural": "Alunos",
+  "genero": "o"
+ },
+ "capa": {
+  "layout": "faixa"
+ },
+ "lateral": "escura",
+ "fundo": "liso",
+ "txt": {
+  "procPl": "Modalidades",
+  "procSg": "Modalidade",
+  "ficha": "ficha",
+  "anamnese": "Avaliação física",
+  "pront": "Treinos",
+  "fotos": "Evolução",
+  "depois": "Reavaliação · 90 dias",
+  "total": "Total pago",
+  "retornos": "Alunos sumidos",
+  "fechado": "Domingo: academia fechada.",
+  "bemvindo": "Bem-vindo de volta",
+  "socio": "sócio",
+  "pacote": "Plano",
+  "comPacote": "Com plano ativo",
+  "funil": [
+   "Novo contato",
+   "Aula experimental",
+   "Visitou",
+   "Matriculou"
+  ],
+  "novos": "novos",
+  "bookOk": "A confirmação chega no seu WhatsApp. Traga toalha e garrafinha.",
+  "prontNota": "Cada treino com a ficha, a carga e quem acompanhou.",
+  "estSub": "Suplementos, bebidas e materiais de limpeza",
+  "lojaSub": "Suplementos e bebidas vendidos no balcão",
+  "relSub": "Quem parou de vir, mensalidades atrasadas e as mensagens prontas",
+  "fotoNota": "Fotos da avaliação física para acompanhar a evolução."
+ },
+ "planos": [
+  {
+   "nome": "Mensal livre",
+   "preco": 119,
+   "usos": 30,
+   "desc": "Musculação e aulas, todos os dias"
+  },
+  {
+   "nome": "Trimestral",
+   "preco": 309,
+   "usos": 90,
+   "desc": "3 meses com desconto"
+  },
+  {
+   "nome": "Funcional 3x",
+   "preco": 149,
+   "usos": 12,
+   "desc": "12 aulas de funcional por mês"
+  }
+ ],
+ "adesaoPlano": 0.8,
+ "anamnese": [
+  [
+   "Objetivo",
+   [
+    "Emagrecimento",
+    "Hipertrofia",
+    "Condicionamento",
+    "Saúde e qualidade de vida",
+    "Preparação para prova"
+   ]
+  ],
+  [
+   "Restrições",
+   [
+    "Nenhuma",
+    "Dor no joelho",
+    "Hipertensão controlada",
+    "Lombalgia",
+    "Pós-cirurgia de ombro"
+   ]
+  ],
+  [
+   "Atestado médico",
+   [
+    "Entregue",
+    "Pendente"
+   ]
+  ],
+  [
+   "Experiência",
+   [
+    "Nunca treinou",
+    "Voltando depois de 1 ano",
+    "Treina há mais de 2 anos"
+   ]
+  ],
+  [
+   "Horário",
+   [
+    "5h às 7h",
+    "Almoço",
+    "18h às 20h",
+    "Noite"
+   ]
+  ],
+  [
+   "Medidas",
+   [
+    "Peso 78 kg · gordura 24%",
+    "Peso 64 kg · gordura 29%",
+    "Peso 91 kg · gordura 21%"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Treino A (peito e tríceps). Supino subiu para 40 kg. Boa execução.",
+  "Funcional em circuito, 4 rodadas. Aluno pediu para aumentar a intensidade.",
+  "Treino B (costas e bíceps). Ajustei a puxada para evitar compensação no ombro.",
+  "Reavaliação: -3 kg e -4 cm de cintura em 60 dias. Ficha nova montada."
+ ],
+ "mensagens": [
+  {
+   "t": "Mensalidade vencendo",
+   "q": "3 dias antes",
+   "txt": "Fala, {nome}! Sua mensalidade da {clinica} vence dia 10. Dá pra pagar no Pix pelo link."
+  },
+  {
+   "t": "Sumiu do treino",
+   "q": "7 dias sem vir",
+   "txt": "{nome}, sentimos sua falta na {clinica}! Bora voltar essa semana? Seu treino tá esperando."
+  },
+  {
+   "t": "Reavaliação",
+   "q": "A cada 90 dias",
+   "txt": "{nome}, já são 3 meses de treino. Vamos marcar a reavaliação e montar uma ficha nova?"
+  },
+  {
+   "t": "Aniversário",
+   "q": "No dia",
+   "txt": "Parabéns, {nome}! Hoje o shake é por nossa conta aqui na {clinica}."
+  },
+  {
+   "t": "Aula experimental",
+   "q": "Depois da experimental",
+   "txt": "{nome}, curtiu a aula? Se matricular essa semana, a taxa de matrícula sai de graça."
+  }
+ ],
+ "presenteAniv": "um shake de presente",
+ "recursos": {
+  "termos": true,
+  "loja": true
+ },
+ "equipe": [
+  {
+   "nome": "Diego Martins",
+   "funcao": "Professor · responsável técnico",
+   "cor": "#1E3A5F",
+   "comissao": 0
+  },
+  {
+   "nome": "Larissa Costa",
+   "funcao": "Professora de musculação",
+   "cor": "#B0413E",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Thiago Ramos",
+   "funcao": "Professor de funcional",
+   "cor": "#3E7A55",
+   "comissao": 0.3
+  },
+  {
+   "nome": "Patrícia Lima",
+   "funcao": "Nutricionista",
+   "cor": "#A86A12",
+   "comissao": 0.4
+  }
+ ],
+ "categorias": [
+  {
+   "k": "mus",
+   "l": "Musculação",
+   "cor": "#1E3A5F"
+  },
+  {
+   "k": "fun",
+   "l": "Funcional e aulas",
+   "cor": "#B0413E"
+  },
+  {
+   "k": "ava",
+   "l": "Avaliação",
+   "cor": "#3E7A55"
+  },
+  {
+   "k": "per",
+   "l": "Personal",
+   "cor": "#A86A12"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Aula experimental",
+   "cat": "ava",
+   "preco": 0,
+   "precoTxt": "Grátis",
+   "dur": 60,
+   "area": "corpo",
+   "freq": 2,
+   "online": "avaliacao"
+  },
+  {
+   "nome": "Musculação",
+   "cat": "mus",
+   "preco": 25,
+   "precoTxt": "Diária R$ 25",
+   "dur": 60,
+   "retorno": 2,
+   "area": "corpo",
+   "freq": 10
+  },
+  {
+   "nome": "Funcional em grupo",
+   "cat": "fun",
+   "preco": 20,
+   "dur": 50,
+   "retorno": 2,
+   "area": "corpo",
+   "freq": 5
+  },
+  {
+   "nome": "Treino de glúteo",
+   "cat": "fun",
+   "preco": 20,
+   "dur": 50,
+   "retorno": 3,
+   "area": "corpo",
+   "freq": 2
+  },
+  {
+   "nome": "Avaliação física",
+   "cat": "ava",
+   "preco": 60,
+   "dur": 40,
+   "retorno": 90,
+   "area": "corpo",
+   "freq": 1.5
+  },
+  {
+   "nome": "Personal (sessão)",
+   "cat": "per",
+   "preco": 90,
+   "dur": 60,
+   "retorno": 2,
+   "area": "corpo",
+   "sessoes": 12,
+   "freq": 2
+  },
+  {
+   "nome": "Consulta com nutricionista",
+   "cat": "ava",
+   "preco": 150,
+   "dur": 50,
+   "retorno": 45,
+   "area": "corpo",
+   "freq": 0.8
+  }
+ ],
+ "loja": [
+  {
+   "nome": "Whey protein 900 g",
+   "desc": "Baunilha ou chocolate",
+   "preco": 159,
+   "est": 6
+  },
+  {
+   "nome": "Creatina 300 g",
+   "desc": "Monohidratada",
+   "preco": 99,
+   "est": 8
+  },
+  {
+   "nome": "Água mineral",
+   "desc": "500 ml gelada",
+   "preco": 4,
+   "est": 60
+  },
+  {
+   "nome": "Shake pós-treino",
+   "desc": "Feito na hora",
+   "preco": 15,
+   "est": 30
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Whey protein (revenda)",
+   "cat": "Suplementos",
+   "lote": "WP0922",
+   "vence": 240,
+   "qtd": 6,
+   "min": 4,
+   "unid": "pote",
+   "custo": 98
+  },
+  {
+   "item": "Creatina (revenda)",
+   "cat": "Suplementos",
+   "lote": "CR1104",
+   "vence": 380,
+   "qtd": 3,
+   "min": 4,
+   "unid": "pote",
+   "custo": 55
+  },
+  {
+   "item": "Água mineral 500 ml",
+   "cat": "Bebidas",
+   "lote": "AG7730",
+   "vence": 150,
+   "qtd": 60,
+   "min": 48,
+   "unid": "un",
+   "custo": 1.2
+  },
+  {
+   "item": "Desinfetante para aparelhos",
+   "cat": "Limpeza",
+   "lote": "DS5512",
+   "vence": 400,
+   "qtd": 2,
+   "min": 3,
+   "unid": "gl",
+   "custo": 38
+  },
+  {
+   "item": "Papel toalha",
+   "cat": "Limpeza",
+   "lote": "PT0001",
+   "vence": 900,
+   "qtd": 8,
+   "min": 6,
+   "unid": "fardo",
+   "custo": 29
+  }
+ ],
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#FEFBF5",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#F9EED6",
+   "line2": "#FCF5E7",
+   "tint": "#FCF6E8",
+   "primary": "#946B14",
+   "on-primary": "#FFFFFF",
+   "accent": "#BE8919",
+   "on-accent": "#FFFFFF",
+   "side": "#121110",
+   "side-ink": "#E8B956",
+   "r": "8px",
+   "r-sm": "5px",
+   "f-ui": "'Inter',system-ui,sans-serif",
+   "f-disp": "'Oswald',sans-serif",
+   "w-disp": "700",
+   "h1": "40px",
+   "f-num": "'Oswald',sans-serif",
+   "w-num": "600",
+   "ls-disp": ".01em"
+  }
+ },
+ "instagram": "@megateamquintinocunha",
+ "whatsapp": "(85) 98799-8702",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#E8B956':'#17181C', s=d?'#E0A21E':'#946B14', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.jpg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:13)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Academia MegaTeam Funcional</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">ACADEMIA · QUINTINO CUNHA</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+</body>
+</html>

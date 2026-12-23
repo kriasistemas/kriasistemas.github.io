@@ -699,6 +699,104 @@
    "segmento": "Clínica de estética",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/odonto-risus/"
+  },
+  {
+   "slug": "studio-fortes-pilates",
+   "nome": "Studio Fortes Pilates",
+   "segmento": "Studio de pilates",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/studio-fortes-pilates/"
+  },
+  {
+   "slug": "korper-studio-pilates",
+   "nome": "Korper Studio Pilates",
+   "segmento": "Studio de pilates",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/korper-studio-pilates/"
+  },
+  {
+   "slug": "rr-auto-center",
+   "nome": "RR Auto Center",
+   "segmento": "Oficina mecânica",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/rr-auto-center/"
+  },
+  {
+   "slug": "megateam",
+   "nome": "Academia MegaTeam Funcional",
+   "segmento": "Academia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/megateam/"
+  },
+  {
+   "slug": "auto-center-marcao",
+   "nome": "Auto Center Marcão",
+   "segmento": "Oficina mecânica",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/auto-center-marcao/"
+  },
+  {
+   "slug": "marco-zero-crossfit",
+   "nome": "Marco Zero CrossFit",
+   "segmento": "Academia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/marco-zero-crossfit/"
+  },
+  {
+   "slug": "katia-martins-pilates",
+   "nome": "Studio de Pilates Kátia Martins",
+   "segmento": "Studio de pilates",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/katia-martins-pilates/"
+  },
+  {
+   "slug": "physis-saude",
+   "nome": "Physis Saúde e Bem-Estar",
+   "segmento": "Studio de pilates",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/physis-saude/"
+  },
+  {
+   "slug": "lounge-pilates",
+   "nome": "Lounge Pilates",
+   "segmento": "Studio de pilates",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/lounge-pilates/"
+  },
+  {
+   "slug": "oficina-jancar",
+   "nome": "Oficina Jancar Serviços Automotivos",
+   "segmento": "Oficina mecânica",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/oficina-jancar/"
+  },
+  {
+   "slug": "auto-center-sao-francisco",
+   "nome": "Auto Center São Francisco",
+   "segmento": "Oficina mecânica",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/auto-center-sao-francisco/"
+  },
+  {
+   "slug": "academia-studio-x-move",
+   "nome": "Academia Studio X Move",
+   "segmento": "Academia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/academia-studio-x-move/"
+  },
+  {
+   "slug": "academia-guia-do-corpo",
+   "nome": "Academia Guia do Corpo",
+   "segmento": "Academia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/academia-guia-do-corpo/"
+  },
+  {
+   "slug": "humana-fisio",
+   "nome": "Clínica Humana Fisio",
+   "segmento": "Studio de pilates",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/humana-fisio/"
   }
  ]
 }
