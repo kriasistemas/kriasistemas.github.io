@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<title>Adória · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.jpg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "adoria",
+ "seg": "salao",
+ "ocupacao": 0.55,
+ "nome": "Adória",
+ "saudacao": "equipe Adória",
+ "frase": "Agenda, pacotes e clientes de todas as profissionais num lugar só.",
+ "endereco": "Meireles, Fortaleza (R. República do Líbano, 418)",
+ "loginDemo": "recepcao@adoria.com.br",
+ "qtdPacientes": 78,
+ "abreAs": 9,
+ "fechaAs": 19,
+ "sabadoAte": 19,
+ "fotoTom": 28,
+ "publicoMasc": 0.06,
+ "termoPaciente": {
+  "singular": "Cliente",
+  "plural": "Clientes",
+  "genero": "a"
+ },
+ "capa": {
+  "layout": "mosaico",
+  "tiles": [
+   "Cabelos",
+   "Unhas",
+   "Depilação",
+   "Podologia",
+   "Estética",
+   "SPA"
+  ],
+  "sub": "Selo Ouro SEBRAE · Qualidade Empresarial"
+ },
+ "lateral": "clara",
+ "fundo": "gradiente",
+ "anamnese": [
+  [
+   "Tipo de cabelo",
+   [
+    "Liso fino",
+    "Ondulado 2B",
+    "Cacheado 3A",
+    "Crespo 4A",
+    "Liso grosso"
+   ]
+  ],
+  [
+   "Química atual",
+   [
+    "Progressiva há 3 meses",
+    "Coloração 6.0 com mechas",
+    "Sem química",
+    "Descolorido"
+   ]
+  ],
+  [
+   "Fórmula da cor",
+   [
+    "6.0 + 6.1 (1:1) com ox 20",
+    "Pó descolorante + tonalizante 9.1",
+    "7.0 com ox 20 na raiz",
+    "Não faz cor"
+   ]
+  ],
+  [
+   "Unhas",
+   [
+    "Esmalte nude, cutícula leve",
+    "Alongamento em gel, amendoado",
+    "Só pé",
+    "Francesinha"
+   ]
+  ],
+  [
+   "Sensibilidade",
+   [
+    "Nenhuma",
+    "Couro cabeludo sensível a amônia",
+    "Esmalte com tolueno"
+   ]
+  ],
+  [
+   "Sobrancelha",
+   [
+    "Design com henna",
+    "Só design",
+    "Não faz"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Coloração 6.0 + 6.1 com ox 20, 35 min de pausa. Finalizada com escova.",
+  "Hidratação com ampola de reconstrução; fios mais fortes que na última visita.",
+  "Manutenção do gel, formato amendoado. Cliente pediu esmalte vermelho.",
+  "Progressiva sem formol, 3 mechas de teste antes. Orientada a lavar só depois de 72h."
+ ],
+ "mensagens": [
+  {
+   "t": "Confirmação do horário",
+   "q": "Um dia antes",
+   "txt": "Oi, {nome}! Passando para confirmar seu horário amanhã aqui na {clinica}. Responde SIM para confirmar, tá?"
+  },
+  {
+   "t": "Retoque de raiz",
+   "q": "35 dias depois da coloração",
+   "txt": "{nome}, já faz um mês e pouco da sua cor. Quer agendar o retoque da raiz?"
+  },
+  {
+   "t": "Manutenção das unhas",
+   "q": "15 dias depois",
+   "txt": "{nome}, suas unhas estão pedindo manutenção? Tenho horário essa semana."
+  },
+  {
+   "t": "Aniversário",
+   "q": "No dia",
+   "txt": "Feliz aniversário, {nome}! Tem uma hidratação de presente esperando por você aqui na {clinica}."
+  },
+  {
+   "t": "Avaliação no Google",
+   "q": "Depois da 1ª visita",
+   "txt": "{nome}, gostou do resultado? Uma avaliação no Google ajuda muito a gente."
+  }
+ ],
+ "presenteAniv": "uma hidratação de presente",
+ "recursos": {
+  "termos": true,
+  "loja": false
+ },
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Parisienne&family=DM+Serif+Display:ital@0;1&family=Sora:wght@400;500;600;700&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#F4F4F4",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#D1D1D1",
+   "line2": "#E3E3E3",
+   "tint": "#E6E6E6",
+   "primary": "#000000",
+   "on-primary": "#FFFFFF",
+   "accent": "#000000",
+   "on-accent": "#FFFFFF",
+   "side": "#000000",
+   "side-ink": "#FFFFFF",
+   "r": "14px",
+   "r-sm": "10px",
+   "f-ui": "'Sora',system-ui,sans-serif",
+   "f-disp": "'DM Serif Display',Georgia,serif",
+   "w-disp": "400",
+   "h1": "36px",
+   "f-num": "'Sora',sans-serif",
+   "w-num": "600",
+   "ls-disp": "-.01em"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Ana Paula Rocha",
+   "funcao": "Cabeleireira · fundadora",
+   "cor": "#141414",
+   "comissao": 0
+  },
+  {
+   "nome": "Fernanda Paz",
+   "funcao": "Cabeleireira",
+   "cor": "#F08A2E",
+   "comissao": 0.4
+  },
+  {
+   "nome": "Natália Gomes",
+   "funcao": "Manicure e pedicure",
+   "cor": "#B5606B",
+   "comissao": 0.5
+  },
+  {
+   "nome": "Simone Bezerra",
+   "funcao": "Depilação e estética",
+   "cor": "#6E8B74",
+   "comissao": 0.4
+  },
+  {
+   "nome": "Cláudia Aguiar",
+   "funcao": "Podóloga",
+   "cor": "#5B6B85",
+   "comissao": 0.4
+  }
+ ],
+ "categorias": [
+  {
+   "k": "cab",
+   "l": "Cabelos",
+   "cor": "#141414"
+  },
+  {
+   "k": "unh",
+   "l": "Unhas",
+   "cor": "#B5606B"
+  },
+  {
+   "k": "dep",
+   "l": "Depilação",
+   "cor": "#6E8B74"
+  },
+  {
+   "k": "pod",
+   "l": "Podologia",
+   "cor": "#5B6B85"
+  },
+  {
+   "k": "est",
+   "l": "Estética e SPA",
+   "cor": "#F08A2E"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Escova",
+   "cat": "cab",
+   "preco": 45,
+   "dur": 45,
+   "area": "cabelo",
+   "freq": 4,
+   "prof": [
+    "Adória",
+    "Fernanda Paz"
+   ]
+  },
+  {
+   "nome": "Corte feminino",
+   "cat": "cab",
+   "preco": 70,
+   "dur": 50,
+   "retorno": 60,
+   "area": "cabelo",
+   "freq": 2.5,
+   "prof": [
+    "Adória",
+    "Fernanda Paz"
+   ]
+  },
+  {
+   "nome": "Coloração",
+   "cat": "cab",
+   "preco": 140,
+   "dur": 120,
+   "retorno": 35,
+   "area": "cabelo",
+   "termo": true,
+   "freq": 1.5,
+   "prof": [
+    "Adória",
+    "Fernanda Paz"
+   ]
+  },
+  {
+   "nome": "Mechas",
+   "cat": "cab",
+   "preco": 320,
+   "dur": 210,
+   "retorno": 90,
+   "area": "cabelo",
+   "termo": true,
+   "freq": 0.6,
+   "prof": [
+    "Adória"
+   ]
+  },
+  {
+   "nome": "Progressiva sem formol",
+   "cat": "cab",
+   "preco": 260,
+   "dur": 180,
+   "retorno": 90,
+   "area": "cabelo",
+   "termo": true,
+   "freq": 0.7,
+   "prof": [
+    "Adória",
+    "Fernanda Paz"
+   ]
+  },
+  {
+   "nome": "Hidratação",
+   "cat": "cab",
+   "preco": 60,
+   "dur": 40,
+   "retorno": 15,
+   "area": "cabelo",
+   "sessoes": 4,
+   "freq": 2.5,
+   "prof": [
+    "Fernanda Paz"
+   ]
+  },
+  {
+   "nome": "Mão",
+   "cat": "unh",
+   "preco": 25,
+   "dur": 40,
+   "retorno": 10,
+   "area": "unha",
+   "freq": 5,
+   "prof": [
+    "Natália Gomes"
+   ]
+  },
+  {
+   "nome": "Pé e mão",
+   "cat": "unh",
+   "preco": 50,
+   "dur": 75,
+   "retorno": 12,
+   "area": "unha",
+   "freq": 3,
+   "prof": [
+    "Natália Gomes"
+   ]
+  },
+  {
+   "nome": "Alongamento em gel",
+   "cat": "unh",
+   "preco": 150,
+   "dur": 120,
+   "retorno": 21,
+   "area": "unha",
+   "freq": 1,
+   "prof": [
+    "Natália Gomes"
+   ]
+  },
+  {
+   "nome": "Depilação com cera · pernas",
+   "cat": "dep",
+   "preco": 60,
+   "dur": 40,
+   "retorno": 30,
+   "area": "corpo",
+   "freq": 1.5,
+   "prof": [
+    "Simone Bezerra"
+   ]
+  },
+  {
+   "nome": "Design de sobrancelha",
+   "cat": "dep",
+   "preco": 35,
+   "dur": 30,
+   "retorno": 20,
+   "area": "face",
+   "freq": 2.5,
+   "prof": [
+    "Simone Bezerra"
+   ]
+  },
+  {
+   "nome": "Podologia",
+   "cat": "pod",
+   "preco": 90,
+   "dur": 60,
+   "retorno": 30,
+   "area": "unha",
+   "freq": 1.2,
+   "prof": [
+    "Cláudia Aguiar"
+   ]
+  },
+  {
+   "nome": "Limpeza de pele",
+   "cat": "est",
+   "preco": 120,
+   "dur": 75,
+   "retorno": 40,
+   "area": "face",
+   "freq": 0.8,
+   "prof": [
+    "Simone Bezerra"
+   ]
+  },
+  {
+   "nome": "SPA dos pés",
+   "cat": "est",
+   "preco": 70,
+   "dur": 50,
+   "area": "unha",
+   "freq": 0.8,
+   "prof": [
+    "Natália Gomes",
+    "Cláudia Aguiar"
+   ]
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Coloração 6.0",
+   "cat": "Química",
+   "lote": "CL6021",
+   "vence": 210,
+   "qtd": 5,
+   "min": 6,
+   "unid": "bisn",
+   "custo": 24
+  },
+  {
+   "item": "Oxidante 20 vol",
+   "cat": "Química",
+   "lote": "OX2290",
+   "vence": 90,
+   "qtd": 4,
+   "min": 2,
+   "unid": "l",
+   "custo": 19
+  },
+  {
+   "item": "Progressiva sem formol",
+   "cat": "Química",
+   "lote": "PG7719",
+   "vence": 36,
+   "qtd": 2,
+   "min": 2,
+   "unid": "kit",
+   "custo": 120
+  },
+  {
+   "item": "Gel para alongamento",
+   "cat": "Unhas",
+   "lote": "GA0418",
+   "vence": 320,
+   "qtd": 3,
+   "min": 2,
+   "unid": "pote",
+   "custo": 58
+  },
+  {
+   "item": "Cera quente",
+   "cat": "Depilação",
+   "lote": "CQ5150",
+   "vence": 400,
+   "qtd": 6,
+   "min": 3,
+   "unid": "kg",
+   "custo": 34
+  },
+  {
+   "item": "Lixas descartáveis",
+   "cat": "Unhas",
+   "lote": "LX9000",
+   "vence": 900,
+   "qtd": 120,
+   "min": 80,
+   "unid": "un",
+   "custo": 0.6
+  }
+ ],
+ "instagram": "@adoriaoficial",
+ "whatsapp": "(85) 98570-6366",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#17181C', s=d?'#000000':'#000000', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.jpg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:18)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Adória</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">SALÃO DE BELEZA · MEIRELES</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+</body>
+</html>

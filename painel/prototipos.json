@@ -797,6 +797,48 @@
    "segmento": "Studio de pilates",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/humana-fisio/"
+  },
+  {
+   "slug": "ajuste-equilibrio",
+   "nome": "Ajuste & Equilíbrio",
+   "segmento": "Studio de pilates",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/ajuste-equilibrio/"
+  },
+  {
+   "slug": "vet-benfica",
+   "nome": "Clínica Veterinária Benfica",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/vet-benfica/"
+  },
+  {
+   "slug": "adoria",
+   "nome": "Adória",
+   "segmento": "Salão de beleza",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/adoria/"
+  },
+  {
+   "slug": "beleza-estilo",
+   "nome": "Salão Beleza & Estilo",
+   "segmento": "Salão de beleza",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/beleza-estilo/"
+  },
+  {
+   "slug": "pet-nerd",
+   "nome": "Pet Nerd",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/pet-nerd/"
+  },
+  {
+   "slug": "carfix",
+   "nome": "Carfix Mecânico Automotivo",
+   "segmento": "Oficina mecânica",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/carfix/"
   }
  ]
 }

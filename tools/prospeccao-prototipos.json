@@ -4,6 +4,16 @@
   "empresa": "AB Estética Maracanaú",
   "modelo": "vivianne-braga"
  },
+ "adoriaoficial": {
+  "slug": "adoria",
+  "empresa": "Adória — Salão de Beleza e Estética",
+  "modelo": "paizinha-studio"
+ },
+ "ajusteeequilibrio": {
+  "slug": "ajuste-equilibrio",
+  "empresa": "Ajuste & Equilíbrio — Fisioterapia Especializada",
+  "modelo": "modelo-pilates"
+ },
  "aleclubbarber": {
   "slug": "ale-club-barber",
   "empresa": "Ale Club Barber",
@@ -54,6 +64,11 @@
   "empresa": "Beauty Conceito — Salão & Estética",
   "modelo": "paizinha-studio"
  },
+ "beleza_estillo": {
+  "slug": "beleza-estilo",
+  "empresa": "Salão Beleza & Estilo",
+  "modelo": "paizinha-studio"
+ },
  "belleclinicc": {
   "slug": "belle-clinic",
   "empresa": "Belle Clinic",
@@ -73,6 +88,11 @@
   "slug": "brooklyn-barbearia",
   "empresa": "Brooklyn Barbearia",
   "modelo": "divina-barbearia"
+ },
+ "carfix_oficiall": {
+  "slug": "carfix",
+  "empresa": "Carfix Mecânico Automotivo",
+  "modelo": "modelo-oficina"
  },
  "casarory_belezaintegrativa": {
   "slug": "casa-rory-beleza-integrativa",
@@ -133,6 +153,11 @@
   "slug": "clinica-manu-arruda",
   "empresa": "Clínica Manu Arruda",
   "modelo": "vivianne-braga"
+ },
+ "clinicaveterinariabenfica": {
+  "slug": "vet-benfica",
+  "empresa": "Clínica Veterinária Benfica",
+  "modelo": "pet-ville"
  },
  "complexosc_": {
   "slug": "complexo-sc",
@@ -327,6 +352,11 @@
  "parapatas.fortal": {
   "slug": "parapatas",
   "empresa": "ParaPatas Clínica Vet e Petshop",
+  "modelo": "pet-ville"
+ },
+ "petnerdonline": {
+  "slug": "pet-nerd",
+  "empresa": "Pet Nerd",
   "modelo": "pet-ville"
  },
  "physissaude_": {
