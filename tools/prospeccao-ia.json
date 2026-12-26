@@ -1870,5 +1870,473 @@
   "gancho": "Vi que o Studio Patricia Almeida atende de segunda a sábado em Itaitinga.",
   "canal": "whatsapp",
   "em": "2026-12-24"
+ },
+ "casadoamigaopetshop": {
+  "score": 78,
+  "prioridade": "alta",
+  "motivo": "Pet shop com atendimento veterinário em Maracanaú, agenda só pelo WhatsApp da bio e protótipo pronto.",
+  "dores": [
+   "agenda de banho, tosa e consultas no WhatsApp",
+   "histórico de cada pet",
+   "estoque e financeiro separados"
+  ],
+  "gancho": "Vi que a Casa do Amigão junta pet shop e veterinário e marca tudo pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "clinicajardinsestetica": {
+  "score": 68,
+  "prioridade": "média",
+  "motivo": "Clínica de estética no Eusébio com WhatsApp público, sem agendamento visível e protótipo pronto; Linktree ainda a confirmar.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes e sessões",
+   "controle do financeiro"
+  ],
+  "gancho": "Vi que a Clínica Jardins atende no Eusébio e o agendamento é pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "mdm_racoes": {
+  "score": 40,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações em Maracanaú com WhatsApp público, mas pouca necessidade de agenda e bio não verificada.",
+  "dores": [
+   "controle de estoque",
+   "clientes sem cadastro",
+   "fiado e caixa"
+  ],
+  "gancho": "Vi que a MDM Rações atende de segunda a sábado em Maracanaú.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "bezerra_racoes": {
+  "score": 34,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações em Maracanaú sem WhatsApp público e bio não verificada.",
+  "dores": [
+   "controle de estoque",
+   "clientes sem cadastro",
+   "fiado e caixa"
+  ],
+  "gancho": "Vi que a Bezerra Rações abre até domingo de manhã em Maracanaú.",
+  "canal": "instagram",
+  "em": "2026-12-25"
+ },
+ "pettobbystore": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Pet store em Maracanaú com WhatsApp público; bio não verificada e sem dados de banho e tosa.",
+  "dores": [
+   "agenda de banho e tosa no WhatsApp",
+   "histórico e vacinas de cada pet",
+   "controle do caixa"
+  ],
+  "gancho": "Vi que a Tobby Pet Store atende de segunda a sábado em Maracanaú.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "egsdistribuidora": {
+  "score": 22,
+  "prioridade": "baixa",
+  "motivo": "Distribuidora de porte maior (11-50 funcionários), provável ERP e sem modelo de protótipo.",
+  "dores": [
+   "pedidos de revendedores",
+   "estoque",
+   "cobrança"
+  ],
+  "gancho": "Vi que a EGS distribui naturais e cosméticos desde 2008.",
+  "canal": "instagram",
+  "em": "2026-12-25"
+ },
+ "barbearia_gb80": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Barbearia em Maranguape com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Barbearia GB atende de terça a sábado em Maranguape.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "complexobeauty": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Espaço de lash, sobrancelhas e estética facial em Maranguape com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes e sessões",
+   "controle do financeiro"
+  ],
+  "gancho": "Vi que o Complexo Beauty faz lash, sobrancelha e hydra lips em Maranguape.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "quatropataspett": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Pet shop em Pacatuba com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de banho e tosa no WhatsApp",
+   "histórico e vacinas de cada pet",
+   "controle do caixa"
+  ],
+  "gancho": "Vi que a Quatro Patas atende de segunda a sábado em Pacatuba.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "ravipetshopoficial": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Pet shop em Pacatuba com WhatsApp público e horário amplo; bio não verificada.",
+  "dores": [
+   "agenda de banho e tosa no WhatsApp",
+   "histórico e vacinas de cada pet",
+   "controle do caixa"
+  ],
+  "gancho": "Vi que o Ravi Petshop abre cedo, às 7h, de segunda a sábado.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "imperiopilatesefisioterapia": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Studio de pilates e fisioterapia em Caucaia com WhatsApp público; bio não verificada e sem modelo de protótipo.",
+  "dores": [
+   "agenda de sessões",
+   "pacotes e mensalidades",
+   "faltas de alunos"
+  ],
+  "gancho": "Vi que o Império Pilates atende pilates e fisioterapia em Caucaia.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "rennovapilates": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Pilates e fisioterapia em Caucaia das 7h às 21h, muitos horários para organizar; bio não verificada.",
+  "dores": [
+   "agenda de sessões",
+   "pacotes e mensalidades",
+   "faltas de alunos"
+  ],
+  "gancho": "Vi que a Rennova atende das 7h às 21h em Caucaia.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "nossabarbearia01": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Barbearia em Aquiraz com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Nossa Barbearia atende de segunda a sábado em Aquiraz.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "barbeariaiurygomes": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Barbearia em Aquiraz com horário noturno e fim de semana, mas sem WhatsApp público e bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Barbearia Iury Gomes atende à noite e no fim de semana em Aquiraz.",
+  "canal": "instagram",
+  "em": "2026-12-25"
+ },
+ "rizoopetshop": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Pet shop em Fortaleza com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de banho e tosa no WhatsApp",
+   "histórico e vacinas de cada pet",
+   "controle do caixa"
+  ],
+  "gancho": "Vi que o Rizoo Petshop atende de segunda a sábado em Fortaleza.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "studiobrennapaiva": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Fisioterapia e pilates em Fortaleza das 7h às 21h com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de sessões",
+   "pacotes e mensalidades",
+   "faltas de alunos"
+  ],
+  "gancho": "Vi que o Studio Brenna Paiva atende das 7h às 21h.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "dra.priscilarafael": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Clínica de estética em São Gonçalo do Amarante; WhatsApp a confirmar e bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes e sessões",
+   "controle do financeiro"
+  ],
+  "gancho": "Vi que a Clínica Priscila Rafael atende de segunda a sexta em São Gonçalo.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "clinicaestetica_saudebemestar": {
+  "score": 56,
+  "prioridade": "média",
+  "motivo": "Clínica de estética em Caucaia com WhatsApp público e sábado estendido; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes e sessões",
+   "controle do financeiro"
+  ],
+  "gancho": "Vi que a clínica atende até as 19h no sábado em Caucaia.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "itapet.ce": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Consultório veterinário com petshop em Itaitinga e WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de consultas e banho",
+   "prontuário e vacinas",
+   "controle do caixa"
+  ],
+  "gancho": "Vi que a ITAPET junta consultório veterinário e petshop em Itaitinga.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "_lojadocriador": {
+  "score": 36,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações e medicamentos em Itaitinga, só telefone fixo e pouca necessidade de agenda.",
+  "dores": [
+   "controle de estoque",
+   "clientes sem cadastro",
+   "fiado e caixa"
+  ],
+  "gancho": "Vi que a Loja do Criador atende sete dias por semana em Itaitinga.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "reduto_barbearia": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Barbearia clássica em Itaitinga com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Barbearia Reduto atende de terça a sábado em Itaitinga.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "espacomulhervirtuosa._": {
+  "score": 53,
+  "prioridade": "média",
+  "motivo": "Salão de beleza e depilação em Itaitinga com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes e sessões",
+   "controle do financeiro"
+  ],
+  "gancho": "Vi que o Espaço Mulher Virtuosa faz salão e depilação em Itaitinga.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "minadocortebarbearia": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Barbearia em Horizonte com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Mina do Corte atende de segunda a sábado em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "heypetshouse": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Pet shop com banho e tosa, vacinas e veterinário em Cascavel e WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de banho e tosa no WhatsApp",
+   "histórico e vacinas de cada pet",
+   "controle do caixa"
+  ],
+  "gancho": "Vi que a Hey Pets House faz banho, tosa e vacinas em Cascavel.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "barbeariasidneygomes": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Barbearia em Pacajus aberta até domingo de manhã, com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Barbearia Sidney Gomes abre até domingo de manhã em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "luan_do_corteoficial": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Barbearia em Pacajus com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Barbearia Luan do Corte atende até as 19h em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "barbeari_almeidas": {
+  "score": 53,
+  "prioridade": "média",
+  "motivo": "Barbearia em Pacajus com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Barbearia Almeida's atende em dois turnos em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "rmracoes_pacajus": {
+  "score": 38,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações em Pacajus com WhatsApp público, pouca necessidade de agenda e poucos dados.",
+  "dores": [
+   "controle de estoque",
+   "clientes sem cadastro",
+   "fiado e caixa"
+  ],
+  "gancho": "Vi que a RM Rações atende em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "racoessaomateus": {
+  "score": 36,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações em Pacajus, só telefone fixo e pouca necessidade de agenda.",
+  "dores": [
+   "controle de estoque",
+   "clientes sem cadastro",
+   "fiado e caixa"
+  ],
+  "gancho": "Vi que a Rações São Mateus abre às 7h em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "clinicaduofisioofc": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Clínica de fisioterapia/pilates em Pacajus das 6h às 20h com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de sessões",
+   "pacotes e mensalidades",
+   "faltas de alunos"
+  ],
+  "gancho": "Vi que a DuoFisio atende das 6h às 20h em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "phbarbeariaconceito": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Barbearia/salão em Chorozinho com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a PH Barbearia Conceito abre às 7h30 em Chorozinho.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "h_alpha_barbearia": {
+  "score": 53,
+  "prioridade": "média",
+  "motivo": "Barbearia em Chorozinho com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a H Alpha atende de terça a sábado em Chorozinho.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "brunna_lashstudio": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Lash designer em Chorozinho com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "manutenções de cílios",
+   "faltas de clientes"
+  ],
+  "gancho": "Vi que o Studio Brunna Mayrah faz lash em Chorozinho.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "gmcliniic": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Clínica de estética em Pindoretama com WhatsApp público, mas poucos dados e bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes e sessões",
+   "controle do financeiro"
+  ],
+  "gancho": "Vi que a GM Clinic atende em Pindoretama.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "mypetloved": {
+  "score": 53,
+  "prioridade": "média",
+  "motivo": "Pet shop com banho e tosa em Pindoretama e WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de banho e tosa no WhatsApp",
+   "histórico e vacinas de cada pet",
+   "controle do caixa"
+  ],
+  "gancho": "Vi que a My Pet Loved faz banho e tosa em Pindoretama.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
+ },
+ "barbearia.victor_holanda": {
+  "score": 53,
+  "prioridade": "média",
+  "motivo": "Barbearia em Pindoretama aberta até domingo de manhã, com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "faltas e remarcações",
+   "controle de comissão"
+  ],
+  "gancho": "Vi que a Barbearia Victor Holanda abre até domingo de manhã em Pindoretama.",
+  "canal": "whatsapp",
+  "em": "2026-12-25"
  }
 }

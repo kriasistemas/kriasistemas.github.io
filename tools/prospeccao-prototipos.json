@@ -94,6 +94,11 @@
   "empresa": "Carfix Mecânico Automotivo",
   "modelo": "modelo-oficina"
  },
+ "casadoamigaopetshop": {
+  "slug": "casa-do-amigao",
+  "empresa": "Casa do Amigão Pet Shop",
+  "modelo": "pet-ville"
+ },
  "casarory_belezaintegrativa": {
   "slug": "casa-rory-beleza-integrativa",
   "empresa": "Casa Rory Beleza Integrativa",
@@ -137,6 +142,11 @@
  "clinicaiomarasantos": {
   "slug": "clinica-iomara-santos",
   "empresa": "Clínica Iomara Santos",
+  "modelo": "vivianne-braga"
+ },
+ "clinicajardinsestetica": {
+  "slug": "jardins-estetica",
+  "empresa": "Clínica Jardins Estética",
   "modelo": "vivianne-braga"
  },
  "clinicalmestetica": {

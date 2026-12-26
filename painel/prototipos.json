@@ -839,6 +839,20 @@
    "segmento": "Oficina mecânica",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/carfix/"
+  },
+  {
+   "slug": "casa-do-amigao",
+   "nome": "Casa do Amigão Pet Shop",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/casa-do-amigao/"
+  },
+  {
+   "slug": "jardins-estetica",
+   "nome": "Clínica Jardins Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/jardins-estetica/"
   }
  ]
 }

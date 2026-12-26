@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#010000">
+<title>Casa do Amigão Pet Shop · Gestão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="icon" href="logo.jpg">
+</head>
+<body>
+<div id="root"></div>
+<script>
+window.CLINICA = {
+ "slug": "casa-do-amigao",
+ "seg": "pet",
+ "ocupacao": 0.6,
+ "nome": "Casa do Amigão Pet Shop",
+ "saudacao": "equipe Casa",
+ "frase": "Banho, tosa e cuidado com cada pet, do agendamento à entrega.",
+ "endereco": "Maracanaú, CE",
+ "loginDemo": "recepcao@casadoamigaopetshop.com.br",
+ "qtdPacientes": 70,
+ "abreAs": 8,
+ "fechaAs": 18,
+ "sabadoAte": 16,
+ "fotoTom": 30,
+ "termoPaciente": {
+  "singular": "Pet",
+  "plural": "Pets",
+  "genero": "o"
+ },
+ "avatarCores": [
+  "#F28A1E",
+  "#1A1A1A",
+  "#C76A10",
+  "#6B8E4E",
+  "#4A7BB7",
+  "#A0522D",
+  "#8E6C4E"
+ ],
+ "capa": {
+  "layout": "patas",
+  "tags": [
+   "Banho e tosa",
+   "Clínica veterinária",
+   "Vacinas"
+  ],
+  "pawCor": "rgba(255,255,255,.22)",
+  "bg": "#ED5125"
+ },
+ "lateral": "escura",
+ "fundo": "pontos",
+ "planos": [
+  {
+   "nome": "Plano Banho · 4 por mês",
+   "preco": 180,
+   "usos": 4,
+   "desc": "Banho semanal, porte P"
+  },
+  {
+   "nome": "Plano Banho + Tosa",
+   "preco": 260,
+   "usos": 4,
+   "desc": "3 banhos e 1 tosa por mês, porte P"
+  }
+ ],
+ "adesaoPlano": 0.26,
+ "anamnese": [
+  [
+   "Temperamento",
+   [
+    "Dócil, adora banho",
+    "Agitado no secador",
+    "Medroso, precisa de calma",
+    "Não gosta que mexa nas patas"
+   ]
+  ],
+  [
+   "Pelagem",
+   [
+    "Longa, embola fácil",
+    "Curta",
+    "Dupla, não tosar rente",
+    "Encaracolada"
+   ]
+  ],
+  [
+   "Tosa preferida",
+   [
+    "Tosa bebê",
+    "Higiênica",
+    "Tesoura, rosto arredondado",
+    "Máquina 4 no corpo"
+   ]
+  ],
+  [
+   "Perfume",
+   [
+    "Pode usar",
+    "Sem perfume",
+    "Só colônia leve"
+   ]
+  ],
+  [
+   "Acessório",
+   [
+    "Lacinho",
+    "Gravatinha",
+    "Bandana",
+    "Nada"
+   ]
+  ],
+  [
+   "Cuidados de saúde",
+   [
+    "Nenhum",
+    "Dermatite: shampoo hipoalergênico",
+    "Otite: secar bem o ouvido",
+    "Cardiopata: evitar estresse"
+   ]
+  ],
+  [
+   "Castrado",
+   [
+    "Sim",
+    "Não"
+   ]
+  ]
+ ],
+ "evolucaoPadrao": [
+  "Banho com hidratação, ouvidos limpos e unhas cortadas. Ficou tranquilo no secador.",
+  "Alguns nós atrás das orelhas, desembolados com cuidado. Tutor avisado.",
+  "Tosa higiênica e tesoura no rosto. Foto enviada ao tutor.",
+  "Pele um pouco avermelhada na barriga; sugerimos avaliação com a veterinária."
+ ],
+ "mensagens": [
+  {
+   "t": "Confirmação do horário",
+   "q": "Um dia antes",
+   "txt": "Oi, {nome}! Amanhã é dia de banho do {pet} aqui na {clinica}. Responde SIM para confirmar."
+  },
+  {
+   "t": "Seu pet está pronto",
+   "q": "Quando o banho termina",
+   "txt": "{nome}, o {pet} está pronto e cheiroso! Segue a fotinho. Pode vir buscar quando quiser."
+  },
+  {
+   "t": "Hora do banho",
+   "q": "15 dias depois",
+   "txt": "{nome}, já faz 15 dias do último banho do {pet}. Vamos agendar o próximo?"
+  },
+  {
+   "t": "Vacina vencendo",
+   "q": "7 dias antes",
+   "txt": "{nome}, a vacina do {pet} vence semana que vem. Quer agendar a aplicação?"
+  },
+  {
+   "t": "Aniversário do pet",
+   "q": "No dia",
+   "txt": "Hoje é aniversário do {pet}! Tem um petisco de presente esperando aqui."
+  },
+  {
+   "t": "Avaliação no Google",
+   "q": "Depois da 1ª visita",
+   "txt": "{nome}, o {pet} gostou da gente? Uma avaliação no Google ajuda muito."
+  }
+ ],
+ "presenteAniv": "um petisco e 15% no próximo banho",
+ "recursos": {
+  "termos": true,
+  "vacinas": true,
+  "taxi": true,
+  "loja": true
+ },
+ "tema": {
+  "fonts": "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap",
+  "vars": {
+   "surface": "#FFFFFF",
+   "ok": "#3E7A55",
+   "ok-bg": "#E5F0E8",
+   "wn": "#A86A12",
+   "wn-bg": "#F8ECD6",
+   "bd": "#B0413E",
+   "bd-bg": "#F6E1DF",
+   "bg": "#FEF7F5",
+   "ink": "#17181C",
+   "ink2": "#454852",
+   "muted": "#7C808C",
+   "line": "#FCE0D8",
+   "line2": "#FDECE7",
+   "tint": "#FDEEE9",
+   "primary": "#C9451F",
+   "on-primary": "#FFFFFF",
+   "accent": "#A58C5C",
+   "on-accent": "#FFFFFF",
+   "side": "#010000",
+   "side-ink": "#FCDFA9",
+   "r": "18px",
+   "r-sm": "12px",
+   "f-ui": "'Nunito Sans',system-ui,sans-serif",
+   "f-disp": "'Fredoka',sans-serif",
+   "w-disp": "600",
+   "h1": "36px",
+   "f-num": "'Fredoka',sans-serif",
+   "w-num": "600",
+   "ls-disp": "0"
+  }
+ },
+ "equipe": [
+  {
+   "nome": "Dra. Camila Holanda",
+   "funcao": "Médica veterinária",
+   "cor": "#4A7BB7",
+   "comissao": 0
+  },
+  {
+   "nome": "Jonas Freitas",
+   "funcao": "Tosador",
+   "cor": "#E07812",
+   "comissao": 0.4
+  },
+  {
+   "nome": "Tatiane Lima",
+   "funcao": "Banhista",
+   "cor": "#6B8E4E",
+   "comissao": 0.35
+  },
+  {
+   "nome": "Rodrigo Maia",
+   "funcao": "Banhista · táxi dog",
+   "cor": "#A0522D",
+   "comissao": 0.35
+  }
+ ],
+ "categorias": [
+  {
+   "k": "ban",
+   "l": "Banho",
+   "cor": "#E07812"
+  },
+  {
+   "k": "tos",
+   "l": "Tosa",
+   "cor": "#A0522D"
+  },
+  {
+   "k": "vet",
+   "l": "Veterinária",
+   "cor": "#4A7BB7"
+  }
+ ],
+ "procedimentos": [
+  {
+   "nome": "Banho",
+   "cat": "ban",
+   "preco": 45,
+   "dur": 60,
+   "retorno": 15,
+   "area": "pet",
+   "freq": 6,
+   "prof": [
+    "Tatiane Lima",
+    "Rodrigo Maia",
+    "Jonas Freitas"
+   ]
+  },
+  {
+   "nome": "Banho + hidratação",
+   "cat": "ban",
+   "preco": 65,
+   "dur": 75,
+   "retorno": 15,
+   "area": "pet",
+   "freq": 2,
+   "prof": [
+    "Tatiane Lima",
+    "Rodrigo Maia"
+   ]
+  },
+  {
+   "nome": "Banho + tosa higiênica",
+   "cat": "tos",
+   "preco": 60,
+   "dur": 75,
+   "retorno": 20,
+   "area": "pet",
+   "freq": 3,
+   "prof": [
+    "Jonas Freitas",
+    "Tatiane Lima"
+   ]
+  },
+  {
+   "nome": "Tosa na máquina",
+   "cat": "tos",
+   "preco": 80,
+   "dur": 90,
+   "retorno": 40,
+   "area": "pet",
+   "freq": 1.5,
+   "prof": [
+    "Jonas Freitas"
+   ]
+  },
+  {
+   "nome": "Tosa na tesoura",
+   "cat": "tos",
+   "preco": 100,
+   "dur": 120,
+   "retorno": 40,
+   "area": "pet",
+   "freq": 1,
+   "prof": [
+    "Jonas Freitas"
+   ]
+  },
+  {
+   "nome": "Consulta veterinária",
+   "cat": "vet",
+   "preco": 130,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "freq": 2,
+   "prof": [
+    "Dra. Camila Holanda"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Vacina V10",
+   "cat": "vet",
+   "preco": 110,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "retorno": 365,
+   "termo": true,
+   "freq": 1.2,
+   "prof": [
+    "Dra. Camila Holanda"
+   ],
+   "insumo": "Vacina V10",
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Vacina antirrábica",
+   "cat": "vet",
+   "preco": 70,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "retorno": 365,
+   "freq": 0.9,
+   "prof": [
+    "Dra. Camila Holanda"
+   ],
+   "insumo": "Vacina antirrábica",
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  },
+  {
+   "nome": "Exames de sangue",
+   "cat": "vet",
+   "preco": 160,
+   "dur": 30,
+   "porte": false,
+   "area": "pet",
+   "freq": 0.6,
+   "prof": [
+    "Dra. Camila Holanda"
+   ],
+   "evolucao": [
+    "Consulta de rotina: peso estável, mucosas normais, ausculta sem alterações.",
+    "Vacina aplicada no membro posterior direito. Sem reação em 20 min de observação.",
+    "Otite leve no ouvido esquerdo; prescrito limpador e retorno em 10 dias."
+   ]
+  }
+ ],
+ "loja": [
+  {
+   "nome": "Ração premium 10 kg",
+   "desc": "Cães adultos",
+   "preco": 219,
+   "est": 12
+  },
+  {
+   "nome": "Petiscos naturais",
+   "desc": "Pacote 200 g",
+   "preco": 29,
+   "est": 35
+  },
+  {
+   "nome": "Antipulgas mensal",
+   "desc": "Comprimido · por peso",
+   "preco": 89,
+   "est": 5
+  },
+  {
+   "nome": "Caminha",
+   "desc": "Tamanhos P, M e G",
+   "preco": 139,
+   "est": 7
+  }
+ ],
+ "estoque": [
+  {
+   "item": "Shampoo neutro 5 L",
+   "cat": "Banho",
+   "lote": "SH5521",
+   "vence": 300,
+   "qtd": 3,
+   "min": 2,
+   "unid": "gl",
+   "custo": 89
+  },
+  {
+   "item": "Shampoo hipoalergênico",
+   "cat": "Banho",
+   "lote": "SH0920",
+   "vence": 140,
+   "qtd": 2,
+   "min": 3,
+   "unid": "l",
+   "custo": 64
+  },
+  {
+   "item": "Vacina V10",
+   "cat": "Vacinas",
+   "lote": "V10-7731",
+   "vence": 44,
+   "qtd": 8,
+   "min": 6,
+   "unid": "dose",
+   "custo": 48
+  },
+  {
+   "item": "Vacina antirrábica",
+   "cat": "Vacinas",
+   "lote": "AR-2290",
+   "vence": 120,
+   "qtd": 12,
+   "min": 6,
+   "unid": "dose",
+   "custo": 22
+  },
+  {
+   "item": "Laços e gravatinhas",
+   "cat": "Acessórios",
+   "lote": "LG1112",
+   "vence": 900,
+   "qtd": 60,
+   "min": 40,
+   "unid": "un",
+   "custo": 0.8
+  },
+  {
+   "item": "Antipulgas (revenda)",
+   "cat": "Revenda",
+   "lote": "AP6610",
+   "vence": 210,
+   "qtd": 5,
+   "min": 8,
+   "unid": "cx",
+   "custo": 52
+  }
+ ],
+ "instagram": "@casadoamigaopetshop",
+ "whatsapp": "(85) 98982-5757",
+ "prospeccao": true
+};
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FCDFA9':'#17181C', s=d?'#FBD48C':'#C9451F', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.jpg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:15)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Casa do Amigão Pet Shop</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">PET SHOP · MARACANAÚ</div>`}</div></div>`; };
+</script>
+<script src="../estetica/app.js?v=6"></script>
+</body>
+</html>
