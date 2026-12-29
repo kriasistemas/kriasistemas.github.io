@@ -695,3 +695,18 @@ select.pp-in{cursor:pointer;min-width:120px}
  .rx-m,.rx-add{grid-template-columns:1fr}.pat-r{margin-left:0}.pat-l{max-height:none}}
 .rx-m label{flex-wrap:nowrap}.rx-m label b{min-width:0;flex:0 1 auto}
 @media (min-width:821px){main{padding-bottom:110px}}
+
+/* ---------- Mensagens editáveis e arte da promoção ---------- */
+.ma{gap:8px}.ma-off .gr{opacity:.55}
+.sw{width:42px;height:24px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 28%,var(--surface));padding:3px;cursor:pointer;flex:none;transition:background .15s}
+.sw i{display:block;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}.sw.on{background:var(--ok)}.sw.on i{transform:translateX(18px)}
+.art-on{display:flex;gap:9px;align-items:center;font-size:13.5px;cursor:pointer;margin-bottom:12px}.art-on input{width:17px;height:17px;accent-color:var(--primary)}
+.art{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}.art[hidden]{display:none}
+.art-v{background:var(--tint);border-radius:var(--r-sm);overflow:hidden;min-height:200px}.art-v canvas{display:block;width:100%;height:auto}
+.art-g{margin-bottom:10px}.art-bs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.art-l{font-size:12px;font-weight:600;color:var(--muted);margin:16px 0 8px}.art-l:first-child{margin-top:0}
+.art-cs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.art-b{display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;font-size:11.5px;color:var(--ink2);background:none;border:0;padding:4px 0;cursor:pointer}
+.art-b i{width:40px;height:40px;border-radius:50%;border:1px solid var(--line)}.art-b.on{font-weight:700;color:var(--ink)}.art-b.on i{outline:3px solid var(--primary);outline-offset:2px}
+@media (max-width:760px){.art{grid-template-columns:1fr}.art-v{max-width:300px;margin:0 auto;width:100%}}
+.btn[hidden]{display:none}
