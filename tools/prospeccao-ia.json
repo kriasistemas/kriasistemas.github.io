@@ -2338,5 +2338,473 @@
   "gancho": "Vi que a Barbearia Victor Holanda abre até domingo de manhã em Pindoretama.",
   "canal": "whatsapp",
   "em": "2026-12-25"
+ },
+ "impe_riodasracoes": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Loja de rações/pet em Paracuru com WhatsApp público; foco em venda, pouca agenda, perfil não verificado.",
+  "dores": [
+   "Estoque de rações sem controle",
+   "Clientes sem cadastro para recompra",
+   "Financeiro misturado"
+  ],
+  "gancho": "Vi que a Império das Rações em Paracuru atende pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "cantinhodocriador": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Loja de rações/pet em Paracuru com WhatsApp público; foco em venda, pouca agenda, perfil não verificado.",
+  "dores": [
+   "Estoque de rações sem controle",
+   "Clientes sem cadastro para recompra",
+   "Financeiro misturado"
+  ],
+  "gancho": "Vi que a Cantinho do Criador em Paracuru atende pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "barbeariaminimosdetalhes": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Paracuru com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Paracuru e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "costtabarbershop": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Paracuru com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Paracuru e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "barbeariaclubedobarbudo": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Paracuru com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Paracuru e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "studiokaydantas": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Salão em Paracuru com WhatsApp público e agenda de clientes, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes e retornos sem controle",
+   "Financeiro do salão no caderno"
+  ],
+  "gancho": "Vi que o Studio Kay Dantas em Paracuru marca as clientes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "espacolucianasilveira": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Salão em Paraipaba com WhatsApp público e agenda de clientes, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes e retornos sem controle",
+   "Financeiro do salão no caderno"
+  ],
+  "gancho": "Vi que o Espaço Luciana Silveira em Paraipaba marca as clientes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "sant.osbarber7": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Trairi com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Trairi e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "casaveterinariatrairi": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Clínica veterinária/pet em Trairi com WhatsApp público e consultas agendadas; perfil não verificado.",
+  "dores": [
+   "Agenda de consultas pelo WhatsApp",
+   "Histórico dos pets espalhado",
+   "Estoque e financeiro separados"
+  ],
+  "gancho": "Vi que a Casa Veterinária atende consultas em Trairi.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "lovetflecheiras": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Clínica veterinária/pet em Flecheiras com WhatsApp público e consultas agendadas; perfil não verificado.",
+  "dores": [
+   "Agenda de consultas pelo WhatsApp",
+   "Histórico dos pets espalhado",
+   "Estoque e financeiro separados"
+  ],
+  "gancho": "Vi que a Lovet atende consultas em Flecheiras.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "realracoes_": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Loja de rações/pet em Trairi com WhatsApp público; foco em venda, pouca agenda, perfil não verificado.",
+  "dores": [
+   "Estoque de rações sem controle",
+   "Clientes sem cadastro para recompra",
+   "Financeiro misturado"
+  ],
+  "gancho": "Vi que a Real Rações em Trairi atende pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "clinica_dr.dagmauro": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Clínica médica em Trairi com WhatsApp público; segmento costuma usar sistema próprio, perfil não verificado.",
+  "dores": [
+   "Agenda de pacientes pelo telefone",
+   "Confirmação de consultas manual",
+   "Financeiro da clínica"
+  ],
+  "gancho": "Vi que a Clínica Dr. Dagmauro em Trairi marca consultas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "bs_cabelo_e_barba": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Redenção com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Redenção e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "andersonscot_hairstylist": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Salão em Redenção com WhatsApp público e agenda de clientes, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes e retornos sem controle",
+   "Financeiro do salão no caderno"
+  ],
+  "gancho": "Vi que o Anderson Scot em Redenção marca as clientes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "atelie_vieiraoficial": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Salão em Redenção com WhatsApp público e agenda de clientes, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes e retornos sem controle",
+   "Financeiro do salão no caderno"
+  ],
+  "gancho": "Vi que o Ateliê Vieira em Redenção marca as clientes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "joelma_beautysalon": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Salão em Redenção com WhatsApp público e agenda de clientes, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes e retornos sem controle",
+   "Financeiro do salão no caderno"
+  ],
+  "gancho": "Vi que o Joelma Beauty Salon em Redenção marca as clientes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "vagnermota838": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Barbearia de Acarape com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Acarape e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "barbearia_baratudo": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Palmácia com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Palmácia e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "casadocriador.bte": {
+  "score": 56,
+  "prioridade": "média",
+  "motivo": "Pet shop com banho e tosa em Baturité, WhatsApp público e sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda de banho e tosa pelo WhatsApp",
+   "Estoque de rações sem controle",
+   "Avisos de busca do pet manuais"
+  ],
+  "gancho": "Vi que a Casa do Criador faz banho e tosa em Baturité.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "porteirinha_petcenter": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Loja de rações/pet em Baturité com WhatsApp público; foco em venda, pouca agenda, perfil não verificado.",
+  "dores": [
+   "Estoque de rações sem controle",
+   "Clientes sem cadastro para recompra",
+   "Financeiro misturado"
+  ],
+  "gancho": "Vi que a Porteirinha Pet em Baturité atende pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "petsaudebaturite": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Clínica veterinária/pet em Baturité com WhatsApp público e consultas agendadas; perfil não verificado.",
+  "dores": [
+   "Agenda de consultas pelo WhatsApp",
+   "Histórico dos pets espalhado",
+   "Estoque e financeiro separados"
+  ],
+  "gancho": "Vi que a PetSaúde atende consultas em Baturité.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "esteticanaracheslyviana": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Estética em Baturité com WhatsApp público e serviços por sessão, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes de sessões sem controle",
+   "Retorno das clientes esquecido"
+  ],
+  "gancho": "Vi que a Estética Narachesly em Baturité vende procedimentos por sessão.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "clinica_dralan": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Clínica médica em Baturité com WhatsApp público; segmento costuma usar sistema próprio, perfil não verificado.",
+  "dores": [
+   "Agenda de pacientes pelo telefone",
+   "Confirmação de consultas manual",
+   "Financeiro da clínica"
+  ],
+  "gancho": "Vi que a Clínica Dr Alan em Baturité marca consultas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "sourrireclinica": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica em Baturité com WhatsApp público e agenda de pacientes; pode já usar sistema da área, perfil não verificado.",
+  "dores": [
+   "Confirmação de consultas manual",
+   "Tratamentos em etapas sem acompanhamento",
+   "Financeiro dos planos de pagamento"
+  ],
+  "gancho": "Vi que a Sourrire Clínica atende pacientes em Baturité.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "barbearia_m.a_10_": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Horizonte com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Horizonte e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "pretindocorteoficial": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Horizonte com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Horizonte e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "ohmypet17": {
+  "score": 56,
+  "prioridade": "média",
+  "motivo": "Pet shop com banho e tosa em Horizonte, WhatsApp público e sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda de banho e tosa pelo WhatsApp",
+   "Estoque de rações sem controle",
+   "Avisos de busca do pet manuais"
+  ],
+  "gancho": "Vi que a Oh My Pet faz banho e tosa em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "spa.papet": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Pet shop com banho e tosa em Horizonte, WhatsApp público e sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda de banho e tosa pelo WhatsApp",
+   "Estoque de rações sem controle",
+   "Avisos de busca do pet manuais"
+  ],
+  "gancho": "Vi que a Spa Papet faz banho e tosa em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "mayanedealmeidaestetica": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Estética em Horizonte com WhatsApp público e serviços por sessão, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes de sessões sem controle",
+   "Retorno das clientes esquecido"
+  ],
+  "gancho": "Vi que a May Braga Estética em Horizonte vende procedimentos por sessão.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "dr.guilhermesoares__": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica em Horizonte com WhatsApp público e agenda de pacientes; pode já usar sistema da área, perfil não verificado.",
+  "dores": [
+   "Confirmação de consultas manual",
+   "Tratamentos em etapas sem acompanhamento",
+   "Financeiro dos planos de pagamento"
+  ],
+  "gancho": "Vi que a Clínica Dr. Guilherme atende pacientes em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "alencar_barber1000": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Cascavel com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Cascavel e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "dom_stenio": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Barbearia de Cascavel com WhatsApp público e sem sinal de sistema; perfil ainda não verificado.",
+  "dores": [
+   "Agenda dos barbeiros pelo WhatsApp",
+   "Cálculo de comissão manual",
+   "Sem controle de faltas e retorno"
+  ],
+  "gancho": "Vi que a barbearia atende em Cascavel e marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "ducampocascavel": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Loja de rações/pet em Cascavel com WhatsApp público; foco em venda, pouca agenda, perfil não verificado.",
+  "dores": [
+   "Estoque de rações sem controle",
+   "Clientes sem cadastro para recompra",
+   "Financeiro misturado"
+  ],
+  "gancho": "Vi que a DuCampo em Cascavel atende pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "sacharacoes": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Loja de rações/pet em Cascavel com WhatsApp público; foco em venda, pouca agenda, perfil não verificado.",
+  "dores": [
+   "Estoque de rações sem controle",
+   "Clientes sem cadastro para recompra",
+   "Financeiro misturado"
+  ],
+  "gancho": "Vi que a Sacha Rações em Cascavel atende pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "clinicadra.katarinaalves": {
+  "score": 59,
+  "prioridade": "média",
+  "motivo": "Clínica de fisioterapia e estética em Cascavel com WhatsApp público e sessões recorrentes; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes de sessões sem controle",
+   "Retorno das clientes esquecido"
+  ],
+  "gancho": "Vi que a clínica da Dra. Katarina em Cascavel une fisioterapia e estética.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
+ },
+ "salao_.semprelinda": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Salão em Cascavel com WhatsApp público e agenda de clientes, sem sinal de sistema; perfil não verificado.",
+  "dores": [
+   "Agenda das clientes pelo WhatsApp",
+   "Pacotes e retornos sem controle",
+   "Financeiro do salão no caderno"
+  ],
+  "gancho": "Vi que o Salão Sempre Linda em Cascavel marca as clientes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-28"
  }
 }
