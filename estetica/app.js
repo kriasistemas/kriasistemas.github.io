@@ -208,13 +208,16 @@ function acItens(){
     const an=new Date(TODAY.getFullYear(), p.nasc.getMonth(), p.nasc.getDate()); const da=dd(an);
     if(da>=0 && da<=7) out.push({p, k:"aniv", tipo:"aniv", titulo: da===0?"Aniversário hoje":"Aniversário", motivo:`${pad(p.nasc.getDate())} de ${MES[p.nasc.getMonth()]}`, prazo:da, urg:da===0});
   });
-  out.forEach(x=>{ x.id=x.p.id+"|"+x.k; x.feito=!!acFeitos[x.id]; x.score=(x.urg?1000:0)+(x.tipo==="pos"?300:x.tipo==="ret"?200:x.tipo==="aniv"?150:50)-Math.abs(x.prazo); });
+  // em aberto: parcelas vencidas ou vencendo em até 3 dias
+  FIN.receber.forEach((r,i)=>{ const d=dd(r.venc); if(d>3) return;
+    out.push({p:r.pac, k:"deb"+i, tipo:"deb", titulo: d<0?"Em atraso":"Vence em breve", motivo:`${r.desc} · ${brl(r.valor)} · ${d<0?`venceu em ${fmtD(r.venc)}`:d===0?"vence hoje":`vence ${fmtD(r.venc)}`}`, prazo:d, urg:d<0, valor:r.valor}); });
+  out.forEach(x=>{ x.id=x.p.id+"|"+x.k; x.feito=!!acFeitos[x.id]; x.pago=acFeitos[x.id]==="pago"; x.score=(x.urg?1000:0)+(x.tipo==="deb"?350:x.tipo==="pos"?300:x.tipo==="ret"?200:x.tipo==="aniv"?150:50)-Math.abs(x.prazo); });
   return out.sort((a,b)=>(a.feito-b.feito)||(b.score-a.score));
 }
-const AC_TAG = x => x.feito ? `<span class="tag ok">Falado hoje</span>` : x.tipo==="ret" ? (x.prazo<0?`<span class="tag bd">Venceu há ${-x.prazo} dias</span>`:x.prazo<=7?`<span class="tag wn">${x.prazo===0?"Vence hoje":`Vence em ${x.prazo} dias`}</span>`:`<span class="tag pr">Em ${x.prazo} dias</span>`)
+const AC_TAG = x => x.pago ? `<span class="tag ok">Pago</span>` : x.feito ? `<span class="tag ok">${x.tipo==="deb"?"Cobrado hoje":"Falado hoje"}</span>` : x.tipo==="deb" ? (x.prazo<0?`<span class="tag bd">${-x.prazo} dia${x.prazo===-1?"":"s"} em atraso</span>`:`<span class="tag wn">${x.prazo===0?"Vence hoje":`Vence em ${x.prazo} dias`}</span>`) : x.tipo==="ret" ? (x.prazo<0?`<span class="tag bd">Venceu há ${-x.prazo} dias</span>`:x.prazo<=7?`<span class="tag wn">${x.prazo===0?"Vence hoje":`Vence em ${x.prazo} dias`}</span>`:`<span class="tag pr">Em ${x.prazo} dias</span>`)
   : x.tipo==="pos" ? (x.urg?`<span class="tag bd">Atrasado ${-x.prazo}d</span>`:`<span class="tag wn">Hoje</span>`)
   : x.tipo==="aniv" ? `<span class="tag ${x.prazo===0?"wn":"pr"}">${x.prazo===0?"Hoje":`Em ${x.prazo} dias`}</span>` : `<span class="tag">Reativar</span>`;
-const AC_ICO = {pos:"proc", ret:"agenda", sum:"pacientes", aniv:"gift"};
+const AC_ICO = {pos:"proc", ret:"agenda", sum:"pacientes", aniv:"gift", deb:"fin"};
 function acLinha(x, compacto){
   const p=x.p;
   return `<div class="ac-li ${x.feito?"ac-ok":""} ${x.urg&&!x.feito?"ac-urg":""}">
@@ -222,23 +225,24 @@ function acLinha(x, compacto){
     <div class="gr"><div class="t"><span class="click" data-pac="${p.id}" style="cursor:pointer">${esc(p.nome)}</span> <span class="ac-k ac-${x.tipo}">${ic(AC_ICO[x.tipo])}${esc(x.titulo)}</span></div>
       <div class="s">${esc(x.motivo)}</div>
       ${x.tipo==="ret"&&!compacto?`<div class="ac-ciclo" title="Quanto do efeito já passou"><span style="width:${Math.round(x.ciclo*100)}%"></span></div>`:""}</div>
-    <div class="ac-act">${AC_TAG(x)}<button class="btn xs wa" data-wa="ac-${x.k}|${p.id}" title="Abrir o WhatsApp com a mensagem pronta">${ic("wa")}<span class="hm">WhatsApp</span></button>${compacto?"":`<button class="btn xs" data-acok="${x.id}" title="${x.feito?"Desfazer":"Marcar como falado"}">${x.feito?"Desfazer":"✓ Falei"}</button>`}</div>
+    <div class="ac-act">${AC_TAG(x)}<button class="btn xs wa" data-wa="ac-${x.k}|${p.id}" title="Abrir o WhatsApp com a mensagem pronta">${ic("wa")}<span class="hm">WhatsApp</span></button>${compacto?"":x.tipo==="deb"?`<button class="btn xs" data-acpago="${x.id}">${x.pago?"Desfazer":"✓ Recebido"}</button>`:`<button class="btn xs" data-acok="${x.id}" title="${x.feito?"Desfazer":"Marcar como falado"}">${x.feito?"Desfazer":"✓ Falei"}</button>`}</div>
   </div>`;
 }
 function acResumo(){
   const L=acItens(); const ab=L.filter(x=>!x.feito);
-  return {L, urg:ab.filter(x=>x.urg).length, pos:ab.filter(x=>x.tipo==="pos").length, ret:ab.filter(x=>x.tipo==="ret").length, sum:ab.filter(x=>x.tipo==="sum").length, aniv:ab.filter(x=>x.tipo==="aniv").length, feitos:L.filter(x=>x.feito).length, hoje:ab.filter(x=>x.urg||x.tipo==="pos"||(x.tipo==="ret"&&x.prazo<=7)||(x.tipo==="aniv"&&x.prazo===0)).length};
+  return {L, urg:ab.filter(x=>x.urg).length, pos:ab.filter(x=>x.tipo==="pos").length, ret:ab.filter(x=>x.tipo==="ret").length, sum:ab.filter(x=>x.tipo==="sum").length, aniv:ab.filter(x=>x.tipo==="aniv").length, feitos:L.filter(x=>x.feito).length, hoje:ab.filter(x=>x.urg||x.tipo==="pos"||x.tipo==="deb"||(x.tipo==="ret"&&x.prazo<=7)||(x.tipo==="aniv"&&x.prazo===0)).length,
+    deb:ab.filter(x=>x.tipo==="deb").length, debV:ab.filter(x=>x.tipo==="deb").reduce((a,x)=>a+x.valor,0), debAt:ab.filter(x=>x.tipo==="deb"&&x.prazo<0).reduce((a,x)=>a+x.valor,0)};
 }
 function vAcomp(){
   const R=acResumo(); const f=S.acTab||"hoje";
-  const filt={hoje:x=>!x.feito&&(x.urg||x.tipo==="pos"||(x.tipo==="ret"&&x.prazo<=7)||(x.tipo==="aniv"&&x.prazo===0)), urg:x=>x.urg&&!x.feito, pos:x=>x.tipo==="pos", ret:x=>x.tipo==="ret", sum:x=>x.tipo==="sum", aniv:x=>x.tipo==="aniv", feitos:x=>x.feito};
+  const filt={deb:x=>x.tipo==="deb", hoje:x=>!x.feito&&(x.urg||x.tipo==="pos"||x.tipo==="deb"||(x.tipo==="ret"&&x.prazo<=7)||(x.tipo==="aniv"&&x.prazo===0)), urg:x=>x.urg&&!x.feito, pos:x=>x.tipo==="pos", ret:x=>x.tipo==="ret", sum:x=>x.tipo==="sum", aniv:x=>x.tipo==="aniv", feitos:x=>x.feito};
   const list=R.L.filter(filt[f]);
-  const chips=[["hoje","Para falar hoje",R.hoje],["urg","Urgentes",R.urg],["pos","Pós-procedimento",R.pos],["ret","Retornos",R.ret],["sum","Sumidas",R.sum],["aniv","Aniversários",R.aniv],["feitos","Falados hoje",R.feitos]];
+  const chips=[["hoje","Para falar hoje",R.hoje],["urg","Urgentes",R.urg],["deb","Em aberto",R.deb],["pos","Pós-procedimento",R.pos],["ret","Retornos",R.ret],["sum","Sumidas",R.sum],["aniv","Aniversários",R.aniv],["feitos","Falados hoje",R.feitos]];
   return top("Acompanhamento", `Quem precisa de uma mensagem hoje: pós-procedimento, retornos e reativação · ${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]}`, `<button class="btn" data-v="rel">${ic("rel")}Mensagens automáticas</button>`) + `
   <div class="g4">
     <div class="card kpi hl"><div class="l">Para falar hoje</div><div class="v num">${R.hoje}</div><div class="d"><b>${R.feitos}</b> já falados hoje</div></div>
-    <div class="card kpi"><div class="l">Urgentes</div><div class="v num" style="color:${R.urg?"var(--bd)":"inherit"}">${R.urg}</div><div class="d">retorno vencendo ou pós atrasado</div></div>
-    <div class="card kpi"><div class="l">Pós-procedimento</div><div class="v num">${R.pos}</div><div class="d">check-in de 24h, 7 e 15 dias</div></div>
+    <div class="card kpi"><div class="l">Urgentes</div><div class="v num" style="color:${R.urg?"var(--bd)":"inherit"}">${R.urg}</div><div class="d">pós atrasado, retorno ou pagamento vencido</div></div>
+    <div class="card kpi click" data-act-tab="deb" style="cursor:pointer"><div class="l">Em aberto</div><div class="v num" style="color:${R.debAt?"var(--bd)":"inherit"}">${brl0(R.debV)}</div><div class="d"><b>${R.deb}</b> pacientes · ${brl0(R.debAt)} em atraso</div></div>
     <div class="card kpi"><div class="l">Retornos em 30 dias</div><div class="v num">${R.ret}</div><div class="d">pela duração de cada procedimento</div></div>
   </div>
   <div class="chips" style="margin:6px 0 14px">${chips.map(([k,l,n])=>`<button class="chip ${f===k?"on":""}" data-act-tab="${k}">${l}<span class="ac-n">${n}</span></button>`).join("")}</div>
@@ -248,12 +252,13 @@ function vAcomp(){
     <div><b>Retorno</b><span>Cada procedimento tem a sua duração (toxina ~6 meses, preenchimento ~1 ano). O lembrete começa 30 dias antes e fica urgente na última semana.</span></div>
     <div><b>Sumidas</b><span>Quem não vem há mais de 6 meses e não tem retorno marcado.</span></div>
     <div><b>Aniversário</b><span>Parabéns com um mimo da clínica na semana do aniversário.</span></div>
+    <div><b>Em aberto</b><span>Parcelas vencidas e as que vencem nos próximos 3 dias, com mensagem de cobrança gentil e a chave Pix.</span></div>
   </div></div>`;
 }
 function acCard(){
-  const R=acResumo(); const tops=R.L.filter(x=>!x.feito&&(x.urg||x.tipo==="pos")).slice(0,5);
+  const R=acResumo(); const tops=R.L.filter(x=>!x.feito&&(x.urg||x.tipo==="pos")).slice(0,6);
   return `<div class="card ac-home" style="margin-bottom:18px"><div class="ch"><h3>Acompanhamento das pacientes</h3><button class="lk" data-v="acomp">Abrir painel completo</button></div>
-    <div class="ac-mini"><div><b class="num">${R.hoje}</b><span>para falar hoje</span></div><div><b class="num" style="color:${R.urg?"var(--bd)":"inherit"}">${R.urg}</b><span>urgentes</span></div><div><b class="num">${R.pos}</b><span>pós-procedimento</span></div><div><b class="num">${R.ret}</b><span>retornos em 30 dias</span></div></div>
+    <div class="ac-mini"><div><b class="num">${R.hoje}</b><span>para falar hoje</span></div><div><b class="num" style="color:${R.urg?"var(--bd)":"inherit"}">${R.urg}</b><span>urgentes</span></div><div><b class="num" style="color:${R.debAt?"var(--bd)":"inherit"}">${brl0(R.debV)}</b><span>em aberto · ${R.deb} pacientes</span></div><div><b class="num">${R.ret}</b><span>retornos em 30 dias</span></div></div>
     <div class="cb ac-list">${tops.map(x=>acLinha(x,true)).join("")||`<div class="empty">Ninguém urgente hoje.</div>`}</div></div>`;
 }
 const ini = n => n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -309,6 +314,9 @@ const FIN = (function(){
   const vm={}; for(let d=1; d<=TODAY.getDate(); d++) diaAgenda(new Date(TODAY.getFullYear(),TODAY.getMonth(),d)).forEach(a=>{ if(a.status!=='faltou'&&a.valor>0) vm[a.proc]=(vm[a.proc]||0)+a.valor; });
   const rank = PROC.filter(p=>p.preco>0).map(p=>({p, n:cnt[p.nome]||0})).map(x=>({...x, v:vm[x.p.nome]||0})).filter(x=>x.n).sort((a,b)=>b.v-a.v).slice(0,6);
   const receber=[]; if(C.planos){ PAC.filter(p=>p.pacote).slice(0,7).forEach(p=>receber.push({pac:p, desc:`${p.pacote.proc} · renovação mensal`, venc:addD(TODAY,between(-3,20,r)), valor:p.pacote.valor})); } else for(let i=0;i<7;i++){ const p=pick(PAC,r); const pr=pick(PROC,r); receber.push({pac:p, desc:`${pr.nome} · parcela ${between(2,5,r)}/${between(5,10,r)}`, venc:addD(TODAY,between(-6,20,r)), valor:Math.round(pr.preco/between(3,6,r))}); }
+  if(ACOMP){ const rr=rng(C.slug+"deb"); const pagos=PROC.filter(p=>p.preco>500);
+    [[-34,"Parcela 2/4 no boleto"],[-18,"Saldo do pacote"],[-9,"Parcela 3/6 no Pix"],[-4,"Parcela 1/3 no boleto"],[-1,"Sinal do procedimento"],[2,"Parcela 4/5 no boleto"]].forEach(([off,tipo],k)=>{
+      const pc=PAC[30+k*3]; const pr=pick(pagos,rr); if(!pc||!pr) return; receber.push({pac:pc, desc:`${pr.nome} · ${tipo[0].toLowerCase()+tipo.slice(1)}`, venc:addD(TODAY,off), valor:Math.round(pr.preco/between(3,5,rr)/10)*10}); }); }
   receber.sort((a,b)=>a.venc-b.venc);
   const atend = atual.n;
   const mrr = PAC.filter(p=>p.pacote&&p.pacote.plano).reduce((a,p)=>a+p.pacote.valor,0), assin = PAC.filter(p=>p.pacote&&p.pacote.plano).length;
@@ -632,7 +640,17 @@ function vFin(){
   const desp = Math.round(FIN.cur*.31);
   const ftabs = C.recursos.equipe ? `<div class="card ftabs"><div class="tabs">${[["visao","Visão geral"],["com","Comissões da equipe"]].map(([k,l])=>`<button class="tab ${S.finTab===k?"on":""}" data-ftab="${k}">${l}</button>`).join("")}</div></div>` : "";
   if(C.recursos.equipe && S.finTab==="com") return top("Financeiro", `Comissões de ${MES[TODAY.getMonth()]} · do dia 1 ao dia ${TODAY.getDate()}`, `<button class="btn" data-toast="Relatório de comissões em PDF gerado">Exportar</button><button class="btn p" data-eqnovo="1">${ic("plus",2)}Cadastrar ${PROFT}</button>`) + ftabs + vComissoes();
-  return top("Financeiro", `${cap(MES[TODAY.getMonth()])} até o dia ${TODAY.getDate()}`, `<button class="btn" data-toast="Relatório em PDF gerado">Exportar</button><button class="btn p" data-toast="Lançamento aberto">${ic("plus",2)}Lançamento</button>`) + ftabs + `
+  const fimMes=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,0); let agend=0, nAg=0;
+  for(let d=new Date(TODAY); d<=fimMes; d=addD(d,1)) diaAgenda(d).forEach(a=>{ if(a.valor>0 && a.status!=="faltou" && a.status!=="atendido" && a.status!=="atendimento"){ agend+=a.valor; nAg++; } });
+  const prevMes=FIN.cur+agend; const util=d=>d.getDay()!==0; let du=0,dr=0; for(let d=new Date(TODAY.getFullYear(),TODAY.getMonth(),1); d<=fimMes; d=addD(d,1)){ if(!util(d)) continue; if(d<=TODAY) du++; else dr++; }
+  const ritmo=FIN.cur/Math.max(1,du); const tend=Math.round(FIN.cur+ritmo*dr); const pctF=Math.round(FIN.cur/Math.max(1,prevMes)*100);
+  const prevCard=`<div class="card prevf" style="margin-bottom:18px"><div class="ch"><h3>Previsão de faturamento de ${MES[TODAY.getMonth()]}</h3><span class="muted" style="font-size:12.5px">${dr?`${dr} ${dr>1?"dias úteis":"dia útil"} pela frente`:"último dia do mês"}</span></div><div class="cb">
+    <div class="pf-top"><div><div class="muted" style="font-size:12px">Previsão para o mês</div><div class="disp num" style="font-size:34px;margin-top:2px">${brl0(prevMes)}</div><div class="muted" style="font-size:12.5px;margin-top:2px">faturado + o que já está agendado até ${fmtD(fimMes)}</div></div>
+    <div class="pf-k"><div><span>Já faturado</span><b class="num">${brl0(FIN.cur)}</b></div><div><span>Agendado até o fim do mês</span><b class="num">${brl0(agend)}</b><small>${nAg} atendimento${nAg===1?"":"s"}</small></div><div><span>Mês passado inteiro</span><b class="num">${brl0(FIN.meses[4].v)}</b><small><b style="color:${prevMes>=FIN.meses[4].v?"var(--ok)":"var(--bd)"}">${pct(prevMes,FIN.meses[4].v)}</b> na previsão · ${brl0(ritmo)} por dia útil</small></div></div></div>
+    <div class="pf-bar"><span class="a" style="width:${pctF}%"></span><span class="b" style="width:${100-pctF}%"></span></div>
+    <div class="pf-leg"><span><i class="a"></i>Faturado ${pctF}%</span><span><i class="b"></i>Agendado ${100-pctF}%</span></div>
+  </div></div>`;
+  return top("Financeiro", `${cap(MES[TODAY.getMonth()])} até o dia ${TODAY.getDate()}`, `<button class="btn" data-toast="Relatório em PDF gerado">Exportar</button><button class="btn p" data-toast="Lançamento aberto">${ic("plus",2)}Lançamento</button>`) + ftabs + prevCard + `
   <div class="g4"><div class="card kpi hl"><div class="l">Faturamento</div><div class="v num">${brl0(FIN.cur)}</div><div class="d"><b>${pct(FIN.cur,FIN.prev)}</b> vs. mês passado</div></div>
    <div class="card kpi"><div class="l">Despesas</div><div class="v num">${brl0(desp)}</div><div class="d">${SEG==="estetica"?"produtos, aluguel e equipe":"produtos, aluguel e comissões"}</div></div>
    <div class="card kpi"><div class="l">Lucro</div><div class="v num">${brl0(FIN.cur-desp)}</div><div class="d">margem de <b>${Math.round((1-desp/FIN.cur)*100)}%</b></div></div>
@@ -1052,6 +1070,9 @@ function waModal(kind,pid){
   const p=pacById(pid); const nm=quem(p);
   const txt = kind==="aniv" ? (p.tutor ? `Oi, ${nm}! Hoje é aniversário d${p.sx} ${p.nome} e a gente não podia deixar passar. Tem um presente esperando aqui: ${C.presenteAniv||"um petisco e 10% no próximo banho"}.` : `Feliz aniversário, ${nm}! Toda a equipe da ${C.nome} deseja um ano lindo para você. Preparamos um presente: ${C.presenteAniv||"10% de desconto no seu próximo procedimento este mês"}.`)
     : kind==="retorno" ? (p.tutor ? `Oi, ${nm}! Já faz ${Math.max(7,Math.round((TODAY-p.ult.data)/864e5))} dias do último ${p.ult.proc.toLowerCase()}${doPet(p)}. Quer que eu reserve um horário essa semana?${C.recursos.taxi?" Se precisar, a gente busca de táxi dog.":""}` : SEG==="estetica" ? `Oi, ${nm}! Tudo bem? Já está chegando a hora do retorno do seu ${p.ult.proc} (feito em ${fmtD(p.ult.data)}). Quer que eu reserve um horário para você esta semana?` : `Fala, ${nm}! Já faz ${Math.round((TODAY-p.ult.data)/864e5)} dias do seu último ${p.ult.proc.toLowerCase()} aqui na ${C.nome}. Bora deixar na régua? Tenho horário essa semana.`)
+    : kind.startsWith("ac-deb") ? (()=>{ const r=FIN.receber[Number(kind.slice(6))]||{}; const d=r.venc?dd(r.venc):0;
+        return d<0 ? `Oi, ${nm}! Tudo bem? Aqui é da ${C.nome}. Passando para lembrar do pagamento do seu ${String(r.desc||"").split(" · ")[0]} (${String(r.desc||"parcela").split(" · ").pop()}), no valor de ${brl(r.valor||0)}, que venceu em ${fmtD(r.venc)}. Se já pagou, pode desconsiderar e me mandar o comprovante. 💛 Se preferir, te passo a chave Pix por aqui: ${C.pix||"pix@clinica.com.br"}.`
+          : `Oi, ${nm}! Tudo bem? Só um lembrete carinhoso: o pagamento do seu ${String(r.desc||"").split(" · ")[0]} (${String(r.desc||"parcela").split(" · ").pop()}), de ${brl(r.valor||0)}, vence ${d===0?"hoje":"em "+fmtD(r.venc)}. A chave Pix é ${C.pix||"pix@clinica.com.br"}. Qualquer dúvida, estou por aqui!`; })()
     : kind==="ac-pos1" ? `Oi, ${nm}! Aqui é da ${C.nome}. Passando para saber como você está depois do ${p.ult.proc}. Algum inchaço ou desconforto? Qualquer coisa, me chama por aqui. 💛`
     : kind==="ac-pos7" ? `Oi, ${nm}! Já faz uma semana do seu ${p.ult.proc}. Como está se sentindo com o resultado? Se puder, me manda uma foto para a gente acompanhar a evolução.`
     : kind==="ac-pos15" ? `Oi, ${nm}! 15 dias do seu ${p.ult.proc}: é quando o resultado aparece de verdade. Está gostando? Se quiser, já deixo o seu próximo horário reservado.`
@@ -1065,7 +1086,7 @@ function waModal(kind,pid){
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e=>{
-  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-act-tab]");
+  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-acpago],[data-act-tab]");
   if(!t) return;
   const d=t.dataset;
   if(d.close!==undefined){ closeModal(); return; }
@@ -1088,6 +1109,7 @@ document.addEventListener("click", e=>{
     if(ACOMP && txt){ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener"); }
     if(k&&k.startsWith("ac-")){ acFeitos[id+"|"+k.slice(3)]=true; acSalvar(); }
     closeModal(); toast(ACOMP?"WhatsApp aberto com a mensagem · marcado como falado":"Mensagem enviada pelo WhatsApp"); render(); return; }
+  if(d.acpago){ if(acFeitos[d.acpago]==="pago") delete acFeitos[d.acpago]; else acFeitos[d.acpago]="pago"; acSalvar(); toast(acFeitos[d.acpago]?"Pagamento registrado":"Desfeito"); render(); return; }
   if(d.acok){ if(acFeitos[d.acok]) delete acFeitos[d.acok]; else acFeitos[d.acok]=true; acSalvar(); render(); return; }
   if(d.actTab){ S.acTab=d.actTab; render(); return; }
   if(d.confirm){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.confirm); a.status="confirmado"; closeModal(); toast("Confirmação enviada e horário confirmado"); render(); return; }
