@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2A1D1A">
-<title>Dra. Dany Nonato · Gestão</title>
+<meta name="theme-color" content="#2B281E">
+<title>Clínica Lótus Branca · Gestão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../estetica/app.css?v=7">
-<link rel="icon" href="logo.svg">
+<link rel="icon" href="favicon.png">
 </head>
 <body>
 <div id="root"></div>
@@ -16,43 +16,43 @@
 window.CLINICA = {
  "slug": "dany-nonato",
  "ocupacao": 0.22,
- "nome": "Dra. Dany Nonato",
+ "nome": "Clínica Lótus Branca",
  "saudacao": "Dra. Dany",
- "frase": "Cada paciente acompanhada do pós-procedimento ao retorno.",
- "endereco": "Fortaleza",
- "loginDemo": "recepcao@dradanynonato.com.br",
+ "frase": "Beleza que respeita a sua essência.",
+ "endereco": "Cuidar de você também é uma forma de florescer",
+ "loginDemo": "recepcao@clinicalotusbranca.com.br",
  "faturamentoBase": 168000,
  "qtdPacientes": 72,
  "tema": {
-  "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap",
+  "fonts": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap",
   "vars": {
-   "surface": "#FFFFFF",
+   "surface": "#FFFDF9",
    "ok": "#3E7A55",
    "ok-bg": "#E5F0E8",
    "wn": "#A86A12",
    "wn-bg": "#F8ECD6",
    "bd": "#B0413E",
    "bd-bg": "#F6E1DF",
-   "bg": "#FAF8F7",
-   "ink": "#17181C",
-   "ink2": "#454852",
-   "muted": "#7C808C",
-   "line": "#EBE1DF",
-   "line2": "#F3EDEC",
-   "tint": "#F4EFED",
-   "primary": "#8E5B4F",
+   "bg": "#FAF6EE",
+   "ink": "#26231B",
+   "ink2": "#4A4536",
+   "muted": "#857D69",
+   "line": "#E9DFCB",
+   "line2": "#F2EBDD",
+   "tint": "#F3ECDD",
+   "primary": "#8A6526",
    "on-primary": "#FFFFFF",
-   "accent": "#A88E78",
-   "on-accent": "#FFFFFF",
-   "side": "#2A1D1A",
-   "side-ink": "#E2C9B3",
-   "r": "6px",
-   "r-sm": "4px",
-   "f-ui": "'Hanken Grotesk',system-ui,sans-serif",
+   "accent": "#C9A25A",
+   "on-accent": "#26231B",
+   "side": "#2B281E",
+   "side-ink": "#E6CF9C",
+   "r": "10px",
+   "r-sm": "6px",
+   "f-ui": "'Montserrat',system-ui,sans-serif",
    "f-disp": "'Cormorant Garamond',Georgia,serif",
    "w-disp": "500",
    "h1": "38px",
-   "f-num": "'Hanken Grotesk',sans-serif",
+   "f-num": "'Montserrat',sans-serif",
    "w-num": "600",
    "ls-disp": "0"
   }
@@ -126,6 +126,32 @@ window.CLINICA = {
    "sessoes": 1,
    "area": "face",
    "online": "avaliacao"
+  },
+  {
+   "cat": "tec",
+   "dur": 60,
+   "retorno": 365,
+   "area": "face",
+   "termo": true,
+   "insumo": "Fibra de endolaser",
+   "prof": [
+    "Dra. Dany Nonato"
+   ],
+   "nome": "Lipolift com Endolaser · papada",
+   "preco": 3500
+  },
+  {
+   "cat": "tec",
+   "dur": 90,
+   "retorno": 365,
+   "area": "corpo",
+   "termo": true,
+   "insumo": "Fibra de endolaser",
+   "prof": [
+    "Dra. Dany Nonato"
+   ],
+   "nome": "Lipolift com Endolaser · áreas corporais",
+   "preco": 4800
   },
   {
    "nome": "Toxina botulínica · full face",
@@ -344,8 +370,8 @@ window.CLINICA = {
  "mensagensExtra": true,
  "capa": {
   "layout": "editorial",
-  "letra": "DN",
-  "selo": "Clínica de estética · Fortaleza"
+  "letra": "LB",
+  "selo": "Saúde · Estética · Bem-estar"
  },
  "lateral": "escura",
  "fundo": "liso",
@@ -359,9 +385,10 @@ window.CLINICA = {
  "papelNomes": {
   "gestor": "Gestora",
   "cliente": "Paciente · agendamento"
- }
+ },
+ "presenteAniv": "uma avaliação facial de cortesia e 10% no próximo procedimento"
 };
-window.CLINICA.logo = function(d,cp,ce){ const c=d?'#E2C9B3':'#17181C', s=d?'#D8B79A':'#8E5B4F', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.svg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:18)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Dra. Dany Nonato</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">CLÍNICA DE ESTÉTICA · FORTALEZA</div>`}</div></div>`; };
+window.CLINICA.logo = function(d,cp,ce){ const c=d?'#F1E3C4':'#26231B', s=d?'#C9A25A':'#8A6526', z=cp?30:(ce?78:34); return `<div style="display:flex;align-items:center;gap:${cp?8:12}px;${ce?'flex-direction:column;text-align:center;gap:10px;':''}color:${c}"><img src="lotus.png" alt="" style="width:${Math.round(z*1.4)}px;height:${z}px;object-fit:contain;flex:none"><div style="min-width:0;${ce?'':'text-align:left'}">${cp?'':`<div style="font-family:var(--f-disp);font-size:${ce?13:9.5}px;letter-spacing:.32em;color:${s};font-weight:600">CLÍNICA</div>`}<div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?28:15.5)}px;line-height:1.05;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">LÓTUS BRANCA</div>${cp?'':`<div style="font-size:${ce?10:7}px;letter-spacing:.14em;margin-top:5px;white-space:nowrap;color:${s};font-weight:600">SAÚDE • ESTÉTICA • BEM-ESTAR</div>`}</div></div>`; };
 </script>
 <script src="../estetica/app.js?v=7"></script>
 </body>
