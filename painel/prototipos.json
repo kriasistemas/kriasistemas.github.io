@@ -853,6 +853,13 @@
    "segmento": "Clínica de estética",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/jardins-estetica/"
+  },
+  {
+   "slug": "teste-restaurante",
+   "nome": "Teste Restaurante",
+   "segmento": "Restaurante",
+   "sistema": "Gestão de restaurante",
+   "url": "https://kriasistemas.github.io/teste-restaurante/"
   }
  ]
 }
