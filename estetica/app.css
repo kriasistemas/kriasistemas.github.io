@@ -710,3 +710,11 @@ select.pp-in{cursor:pointer;min-width:120px}
 .art-b i{width:40px;height:40px;border-radius:50%;border:1px solid var(--line)}.art-b.on{font-weight:700;color:var(--ink)}.art-b.on i{outline:3px solid var(--primary);outline-offset:2px}
 @media (max-width:760px){.art{grid-template-columns:1fr}.art-v{max-width:300px;margin:0 auto;width:100%}}
 .btn[hidden]{display:none}
+/* busca de paciente */
+.bp{position:relative}.bp .search{min-width:0}.fld .bp .search input{padding-left:38px}
+.bp-l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:0 14px 34px rgba(30,22,10,.2);max-height:264px;overflow:auto;padding:4px}.bp-l[hidden]{display:none}
+.bp-i{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;font:inherit;text-align:left;padding:7px 9px;border-radius:6px;cursor:pointer;color:var(--ink)}
+.bp-i:hover,.bp-i.on{background:var(--tint)}.bp-i b{display:block;font-size:13.5px;font-weight:600}.bp-i small{font-size:12px;color:var(--muted)}
+.bp-v{padding:14px;color:var(--muted);font-size:13px;text-align:center}.bp-v .btn{display:flex;margin:10px auto 0;color:var(--ink)}.bp-v[hidden]{display:none}
+.bp-s{margin-bottom:8px}.pm-l label[hidden],.pm-p[hidden]{display:none}.pm-l .bp-v{grid-column:1/-1}
+@media (max-width:480px){.mod-b .qa[style*="1fr 1fr 1fr"]{grid-template-columns:1fr 1fr!important}.mod-b .qa[style*="1fr 1fr 1fr"]>.fld{min-width:0}.mod-b .qa[style*="1fr 1fr 1fr"]>.fld:first-child{grid-column:1/-1}}

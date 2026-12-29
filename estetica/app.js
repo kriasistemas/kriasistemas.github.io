@@ -550,12 +550,13 @@ function apModal(id){
 function novoModal(){
   const pros=PROC.map(p=>`<option>${esc(p.nome)}</option>`).join("");
   modal(`<div class="mod-h"><h3>Novo agendamento</h3><button class="x" data-close>×</button></div>
-  <div class="mod-b"><div class="fld"><label>${esc(C.termoPaciente.singular)}</label><select id="nPac">${PAC.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>`<option value="${p.id}">${esc(p.nome)}${p.tutor?` (${esc(first(p.tutor))})`:""}</option>`).join("")}</select></div>
+  <div class="mod-b"><div class="fld"><label>${esc(C.termoPaciente.singular)}</label>${BUSCA?`<div class="bp"><div class="search">${ic("search")}<input id="nPacQ" role="combobox" aria-expanded="false" aria-controls="nPacL" aria-label="Buscar ${esc(C.termoPaciente.singular.toLowerCase())}" autocomplete="off" placeholder="Buscar por nome ou telefone"></div><input type="hidden" id="nPac"><div class="bp-l" id="nPacL" role="listbox" hidden></div></div>`:`<select id="nPac">${PAC.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>`<option value="${p.id}">${esc(p.nome)}${p.tutor?` (${esc(first(p.tutor))})`:""}</option>`).join("")}</select>`}</div>
    <div class="fld"><label>${esc(TX.procSg)}</label><select id="nProc">${pros}</select></div>
    <div class="qa" style="gap:0 14px;grid-template-columns:1fr 1fr 1fr"><div class="fld" style="border:0;padding:0"><label>Profissional</label><select id="nProf">${PROF.map(p=>`<option>${esc(p.nome)}</option>`).join("")}</select></div>
    <div class="fld" style="border:0;padding:0"><label>Data</label><input id="nDia" type="date" value="${iso(S.dia)}"></div><div class="fld" style="border:0;padding:0"><label>Horário</label><input id="nHora" type="time" value="${pad(Math.min(18,Math.max(8,NOW.getHours()+1)))}:00" step="900"></div></div>
    ${C.recursos.taxi?`<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox"> Táxi dog (buscar e levar)</label>`:""}<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-top:6px"><input type="checkbox" checked> Enviar confirmação automática pelo WhatsApp</label></div>
   <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-act="salvarAg">Agendar</button></div>`);
+  if(BUSCA) setTimeout(()=>{ const q=$("#nPacQ"); if(q&&!$("#nPac").value) q.focus(); },0);
 }
 
 /* ---------- PACIENTES ---------- */
@@ -1245,13 +1246,14 @@ const promoSalvar=()=>{ try{ localStorage.setItem(PMK,JSON.stringify(PROMO)); }c
 const pData=s=>new Date(s+"T12:00");
 const promoSit=x=>iso(TODAY)>x.fim?"enc":iso(TODAY)<x.ini?"prog":"ativa";
 const PSIT={ativa:["ok","Ativa"],prog:["pr","Programada"],enc:["","Encerrada"]};
-const pubBase=x=>x.pub==="todas"?PAC:x.pub==="aniv"?PAC.filter(p=>!p.semNasc&&p.nasc.getMonth()===TODAY.getMonth()):PAC.filter(p=>etqDe(p).some(n=>x.etqs.includes(n)));
-const pubDe=x=>pubBase(x).filter(p=>!x.fora.includes(p.id));
-const pubTxt=x=>x.pub==="todas"?"Todas as pacientes":x.pub==="aniv"?"Aniversariantes do mês":x.etqs.join(", ")||"Nenhuma etiqueta";
+const pubBase=x=>x.pub==="todas"||x.pub==="uma"?PAC:x.pub==="aniv"?PAC.filter(p=>!p.semNasc&&p.nasc.getMonth()===TODAY.getMonth()):PAC.filter(p=>etqDe(p).some(n=>x.etqs.includes(n)));
+const pubMarc=(x,id)=>x.pub==="uma"?(x.sel||[]).includes(id):!x.fora.includes(id);
+const pubDe=x=>pubBase(x).filter(p=>pubMarc(x,p.id));
+const pubTxt=x=>x.pub==="todas"?"Todas as pacientes":x.pub==="aniv"?"Aniversariantes do mês":x.pub==="uma"?"Pacientes escolhidas":x.etqs.join(", ")||"Nenhuma etiqueta";
 const promoTxt=x=>{ const t=temaDe(x.tema), o=[x.desc, x.por?(x.de?`de ${brlC(x.de)} por ${brlC(x.por)}`:`por ${brlC(x.por)}`):""].filter(Boolean).join(", ");
   return `Oi, {nome}! ${t.e} ${t.t}\n\n*${x.nome||"Nome da promoção"}*${o?`\n${o}`:""}${x.fim?`\nVálida até ${fmtD(pData(x.fim))}.`:""}\n\nQuer que eu reserve o seu horário?`; };
 function vPromo(){
-  if(S.promo){ const x=PROMO.find(y=>y.id===S.promo); if(x){ if(arteDe(x).on) arteMostra(x,"#arE"); return vPromoEnvio(x); } S.promo=null; }
+  if(S.promo){ const x=PROMO.find(y=>y.id===S.promo); if(x){ if(arteDe(x).on) arteMostra(x,"#arE"); if(S.pmQ) setTimeout(()=>filtraNomes(".pm-p",S.pmQ,"#envZ"),0); return vPromoEnvio(x); } S.promo=null; }
   const datas=TEMAS.map(t=>({t,p:temaPer(t)})).sort((a,b)=>a.p[2]-b.p[2]).slice(0,5);
   const ord={ativa:0,prog:1,enc:2}; const L=PROMO.slice().sort((a,b)=>ord[promoSit(a)]-ord[promoSit(b)]||a.fim.localeCompare(b.fim));
   return top("Promoções","Crie a campanha, escolha quem recebe e envie uma a uma pelo WhatsApp",`<button class="btn p" data-xnova="livre">${ic("plus",2)}Nova promoção</button>`)+`
@@ -1266,14 +1268,14 @@ function vPromoEnvio(x){
   return `<button class="btn g s" data-xact="pmVoltar" style="margin:-6px 0 12px -10px">${ic("left")}Promoções</button>`+top(esc(x.nome),`${esc(pubTxt(x))} · válida até ${fmtD(pData(x.fim))}`,`<button class="btn" data-xedit="${x.id}">Editar</button>`)+`
   <div class="pm-env"><div class="card"><div class="ch"><h3>Mensagem</h3></div><div class="cb">${arteDe(x).on?`<div class="art-v art-g" id="arE"></div><div class="art-bs">${CELULAR?"":`<button class="btn s" data-wact="copiaImg">${ic("copy")}Copiar imagem</button>`}<button class="btn s" data-wact="baixaImg">Baixar imagem</button></div>`:""}<div class="bubble pm-b">${esc(x.msg)}</div><p class="muted" style="font-size:12.5px;margin:10px 0 0">{nome} vira o primeiro nome de cada paciente. Para mudar só a de uma pessoa, clique em Personalizar.${arteDe(x).on&&!CELULAR?" No computador, cole a imagem na conversa e depois o texto. O botão WhatsApp já deixa a imagem copiada.":""}</p></div></div>
   <div class="card"><div class="ch"><div class="chips">${[["falta","Falta enviar",falta.length],["env","Enviadas",env.length]].map(([k,l,n])=>`<button class="chip ${f===k?"on":""}" data-xpmtab="${k}">${l}<span class="ac-n">${n}</span></button>`).join("")}</div></div>
-   <div class="cb">${enc?`<div class="empty">Esta promoção terminou em ${fmtD(pData(x.fim))}. Para voltar a enviar, edite a data final.</div>`:""}${L.map(p=>`<div class="pm-p"><span class="click" data-pac="${p.id}" style="cursor:pointer">${avatar(p,"sm")}</span><div class="gr"><div class="pm-t">${esc(p.nome)}</div><div class="etqs">${etqTags(p,3)}</div></div>
+   <div class="cb">${L.length>8?`<div class="search bp-s">${ic("search")}<input id="envQ" autocomplete="off" aria-label="Buscar paciente" placeholder="Buscar por nome ou telefone" value="${esc(S.pmQ||"")}"></div><div class="bp-v" id="envZ" hidden>Nenhuma paciente encontrada nesta lista.</div>`:""}${enc?`<div class="empty">Esta promoção terminou em ${fmtD(pData(x.fim))}. Para voltar a enviar, edite a data final.</div>`:""}${L.map(p=>`<div class="pm-p" data-nome="${p.id}"><span class="click" data-pac="${p.id}" style="cursor:pointer">${avatar(p,"sm")}</span><div class="gr"><div class="pm-t">${esc(p.nome)}</div><div class="etqs">${etqTags(p,3)}</div></div>
      <div class="pm-ac">${f==="env"?`<span class="muted" style="font-size:12.5px">${fmtD(pData(x.env[p.id]))}</span><button class="btn xs" data-xdesf="${p.id}">Desfazer</button>`:enc?"":`<button class="btn xs g" data-wa="promo-${x.id}|${p.id}">Personalizar</button>${CELULAR?"":`<button class="btn xs" data-xcopy="promo-${x.id}|${p.id}">${ic("copy")}Copiar</button>`}<button class="btn xs wa" data-xwa="promo-${x.id}|${p.id}">${ic("wa")}WhatsApp</button>`}</div></div>`).join("")||(enc?"":`<div class="empty">${f==="env"?"Nenhuma enviada ainda.":P.length?"Tudo enviado.":"Ninguém neste grupo. Edite a promoção e escolha outras etiquetas."}</div>`)}</div></div></div>`;
 }
 let PD=null;
 function promoModal(id,tema){
   const x=id?PROMO.find(y=>y.id===id):null;
   if(x) PD=JSON.parse(JSON.stringify(x)); else { const t=temaDe(tema), p=temaPer(t); PD={id:null, tema:t.k, nome:t.d?`Especial ${t.n}`:"", desc:"", de:0, por:0, ini:iso(p[0]), fim:iso(p[1]), pub:"todas", etqs:[], fora:[], env:{}}; if(S.etq&&S.view==="pacientes"){ PD.pub="etq"; PD.etqs=[S.etq]; } PD.msg=promoTxt(PD); }
-  PD.auto = PD.msg===promoTxt(PD);
+  PD.auto = PD.msg===promoTxt(PD); pubQ="";
   const v=n=>n?String(n).replace(".",","):"";
   modal(`<div class="mod-h"><h3>${x?"Editar promoção":"Nova promoção"}</h3><button class="x" data-close aria-label="Fechar">×</button></div>
   <div class="mod-b"><div class="g2x"><div class="fld"><label for="pmTema">Data</label><select id="pmTema">${[...TEMAS,TEMA0].map(t=>`<option value="${t.k}" ${t.k===PD.tema?"selected":""}>${esc(t.n)}</option>`).join("")}</select></div>
@@ -1290,10 +1292,11 @@ function promoModal(id,tema){
 }
 function pubRender(){
   const el=$("#pmPub"); if(!el) return; const sc=$("#pmL")?.scrollTop||0; const B=pubBase(PD).slice().sort((a,b)=>a.nome.localeCompare(b.nome)), n=pubDe(PD).length;
-  el.innerHTML=`<div class="chips">${[["todas",`Todas (${PAC.length})`],["etq","Por etiqueta"],["aniv","Aniversariantes do mês"]].map(([k,l])=>`<button type="button" class="chip ${PD.pub===k?"on":""}" data-xpub="${k}">${l}</button>`).join("")}</div>
+  el.innerHTML=`<div class="chips">${[["todas",`Todas (${PAC.length})`],["etq","Por etiqueta"],["aniv","Aniversariantes do mês"],["uma","Escolher uma a uma"]].map(([k,l])=>`<button type="button" class="chip ${PD.pub===k?"on":""}" data-xpub="${k}">${l}</button>`).join("")}</div>
    ${PD.pub==="etq"?`<div class="chips pm-etq">${etqTodas().map(t=>`<button type="button" class="chip ${PD.etqs.includes(t)?"on":""}" data-xpetq="${esc(t)}">${esc(t)}<span class="ac-n">${etqCont(t)}</span></button>`).join("")}</div>`:""}
    <div class="pm-sel"><b>${n===1?"1 paciente vai receber":`${n} pacientes vão receber`}</b>${B.length?`<button type="button" class="lk" data-xact="pmTodas">${n===B.length?"Desmarcar todas":"Marcar todas"}</button>`:""}</div>
-   ${B.length?`<div class="pm-l" id="pmL">${B.map(p=>`<label><input type="checkbox" data-xfora="${p.id}" ${PD.fora.includes(p.id)?"":"checked"}><span>${esc(p.nome)}</span></label>`).join("")}</div>`:`<div class="muted" style="font-size:13px">${PD.pub==="etq"&&!PD.etqs.length?"Escolha uma ou mais etiquetas.":"Ninguém neste grupo ainda."}</div>`}`;
+   ${B.length?`<div class="search bp-s">${ic("search")}<input id="pubQ" autocomplete="off" aria-label="Buscar paciente" placeholder="Buscar por nome ou telefone" value="${esc(pubQ)}"></div><div class="pm-l" id="pmL">${B.map(p=>`<label data-nome="${p.id}"><input type="checkbox" data-xfora="${p.id}" ${pubMarc(PD,p.id)?"checked":""}><span>${esc(p.nome)}</span></label>`).join("")}<div class="bp-v" id="pubZ" hidden>Nenhuma paciente encontrada.</div></div>`:`<div class="muted" style="font-size:13px">${PD.pub==="etq"&&!PD.etqs.length?"Escolha uma ou mais etiquetas.":"Ninguém neste grupo ainda."}</div>`}`;
+  if(pubQ&&$("#pmL")) filtraNomes("#pmL label",pubQ,"#pubZ");
   const l=$("#pmL"); if(l) l.scrollTop=sc;
 }
 const numBR=s=>{ const t=String(s).replace(/[^\d.,]/g,""); return Number(t.includes(",")?t.replace(/\./g,"").replace(",","."):t.replace(/\.(?=\d{3}\b)/g,""))||0; };
@@ -1305,7 +1308,7 @@ function pmSalvar(enviar){
   if(!PD.msg.trim()){ toast("Escreva a mensagem"); $("#pmMsg").focus(); return; }
   if(!pubDe(PD).length){ toast("Escolha quem vai receber"); return; }
   const novo=!PD.id; if(novo) PD.id="pm"+Date.now(); delete PD.auto; const i=PROMO.findIndex(y=>y.id===PD.id); if(i<0) PROMO.push(PD); else { delete PD.exemplo; PROMO[i]=PD; }
-  promoSalvar(); closeModal(); if(enviar){ S.promo=PD.id; S.pmTab="falta"; } S.view="promo"; render(); window.scrollTo(0,0); toast(novo?"Promoção criada":"Promoção salva");
+  promoSalvar(); closeModal(); if(enviar){ S.pmQ=""; S.promo=PD.id; S.pmTab="falta"; } S.view="promo"; render(); window.scrollTo(0,0); toast(novo?"Promoção criada":"Promoção salva");
 }
 document.addEventListener("click", e=>{
   const t=e.target.closest("[data-xcopy],[data-xwa],[data-xetq],[data-xedetq],[data-xfetq],[data-xnova],[data-xedit],[data-xenviar],[data-xpmtab],[data-xdesf],[data-xpub],[data-xpetq],[data-xact]"); if(!t) return; const d=t.dataset;
@@ -1316,22 +1319,23 @@ document.addEventListener("click", e=>{
   if(d.xfetq!==undefined){ S.etq=S.etq===d.xfetq?"":d.xfetq; render(); return; }
   if(d.xnova){ promoModal(null,d.xnova); return; }
   if(d.xedit){ promoModal(d.xedit); return; }
-  if(d.xenviar){ S.promo=d.xenviar; S.pmTab="falta"; render(); window.scrollTo(0,0); return; }
-  if(d.xpmtab){ S.pmTab=d.xpmtab; render(); return; }
+  if(d.xenviar){ S.pmQ=""; S.promo=d.xenviar; S.pmTab="falta"; render(); window.scrollTo(0,0); return; }
+  if(d.xpmtab){ S.pmQ=""; S.pmTab=d.xpmtab; render(); return; }
   if(d.xdesf){ const x=PROMO.find(y=>y.id===S.promo); delete x.env[d.xdesf]; promoSalvar(); render(); return; }
-  if(d.xpub){ PD.pub=d.xpub; PD.fora=[]; pubRender(); return; }
+  if(d.xpub){ PD.pub=d.xpub; PD.fora=[]; PD.sel=[]; pubQ=""; pubRender(); if(d.xpub==="uma"&&!CELULAR) $("#pubQ").focus(); return; }
   if(d.xpetq){ const i=PD.etqs.indexOf(d.xpetq); if(i<0) PD.etqs.push(d.xpetq); else PD.etqs.splice(i,1); pubRender(); return; }
   const a=d.xact;
   if(a==="etqAdd") etqAdd();
   if(a==="pacSalvar") pacSalvar();
   if(a==="etqSalvar"){ TG.pac[d.id]=etqMarcadas(); tgSalvar(); closeModal(); render(); toast("Etiquetas salvas"); }
   if(a==="pmVoltar"){ S.promo=null; render(); window.scrollTo(0,0); }
-  if(a==="pmTodas"){ const B=pubBase(PD); PD.fora=pubDe(PD).length===B.length?B.map(p=>p.id):[]; pubRender(); }
+  if(a==="pmTodas"&&PD.pub==="uma"){ PD.sel=pubDe(PD).length===PAC.length?[]:PAC.map(p=>p.id); pubRender(); }
+  else if(a==="pmTodas"){ const B=pubBase(PD); PD.fora=pubDe(PD).length===B.length?B.map(p=>p.id):[]; pubRender(); }
   if(a==="pmSalvar") pmSalvar(false);
   if(a==="pmSalvarEnviar") pmSalvar(true);
   if(a==="pmExcluir"){ if(t.dataset.ok){ const i=PROMO.findIndex(y=>y.id===PD.id); PROMO.splice(i,1); promoSalvar(); S.promo=null; closeModal(); render(); toast("Promoção excluída"); } else { t.dataset.ok="1"; t.textContent="Confirmar exclusão"; } }
 });
-document.addEventListener("change", e=>{ const f=e.target.dataset&&e.target.dataset.xfora; if(f){ if(e.target.checked) PD.fora=PD.fora.filter(x=>x!==f); else PD.fora.push(f); pubRender(); return; }
+document.addEventListener("change", e=>{ const f=e.target.dataset&&e.target.dataset.xfora; if(f){ if(PD.pub==="uma"){ PD.sel=(PD.sel||[]).filter(x=>x!==f); if(e.target.checked) PD.sel.push(f); } else if(e.target.checked) PD.fora=PD.fora.filter(x=>x!==f); else PD.fora.push(f); pubRender(); return; }
   if(e.target.id==="pmTema"){ const t=temaDe(e.target.value), p=temaPer(t), ant=temaDe(PD.tema); PD.tema=t.k; $("#pmIni").value=iso(p[0]); $("#pmFim").value=iso(p[1]); const n=$("#pmNome"); if(!n.value.trim()||n.value===`Especial ${ant.n}`) n.value=t.d?`Especial ${t.n}`:""; pmLer(); } });
 document.addEventListener("input", e=>{ const id=e.target.id; if(id==="pmMsg"){ PD.auto=false; return; } if(["pmNome","pmDesc","pmDe","pmPor","pmIni","pmFim"].includes(id)) pmLer(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Enter"&&e.target.id==="etqN"){ e.preventDefault(); etqAdd(); } });
@@ -1466,7 +1470,7 @@ document.addEventListener("click", e=>{
   if(d.yrx){ S.voltar=S.view; S.pac=d.yrx; S.pacTab="receita"; S.view="paciente"; render(); rxModal(d.yrx); return; }
   if(d.ypdf){ rxBaixar(d.ypdf).then(ok=>ok&&toast("PDF baixado")); return; }
   if(d.ymod){ const p=pacById($("#rxL").dataset.pid), m=RC.modelos[d.ymod], M=rxMarc(); m.meds.forEach(n=>{ const x=rxMeds().find(y=>y.n===n); if(x&&!alergiaEm(p,n)&&!(n in M)) M[n]=x.pos; }); rxRedesenha(M); document.querySelectorAll("[data-ymod]").forEach(b=>b.classList.toggle("on",b===t)); return; }
-  if(d.yag){ const a=apById(d.yag), r=posRet(a); novoModal(); S.retAp=a.id; $("#nPac").value=a.pac; $("#nProc").value=a.proc; $("#nProf").value=a.prof; $("#nDia").value=r.d; $("#nHora").value="09:00"; return; }
+  if(d.yag){ const a=apById(d.yag), r=posRet(a); novoModal(); S.retAp=a.id; pacEscolhe(a.pac); $("#nProc").value=a.proc; $("#nProf").value=a.prof; $("#nDia").value=r.d; $("#nHora").value="09:00"; return; }
   if(d.ydesf){ delete DIA.env[d.ydesf]; diaSalvar(); render(); return; }
   if(d.yconf){ apById(d.yconf).status="confirmado"; DIA.st[d.yconf]="confirmado"; diaSalvar(); render(); toast("Horário confirmado"); return; }
   if(d.yfim){ finalizar(d.yfim); return; }
@@ -1480,6 +1484,29 @@ document.addEventListener("click", e=>{
   if(a==="posSalva"){ const txt=$("#poT").value.trim(), n=Math.round(Number($("#poD").value)); if(!txt||!(n>0)){ toast("Preencha os dias e as orientações"); return; } DIA.pos[d.n]={dias:n,txt}; diaSalvar(); closeModal(); render(); toast("Orientações salvas"); }
 });
 document.addEventListener("change", e=>{ const d=e.target.dataset||{}; if(d.ymed!==undefined) e.target.closest(".rx-m").classList.toggle("on",e.target.checked); if(d.yret&&e.target.value){ DIA.ret[d.yret]={d:e.target.value}; diaSalvar(); render(); toast("Data de retorno atualizada"); } });
+
+/* ---------- BUSCA DE PACIENTE (C.recursos.buscaPac) ---------- */
+const BUSCA=!!C.recursos.buscaPac;
+function pacBusca(q){
+  const n=semAc(q).trim(), d=q.replace(/\D/g,""), W=n.split(/\s+/).filter(Boolean);
+  return PAC.filter(p=>{ const m=semAc(p.nome); return W.every(w=>m.includes(w))||(d.length>2&&p.tel.replace(/\D/g,"").includes(d)); })
+    .sort((a,b)=>(semAc(b.nome).startsWith(n)-semAc(a.nome).startsWith(n))||a.nome.localeCompare(b.nome));
+}
+function pacEscolhe(id){ const h=$("#nPac"); h.value=id; const q=$("#nPacQ"); if(!q) return; q.value=pacById(id).nome; q.setAttribute("aria-expanded","false"); $("#nPacL").hidden=true; }
+let bpI=0;
+function pacLista(){
+  const q=$("#nPacQ"), l=$("#nPacL"), L=pacBusca(q.value).slice(0,8); bpI=0; $("#nPac").value=""; l.hidden=false; q.setAttribute("aria-expanded","true");
+  l.innerHTML=L.map((p,i)=>`<button type="button" role="option" class="bp-i ${i?"":"on"}" data-bpac="${p.id}">${avatar(p,"sm")}<span><b>${esc(p.nome)}</b><small>${esc(p.tel)}</small></span></button>`).join("")||`<div class="bp-v">Nenhuma paciente encontrada.${C.recursos.etiquetas?`<button type="button" class="btn s" data-act="novaPac">${ic("plus",2)}Cadastrar nova paciente</button>`:""}</div>`;
+}
+document.addEventListener("focusin", e=>{ if(e.target.id==="nPacQ"){ const v=$("#nPac").value; if(v) e.target.select(); else pacLista(); } });
+document.addEventListener("click", e=>{ const b=e.target.closest("[data-bpac]"); if(b){ pacEscolhe(b.dataset.bpac); return; } const l=$("#nPacL"); if(l&&!l.hidden&&!e.target.closest(".bp")) l.hidden=true; });
+document.addEventListener("keydown", e=>{ if(e.target.id!=="nPacQ") return; const I=[...document.querySelectorAll("#nPacL .bp-i")]; if(!I.length||$("#nPacL").hidden) return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); I[bpI].classList.remove("on"); bpI=(bpI+(e.key==="ArrowDown"?1:-1)+I.length)%I.length; I[bpI].classList.add("on"); I[bpI].scrollIntoView({block:"nearest"}); }
+  if(e.key==="Enter"){ e.preventDefault(); pacEscolhe(I[bpI].dataset.bpac); } });
+/* filtra uma lista já desenhada, sem perder o que está marcado */
+function filtraNomes(sel,q,vazio){ const L=[...document.querySelectorAll(sel)], ok=new Set(pacBusca(q).map(p=>p.id)); let n=0; L.forEach(x=>{ const v=!q.trim()||ok.has(x.dataset.nome); x.hidden=!v; n+=v; }); const z=$(vazio); if(z) z.hidden=!L.length||n>0; }
+let pubQ="";
+document.addEventListener("input", e=>{ const id=e.target.id; if(id==="nPacQ") pacLista(); if(id==="pubQ"){ pubQ=e.target.value; filtraNomes("#pmL label",pubQ,"#pubZ"); } if(id==="envQ"){ S.pmQ=e.target.value; filtraNomes(".pm-p",S.pmQ,"#envZ"); } });
 
 /* ---------- MENSAGENS AUTOMÁTICAS EDITÁVEIS (C.recursos.msgEdit) ----------
    Cada modelo abaixo é o texto que o sistema usa de verdade. {campos} são preenchidos na hora. */
@@ -1654,7 +1681,7 @@ const GUIA=[
  {q:"Encontrar uma paciente", k:"encontr busc procur ach pesquis localiz paciente cliente", s:["Abra **Pacientes**.","Digite o nome ou o telefone na busca.","Clique na paciente para abrir a ficha dela."], v:"pacientes", a:"#q"},
  {q:"Criar ou mudar etiquetas", k:"etiquet tag cria mud edit coloc classific", s:["Abra **Pacientes** e clique na paciente.","Embaixo do nome dela, clique em **Editar etiquetas**.","Marque as que servem. Para uma nova, escreva em **Criar outra etiqueta** e clique em **Adicionar**.","Clique em **Salvar**."], v:"pacientes", a:".tbl tbody tr"},
  {q:"Filtrar pacientes por etiqueta", k:"filtr etiquet list separ botox bioestimulador lipolift grupo quem fez", s:["Abra **Pacientes**.","Clique na etiqueta, por exemplo **Botox**. A lista mostra só quem tem essa etiqueta.","Clique de novo na etiqueta para voltar a ver todas."], v:"pacientes", a:".etq-f"},
- {q:"Agendar um horário", k:"agend marc horario consult atendimento encaix novo", s:["Abra **Agenda**.","Clique em **Novo agendamento**.","Escolha a paciente, o procedimento, o profissional, a data e o horário.","Clique em **Agendar**."], v:"agenda", a:'[data-act="novo"]'},
+ {q:"Agendar um horário", k:"agend marc horario consult atendimento encaix novo", s:["Abra **Agenda**.","Clique em **Novo agendamento**.","Digite o nome ou o telefone da paciente e clique nela.","Escolha o procedimento, o profissional, a data e o horário.","Clique em **Agendar**."], v:"agenda", a:'[data-act="novo"]'},
  {q:"Confirmar um horário", k:"confirm presenc horario agend aguard", s:["Abra **Agenda** e clique no horário que está **Aguardando confirmação**.","Copie a mensagem ou envie pelo WhatsApp.","Quando ela responder, clique em **Ela confirmou**."], v:"agenda", a:"#ag"},
  {q:"Enviar o lembrete de amanhã", k:"mand lembret amanha vespera dia antes lembr falt", s:["Abra **Acompanhamento**.","No quadro **Lembretes**, estão todas as pacientes do próximo dia.","No computador, clique em **Copiar** e cole na conversa. No celular, clique em **WhatsApp**.","Quando ela responder, clique em **Confirmou**."], v:"acomp", a:"#cLemb"},
  {q:"Finalizar um atendimento", k:"finaliz termin encerr conclu atendimento inici comec", s:["Na **Agenda**, clique no horário e em **Iniciar atendimento** quando a paciente entrar.","Ao terminar, clique em **Finalizar atendimento**, na ficha dela ou no horário da agenda.","As orientações de pós aparecem na hora no **Acompanhamento**, para a recepção enviar."], v:"agenda", a:"#ag"},
@@ -1662,7 +1689,7 @@ const GUIA=[
  {q:"Fazer um receituário", k:"receit receituario medic remedi prescri manipulad dipirona criar fazer", r:"gestor", s:["Abra **Pacientes** e clique na paciente.","Clique na aba **Receituário** e em **Novo receituário**.","Escolha um modelo ou marque as medicações. Manipulados vão no texto livre.","Clique em **Salvar receituário**. O PDF já sai com cabeçalho e assinatura."], v:"pacientes", a:".tbl tbody tr"},
  {q:"Reenviar uma receita", k:"receit receituario pdf mand envi reenvi perd baix segunda via", s:["Abra **Pacientes** e clique na paciente.","Clique na aba **Receituário**.","Clique em **Baixar PDF**, **Copiar mensagem** ou **WhatsApp** na receita que ela pediu."], v:"pacientes", a:".tbl tbody tr"},
  {q:"Mudar a assinatura da receita", k:"assinatur crf registro carimbo assin", r:"gestor", s:["Abra uma paciente e clique na aba **Receituário**.","Clique em **Minha assinatura**.","Confira o nome e o CRF, assine no quadro e clique em **Salvar**."], v:"pacientes", a:".tbl tbody tr"},
- {q:"Criar uma promoção", k:"promoc campanh desconto oferta dia maes mulher namorados natal sazona cria", s:["Abra **Promoções**.","Clique em uma das **Próximas datas** ou em **Nova promoção**.","Preencha o que está incluído, os preços e o período.","Em **Quem recebe**, escolha todas, por etiqueta ou aniversariantes. Dá para desmarcar uma a uma.","Clique em **Salvar e enviar**."], v:"promo", a:'.top [data-xnova]'},
+ {q:"Criar uma promoção", k:"promoc campanh desconto oferta dia maes mulher namorados natal sazona cria", s:["Abra **Promoções**.","Clique em uma das **Próximas datas** ou em **Nova promoção**.","Preencha o que está incluído, os preços e o período.","Em **Quem recebe**, escolha todas, por etiqueta, aniversariantes ou **Escolher uma a uma**. Use a busca para achar uma paciente na lista.","Clique em **Salvar e enviar**."], v:"promo", a:'.top [data-xnova]'},
  {q:"Criar a imagem da promoção", k:"imagem arte foto cor desenh flyer card banner post stories status promoc", s:["Abra **Promoções** e crie ou edite uma promoção.","Em **Imagem da promoção**, escolha uma das 10 cores e o formato.","Se quiser, clique em **Escolher foto** para usar uma foto da clínica.","Clique em **Salvar e enviar**. A imagem vai com o texto no celular; no computador, use **Copiar imagem**."], v:"promo", a:'.top [data-xnova]'},
  {q:"Editar ou desativar mensagens automáticas", k:"mensagem automatic edit mud troc desativ ativ deslig lig texto", r:"gestor", s:["Abra **Relacionamento** e vá até **Mensagens automáticas**.","Clique em **Editar** para mudar o texto e em **Salvar**.","Use a chavinha ao lado para ativar ou desativar. Desativada, ela sai das telas de envio."], v:"rel", a:"[data-wsw]"},
  {q:"Enviar uma promoção", k:"promoc envi dispar mand mand mensagem campanh list", s:["Abra **Promoções** e clique em **Enviar** na promoção.","Para cada paciente, clique em **Copiar** ou **WhatsApp**. Ela sai da lista e vai para **Enviadas**.","Envie aos poucos. Muitas mensagens seguidas podem bloquear o número no WhatsApp."], v:"promo", a:"[data-xenviar]"},
@@ -1765,8 +1792,9 @@ document.addEventListener("click", e=>{
   if(a==="sair"){ S.logged=false; S.loginRole=S.role||"gestor"; S.role=null; S.preDraft=null; try{ sessionStorage.removeItem(SSK); }catch(e){} $("#root").innerHTML=""; render(); window.scrollTo(0,0); }
   if(a==="preSalvar") preSalvar();
   if(a==="preReset"){ try{ localStorage.removeItem(PREK); sessionStorage.setItem("kria-v-"+C.slug,"precos"); sessionStorage.setItem("kria-toast-"+C.slug,"Preços originais restaurados"); }catch(e){} location.reload(); }
-  if(a==="novo"){ S.retAp=null; novoModal(); if(PAT&&S.view==="paciente") $("#nPac").value=S.pac; }
+  if(a==="novo"){ S.retAp=null; novoModal(); if(PAT&&S.view==="paciente") pacEscolhe(S.pac); }
   if(a==="novaPac") C.recursos.etiquetas ? pacModal() : toast("Cadastro aberto · o link da anamnese vai junto pelo WhatsApp");
+  if(a==="salvarAg"&&BUSCA&&!$("#nPac").value){ toast("Escolha a paciente na busca"); $("#nPacQ").focus(); return; }
   if(a==="salvarAg"){ const pid=$("#nPac").value, pn=$("#nProc").value, pr=$("#nProf").value, dia=$("#nDia").value, [hh,mm]=$("#nHora").value.split(":").map(Number);
     const dd=new Date(dia+"T12:00"); const list=diaAgenda(dd); const p=procByNome(pn); const ini=hh*60+mm;
     list.push({id:"n"+Date.now(), dia, ini, fim:ini+p.dur, prof:pr, proc:pn, pac:pid, sala:C.salas?C.salas[0]:"", valor:precoDe(p,pacById(pid)), origem:"Recepção", status:"aguardando"}); list.sort((x,y)=>x.ini-y.ini);
