@@ -359,10 +359,15 @@ function estSalvarModal(i){
 const estSit = e => e.qtd<=e.min ? "bd" : (e.vence<=45 ? "wn" : "ok");
 
 /* leads */
+const FUN_K=["novo","aval","prop","fechou"], FUNK="kria-funil-"+C.slug;
 const LEADS = (function(){ const r=rng(C.slug+"leads"); const cols={novo:[],aval:[],prop:[],fechou:[]};
   const pp=PROC.filter(p=>p.destaque!==false);
   Object.keys(cols).forEach((k,ci)=>{ const n=[5,4,3,4][ci]; for(let i=0;i<n;i++){ const masc = C.publicoMasc && r()<C.publicoMasc; cols[k].push({nome:`${pick(masc?NM:NF,r)} ${pick(SN,r)}`+(PETSEG?` · ${pick(PETN,r)[0]}`:""), interesse:pick(pp,r).nome, origem:pick(["Instagram · direct","Instagram · anúncio","Indicação","Google"],r), quando:between(0,9,r), valor:pick(pp,r).preco}); } });
   return cols; })();
+try{ const sv=JSON.parse(localStorage.getItem(FUNK)||"null"); if(sv && FUN_K.every(k=>Array.isArray(sv[k]))) FUN_K.forEach(k=>{ LEADS[k]=sv[k]; }); }catch(e){}
+function moverLead(k,j,dir){ const ci=FUN_K.indexOf(k), ni=ci+dir; if(ni<0||ni>=FUN_K.length||!LEADS[k][j]) return; const [x]=LEADS[k].splice(j,1); x.quando=0; LEADS[FUN_K[ni]].unshift(x);
+  try{ localStorage.setItem(FUNK, JSON.stringify(Object.fromEntries(FUN_K.map(c=>[c,LEADS[c]])))); }catch(e){}
+  toast(`${x.nome.split(" ")[0]} → ${TX.funil[ni]}`); render(); }
 
 /* ---------- estado ---------- */
 const S = { logged:false, view:"hoje", dia:new Date(TODAY), agView:"dia", q:"", filtro:"todas", pac:null, pacTab:"resumo", book:{svc:null, dia:0, hora:null, ok:false}, finTab:"visao" };
@@ -893,7 +898,8 @@ function vRel(){
   const sumF=LEADS.fechou.reduce((a,x)=>a+x.valor,0);
   return top("Relacionamento", TX.relSub, "") + `
   <div class="card" style="margin-bottom:18px"><div class="ch"><h3>Funil de ${TX.novos} ${esc(C.termoPaciente.plural.toLowerCase())}</h3><span class="muted" style="font-size:12.5px">${LEADS.fechou.length} fecharam este mês · ${brl0(sumF)}</span></div><div class="cb"><div class="kanban">
-   ${cols.map(([k,l])=>`<div class="kcol"><h4>${l}<span class="muted">${LEADS[k].length}</span></h4>${LEADS[k].map(x=>`<div class="kc"><div class="t">${esc(x.nome)}</div><div class="s">${esc(x.interesse)}</div><div class="f"><span class="tag">${esc(x.origem)}</span><span class="muted">${x.quando===0?"hoje":`${x.quando}d`}</span></div></div>`).join("")}</div>`).join("")}
+   ${cols.map(([k,l])=>`<div class="kcol"><h4>${l}<span class="muted">${LEADS[k].length}</span></h4>${LEADS[k].map((x,j)=>{ const ci=FUN_K.indexOf(k); return `<div class="kc"><div class="t">${esc(x.nome)}</div><div class="s">${esc(x.interesse)}</div><div class="f"><span class="tag">${esc(x.origem)}</span><span class="muted">${x.quando===0?"hoje":`${x.quando}d`}</span></div>
+     <div class="kmv"><button class="kar" data-kmv="${k}|${j}|-1" ${ci===0?"disabled":""} title="Voltar para ${esc(TX.funil[ci-1]||"")}" aria-label="Mover para a esquerda">‹</button><span>${ci+1}/${FUN_K.length}</span><button class="kar" data-kmv="${k}|${j}|1" ${ci===FUN_K.length-1?"disabled":""} title="Avançar para ${esc(TX.funil[ci+1]||"")}" aria-label="Mover para a direita">›</button></div></div>`; }).join("")}</div>`).join("")}
   </div></div></div>
   <div class="g2e"><div class="card"><div class="ch"><h3>${esc(TX.retornos)}</h3></div><div class="cb">${ret.map(p=>{ const d=Math.round((p.volta-TODAY)/864e5); return `<div class="li"><span class="click" data-pac="${p.id}" style="cursor:pointer">${avatar(p,"sm")}</span><div class="gr"><div class="t">${esc(p.nome)}${p.tutor?` <span class="muted" style="font-weight:400">· ${esc(first(p.tutor))}</span>`:""}</div><div class="s">${esc(p.ult.proc)} · ${d<0?`venceu há ${-d} dias`:`vence ${fmtD(p.volta)}`}</div></div><button class="btn xs" data-wa="retorno|${p.id}">${ic("wa")}Chamar</button></div>`; }).join("")}</div></div>
    <div class="card"><div class="ch"><h3>Mensagens automáticas</h3></div><div class="cb">${C.mensagens.map((m,i)=>`<div class="li"><div class="gr"><div class="t">${esc(m.t)}</div><div class="s">${esc(m.q)}</div></div><span class="tag ok">Ativa</span><button class="btn xs" data-msg="${i}">Ver</button></div>`).join("")}</div></div></div>`;
@@ -1119,7 +1125,7 @@ function waModal(kind,pid){
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e=>{
-  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-acpago],[data-act-tab],[data-ested],[data-estsave],[data-estq]");
+  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-acpago],[data-act-tab],[data-ested],[data-estsave],[data-estq],[data-kmv]");
   if(!t) return;
   const d=t.dataset;
   if(d.close!==undefined){ closeModal(); return; }
@@ -1142,6 +1148,7 @@ document.addEventListener("click", e=>{
     if(ACOMP && txt){ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener"); }
     if(k&&k.startsWith("ac-")){ acFeitos[id+"|"+k.slice(3)]=true; acSalvar(); }
     closeModal(); toast(ACOMP?"WhatsApp aberto com a mensagem · marcado como falado":"Mensagem enviada pelo WhatsApp"); render(); return; }
+  if(d.kmv){ const [k,j,dir]=d.kmv.split("|"); moverLead(k,Number(j),Number(dir)); return; }
   if(d.ested!==undefined){ estModal(Number(d.ested)); return; }
   if(d.estsave!==undefined){ estSalvarModal(Number(d.estsave)); return; }
   if(d.estq){ const el=$("#eQ"); el.value=Math.max(0,(Number(el.value)||0)+Number(d.estq)); return; }
