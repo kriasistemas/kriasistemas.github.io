@@ -240,7 +240,7 @@ function vAcomp(){
   const filt={deb:x=>x.tipo==="deb", hoje:x=>!x.feito&&(x.urg||x.tipo==="pos"||x.tipo==="deb"||(x.tipo==="ret"&&x.prazo<=7)||(x.tipo==="aniv"&&x.prazo===0)), urg:x=>x.urg&&!x.feito, pos:x=>x.tipo==="pos", ret:x=>x.tipo==="ret", sum:x=>x.tipo==="sum", aniv:x=>x.tipo==="aniv", feitos:x=>x.feito};
   const list=R.L.filter(filt[f]);
   const chips=[["hoje","Para falar hoje",R.hoje],["urg","Urgentes",R.urg],["deb","Em aberto",R.deb],["pos","Pós-procedimento",R.pos],["ret","Retornos",R.ret],["sum","Sumidas",R.sum],["aniv","Aniversários",R.aniv],["feitos","Falados hoje",R.feitos]];
-  return top("Acompanhamento", `Quem precisa de uma mensagem hoje: pós-procedimento, retornos e reativação · ${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]}`, `<button class="btn" data-v="rel">${ic("rel")}Mensagens automáticas</button>`) + `
+  return top("Acompanhamento", `Quem precisa de uma mensagem hoje: pós-procedimento, retornos e reativação · ${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]}`, `<button class="btn" data-v="rel">${ic("rel")}Mensagens automáticas</button>`) + patCards() + `
   <div class="g4">
     <div class="card kpi hl"><div class="l">Para falar hoje</div><div class="v num">${R.hoje}</div><div class="d"><b>${R.feitos}</b> já falados hoje</div></div>
     <div class="card kpi"><div class="l">Urgentes</div><div class="v num" style="color:${R.urg?"var(--bd)":"inherit"}">${R.urg}</div><div class="d">pós atrasado, retorno ou pagamento vencido</div></div>
@@ -272,6 +272,11 @@ const nomeCurto = p => p.tutor ? p.nome : `${first(p.nome)} ${p.nome.split(" ").
 
 /* agenda por dia, gerada sob demanda e guardada */
 const AGENDA = {};
+/* o que a equipe marcou na agenda (protótipo: salvo neste navegador) */
+const DIAK="kria-dia-"+C.slug;
+const DIA=(()=>{ try{ return JSON.parse(localStorage.getItem(DIAK))||{}; }catch(e){ return {}; } })();
+["st","env","ret","pos"].forEach(k=>DIA[k]=DIA[k]||{}); DIA.fin=DIA.fin||[]; DIA.add=DIA.add||[];
+const diaSalvar=()=>{ try{ localStorage.setItem(DIAK,JSON.stringify(DIA)); }catch(e){} };
 function diaAgenda(d){
   const k=iso(d); if(AGENDA[k]) return AGENDA[k];
   const r=rng(C.slug+k); const list=[];
@@ -293,6 +298,7 @@ function diaAgenda(d){
       list.push(ap); t+=dur + (r()<.4?15:0);
     }
   });
+  if(C.recursos.posAtend){ DIA.add.filter(x=>x.dia===k).forEach(x=>list.push(Object.assign({},x))); list.forEach(x=>{ if(DIA.st[x.id]) x.status=DIA.st[x.id]; }); }
   list.sort((a,b)=>a.ini-b.ini); AGENDA[k]=list; return list;
 }
 const GN = C.termoPaciente.genero;
@@ -437,6 +443,7 @@ const MNAV = C.recursos.gestao ? ["hoje","agenda","pacientes","fin","mais"] : AC
 
 const PUB=()=>location.hash.startsWith("#agendar");
 function render(){
+  if(C.assistente) setTimeout(flRender,0);
   if(PUB()) return renderBooking();
   if(!S.logged) return renderLogin();
   if(S.view==="online") return renderBooking();
@@ -476,7 +483,7 @@ function vHoje(){
   const est = EST.filter(e=>estSit(e)!=="ok").slice(0,4);
   const prox = ag.filter(a=>a.status!=="atendido"&&a.status!=="faltou").slice(0,8);
   const me=first(C.equipe[0].nome.replace(/^(Dra?\.)\s*/,"$1 "));
-  return top(S.role==="recepcao"?`${saud}, recepção`:`${saud}, ${esc(C.saudacao||me)}`, `${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]} · ${ag.length} ${PETSEG?"pets na agenda":"atendimentos na agenda"}`, novoBtn) + (ACOMP && S.role==="gestor" ? acCard() : "") + `
+  return top(S.role==="recepcao"?`${saud}, recepção`:`${saud}, ${esc(C.saudacao||me)}`, `${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]} · ${ag.length} ${PETSEG?"pets na agenda":"atendimentos na agenda"}`, novoBtn) + (ACOMP && S.role==="gestor" ? acCard() : "") + (S.role==="recepcao" ? patCards() : "") + `
   <div class="g4">
     <div class="card kpi hl"><div class="l">Faturado hoje</div><div class="v num">${brl0(fat)}</div><div class="d">previsto até o fim do dia <b>${brl0(prev)}</b></div></div>
     <div class="card kpi"><div class="l">Atendimentos</div><div class="v num">${ag.length}</div><div class="d">${C.recursos.taxi?`<b>${ag.filter(a=>a.taxi).length}</b> com táxi dog · `:`<b>${conf}</b> confirmados · `}${ag.filter(a=>a.status==="aguardando").length} aguardando</div></div>
@@ -536,7 +543,7 @@ function apModal(id){
      <div class="qa" style="margin-top:12px"><div><dt>Situação</dt><dd>${stTag(a.status)}</dd></div><div><dt>Valor</dt><dd class="num">${brl(a.valor)}</dd></div><div><dt>Agendado por</dt><dd>${esc(a.origem)}</dd></div><div><dt>${esc(TX.pacote)}</dt><dd>${p.pacote&&p.pacote.plano?`${esc(p.pacote.proc)} · usou ${p.pacote.usadas} de ${p.pacote.total}`:p.pacote&&p.pacote.proc===a.proc?`Sessão ${p.pacote.usadas+1} de ${p.pacote.total}`:"Avulso"}</dd></div>${a.taxi?`<div><dt>Táxi dog</dt><dd>Buscar às ${hm(a.ini-30)} · levar de volta ~${hm(a.fim+20)}</dd></div>`:""}</div>
      ${a.status==="aguardando"?`<div class="msg" style="margin-top:16px"><div style="font-size:12px;font-weight:600" class="muted">Mensagem de confirmação</div><div class="bubble" ${C.recursos.copiarMsg?'contenteditable="true"':""}>${esc(msg)}</div>${C.recursos.copiarMsg?`<div class="msg-b">${btnsMsg("conf",p.id)}</div>`:""}</div>`:""}
    </div>
-   <div class="mod-f">${a.status==="aguardando"?`<button class="btn" data-confirm="${a.id}">${C.recursos.copiarMsg?`${ic("check",2)}Ela confirmou`:`${ic("wa")}Confirmar pelo WhatsApp`}</button>`:""}${a.status==="confirmado"||a.status==="aguardando"?`<button class="btn p" data-start="${a.id}">${PETSEG?"Recebi o pet":SEG==="estetica"?"Iniciar atendimento":"Abrir comanda"}</button>`:`<button class="btn p" data-pac="${p.id}">Abrir ${esc(TX.ficha)}</button>`}</div>`);
+   <div class="mod-f">${a.status==="aguardando"?`<button class="btn" data-confirm="${a.id}">${C.recursos.copiarMsg?`${ic("check",2)}Ela confirmou`:`${ic("wa")}Confirmar pelo WhatsApp`}</button>`:""}${a.status==="confirmado"||a.status==="aguardando"?`<button class="btn p" data-start="${a.id}">${PETSEG?"Recebi o pet":SEG==="estetica"?"Iniciar atendimento":"Abrir comanda"}</button>`:`<button class="btn ${PAT&&a.status==="atendimento"?"":"p"}" data-pac="${p.id}">Abrir ${esc(TX.ficha)}</button>${PAT&&a.status==="atendimento"?`<button class="btn p" data-yfim="${a.id}">${ic("check",2)}Finalizar atendimento</button>`:""}`}</div>`);
 }
 
 function novoModal(){
@@ -571,7 +578,7 @@ function pacTabela(list,T,f){
   ${C.recursos.etiquetas?`<div class="etq-f"><span>Etiquetas</span><div class="chips">${etqTodas().map(n=>[n,etqCont(n)]).filter(x=>x[1]||x[0]===S.etq).map(([n,q])=>`<button class="chip ${S.etq===n?"on":""}" data-xfetq="${esc(n)}">${esc(n)}<span class="ac-n">${q}</span></button>`).join("")}</div>${S.etq&&C.recursos.promocoes&&S.role!=="prof"?`<button class="btn s" data-xnova="livre">${ic("promo")}Criar promoção para ${esc(S.etq)}</button>`:""}</div>`:""}
   <div class="card tw"><table class="tbl"><thead><tr><th>${esc(T.singular)}</th><th class="hm">${SEG==="estetica"?"Último procedimento":"Última visita"}</th><th class="hm">${PETSEG?"Próximo banho":"Próximo retorno"}</th><th class="hm">${esc(TX.pacote)}</th><th class="r">${esc(TX.total)}</th></tr></thead><tbody>
   ${list.slice(0,60).map(p=>{ const d=p.volta?Math.round((p.volta-TODAY)/864e5):null; return `<tr data-pac="${p.id}"><td><div style="display:flex;gap:11px;align-items:center">${avatar(p,"sm")}<div><div style="font-weight:600">${esc(p.nome)}</div><div class="muted" style="font-size:12px">${esc(subPac(p))}</div>${C.recursos.etiquetas?`<div class="etqs">${etqTags(p,3)}</div>`:""}</div></div></td>
-    <td class="hm">${esc(p.ult.proc)}<div class="muted" style="font-size:12px">${p.novo?"":fmtDL(p.ult.data)}</div></td>
+    <td class="hm">${esc(p.ult.proc)}<div class="muted" style="font-size:12px">${p.novo&&!p.hist.length?"":fmtDL(p.ult.data)}</div></td>
     <td class="hm">${d==null?'<span class="muted">—</span>':`<span class="tag ${d<0?"wn":d<=15?"pr":""}">${d<0?`atrasado ${-d}d`:fmtD(p.volta)}</span>`}</td>
     <td class="hm">${p.pacote?`<div style="font-size:12.5px">${esc(p.pacote.proc)}</div><div class="prog" style="width:110px"><span style="width:${p.pacote.usadas/p.pacote.total*100}%"></span></div>`:'<span class="muted">—</span>'}</td>
     <td class="r num" style="font-weight:600">${brl0(p.ticket)}</td></tr>`; }).join("")}
@@ -580,14 +587,15 @@ function pacTabela(list,T,f){
 
 function vPaciente(){
   const p=pacById(S.pac); if(!p){ S.view="pacientes"; return vPacientes(); }
-  const tabs=[["resumo","Resumo"],["anamnese",TX.anamnese],...(C.recursos.vacinas?[["vacinas","Vacinas"]]:[]),["prontuario",TX.pront],...(C.recursos.mapaFacial?[["mapa","Mapa facial"]]:[]),...(C.recursos.mapaCorporal?[["medidas","Medidas"]]:[]),["fotos",TX.fotos],...(C.recursos.termos?[["termos","Termos"]]:[]),...(S.role==="prof"?[]:[["fin","Financeiro"]])];
+  const tabs=[["resumo","Resumo"],["anamnese",TX.anamnese],...(C.recursos.vacinas?[["vacinas","Vacinas"]]:[]),["prontuario",TX.pront],...(C.recursos.receituario?[["receita","Receituário"]]:[]),...(C.recursos.mapaFacial?[["mapa","Mapa facial"]]:[]),...(C.recursos.mapaCorporal?[["medidas","Medidas"]]:[]),["fotos",TX.fotos],...(C.recursos.termos?[["termos","Termos"]]:[]),...(S.role==="prof"?[]:[["fin","Financeiro"]])];
+  const emAt = PAT && diaAgenda(TODAY).find(a=>a.pac===p.id&&a.status==="atendimento");
   const idade = TODAY.getFullYear()-p.nasc.getFullYear();
-  const T = {resumo:pResumo, anamnese:pAnamnese, vacinas:pVacinas, prontuario:pPront, mapa:pMapa, medidas:pMedidas, fotos:pFotos, termos:pTermos, fin:pFin}[S.pacTab] || pResumo;
-  const vazia=p.novo&&({resumo:"Nenhum atendimento ainda. Agende o primeiro horário.",anamnese:"A anamnese ainda não foi preenchida."}[S.pacTab]||"Nada registrado ainda.");
+  const T = {resumo:pResumo, anamnese:pAnamnese, vacinas:pVacinas, prontuario:pPront, receita:pReceita, mapa:pMapa, medidas:pMedidas, fotos:pFotos, termos:pTermos, fin:pFin}[S.pacTab] || pResumo;
+  const vazia=p.novo&&!p.hist.length&&S.pacTab!=="receita"&&({resumo:"Nenhum atendimento ainda. Agende o primeiro horário.",anamnese:"A anamnese ainda não foi preenchida."}[S.pacTab]||"Nada registrado ainda.");
   return `<button class="btn g s" data-v="${S.role==="prof"&&S.voltar==="minha"?"minha":"pacientes"}" style="margin:-6px 0 12px -10px">${ic("left")}${S.role==="prof"&&S.voltar==="minha"?"Minha agenda":esc(S.role==="prof"?"Meus "+C.termoPaciente.plural.toLowerCase():C.termoPaciente.plural)}</button>
   <div class="card"><div class="pf-head">${avatar(p,"lg")}<div style="flex:1;min-width:220px"><h2>${esc(p.nome)}</h2><div class="meta">${p.tutor?`<span>${esc(p.especie)} · ${esc(p.raca)}</span><span>${idade} ${idade===1?"ano":"anos"} · ${p.peso} kg · porte ${p.porte}</span><span>Tutor${NF.includes(first(p.tutor))?"a":""}: ${esc(p.tutor)} · ${esc(p.tel)}</span>`:`${p.semNasc?"":`<span>${idade} anos</span>`}<span>${esc(p.tel)}</span>`}<span>Desde ${fmtDL(p.desde)}</span><span>Veio pelo ${esc(p.origem)}</span></div>
     ${p.alergia?`<div class="tag bd" style="margin-top:9px">Alergia: ${esc(p.alergia)}</div>`:""}${C.recursos.etiquetas?`<div class="etqs" style="margin-top:10px">${etqTags(p)}<button class="lk" data-xedetq="${p.id}">${etqDe(p).length?"Editar etiquetas":"Adicionar etiquetas"}</button></div>`:""}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-wa="contato|${p.id}">${ic("wa")}${p.tutor?"WhatsApp do tutor":"WhatsApp"}</button><button class="btn p" data-act="novo">${ic("plus",2)}Agendar</button></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-wa="contato|${p.id}">${ic("wa")}${p.tutor?"WhatsApp do tutor":"WhatsApp"}</button><button class="btn ${emAt?"":"p"}" data-act="novo">${ic("plus",2)}Agendar</button>${emAt?`<button class="btn p" data-yfim="${emAt.id}">${ic("check",2)}Finalizar atendimento</button>`:""}</div></div>
    <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${S.pacTab===k?"on":""}" data-ptab="${k}">${l}</button>`).join("")}</div>
    <div class="cb" style="padding:22px 24px">${vazia?`<div class="empty">${vazia}${S.pacTab==="anamnese"?`<div style="margin-top:12px"><button class="btn s" data-wa="anam|${p.id}">Enviar para preencher</button></div>`:""}</div>`:T(p)}</div></div>`;
 }
@@ -908,7 +916,7 @@ function vRel(){
      <div class="kmv"><button class="kar" data-kmv="${k}|${j}|-1" ${ci===0?"disabled":""} title="Voltar para ${esc(TX.funil[ci-1]||"")}" aria-label="Mover para a esquerda">‹</button><span>${ci+1}/${FUN_K.length}</span><button class="kar" data-kmv="${k}|${j}|1" ${ci===FUN_K.length-1?"disabled":""} title="Avançar para ${esc(TX.funil[ci+1]||"")}" aria-label="Mover para a direita">›</button></div></div>`; }).join("")}</div>`).join("")}
   </div></div></div>
   <div class="g2e"><div class="card"><div class="ch"><h3>${esc(TX.retornos)}</h3></div><div class="cb">${ret.map(p=>{ const d=Math.round((p.volta-TODAY)/864e5); return `<div class="li"><span class="click" data-pac="${p.id}" style="cursor:pointer">${avatar(p,"sm")}</span><div class="gr"><div class="t">${esc(p.nome)}${p.tutor?` <span class="muted" style="font-weight:400">· ${esc(first(p.tutor))}</span>`:""}</div><div class="s">${esc(p.ult.proc)} · ${d<0?`venceu há ${-d} dias`:`vence ${fmtD(p.volta)}`}</div></div><button class="btn xs" data-wa="retorno|${p.id}">${ic("wa")}Chamar</button></div>`; }).join("")}</div></div>
-   <div class="card"><div class="ch"><h3>Mensagens automáticas</h3></div><div class="cb">${C.mensagens.map((m,i)=>`<div class="li"><div class="gr"><div class="t">${esc(m.t)}</div><div class="s">${esc(m.q)}</div></div><span class="tag ok">Ativa</span><button class="btn xs" data-msg="${i}">Ver</button></div>`).join("")}</div></div></div>`;
+   <div class="card"><div class="ch"><h3>Mensagens automáticas</h3></div><div class="cb">${C.mensagens.map((m,i)=>`<div class="li"><div class="gr"><div class="t">${esc(m.t)}</div><div class="s">${esc(m.q)}</div></div><span class="tag ok">Ativa</span><button class="btn xs" data-msg="${i}">Ver</button></div>`).join("")}</div></div></div>${posCard()}`;
 }
 
 /* ---------- AGENDAMENTO ONLINE (visão da cliente) ---------- */
@@ -1114,6 +1122,7 @@ function toast(t){ let el=$("#toast"); if(!el){ el=document.createElement("div")
 function waTxt(kind,pid){
   const p=pacById(pid); const nm=quem(p);
   if(kind.startsWith("promo-")) return ((PROMO.find(x=>x.id===kind.slice(6))||{}).msg||"").replace(/\{nome\}/g,nm);
+  if(/^(rx|pos|lem)-/.test(kind)) return posTxt(kind,pid);
   if(kind==="anam") return `Oi, ${nm}! Aqui é da ${C.nome}. Pode ${p.novo?"preencher":"atualizar"} a sua ficha de anamnese antes do atendimento? É rapidinho, pelo celular: [link da ficha]`;
   if(kind==="termo") return `Oi, ${nm}! Aqui é da ${C.nome}. Segue o termo de consentimento do seu procedimento para ler e assinar pelo celular: [link do termo]`;
   return kind==="aniv" ? (p.tutor ? `Oi, ${nm}! Hoje é aniversário d${p.sx} ${p.nome} e a gente não podia deixar passar. Tem um presente esperando aqui: ${C.presenteAniv||"um petisco e 10% no próximo banho"}.` : `Feliz aniversário, ${nm}! Toda a equipe da ${C.nome} deseja um ano lindo para você. Preparamos um presente: ${C.presenteAniv||"10% de desconto no seu próximo procedimento este mês"}.`)
@@ -1132,7 +1141,7 @@ function waTxt(kind,pid){
 }
 function waModal(kind,pid){
   const p=pacById(pid); const nm=quem(p); const txt=waTxt(kind,pid);
-  modal(`<div class="mod-h"><div><h3>Mensagem para ${esc(nm)}</h3><div class="muted" style="margin-top:4px">${esc(p.tel)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble" contenteditable="true">${esc(txt)}</div></div><div class="muted" style="font-size:12px;margin-top:8px">Dá para editar o texto antes de enviar.</div></div><div class="mod-f">${C.recursos.copiarMsg?btnsMsg(kind,pid):`<button class="btn" data-close>Cancelar</button><button class="btn p" data-sent="${esc(kind)}|${esc(pid)}">${ic("wa")}Enviar no WhatsApp</button>`}</div>`);
+  modal(`<div class="mod-h"><div><h3>Mensagem para ${esc(nm)}</h3><div class="muted" style="margin-top:4px">${esc(p.tel)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble" contenteditable="true">${esc(txt)}</div></div><div class="muted" style="font-size:12px;margin-top:8px">Dá para editar o texto antes de enviar.</div></div><div class="mod-f">${rxDoKind(kind,pid)?`<button class="btn" data-ypdf="${rxDoKind(kind,pid).id}">${ic("doc")}Baixar PDF</button>`:""}${C.recursos.copiarMsg?btnsMsg(kind,pid):`<button class="btn" data-close>Cancelar</button><button class="btn p" data-sent="${esc(kind)}|${esc(pid)}">${ic("wa")}Enviar no WhatsApp</button>`}</div>`);
 }
 
 /* ---------- COPIAR MENSAGEM (C.recursos.copiarMsg) ----------
@@ -1148,6 +1157,8 @@ const btnsMsg = (kind,pid) => { const cp=`<button class="btn ${CELULAR?"":"p"}" 
 function falado(kind,pid){
   if(kind.startsWith("ac-")){ acFeitos[pid+"|"+kind.slice(3)]=true; acSalvar(); return " · marcado como falado"; }
   if(kind.startsWith("promo-")){ const pr=PROMO.find(x=>x.id===kind.slice(6)); if(pr){ pr.env[pid]=iso(TODAY); promoSalvar(); return " · marcada como enviada"; } }
+  if(/^(pos|lem)-/.test(kind)){ DIA.env[kind]=1; diaSalvar(); return " · marcado como enviado"; }
+  if(kind.startsWith("rx-")){ const x=RX.L.find(y=>y.id===kind.slice(3)); x.env=1; rxSalvar(); return " · marcado como enviado"; }
   return "";
 }
 async function copiarMsg(kind,pid){
@@ -1298,7 +1309,7 @@ function pmSalvar(enviar){
 document.addEventListener("click", e=>{
   const t=e.target.closest("[data-xcopy],[data-xwa],[data-xetq],[data-xedetq],[data-xfetq],[data-xnova],[data-xedit],[data-xenviar],[data-xpmtab],[data-xdesf],[data-xpub],[data-xpetq],[data-xact]"); if(!t) return; const d=t.dataset;
   if(d.xcopy){ const [k,id]=d.xcopy.split("|"); copiarMsg(k,id); return; }
-  if(d.xwa){ const [k,id]=d.xwa.split("|"); const aberto=$("#scrim.on .bubble"); waAbrir(pacById(id),(aberto?aberto.innerText:waTxt(k,id)).trim()); const m=falado(k,id); toast("WhatsApp aberto com a mensagem"+m); if(m) render(); return; }
+  if(d.xwa){ const [k,id]=d.xwa.split("|"); enviarMarcar(k,id,waTxt(k,id)); return; }
   if(d.xetq){ t.classList.toggle("on"); t.setAttribute("aria-pressed",t.classList.contains("on")); return; }
   if(d.xedetq){ etqModal(d.xedetq); return; }
   if(d.xfetq!==undefined){ S.etq=S.etq===d.xfetq?"":d.xfetq; render(); return; }
@@ -1324,6 +1335,219 @@ document.addEventListener("change", e=>{ const f=e.target.dataset&&e.target.data
 document.addEventListener("input", e=>{ const id=e.target.id; if(id==="pmMsg"){ PD.auto=false; return; } if(["pmNome","pmDesc","pmDe","pmPor","pmIni","pmFim"].includes(id)) pmLer(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Enter"&&e.target.id==="etqN"){ e.preventDefault(); etqAdd(); } });
 
+/* ---------- RECEITUÁRIO (C.recursos.receituario) ---------- */
+const semAc=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const lerLS=(k,d)=>{ try{ return JSON.parse(localStorage.getItem(k))||d; }catch(e){ return d; } };
+const RXK="kria-rx-"+C.slug, RX=lerLS(RXK,{}); RX.L=RX.L||[]; RX.meds=RX.meds||[]; RX.sig=RX.sig||{};
+const rxSalvar=()=>{ try{ localStorage.setItem(RXK,JSON.stringify(RX)); }catch(e){ toast("Sem espaço para salvar neste navegador"); } };
+const RC=C.receita||{meds:[],modelos:[]};
+const rxMeds=()=>[...RC.meds,...RX.meds];
+const rxSig=()=>({nome:RX.sig.nome||RC.nome||C.equipe[0].nome, reg:RX.sig.reg||RC.registro||"", img:RX.sig.img||""});
+const rxDoDia=pid=>RX.L.filter(x=>x.pid===pid&&x.data===iso(TODAY)).slice(-1)[0];
+const rxDoKind=(k,pid)=>k.startsWith("rx-")?RX.L.find(x=>x.id===k.slice(3)):k.startsWith("pos-")?rxDoDia(pid):null;
+const alergias=p=>semAc(p.alergia).split(/[,;/]| e /).map(x=>x.trim()).filter(x=>x.length>2&&!/^(nao|nenhum)/.test(x));
+const alergiaEm=(p,txt)=>alergias(p).find(a=>semAc(txt).includes(a));
+const podeReceitar=()=>S.role==="gestor";
+function pReceita(p){
+  const L=RX.L.filter(x=>x.pid===p.id).slice().reverse();
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap"><span class="muted" style="font-size:13px">${podeReceitar()?"Cada receituário fica salvo aqui e sai em PDF com o cabeçalho da clínica e a sua assinatura.":"Receituários feitos pela Dra. Você pode baixar e reenviar para a paciente."}</span>${podeReceitar()?`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" data-yact="sig">${ic("sign")}Minha assinatura</button><button class="btn s p" data-yrx="${p.id}">${ic("plus",2)}Novo receituário</button></div>`:""}</div>
+  ${L.map(x=>`<div class="term rx-i"><span class="ic">${ic("doc")}</span><div style="flex:1;min-width:180px"><div style="font-weight:600">Receituário de ${fmtDL(pData(x.data))}${x.env?` <span class="tag ok">Enviado</span>`:""}</div><div class="muted" style="font-size:12.5px">${esc([...x.meds.map(m=>m.n),x.livre?"Manipulado / texto livre":""].filter(Boolean).join(", "))}</div></div>
+    <div class="pm-ac" style="flex-wrap:wrap"><button class="btn xs" data-ypdf="${x.id}">${ic("doc")}Baixar PDF</button><button class="btn xs" data-xcopy="rx-${x.id}|${p.id}">${ic("copy")}Copiar mensagem</button><button class="btn xs wa" data-wa="rx-${x.id}|${p.id}">${ic("wa")}WhatsApp</button></div></div>`).join("")||`<div class="empty">Nenhum receituário ainda.</div>`}`;
+}
+function rxLista(p,marc){
+  return rxMeds().map((m,i)=>{ const al=alergiaEm(p,m.n), on=m.n in marc; return `<div class="rx-m ${on?"on":""}"><label><input type="checkbox" data-ymed="${i}" ${on?"checked":""} ${al?"disabled":""}><b>${esc(m.n)}</b>${al?`<span class="tag bd">Paciente alérgica</span>`:""}</label><input class="rx-pos" data-ypos="${i}" aria-label="Como usar ${esc(m.n)}" value="${esc(marc[m.n]??m.pos)}"></div>`; }).join("");
+}
+const rxMarc=()=>Object.fromEntries([...document.querySelectorAll("[data-ymed]:checked")].map(c=>[rxMeds()[c.dataset.ymed].n, document.querySelector(`[data-ypos="${c.dataset.ymed}"]`).value.trim()]));
+function rxModal(pid){
+  const p=pacById(pid);
+  modal(`<div class="mod-h"><div><h3>Novo receituário</h3><div class="muted" style="margin-top:4px">${esc(p.nome)}</div></div><button class="x" data-close aria-label="Fechar">×</button></div>
+  <div class="mod-b">${p.alergia?`<div class="tag bd" style="margin-bottom:14px">Alergia: ${esc(p.alergia)}</div>`:""}
+   ${RC.modelos.length?`<div class="etq-t">Começar por um modelo</div><div class="chips" style="margin-bottom:18px">${RC.modelos.map((m,i)=>`<button type="button" class="chip" data-ymod="${i}">${esc(m.n)}</button>`).join("")}</div>`:""}
+   <div class="etq-t">Medicações</div><div class="etq-s">Marque a caixinha. O modo de usar pode ser editado para esta paciente.</div>
+   <div id="rxL" class="rx-l">${rxLista(p,{})}</div>
+   <div class="rx-add"><input id="rxN" placeholder="Outra medicação"><input id="rxP" placeholder="Como usar"><button type="button" class="btn s" data-yact="rxAdd">${ic("plus",2)}Adicionar à lista</button></div>
+   <div class="fld" style="margin-top:18px"><label for="rxF">Manipulados e texto livre</label><textarea id="rxF" rows="5" placeholder="Escreva a fórmula, a quantidade e como usar"></textarea></div></div>
+  <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-yact="rxSalvar" data-id="${p.id}">Salvar receituário</button></div>`,true);
+  $("#rxL").dataset.pid=pid;
+}
+const rxRedesenha=marc=>{ const l=$("#rxL"); l.innerHTML=rxLista(pacById(l.dataset.pid),marc); };
+function rxGravar(bt){
+  const p=pacById(bt.dataset.id), M=rxMarc(), livre=$("#rxF").value.trim(), meds=Object.entries(M).map(([n,pos])=>({n,pos}));
+  if(!meds.length&&!livre){ toast("Marque uma medicação ou escreva no texto livre"); return; }
+  const al=alergiaEm(p,livre+" "+meds.map(m=>m.n).join(" ")); if(al&&!bt.dataset.ok){ bt.dataset.ok="1"; bt.textContent="Salvar mesmo assim"; toast(`Atenção: ${first(p.nome)} tem alergia a ${al}, e isso aparece na receita`); return; }
+  const x={id:"rx"+Date.now(), pid:p.id, data:iso(TODAY), meds, livre}; RX.L.push(x); rxSalvar(); render();
+  modal(`<div class="mod-h"><h3>Receituário pronto</h3><button class="x" data-close aria-label="Fechar">×</button></div><div class="mod-b"><p style="margin:0 0 12px">Ficou salvo no prontuário de ${esc(p.nome)}.</p><div class="msg"><div class="bubble" contenteditable="true">${esc(waTxt("rx-"+x.id,p.id))}</div></div></div>
+   <div class="mod-f"><button class="btn" data-ypdf="${x.id}">${ic("doc")}Baixar PDF</button>${btnsMsg("rx-"+x.id,p.id)}</div>`);
+}
+/* PDF gerado no próprio navegador */
+let jsP=null;
+const pdfLib=()=>jsP||(jsP=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src="../estetica/vendor/jspdf.umd.min.js"; s.onload=()=>ok(window.jspdf.jsPDF); s.onerror=()=>{ jsP=null; no(new Error("pdf")); }; document.head.appendChild(s); }));
+const imgPng=src=>new Promise(ok=>{ const i=new Image(); i.onload=()=>{ const c=document.createElement("canvas"); c.width=i.naturalWidth; c.height=i.naturalHeight; c.getContext("2d").drawImage(i,0,0); ok({u:c.toDataURL("image/png"),r:i.naturalWidth/i.naturalHeight}); }; i.onerror=()=>ok(null); i.src=src; });
+async function rxPdf(x){
+  const J=await pdfLib(), p=pacById(x.pid), g=rxSig(), d=new J({unit:"mm",format:"a4"}), W=210, M=22, L=W-2*M;
+  const lim=s=>String(s||"").replace(/[\u2028\u2029\t]/g," ").replace(/[^\n\x20-\xFF–—•“”‘’…]/g,"");
+  const cor=C.tema.vars.primary, tinta=C.tema.vars.ink, cinza="#6B6555";
+  const lg=RC.logo?await imgPng(RC.logo):null; let y;
+  const cab=()=>{ if(lg) d.addImage(lg.u,"PNG",W/2-11*lg.r/1.4,12,22*lg.r/1.4,22/1.4); d.setTextColor(tinta); d.setFont("times","normal"); d.setFontSize(20); d.text(lim(RC.clinica||C.nome),W/2,37,{align:"center"}); if(RC.contato){ d.setFont("helvetica","normal"); d.setFontSize(9); d.setTextColor(cinza); d.text(lim(RC.contato),W/2,43,{align:"center"}); } d.setDrawColor(cor); d.setLineWidth(.4); d.line(M,48,W-M,48); y=60; };
+  const rod=()=>{ const by=252; if(g.img){ try{ const q=d.getImageProperties(g.img), h=18, w=Math.min(70,h*q.width/q.height); d.addImage(g.img,"PNG",W/2-w/2,by-h-1,w,h); }catch(e){} } d.setDrawColor(tinta); d.setLineWidth(.25); d.line(W/2-38,by,W/2+38,by); d.setTextColor(tinta); d.setFont("helvetica","bold"); d.setFontSize(11); d.text(lim(g.nome),W/2,by+6,{align:"center"}); d.setFont("helvetica","normal"); d.setFontSize(10); if(g.reg) d.text(lim(g.reg),W/2,by+11.5,{align:"center"}); d.setFontSize(9); d.setTextColor(cinza); d.text(fmtDL(pData(x.data)),W/2,by+17,{align:"center"}); };
+  const cabe=h=>{ if(y+h>226){ rod(); d.addPage(); cab(); } };
+  const linhas=(t,ident,tam,cr)=>{ d.setFont("helvetica","normal"); d.setFontSize(tam); d.splitTextToSize(lim(t),L-ident).forEach(s=>{ cabe(6); d.setFont("helvetica","normal"); d.setFontSize(tam); d.setTextColor(cr); d.text(s,M+ident,y); y+=tam*.5; }); };
+  cab(); d.setTextColor(tinta); d.setFont("times","normal"); d.setFontSize(17); d.text("Receituário",M,y); y+=9;
+  d.setFont("helvetica","normal"); d.setFontSize(11); d.setTextColor(cinza); d.text("Paciente:",M,y); d.setFont("helvetica","bold"); d.setTextColor(tinta); d.text(lim(p.nome),M+19,y); y+=13;
+  x.meds.forEach((m,i)=>{ cabe(16); d.setFont("helvetica","bold"); d.setFontSize(12); d.setTextColor(tinta); d.text(`${i+1}.`,M,y); d.text(lim(m.n),M+8,y); y+=6; if(m.pos) linhas(m.pos,8,11,cinza); y+=5; });
+  if(x.livre){ cabe(16); if(x.meds.length) y+=2; linhas(x.livre,0,11,tinta); }
+  rod(); return {doc:d, nome:`Receituario ${p.nome} ${x.data}.pdf`.normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
+}
+async function rxBaixar(id){ try{ const {doc,nome}=await rxPdf(RX.L.find(x=>x.id===id)); doc.save(nome); return true; }catch(e){ toast("Não consegui gerar o PDF. Tente de novo."); return false; } }
+/* envio com receita: no celular o PDF vai junto; no computador ele é baixado para anexar na conversa */
+async function enviarWa(kind,p,txt){
+  const x=rxDoKind(kind,p.id);
+  if(!x){ waAbrir(p,txt); return ""; }
+  if(CELULAR&&navigator.canShare){ try{ const {doc,nome}=await rxPdf(x), f=new File([doc.output("blob")],nome,{type:"application/pdf"}); if(navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:txt}); return "Mensagem e PDF enviados"; } }catch(e){ if(e&&e.name==="AbortError") return null; } }
+  waAbrir(p,txt); return await rxBaixar(x.id) ? "WhatsApp aberto e PDF baixado para anexar" : "";
+}
+async function enviarMarcar(kind,pid,txt){ const p=pacById(pid), r=await enviarWa(kind,p,txt); if(r===null) return; const m=falado(kind,pid); if(kind!=="conf") closeModal(); toast((r||"WhatsApp aberto com a mensagem")+m); if(m) render(); }
+function sigModal(){
+  const g=rxSig();
+  modal(`<div class="mod-h"><h3>Minha assinatura</h3><button class="x" data-close aria-label="Fechar">×</button></div><div class="mod-b"><div class="g2x"><div class="fld"><label for="sgN">Nome</label><input id="sgN" value="${esc(g.nome)}"></div><div class="fld"><label for="sgR">Registro</label><input id="sgR" value="${esc(g.reg)}" placeholder="CRF-CE 00000"></div></div>
+   <div class="etq-t">Assine no quadro</div><canvas id="sgC" width="900" height="300" class="sg-c"></canvas><button type="button" class="btn s" data-yact="sigLimpa" style="margin-top:8px">Limpar</button></div>
+  <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-yact="sigSalva">Salvar</button></div>`);
+  const c=$("#sgC"), x=c.getContext("2d"); x.lineWidth=5; x.lineCap=x.lineJoin="round"; x.strokeStyle="#1b2a4a"; c._usado=!!g.img;
+  if(g.img){ const i=new Image(); i.onload=()=>x.drawImage(i,0,0); i.src=g.img; }
+  const pt=e=>{ const r=c.getBoundingClientRect(); return [(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*300/r.height]; }; let on=false;
+  c.onpointerdown=e=>{ on=true; c.setPointerCapture(e.pointerId); x.beginPath(); x.moveTo(...pt(e)); c._usado=true; }; c.onpointermove=e=>{ if(on){ x.lineTo(...pt(e)); x.stroke(); } }; c.onpointerup=c.onpointercancel=()=>on=false;
+}
+
+/* ---------- SAÍDA DA PACIENTE E LEMBRETE DE VÉSPERA (C.recursos.posAtend) ---------- */
+const PAT=!!C.recursos.posAtend;
+if(PAT) DIA.fin.forEach(f=>{ const p=pacById(f.pid); if(p) registraHist(p,f); });
+function registraHist(p,f){ const pr=procByNome(f.proc)||{}, d=pData(f.dia); d.setHours(0); p.hist.push({data:d,proc:f.proc,prof:f.prof,valor:f.valor}); p.ult=p.hist[p.hist.length-1]; p.volta=pr.retorno?addD(d,pr.retorno):null; p.ticket+=f.valor; }
+const apById=id=>Object.values(AGENDA).flat().find(a=>a.id===id);
+const posCfg=proc=>{ const c=(C.posAtend||[]).find(x=>x.procs.includes(proc)); if(!c) return null; return Object.assign({},c,DIA.pos[c.n]||{}); };
+const posRet=a=>{ if(DIA.ret[a.id]) return DIA.ret[a.id]; const c=posCfg(a.proc); let d=addD(TODAY,c?c.dias:15); if(d.getDay()===0) d=addD(d,1); return {d:iso(d)}; };
+const saidas=()=>diaAgenda(TODAY).filter(a=>a.status==="atendido"&&posCfg(a.proc)).sort((a,b)=>b.ini-a.ini);
+const proxDiaAg=()=>{ for(let i=1;i<=2;i++){ const d=addD(TODAY,i), L=diaAgenda(d).filter(a=>a.status!=="faltou"); if(L.length||i===2) return {d,L,q:i===1?"amanhã":"na "+DOW[d.getDay()]}; } };
+function posTxt(kind,pid){
+  const p=pacById(pid), nm=quem(p);
+  if(kind.startsWith("rx-")) return `Oi, ${nm}! Aqui é da ${C.nome}. Segue o seu receituário em PDF. Qualquer dúvida sobre como usar, me chama por aqui.`;
+  if(kind.startsWith("pos-")){ const a=apById(kind.slice(4)), c=posCfg(a.proc), r=posRet(a), d=pData(r.d);
+    return `Oi, ${nm}! Foi um prazer te receber hoje. 💛 Estes são os cuidados depois do seu procedimento (${a.proc}):\n\n${c.txt.split("\n").filter(Boolean).map(l=>"• "+l).join("\n")}\n\n${rxDoDia(pid)?"Sua receita vai junto, em PDF.\n\n":""}📅 Seu retorno: ${DOW[d.getDay()]}, ${fmtDL(d)}${r.h?` às ${r.h}`:""}.\n\nQualquer dúvida, me chama por aqui.`; }
+  if(kind.startsWith("lem-")){ const a=apById(kind.slice(4)), q=proxDiaAg().q; return `Oi, ${nm}! Aqui é da ${C.nome}. Passando para lembrar do seu horário ${q}, dia ${fmtD(pData(a.dia))}, às ${hm(a.ini)}: ${a.proc} com ${a.prof}. Posso confirmar a sua presença? Se precisar remarcar, me avisa por aqui.`; }
+}
+function patCards(){
+  if(!PAT||S.role==="prof") return "";
+  const Sd=saidas(), sf=Sd.filter(a=>!DIA.env["pos-"+a.id]), {d,L,q}=proxDiaAg(), lf=L.filter(a=>!DIA.env["lem-"+a.id]);
+  const acoes=(k,pid)=>`<button class="btn xs g" data-wa="${k}|${pid}">Ver</button>${CELULAR?"":`<button class="btn xs" data-xcopy="${k}|${pid}">${ic("copy")}Copiar</button>`}<button class="btn xs wa" data-xwa="${k}|${pid}">${ic("wa")}WhatsApp</button>`;
+  return `<div class="g2e pat"><div class="card" id="cSaida"><div class="ch"><h3>Finalizados: enviar o pós</h3><span class="tag ${sf.length?"wn":"ok"}">${sf.length?`${sf.length} para enviar`:"Tudo enviado"}</span></div><div class="cb pat-l">
+    ${[...sf,...Sd.filter(a=>!sf.includes(a))].map(a=>{ const p=pacById(a.pac), k="pos-"+a.id, r=posRet(a), rx=rxDoDia(p.id), ok=DIA.env[k]; return `<div class="pat-i ${ok?"ok":""}"><div class="pat-h"><span class="click" data-pac="${p.id}" style="cursor:pointer">${avatar(p,"sm")}</span><div class="gr"><div class="pm-t">${esc(p.nome)}</div><div class="pm-s">${esc(a.proc)} · ${esc(a.prof)}</div></div>${ok?`<span class="tag ok">Enviado</span>`:""}</div>
+      <div class="pat-r"><label>Retorno <input type="date" data-yret="${a.id}" min="${iso(addD(TODAY,1))}" value="${r.d}"></label>${r.h?`<span class="tag ok">Agendado ${r.h}</span>`:`<button class="lk" data-yag="${a.id}">Agendar</button>`}<span class="pat-x">${rx?`<button class="lk" data-ypdf="${rx.id}">Receita em PDF</button>`:podeReceitar()?`<button class="lk" data-yrx="${p.id}">Criar receita</button>`:"Sem receita"}</span></div>
+      <div class="pm-ac">${ok?`<button class="btn xs g" data-ydesf="${k}">Desfazer</button>`:""}${acoes(k,p.id)}</div></div>`; }).join("")||`<div class="empty">Quando um atendimento for finalizado, as orientações aparecem aqui.</div>`}</div></div>
+   <div class="card" id="cLemb"><div class="ch"><h3>Lembretes de ${q==="amanhã"?"amanhã":DOW[d.getDay()]}, ${fmtD(d)}</h3><span class="tag ${lf.length?"wn":"ok"}">${lf.length?`${lf.length} para enviar`:L.length?"Tudo enviado":"Sem horários"}</span></div><div class="cb pat-l">
+    ${[...lf,...L.filter(a=>!lf.includes(a))].map(a=>{ const p=pacById(a.pac), k="lem-"+a.id, ok=DIA.env[k]; return `<div class="pat-i ${ok?"ok":""}"><div class="pat-h"><b class="num pat-hr">${hm(a.ini)}</b><div class="gr"><div class="pm-t">${esc(p.nome)}</div><div class="pm-s">${esc(a.proc)} · ${esc(a.prof)}</div></div>${stTag(a.status)}</div>
+      <div class="pm-ac">${a.status==="aguardando"?`<button class="btn xs g" data-yconf="${a.id}">${ic("check",2)}Confirmou</button>`:""}${ok?`<span class="tag ok">Enviado</span><button class="btn xs g" data-ydesf="${k}">Desfazer</button>`:acoes(k,p.id)}</div></div>`; }).join("")||`<div class="empty">Ninguém agendado.</div>`}</div></div></div>`;
+}
+function finalizar(id){
+  const a=apById(id), p=pacById(a.pac); a.status="atendido"; DIA.st[id]="atendido"; const f={pid:p.id,proc:a.proc,prof:a.prof,valor:a.valor,dia:a.dia}; DIA.fin.push(f); diaSalvar(); registraHist(p,f); render();
+  modal(`<div class="mod-h"><h3>Atendimento finalizado</h3><button class="x" data-close aria-label="Fechar">×</button></div><div class="mod-b"><p style="margin:0">${posCfg(a.proc)?`As orientações de pós e o retorno de ${esc(first(p.nome))} já estão na tela da recepção, prontos para enviar.`:`O atendimento de ${esc(first(p.nome))} foi registrado no prontuário.`}</p></div>
+   <div class="mod-f"><button class="btn" data-close>Fechar</button>${podeReceitar()?`<button class="btn p" data-yrx="${p.id}">Criar receituário</button>`:""}</div>`);
+}
+function posCard(){
+  if(!PAT||S.role!=="gestor") return "";
+  return `<div class="card" style="margin-top:18px"><div class="ch"><h3>Orientações de pós por procedimento</h3></div><div class="cb">${(C.posAtend||[]).map((c0,i)=>{ const c=posCfg(c0.procs[0]); return `<div class="li"><div class="gr"><div class="t">${esc(c.n)}</div><div class="s">Retorno em ${c.dias} dias · ${esc(c.txt.split("\n").join(" · "))}</div></div><button class="btn xs" data-ypos0="${i}">Editar</button></div>`; }).join("")}</div></div>`;
+}
+document.addEventListener("click", e=>{
+  const t=e.target.closest("[data-yrx],[data-ypdf],[data-ymod],[data-yact],[data-yag],[data-ydesf],[data-yconf],[data-yfim],[data-ypos0]"); if(!t) return; const d=t.dataset;
+  if(d.yrx){ S.voltar=S.view; S.pac=d.yrx; S.pacTab="receita"; S.view="paciente"; render(); rxModal(d.yrx); return; }
+  if(d.ypdf){ rxBaixar(d.ypdf).then(ok=>ok&&toast("PDF baixado")); return; }
+  if(d.ymod){ const p=pacById($("#rxL").dataset.pid), m=RC.modelos[d.ymod], M=rxMarc(); m.meds.forEach(n=>{ const x=rxMeds().find(y=>y.n===n); if(x&&!alergiaEm(p,n)&&!(n in M)) M[n]=x.pos; }); rxRedesenha(M); document.querySelectorAll("[data-ymod]").forEach(b=>b.classList.toggle("on",b===t)); return; }
+  if(d.yag){ const a=apById(d.yag), r=posRet(a); novoModal(); S.retAp=a.id; $("#nPac").value=a.pac; $("#nProc").value=a.proc; $("#nProf").value=a.prof; $("#nDia").value=r.d; $("#nHora").value="09:00"; return; }
+  if(d.ydesf){ delete DIA.env[d.ydesf]; diaSalvar(); render(); return; }
+  if(d.yconf){ apById(d.yconf).status="confirmado"; DIA.st[d.yconf]="confirmado"; diaSalvar(); render(); toast("Horário confirmado"); return; }
+  if(d.yfim){ finalizar(d.yfim); return; }
+  if(d.ypos0){ const c=posCfg(C.posAtend[d.ypos0].procs[0]); modal(`<div class="mod-h"><h3>Pós: ${esc(c.n)}</h3><button class="x" data-close aria-label="Fechar">×</button></div><div class="mod-b"><div class="fld"><label for="poD">Retorno em quantos dias</label><input id="poD" inputmode="numeric" value="${c.dias}"></div><div class="fld"><label for="poT">Orientações (uma por linha)</label><textarea id="poT" rows="7">${esc(c.txt)}</textarea></div></div><div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-yact="posSalva" data-n="${esc(c.n)}">Salvar</button></div>`); return; }
+  const a=d.yact;
+  if(a==="sig") sigModal();
+  if(a==="sigLimpa"){ const c=$("#sgC"); c.getContext("2d").clearRect(0,0,900,300); c._usado=false; }
+  if(a==="sigSalva"){ const c=$("#sgC"); RX.sig={nome:$("#sgN").value.trim(), reg:$("#sgR").value.trim(), img:c._usado?c.toDataURL("image/png"):""}; rxSalvar(); closeModal(); toast("Assinatura salva"); }
+  if(a==="rxSalvar") rxGravar(t);
+  if(a==="rxAdd"){ const n=$("#rxN").value.trim(), pos=$("#rxP").value.trim(), M=rxMarc(), p=pacById($("#rxL").dataset.pid); if(!n){ $("#rxN").focus(); return; } if(!rxMeds().some(m=>semAc(m.n)===semAc(n))){ RX.meds.push({n,pos}); rxSalvar(); } const nome=rxMeds().find(m=>semAc(m.n)===semAc(n)).n; if(alergiaEm(p,nome)) toast(`${first(p.nome)} tem alergia a essa medicação`); else M[nome]=pos||M[nome]||""; $("#rxN").value=$("#rxP").value=""; rxRedesenha(M); }
+  if(a==="posSalva"){ const txt=$("#poT").value.trim(), n=Math.round(Number($("#poD").value)); if(!txt||!(n>0)){ toast("Preencha os dias e as orientações"); return; } DIA.pos[d.n]={dias:n,txt}; diaSalvar(); closeModal(); render(); toast("Orientações salvas"); }
+});
+document.addEventListener("change", e=>{ const d=e.target.dataset||{}; if(d.ymed!==undefined) e.target.closest(".rx-m").classList.toggle("on",e.target.checked); if(d.yret&&e.target.value){ DIA.ret[d.yret]={d:e.target.value}; diaSalvar(); render(); toast("Data de retorno atualizada"); } });
+
+/* ---------- ASSISTENTE DO SISTEMA (C.assistente) ----------
+   Responde pelo guia abaixo, sem internet e sem custo. */
+const FL=C.assistente;
+const GUIA=[
+ {q:"Cadastrar uma nova paciente", k:"cadastr nova paciente cliente registr adicion inclu", s:["Abra **Pacientes** no menu.","Clique em **Nova paciente**.","Preencha o nome e o WhatsApp. Aniversário e alergias são opcionais, mas ajudam muito.","Marque as **etiquetas** do que ela faz ou quer fazer.","Clique em **Cadastrar**."], v:"pacientes", a:'[data-act="novaPac"]'},
+ {q:"Encontrar uma paciente", k:"encontr busc procur ach pesquis localiz paciente cliente", s:["Abra **Pacientes**.","Digite o nome ou o telefone na busca.","Clique na paciente para abrir a ficha dela."], v:"pacientes", a:"#q"},
+ {q:"Criar ou mudar etiquetas", k:"etiquet tag cria mud edit coloc classific", s:["Abra **Pacientes** e clique na paciente.","Embaixo do nome dela, clique em **Editar etiquetas**.","Marque as que servem. Para uma nova, escreva em **Criar outra etiqueta** e clique em **Adicionar**.","Clique em **Salvar**."], v:"pacientes", a:".tbl tbody tr"},
+ {q:"Filtrar pacientes por etiqueta", k:"filtr etiquet list separ botox bioestimulador lipolift grupo quem fez", s:["Abra **Pacientes**.","Clique na etiqueta, por exemplo **Botox**. A lista mostra só quem tem essa etiqueta.","Clique de novo na etiqueta para voltar a ver todas."], v:"pacientes", a:".etq-f"},
+ {q:"Agendar um horário", k:"agend marc horario consult atendimento encaix novo", s:["Abra **Agenda**.","Clique em **Novo agendamento**.","Escolha a paciente, o procedimento, o profissional, a data e o horário.","Clique em **Agendar**."], v:"agenda", a:'[data-act="novo"]'},
+ {q:"Confirmar um horário", k:"confirm presenc horario agend aguard", s:["Abra **Agenda** e clique no horário que está **Aguardando confirmação**.","Copie a mensagem ou envie pelo WhatsApp.","Quando ela responder, clique em **Ela confirmou**."], v:"agenda", a:"#ag"},
+ {q:"Enviar o lembrete de amanhã", k:"mand lembret amanha vespera dia antes lembr falt", s:["Abra **Acompanhamento**.","No quadro **Lembretes**, estão todas as pacientes do próximo dia.","No computador, clique em **Copiar** e cole na conversa. No celular, clique em **WhatsApp**.","Quando ela responder, clique em **Confirmou**."], v:"acomp", a:"#cLemb"},
+ {q:"Finalizar um atendimento", k:"finaliz termin encerr conclu atendimento inici comec", s:["Na **Agenda**, clique no horário e em **Iniciar atendimento** quando a paciente entrar.","Ao terminar, clique em **Finalizar atendimento**, na ficha dela ou no horário da agenda.","As orientações de pós aparecem na hora no **Acompanhamento**, para a recepção enviar."], v:"agenda", a:"#ag"},
+ {q:"Enviar as orientações de pós", k:"mand pos cuidado orientac procedimento depois envi retorno", s:["Abra **Acompanhamento**.","No quadro **Finalizados: enviar o pós**, confira a data de **Retorno**. Dá para mudar a data ali mesmo.","Clique em **Agendar** se ela já quiser deixar o horário marcado.","Clique em **Copiar** ou **WhatsApp**. Se houver receita, baixe em **Receita em PDF** e anexe."], v:"acomp", a:"#cSaida"},
+ {q:"Fazer um receituário", k:"receit receituario medic remedi prescri manipulad dipirona criar fazer", r:"gestor", s:["Abra **Pacientes** e clique na paciente.","Clique na aba **Receituário** e em **Novo receituário**.","Escolha um modelo ou marque as medicações. Manipulados vão no texto livre.","Clique em **Salvar receituário**. O PDF já sai com cabeçalho e assinatura."], v:"pacientes", a:".tbl tbody tr"},
+ {q:"Reenviar uma receita", k:"receit receituario pdf mand envi reenvi perd baix segunda via", s:["Abra **Pacientes** e clique na paciente.","Clique na aba **Receituário**.","Clique em **Baixar PDF**, **Copiar mensagem** ou **WhatsApp** na receita que ela pediu."], v:"pacientes", a:".tbl tbody tr"},
+ {q:"Mudar a assinatura da receita", k:"assinatur crf registro carimbo assin", r:"gestor", s:["Abra uma paciente e clique na aba **Receituário**.","Clique em **Minha assinatura**.","Confira o nome e o CRF, assine no quadro e clique em **Salvar**."], v:"pacientes", a:".tbl tbody tr"},
+ {q:"Criar uma promoção", k:"promoc campanh desconto oferta dia maes mulher namorados natal sazona cria", s:["Abra **Promoções**.","Clique em uma das **Próximas datas** ou em **Nova promoção**.","Preencha o que está incluído, os preços e o período.","Em **Quem recebe**, escolha todas, por etiqueta ou aniversariantes. Dá para desmarcar uma a uma.","Clique em **Salvar e enviar**."], v:"promo", a:'.top [data-xnova]'},
+ {q:"Enviar uma promoção", k:"promoc envi dispar mand mand mensagem campanh list", s:["Abra **Promoções** e clique em **Enviar** na promoção.","Para cada paciente, clique em **Copiar** ou **WhatsApp**. Ela sai da lista e vai para **Enviadas**.","Envie aos poucos. Muitas mensagens seguidas podem bloquear o número no WhatsApp."], v:"promo", a:"[data-xenviar]"},
+ {q:"Copiar ou enviar pelo WhatsApp?", k:"copi whatsapp zap mensagem envi diferenc computador celular web", s:["**No computador:** clique em **Copiar**, vá para a aba do WhatsApp que já está aberta, procure a paciente e cole com **Ctrl + V**.","**No celular:** clique em **WhatsApp**, que abre com a mensagem pronta."], v:"acomp", a:".ac-list"},
+ {q:"Cobrar um pagamento em aberto", k:"cobr pagamento aberto parcel atras dev pix vencid receb", s:["Abra **Acompanhamento** e clique no filtro **Em aberto**.","Copie ou envie a mensagem de cobrança.","Quando ela pagar, clique em **✓ Recebido**."], v:"acomp", a:'.chip[data-act-tab="deb"]'},
+ {q:"Chamar pacientes para o retorno", k:"retorn volt vencend sumid cham reativ sumiu", s:["Abra **Acompanhamento**.","Clique no filtro **Retornos** ou **Sumidas**.","Envie a mensagem. Ela vai sozinha para **Falados hoje**."], v:"acomp", a:'.chip[data-act-tab="ret"]'},
+ {q:"Ver as aniversariantes", k:"aniversari parabens nasciment", s:["Abra **Pacientes** e clique em **Aniversariantes** para ver as do mês.","Para dar parabéns, abra **Hoje**, vá até **Aniversariantes do mês** e clique em **Parabenizar**."], v:"pacientes", a:'[data-f="aniv"]'},
+ {q:"Enviar a ficha de anamnese", k:"anamnes ficha preench formular questionar", s:["Abra a paciente e clique na aba **Anamnese**.","Clique em **Enviar para atualizar** (ou **Enviar para preencher**, se for nova).","Copie a mensagem ou envie pelo WhatsApp."], v:"pacientes", a:".tbl tbody tr"},
+ {q:"Enviar um termo para assinar", k:"term consentiment contrat assin imagem autorizac", s:["Abra a paciente e clique na aba **Termos**.","Clique em **Enviar termo para assinar**.","Copie a mensagem ou envie pelo WhatsApp."], v:"pacientes", a:".tbl tbody tr"},
+ {q:"Corrigir o estoque", k:"estoq produt quantidad entrad baix lote validad insum corrig falt", s:["Abra **Estoque**.","Clique no produto.","Ajuste a quantidade, o mínimo, o lote ou a validade e escolha o motivo.","Clique em salvar. A correção fica registrada com o seu nome de perfil."], v:"estoque", a:".tbl tbody tr"},
+ {q:"Mudar preço ou criar procedimento", k:"prec valor procediment servic novo cadastr mud alter duracao", r:"gestor", s:["Abra **Preços e produtos**.","Mude o valor, a duração ou o retorno direto na linha.","Para um novo, clique em **Novo procedimento** no fim da lista.","Clique em **Salvar alterações**."], v:"precos", a:'[data-act="preSalvar"]'},
+ {q:"Ver o faturamento", k:"faturament financeir dinheir lucr ganh relatori receit mes comiss", r:"gestor", s:["Abra **Financeiro**.","No topo está a previsão do mês. Abaixo, os meses anteriores, as formas de pagamento e os procedimentos que mais faturam."], v:"fin", a:".prevf"},
+ {q:"Acompanhar novos contatos", k:"funil contat lead orcament vend relacionament negoci", s:["Abra **Relacionamento**.","Cada coluna é uma etapa do funil.","Use as setas **‹** e **›** no cartão para mudar a pessoa de etapa."], v:"rel", a:".kanban"},
+ {q:"Mudar as orientações de pós", k:"orientac pos texto mud edit alter dias retorno padrao", r:"gestor", s:["Abra **Relacionamento**.","Vá até **Orientações de pós por procedimento** e clique em **Editar**.","Mude os dias de retorno e o texto, e clique em **Salvar**."], v:"rel", a:"[data-ypos0]"},
+ {q:"Enviar o link de agendamento", k:"link agendament onlin sozinh site paciente marc", s:["Abra **Agendamento online** no menu.","Clique em **Copiar** ao lado do link.","Cole na conversa. A paciente escolhe o horário e ele aparece na agenda."], v:"online", a:"[data-copylink]"},
+ {q:"Trocar de perfil ou sair", k:"sair troc perfil login entr senha usuari recepc", s:["No computador, clique em **Trocar**, no alto do menu.","No celular, clique no botão de saída, no alto da tela."], a:'[data-act="sair"]'},
+];
+const FLP=("como faco fazer para pra uma um o a os as de do da no na em eu que e quero posso onde qual com por se meu minha voce me ela dela sistema preciso consigo tem ter").split(" ");
+function flBusca(txt){
+  const W=semAc(txt).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!FLP.includes(w)); if(!W.length) return [];
+  return GUIA.map((g,i)=>{ const K=g.k.split(" "), Q=semAc(g.q).split(/[^a-z0-9]+/); let s=0; W.forEach(w=>{ const g=/^(pacient|client)/.test(w)?.35:1; if(K.some(k=>k.length>2&&(w.startsWith(k)||(w.length>3&&k.startsWith(w))))) s+=2*g; if(Q.some(q=>q.length>3&&q.slice(0,5)===w.slice(0,5))) s+=1.5*g; }); if(s&&!flOk(i)) s-=.6; return {i,s:s/Math.sqrt(W.length)}; }).filter(x=>x.s>=1.6).sort((a,b)=>b.s-a.s);
+}
+const FLAV=`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#F3E3C3"/><path d="M14 40c-3-20 5-31 18-31s21 11 18 31l-4 10H18z" fill="#4A2F22"/><circle cx="32" cy="9.500" r="6.500" fill="#4A2F22"/><path d="M12 64c1-11 9-15 20-15s19 4 20 15z" fill="#8A6526"/><path d="M26 42h12v8c0 4-12 4-12 0z" fill="#D9A07C"/><ellipse cx="32" cy="32" rx="12.500" ry="14" fill="#EBB792"/><path d="M19 30c1-11 8-14 15-14 5 0 11 4 11 14-5-1-9-4-11-8-3 5-9 8-15 8z" fill="#4A2F22"/><circle cx="27" cy="33" r="1.700" fill="#2B201A"/><circle cx="37" cy="33" r="1.700" fill="#2B201A"/><path d="M27.500 39c2.500 2.800 6.500 2.800 9 0" stroke="#A4493D" stroke-width="1.800" fill="none" stroke-linecap="round"/><g fill="#FFF"><circle cx="46" cy="17" r="3"/><circle cx="50.500" cy="20" r="3"/><circle cx="49" cy="25" r="3"/><circle cx="43.500" cy="25" r="3"/><circle cx="42" cy="20" r="3"/></g><circle cx="46.300" cy="21.300" r="2.400" fill="#E0A93B"/></svg>`;
+const fl={on:false, msgs:[]};
+const flMd=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const flOk=i=>!(GUIA[i].r&&S.role!==GUIA[i].r);
+const flSug=()=>(S.role==="recepcao"?["Enviar as orientações de pós","Enviar o lembrete de amanhã","Cadastrar uma nova paciente","Agendar um horário"]:["Cadastrar uma nova paciente","Fazer um receituário","Criar uma promoção","Finalizar um atendimento"]).map(q=>GUIA.findIndex(g=>g.q===q));
+const flBts=L=>`<div class="fl-bt">${L.map(i=>`<button data-zq="${i}">${esc(GUIA[i].q)}</button>`).join("")}</div>`;
+function flResp(i){ const g=GUIA[i];
+  if(!flOk(i)) return `<p><b>${esc(g.q)}</b></p><p>Essa parte fica só no acesso da gestora. Peça para ela fazer ou entrar com o perfil dela.</p>`;
+  return `<p><b>${esc(g.q)}</b></p><ol>${g.s.map(x=>`<li>${flMd(x)}</li>`).join("")}</ol><button class="btn xs" data-zvai="${i}">Me mostra onde fica</button>`; }
+function flPergunta(txt){
+  fl.msgs.push({eu:true,h:esc(txt)}); const R=flBusca(txt);
+  if(/^(oi|ola|bom dia|boa tarde|boa noite|obrigad[ao]|valeu)\b/.test(semAc(txt))&&!R.length) fl.msgs.push({h:`<p>Oi! Me diga o que você quer fazer no sistema.</p>`});
+  else if(!R.length) fl.msgs.push({h:`<p>Ainda não sei responder isso. Tente com outras palavras, ou veja se é um destes:</p>${flBts(flSug())}`});
+  else { const o=R.slice(1,3).filter(x=>x.s>=R[0].s*.6).map(x=>x.i); fl.msgs.push({h:flResp(R[0].i)+(o.length?`<p class="fl-o">Ou era isto?</p>${flBts(o)}`:"")}); }
+  flRender();
+}
+function flRender(){
+  let el=$("#flora"); if(!FL) return; if(!el){ el=document.createElement("div"); el.id="flora"; document.body.appendChild(el); }
+  const vis=S.logged&&S.role!=="cliente"&&!PUB(); el.style.display=vis?"":"none"; if(!vis){ fl.on=false; }
+  if(!fl.on){ el.innerHTML=`<button class="fl-b" data-zact="abre" aria-label="Abrir a ajuda da ${esc(FL.nome)}" title="Dúvida? Pergunte para a ${esc(FL.nome)}">${FLAV}</button>`; return; }
+  const v=$("#flI")?.value||"";
+  el.innerHTML=`<section class="fl-p" role="dialog" aria-label="Ajuda da ${esc(FL.nome)}"><header>${FLAV}<div><b>${esc(FL.nome)}</b><span>Ajuda com o sistema</span></div><button class="x" data-zact="fecha" aria-label="Fechar">×</button></header>
+   <div class="fl-m" id="flM"><div class="fl-r"><p>Oi! Eu sou a ${esc(FL.nome)}. Escreva o que você quer fazer e eu mostro o passo a passo.</p>${flBts(flSug())}</div>${fl.msgs.map(m=>`<div class="${m.eu?"fl-e":"fl-r"}">${m.h}</div>`).join("")}</div>
+   <form class="fl-f" id="flF"><input id="flI" autocomplete="off" placeholder="Ex.: como cadastro uma paciente?" aria-label="Sua dúvida" value="${esc(v)}"><button class="btn p s">Enviar</button></form></section>`;
+  const m=$("#flM"), u=m.lastElementChild; if(fl.msgs.length) m.scrollTop=Math.max(0,(fl.msgs.length>1?u.previousElementSibling:u).offsetTop-m.offsetTop-8);
+}
+function flVai(i){
+  const g=GUIA[i]; closeModal(); if(g.v){ S.promo=null; if(g.v==="acomp") S.acTab="hoje"; if(g.v==="fin") S.finTab="visao"; S.view=g.v; render(); window.scrollTo(0,0); } if(innerWidth<900){ fl.on=false; } flRender();
+  setTimeout(()=>{ const el=[...document.querySelectorAll(g.a)].find(x=>x.offsetParent&&!x.closest("#flora")); if(!el) return; el.scrollIntoView({block:"center",behavior:"smooth"}); el.classList.add("fl-alvo"); setTimeout(()=>el.classList.remove("fl-alvo"),4000); },150);
+}
+document.addEventListener("click", e=>{ const t=e.target.closest("[data-zact],[data-zq],[data-zvai]"); if(!t) return; const d=t.dataset;
+  if(d.zact){ fl.on=d.zact==="abre"; flRender(); if(fl.on&&!CELULAR) $("#flI").focus(); return; }
+  if(d.zq){ const i=Number(d.zq); fl.msgs.push({eu:true,h:esc(GUIA[i].q)},{h:flResp(i)}); flRender(); return; }
+  if(d.zvai) flVai(Number(d.zvai)); });
+document.addEventListener("submit", e=>{ if(e.target.id!=="flF") return; e.preventDefault(); const v=$("#flI").value.trim(); if(!v) return; $("#flI").value=""; flPergunta(v); if(!CELULAR) $("#flI").focus(); });
+
 /* ---------- eventos ---------- */
 document.addEventListener("click", e=>{
   const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-acpago],[data-act-tab],[data-ested],[data-estsave],[data-estq],[data-kmv]");
@@ -1345,7 +1569,7 @@ document.addEventListener("click", e=>{
   if(d.ptab){ S.pacTab=d.ptab; render(); return; }
   if(d.wa){ const [k,id]=d.wa.split("|"); waModal(k,id); return; }
   if(d.toast){ toast(d.toast); return; }
-  if(d.sent!==undefined && C.recursos.copiarMsg){ const [k,id]=d.sent.split("|"); waAbrir(pacById(id),($("#scrim .bubble")?.innerText||"").trim()); const m=falado(k,id); if(k!=="conf") closeModal(); toast("WhatsApp aberto com a mensagem"+m); if(m) render(); return; }
+  if(d.sent!==undefined && C.recursos.copiarMsg){ const [k,id]=d.sent.split("|"); enviarMarcar(k,id,($("#scrim .bubble")?.innerText||"").trim()); return; }
   if(d.sent!==undefined){ const txt=($("#scrim .bubble")?.innerText||"").trim(); const [k,id]=String(d.sent).split("|");
     if(ACOMP && txt){ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener"); }
     if(k&&k.startsWith("ac-")){ acFeitos[id+"|"+k.slice(3)]=true; acSalvar(); }
@@ -1357,8 +1581,8 @@ document.addEventListener("click", e=>{
   if(d.acpago){ if(acFeitos[d.acpago]==="pago") delete acFeitos[d.acpago]; else acFeitos[d.acpago]="pago"; acSalvar(); toast(acFeitos[d.acpago]?"Pagamento registrado":"Desfeito"); render(); return; }
   if(d.acok){ if(acFeitos[d.acok]) delete acFeitos[d.acok]; else acFeitos[d.acok]=true; acSalvar(); render(); return; }
   if(d.actTab){ S.acTab=d.actTab; render(); return; }
-  if(d.confirm){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.confirm); a.status="confirmado"; closeModal(); toast(C.recursos.copiarMsg?"Horário confirmado":"Confirmação enviada e horário confirmado"); render(); return; }
-  if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; closeModal(); S.voltar=S.view; S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
+  if(d.confirm){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.confirm); a.status="confirmado"; DIA.st[a.id]="confirmado"; diaSalvar(); closeModal(); toast(C.recursos.copiarMsg?"Horário confirmado":"Confirmação enviada e horário confirmado"); render(); return; }
+  if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; DIA.st[a.id]="atendimento"; diaSalvar(); closeModal(); S.voltar=S.view; S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
   if(d.msg!==undefined){ const m=C.mensagens[Number(d.msg)]; modal(`<div class="mod-h"><div><h3>${esc(m.t)}</h3><div class="muted" style="margin-top:4px">${esc(m.q)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble">${esc(m.txt.replace("{nome}",C.nomeExemplo||"Mariana").replace("{clinica}",C.nome).replace("{pet}","Thor"))}</div></div></div><div class="mod-f"><button class="btn" data-close>Fechar</button></div>`); return; }
   if(d.book){ const [k,v]=d.book.split("|"); const b=S.book;
     if(k==="svc"){ b.svc=v==="x"?null:Number(v); b.hora=null; b.prof=null; } if(k==="prof"){ b.prof=v; b.hora=null; } if(k==="dia"){ b.dia=Number(v); b.hora=null; } if(k==="hora") b.hora=v; if(k==="ok") b.ok=true; if(k==="reset") S.book={svc:null,dia:0,hora:null,ok:false};
@@ -1368,11 +1592,12 @@ document.addEventListener("click", e=>{
   if(a==="sair"){ S.logged=false; S.loginRole=S.role||"gestor"; S.role=null; S.preDraft=null; try{ sessionStorage.removeItem(SSK); }catch(e){} $("#root").innerHTML=""; render(); window.scrollTo(0,0); }
   if(a==="preSalvar") preSalvar();
   if(a==="preReset"){ try{ localStorage.removeItem(PREK); sessionStorage.setItem("kria-v-"+C.slug,"precos"); sessionStorage.setItem("kria-toast-"+C.slug,"Preços originais restaurados"); }catch(e){} location.reload(); }
-  if(a==="novo") novoModal();
+  if(a==="novo"){ S.retAp=null; novoModal(); if(PAT&&S.view==="paciente") $("#nPac").value=S.pac; }
   if(a==="novaPac") C.recursos.etiquetas ? pacModal() : toast("Cadastro aberto · o link da anamnese vai junto pelo WhatsApp");
   if(a==="salvarAg"){ const pid=$("#nPac").value, pn=$("#nProc").value, pr=$("#nProf").value, dia=$("#nDia").value, [hh,mm]=$("#nHora").value.split(":").map(Number);
     const dd=new Date(dia+"T12:00"); const list=diaAgenda(dd); const p=procByNome(pn); const ini=hh*60+mm;
     list.push({id:"n"+Date.now(), dia, ini, fim:ini+p.dur, prof:pr, proc:pn, pac:pid, sala:C.salas?C.salas[0]:"", valor:precoDe(p,pacById(pid)), origem:"Recepção", status:"aguardando"}); list.sort((x,y)=>x.ini-y.ini);
+    if(PAT){ DIA.add.push(list.find(x=>x.id&&x.pac===pid&&x.ini===ini&&x.dia===dia&&String(x.id).startsWith("n"))); if(S.retAp){ DIA.ret[S.retAp]={d:dia,h:hm(ini)}; S.retAp=null; diaSalvar(); closeModal(); render(); toast("Retorno agendado · a data já entrou na mensagem"); return; } diaSalvar(); }
     closeModal(); S.dia=dd; S.view="agenda"; render(); toast("Agendado · confirmação enviada pelo WhatsApp"); }
 });
 document.addEventListener("input", e=>{ const pe=e.target.dataset&&e.target.dataset.pe; if(pe){ const [t,i,k]=pe.split("|"); preDraft()[t][Number(i)][k]=e.target.value; return; } if(e.target.id==="q"){ S.q=e.target.value; const pos=e.target.selectionStart; render(); const n=$("#q"); n.focus(); n.setSelectionRange(pos,pos); } });
