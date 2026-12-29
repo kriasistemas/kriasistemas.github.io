@@ -77,6 +77,8 @@ const I = {chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', star:'<path d=
   loja:'<path d="M4 8h16l-1.3 11.1a2 2 0 0 1-2 1.9H7.3a2 2 0 0 1-2-1.9z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   cursos:'<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  copy:'<rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-7A2.5 2.5 0 0 0 4 5.5v8A2.5 2.5 0 0 0 6.5 16H8"/>',
+  promo:'<path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9z"/><circle cx="7.8" cy="7.8" r="1.4"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   wa:'<path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 20.5 11.6z"/><path d="M9 8.5c.3 2.6 2.8 5.3 5.6 6l1.2-1.3-1.8-1-1 .7c-1.1-.5-2-1.4-2.5-2.5l.7-1-1-1.8z"/>',
   doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
@@ -225,7 +227,7 @@ function acLinha(x, compacto){
     <div class="gr"><div class="t"><span class="click" data-pac="${p.id}" style="cursor:pointer">${esc(p.nome)}</span> <span class="ac-k ac-${x.tipo}">${ic(AC_ICO[x.tipo])}${esc(x.titulo)}</span></div>
       <div class="s">${esc(x.motivo)}</div>
       ${x.tipo==="ret"&&!compacto?`<div class="ac-ciclo" title="Quanto do efeito já passou"><span style="width:${Math.round(x.ciclo*100)}%"></span></div>`:""}</div>
-    <div class="ac-act">${AC_TAG(x)}<button class="btn xs wa" data-wa="ac-${x.k}|${p.id}" title="Abrir o WhatsApp com a mensagem pronta">${ic("wa")}<span class="hm">WhatsApp</span></button>${compacto?"":x.tipo==="deb"?`<button class="btn xs" data-acpago="${x.id}">${x.pago?"Desfazer":"✓ Recebido"}</button>`:`<button class="btn xs" data-acok="${x.id}" title="${x.feito?"Desfazer":"Marcar como falado"}">${x.feito?"Desfazer":"✓ Falei"}</button>`}</div>
+    <div class="ac-act">${AC_TAG(x)}${C.recursos.copiarMsg&&!CELULAR?`<button class="btn xs" data-xcopy="ac-${x.k}|${p.id}" title="Copiar a mensagem pronta">${ic("copy")}Copiar</button>`:""}<button class="btn xs wa" data-wa="ac-${x.k}|${p.id}" title="Abrir o WhatsApp com a mensagem pronta">${ic("wa")}<span class="hm">WhatsApp</span></button>${compacto?"":x.tipo==="deb"?`<button class="btn xs" data-acpago="${x.id}">${x.pago?"Desfazer":"✓ Recebido"}</button>`:`<button class="btn xs" data-acok="${x.id}" title="${x.feito?"Desfazer":"Marcar como falado"}">${x.feito?"Desfazer":"✓ Falei"}</button>`}</div>
   </div>`;
 }
 function acResumo(){
@@ -284,7 +286,7 @@ function diaAgenda(d){
       if(t>=12*60 && t<13*60 && r()<.8){ t=13*60; continue; }
       const pool=proced.length?proced:PROC; const fq=x=>x.freq ?? (x.preco===0?1.5:x.preco>=4000?.5:x.preco>=2500?1:x.preco>=1000?2.2:4); const tw=pool.reduce((a,x)=>a+fq(x),0); let w=r()*tw, p=pool[0]; for(const x of pool){ w-=fq(x); if(w<=0){ p=x; break; } } const dur=Math.max(p.dur, C.minAg||0);
       if(t+dur>fim) break;
-      const pac=pick(PAC,r);
+      const pac=pick(PAC.filter(x=>!x.novo),r);
       const ap={id:k+"-"+pi+"-"+t, dia:k, ini:t, fim:t+dur, prof:pr.nome, proc:p.nome, pac:pac.id, sala: C.salas ? pick(C.salas,r) : "", valor:precoDe(p,pac), taxi: C.recursos.taxi && r()<.28, origem:pick(["WhatsApp","Instagram","Agendamento online","Recepção"],r)};
       const isToday = k===iso(TODAY), past = d<TODAY || (isToday && ap.fim<=nowMin), cur = isToday && ap.ini<=nowMin && ap.fim>nowMin;
       ap.status = past ? (r()<.09?"faltou":"atendido") : cur ? "atendimento" : (r()<.72?"confirmado":"aguardando");
@@ -385,7 +387,7 @@ hashRole();
 const meProf = () => PROF.find(e=>e.nome===S.profNome) || PROF[0];
 const ROLE_HOME = {gestor:"hoje", recepcao:ACOMP?"acomp":"hoje", prof:"minha", cliente:"portal"};
 function navFor(){
-  if(S.role==="recepcao") return NAV.filter(n=>["acomp","hoje","agenda","pacientes","caixa","loja","estoque","rel"].includes(n[0])).sort((a,b)=>(a[0]==="acomp"?-1:0)-(b[0]==="acomp"?-1:0));
+  if(S.role==="recepcao") return NAV.filter(n=>["acomp","hoje","agenda","pacientes","caixa","loja","estoque","rel","promo"].includes(n[0])).sort((a,b)=>(a[0]==="acomp"?-1:0)-(b[0]==="acomp"?-1:0));
   if(S.role==="prof") return [["minha","Minha agenda","agenda"],["pacientes","Meus "+C.termoPaciente.plural.toLowerCase(),PETSEG?"pata":"pacientes"],["producao","Minha produção","fin"]];
   return NAV.concat([["precos","Preços e produtos","doc"]], C.recursos.gestao?[["mais","Mais","grid"]]:[]);
 }
@@ -429,6 +431,7 @@ const BODY_ZONES = [
 const NAV = [["hoje","Hoje","hoje"],["agenda","Agenda","agenda"],["pacientes",C.termoPaciente.plural,PETSEG?"pata":"pacientes"],["proc",TX.procPl,C.iconeServ||(SEG==="estetica"?"proc":"tesoura")],["fin","Financeiro","fin"],["estoque","Estoque","estoque"],["rel","Relacionamento","rel"]];
 if(C.recursos.loja) NAV.splice(6,0,["loja","Loja","loja"]);
 if(ACOMP) NAV.splice(1,0,["acomp","Acompanhamento","rel"]);
+if(C.recursos.promocoes) NAV.push(["promo","Promoções","promo"]);
 if(C.recursos.gestao){ const fi=NAV.findIndex(n=>n[0]==="fin"); NAV.splice(fi+1,0,["caixa","Caixa do dia","cash"],["clube",C.clubeNome||"Assinaturas","star"],["ind","Indicadores","chart"]); }
 const MNAV = C.recursos.gestao ? ["hoje","agenda","pacientes","fin","mais"] : ACOMP ? ["hoje","acomp","agenda","pacientes","fin"] : ["hoje","agenda","pacientes","fin","rel"];
 
@@ -453,8 +456,8 @@ function render(){
     <div class="side-kria">Protótipo por <b>Kria</b></div><div class="side-foot"><span class="av" style="background:color-mix(in srgb,var(--side-ink) 18%,transparent);color:var(--side-ink)">${esc(ini(me.nome))}</span><div class="who">${esc(me.nome)}<small>${esc(me.funcao)}</small></div><button class="btn g s" data-act="sair" title="Sair / trocar perfil" style="margin-left:auto;color:inherit;padding:6px">${ic("out")}</button></div>`;
   const MN = S.role==="gestor" ? MNAV.map(k=>NV.find(x=>x[0]===k)).filter(Boolean) : NV.slice(0,5);
   $("#mbar").innerHTML = MN.map(n=>{ const k=n[0]; return `<button class="nav ${S.view===k||(k==="pacientes"&&S.view==="paciente")?"on":""}" data-v="${k}">${ic(n[2])}${esc(n[1])}</button>`; }).join("");
-  const V = {acomp:vAcomp, hoje:vHoje, agenda:vAgenda, pacientes:vPacientes, paciente:vPaciente, proc:vProc, fin:vFin, estoque:vEstoque, rel:vRel, loja:vLoja, caixa:vCaixa, clube:vClube, ind:vInd, mais:vMais, minha:vMinha, producao:vProducao, precos:vPrecos};
-  const mtop = `<div class="mtop"><div style="max-width:55%">${C.logo(false,true)}</div><div style="display:flex;gap:6px;align-items:center"><span class="tag pr">${esc(ROLE_L[S.role])}</span>${S.role==="gestor"?`<button class="btn s" data-v="precos" title="Preços e produtos">${ic("doc")}</button>`:""}<button class="btn s" data-act="sair" title="Trocar perfil">${ic("out")}</button></div></div>`;
+  const V = {acomp:vAcomp, hoje:vHoje, agenda:vAgenda, pacientes:vPacientes, paciente:vPaciente, proc:vProc, fin:vFin, estoque:vEstoque, rel:vRel, loja:vLoja, caixa:vCaixa, clube:vClube, ind:vInd, mais:vMais, minha:vMinha, producao:vProducao, precos:vPrecos, promo:vPromo};
+  const mtop = `<div class="mtop"><div style="max-width:55%">${C.logo(false,true)}</div><div style="display:flex;gap:6px;align-items:center"><span class="tag pr">${esc(ROLE_L[S.role])}</span>${C.recursos.promocoes&&S.role!=="prof"?`<button class="btn s" data-v="promo" title="Promoções" aria-label="Promoções">${ic("promo")}</button>`:""}${S.role==="gestor"?`<button class="btn s" data-v="precos" title="Preços e produtos">${ic("doc")}</button>`:""}<button class="btn s" data-act="sair" title="Trocar perfil">${ic("out")}</button></div></div>`;
   $("#main").innerHTML = mtop + (V[S.view]||vHoje)();
   if(S.view==="agenda") requestAnimationFrame(scrollAgenda);
 }
@@ -531,9 +534,9 @@ function apModal(id){
      <div class="li click" data-pac="${p.id}" style="margin:0 -10px">${avatar(p)}<div class="gr"><div class="t">${esc(p.nome)}</div><div class="s">${p.tutor?`${esc(p.raca)} · porte ${p.porte} · tutor: ${esc(p.tutor)}`:`${esc(p.tel)} · ${C.termoPaciente.singular.toLowerCase()} desde ${p.desde.getFullYear()}`}</div></div><span class="muted">${ic("right")}</span></div>
      ${p.alergia?`<div class="tag bd" style="margin-top:10px">Alergia: ${esc(p.alergia)}</div>`:""}
      <div class="qa" style="margin-top:12px"><div><dt>Situação</dt><dd>${stTag(a.status)}</dd></div><div><dt>Valor</dt><dd class="num">${brl(a.valor)}</dd></div><div><dt>Agendado por</dt><dd>${esc(a.origem)}</dd></div><div><dt>${esc(TX.pacote)}</dt><dd>${p.pacote&&p.pacote.plano?`${esc(p.pacote.proc)} · usou ${p.pacote.usadas} de ${p.pacote.total}`:p.pacote&&p.pacote.proc===a.proc?`Sessão ${p.pacote.usadas+1} de ${p.pacote.total}`:"Avulso"}</dd></div>${a.taxi?`<div><dt>Táxi dog</dt><dd>Buscar às ${hm(a.ini-30)} · levar de volta ~${hm(a.fim+20)}</dd></div>`:""}</div>
-     ${a.status==="aguardando"?`<div class="msg" style="margin-top:16px"><div style="font-size:12px;font-weight:600" class="muted">Mensagem de confirmação</div><div class="bubble">${esc(msg)}</div></div>`:""}
+     ${a.status==="aguardando"?`<div class="msg" style="margin-top:16px"><div style="font-size:12px;font-weight:600" class="muted">Mensagem de confirmação</div><div class="bubble" ${C.recursos.copiarMsg?'contenteditable="true"':""}>${esc(msg)}</div>${C.recursos.copiarMsg?`<div class="msg-b">${btnsMsg("conf",p.id)}</div>`:""}</div>`:""}
    </div>
-   <div class="mod-f">${a.status==="aguardando"?`<button class="btn" data-confirm="${a.id}">${ic("wa")}Confirmar pelo WhatsApp</button>`:""}${a.status==="confirmado"||a.status==="aguardando"?`<button class="btn p" data-start="${a.id}">${PETSEG?"Recebi o pet":SEG==="estetica"?"Iniciar atendimento":"Abrir comanda"}</button>`:`<button class="btn p" data-pac="${p.id}">Abrir ${esc(TX.ficha)}</button>`}</div>`);
+   <div class="mod-f">${a.status==="aguardando"?`<button class="btn" data-confirm="${a.id}">${C.recursos.copiarMsg?`${ic("check",2)}Ela confirmou`:`${ic("wa")}Confirmar pelo WhatsApp`}</button>`:""}${a.status==="confirmado"||a.status==="aguardando"?`<button class="btn p" data-start="${a.id}">${PETSEG?"Recebi o pet":SEG==="estetica"?"Iniciar atendimento":"Abrir comanda"}</button>`:`<button class="btn p" data-pac="${p.id}">Abrir ${esc(TX.ficha)}</button>`}</div>`);
 }
 
 function novoModal(){
@@ -554,7 +557,8 @@ function vPacientes(){
   let list=MEUS.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.tel.includes(q)||(p.tutor||"").toLowerCase().includes(q));
   if(f==="pacote") list=list.filter(p=>p.pacote);
   if(f==="retorno") list=list.filter(p=>p.volta&&p.volta<=addD(TODAY,15));
-  if(f==="aniv") list=list.filter(p=>p.nasc.getMonth()===TODAY.getMonth());
+  if(C.recursos.etiquetas&&S.etq) list=list.filter(p=>etqDe(p).includes(S.etq));
+  if(f==="aniv") list=list.filter(p=>!p.semNasc&&p.nasc.getMonth()===TODAY.getMonth());
   list.sort((a,b)=>b.ult.data-a.ult.data);
   const T=C.termoPaciente;
   if(S.role==="prof") return top("Meus "+T.plural.toLowerCase(), `${MEUS.length} ${T.plural.toLowerCase()} já atendid${T.genero}s por você`, "") + pacTabela(list,T,f);
@@ -564,9 +568,10 @@ function pacTabela(list,T,f){
   return `
   <div class="toolbar"><div class="search">${ic("search")}<input id="q" placeholder="${PETSEG?"Buscar pelo nome do pet ou do tutor":"Buscar por nome ou telefone"}" value="${esc(S.q)}"></div>
    <div class="chips">${[["todas",T.genero==="o"?"Todos":"Todas"],["pacote",TX.comPacote],["retorno",PETSEG?"Banho vencendo":"Retorno próximo"],["aniv","Aniversariantes"]].map(([k,l])=>`<button class="chip ${f===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div></div>
+  ${C.recursos.etiquetas?`<div class="etq-f"><span>Etiquetas</span><div class="chips">${etqTodas().map(n=>[n,etqCont(n)]).filter(x=>x[1]||x[0]===S.etq).map(([n,q])=>`<button class="chip ${S.etq===n?"on":""}" data-xfetq="${esc(n)}">${esc(n)}<span class="ac-n">${q}</span></button>`).join("")}</div>${S.etq&&C.recursos.promocoes&&S.role!=="prof"?`<button class="btn s" data-xnova="livre">${ic("promo")}Criar promoção para ${esc(S.etq)}</button>`:""}</div>`:""}
   <div class="card tw"><table class="tbl"><thead><tr><th>${esc(T.singular)}</th><th class="hm">${SEG==="estetica"?"Último procedimento":"Última visita"}</th><th class="hm">${PETSEG?"Próximo banho":"Próximo retorno"}</th><th class="hm">${esc(TX.pacote)}</th><th class="r">${esc(TX.total)}</th></tr></thead><tbody>
-  ${list.slice(0,60).map(p=>{ const d=p.volta?Math.round((p.volta-TODAY)/864e5):null; return `<tr data-pac="${p.id}"><td><div style="display:flex;gap:11px;align-items:center">${avatar(p,"sm")}<div><div style="font-weight:600">${esc(p.nome)}</div><div class="muted" style="font-size:12px">${esc(subPac(p))}</div></div></div></td>
-    <td class="hm">${esc(p.ult.proc)}<div class="muted" style="font-size:12px">${fmtDL(p.ult.data)}</div></td>
+  ${list.slice(0,60).map(p=>{ const d=p.volta?Math.round((p.volta-TODAY)/864e5):null; return `<tr data-pac="${p.id}"><td><div style="display:flex;gap:11px;align-items:center">${avatar(p,"sm")}<div><div style="font-weight:600">${esc(p.nome)}</div><div class="muted" style="font-size:12px">${esc(subPac(p))}</div>${C.recursos.etiquetas?`<div class="etqs">${etqTags(p,3)}</div>`:""}</div></div></td>
+    <td class="hm">${esc(p.ult.proc)}<div class="muted" style="font-size:12px">${p.novo?"":fmtDL(p.ult.data)}</div></td>
     <td class="hm">${d==null?'<span class="muted">—</span>':`<span class="tag ${d<0?"wn":d<=15?"pr":""}">${d<0?`atrasado ${-d}d`:fmtD(p.volta)}</span>`}</td>
     <td class="hm">${p.pacote?`<div style="font-size:12.5px">${esc(p.pacote.proc)}</div><div class="prog" style="width:110px"><span style="width:${p.pacote.usadas/p.pacote.total*100}%"></span></div>`:'<span class="muted">—</span>'}</td>
     <td class="r num" style="font-weight:600">${brl0(p.ticket)}</td></tr>`; }).join("")}
@@ -578,12 +583,13 @@ function vPaciente(){
   const tabs=[["resumo","Resumo"],["anamnese",TX.anamnese],...(C.recursos.vacinas?[["vacinas","Vacinas"]]:[]),["prontuario",TX.pront],...(C.recursos.mapaFacial?[["mapa","Mapa facial"]]:[]),...(C.recursos.mapaCorporal?[["medidas","Medidas"]]:[]),["fotos",TX.fotos],...(C.recursos.termos?[["termos","Termos"]]:[]),...(S.role==="prof"?[]:[["fin","Financeiro"]])];
   const idade = TODAY.getFullYear()-p.nasc.getFullYear();
   const T = {resumo:pResumo, anamnese:pAnamnese, vacinas:pVacinas, prontuario:pPront, mapa:pMapa, medidas:pMedidas, fotos:pFotos, termos:pTermos, fin:pFin}[S.pacTab] || pResumo;
+  const vazia=p.novo&&({resumo:"Nenhum atendimento ainda. Agende o primeiro horário.",anamnese:"A anamnese ainda não foi preenchida."}[S.pacTab]||"Nada registrado ainda.");
   return `<button class="btn g s" data-v="${S.role==="prof"&&S.voltar==="minha"?"minha":"pacientes"}" style="margin:-6px 0 12px -10px">${ic("left")}${S.role==="prof"&&S.voltar==="minha"?"Minha agenda":esc(S.role==="prof"?"Meus "+C.termoPaciente.plural.toLowerCase():C.termoPaciente.plural)}</button>
-  <div class="card"><div class="pf-head">${avatar(p,"lg")}<div style="flex:1;min-width:220px"><h2>${esc(p.nome)}</h2><div class="meta">${p.tutor?`<span>${esc(p.especie)} · ${esc(p.raca)}</span><span>${idade} ${idade===1?"ano":"anos"} · ${p.peso} kg · porte ${p.porte}</span><span>Tutor${NF.includes(first(p.tutor))?"a":""}: ${esc(p.tutor)} · ${esc(p.tel)}</span>`:`<span>${idade} anos</span><span>${esc(p.tel)}</span>`}<span>Desde ${fmtDL(p.desde)}</span><span>Veio pelo ${esc(p.origem)}</span></div>
-    ${p.alergia?`<div class="tag bd" style="margin-top:9px">Alergia: ${esc(p.alergia)}</div>`:""}</div>
+  <div class="card"><div class="pf-head">${avatar(p,"lg")}<div style="flex:1;min-width:220px"><h2>${esc(p.nome)}</h2><div class="meta">${p.tutor?`<span>${esc(p.especie)} · ${esc(p.raca)}</span><span>${idade} ${idade===1?"ano":"anos"} · ${p.peso} kg · porte ${p.porte}</span><span>Tutor${NF.includes(first(p.tutor))?"a":""}: ${esc(p.tutor)} · ${esc(p.tel)}</span>`:`${p.semNasc?"":`<span>${idade} anos</span>`}<span>${esc(p.tel)}</span>`}<span>Desde ${fmtDL(p.desde)}</span><span>Veio pelo ${esc(p.origem)}</span></div>
+    ${p.alergia?`<div class="tag bd" style="margin-top:9px">Alergia: ${esc(p.alergia)}</div>`:""}${C.recursos.etiquetas?`<div class="etqs" style="margin-top:10px">${etqTags(p)}<button class="lk" data-xedetq="${p.id}">${etqDe(p).length?"Editar etiquetas":"Adicionar etiquetas"}</button></div>`:""}</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-wa="contato|${p.id}">${ic("wa")}${p.tutor?"WhatsApp do tutor":"WhatsApp"}</button><button class="btn p" data-act="novo">${ic("plus",2)}Agendar</button></div></div>
    <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${S.pacTab===k?"on":""}" data-ptab="${k}">${l}</button>`).join("")}</div>
-   <div class="cb" style="padding:22px 24px">${T(p)}</div></div>`;
+   <div class="cb" style="padding:22px 24px">${vazia?`<div class="empty">${vazia}${S.pacTab==="anamnese"?`<div style="margin-top:12px"><button class="btn s" data-wa="anam|${p.id}">Enviar para preencher</button></div>`:""}</div>`:T(p)}</div></div>`;
 }
 function pResumo(p){
   const tot=p.ticket, vis=p.hist.length;
@@ -595,7 +601,7 @@ function pResumo(p){
 function pAnamnese(p){
   const r=rng(p.id+"an");
   const qa=[...C.anamnese.map(q=>[q[0], typeof q[1]==="function"?q[1](r,p):pick(q[1],r)]), ["Alergias", p.alergia||"Nenhuma informada"]];
-  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px">${SEG==="estetica"?`<span class="tag ok">${ic("check",2)} Preenchida pel${C.termoPaciente.genero} ${C.termoPaciente.singular.toLowerCase()} pelo link em ${fmtDL(p.desde)}</span><button class="btn s" data-toast="Link de anamnese enviado pelo WhatsApp">Enviar para atualizar</button>`:`<span class="tag ok">${ic("check",2)} Atualizada em ${fmtDL(p.ult.data)} por ${esc(first(p.ult.prof))}</span><button class="btn s" data-toast="Ficha aberta para edição">Editar</button>`}</div>
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:8px">${SEG==="estetica"?`<span class="tag ok">${ic("check",2)} Preenchida pel${C.termoPaciente.genero} ${C.termoPaciente.singular.toLowerCase()} pelo link em ${fmtDL(p.desde)}</span><button class="btn s" ${C.recursos.copiarMsg?`data-wa="anam|${p.id}"`:`data-toast="Link de anamnese enviado pelo WhatsApp"`}>Enviar para atualizar</button>`:`<span class="tag ok">${ic("check",2)} Atualizada em ${fmtDL(p.ult.data)} por ${esc(first(p.ult.prof))}</span><button class="btn s" data-toast="Ficha aberta para edição">Editar</button>`}</div>
    <dl class="qa">${qa.map(([q,a])=>`<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join("")}</dl>`;
 }
 function pPront(p){
@@ -651,7 +657,7 @@ function pVacinas(p){
 }
 function pTermos(p){
   const ts=p.hist.filter(h=>procByNome(h.proc).termo).slice(-5).reverse();
-  return `<div style="display:flex;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap"><span class="muted" style="font-size:13px">${PETSEG?"O tutor":(GN==="o"?"O ":"A ")+C.termoPaciente.singular.toLowerCase()} assina pelo celular, com data, hora e IP registrados.</span><button class="btn s" data-toast="Termo enviado pelo WhatsApp">${ic("sign")}Enviar termo para assinar</button></div>
+  return `<div style="display:flex;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap"><span class="muted" style="font-size:13px">${PETSEG?"O tutor":(GN==="o"?"O ":"A ")+C.termoPaciente.singular.toLowerCase()} assina pelo celular, com data, hora e IP registrados.</span><button class="btn s" ${C.recursos.copiarMsg?`data-wa="termo|${p.id}"`:`data-toast="Termo enviado pelo WhatsApp"`}>${ic("sign")}Enviar termo para assinar</button></div>
    ${(ts.length?ts:p.hist.slice(-2)).map(h=>`<div class="term"><span class="ic">${ic("doc")}</span><div style="flex:1"><div style="font-weight:600">${PETSEG?"Autorização":"Termo de consentimento"} · ${esc(h.proc)}</div><div class="muted" style="font-size:12px">Assinado em ${fmtDL(h.data)} às ${pad(between(8,18))}:${pad(between(0,59))}</div></div><span class="tag ok">${ic("check",2)}Assinado</span></div>`).join("")}
    <div class="term"><span class="ic">${ic("doc")}</span><div style="flex:1"><div style="font-weight:600">Autorização de uso de imagem</div><div class="muted" style="font-size:12px">Para postar antes e depois nas redes</div></div><span class="tag ${p.id.charCodeAt(1)%2?"ok":"wn"}">${p.id.charCodeAt(1)%2?"Autorizado":"Pendente"}</span></div>`;
 }
@@ -1105,9 +1111,12 @@ function renderLogin(){
 function modal(h,wide){ let s=$("#scrim"); if(!s){ s=document.createElement("div"); s.id="scrim"; s.className="scrim"; document.body.appendChild(s); s.addEventListener("click",e=>{ if(e.target===s) s.classList.remove("on"); }); } s.innerHTML=`<div class="mod ${wide?"wide":""}">${h}</div>`; s.classList.add("on"); }
 const closeModal=()=>$("#scrim")?.classList.remove("on");
 function toast(t){ let el=$("#toast"); if(!el){ el=document.createElement("div"); el.id="toast"; el.className="toast"; document.body.appendChild(el); } el.textContent=t; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),2300); }
-function waModal(kind,pid){
+function waTxt(kind,pid){
   const p=pacById(pid); const nm=quem(p);
-  const txt = kind==="aniv" ? (p.tutor ? `Oi, ${nm}! Hoje é aniversário d${p.sx} ${p.nome} e a gente não podia deixar passar. Tem um presente esperando aqui: ${C.presenteAniv||"um petisco e 10% no próximo banho"}.` : `Feliz aniversário, ${nm}! Toda a equipe da ${C.nome} deseja um ano lindo para você. Preparamos um presente: ${C.presenteAniv||"10% de desconto no seu próximo procedimento este mês"}.`)
+  if(kind.startsWith("promo-")) return ((PROMO.find(x=>x.id===kind.slice(6))||{}).msg||"").replace(/\{nome\}/g,nm);
+  if(kind==="anam") return `Oi, ${nm}! Aqui é da ${C.nome}. Pode ${p.novo?"preencher":"atualizar"} a sua ficha de anamnese antes do atendimento? É rapidinho, pelo celular: [link da ficha]`;
+  if(kind==="termo") return `Oi, ${nm}! Aqui é da ${C.nome}. Segue o termo de consentimento do seu procedimento para ler e assinar pelo celular: [link do termo]`;
+  return kind==="aniv" ? (p.tutor ? `Oi, ${nm}! Hoje é aniversário d${p.sx} ${p.nome} e a gente não podia deixar passar. Tem um presente esperando aqui: ${C.presenteAniv||"um petisco e 10% no próximo banho"}.` : `Feliz aniversário, ${nm}! Toda a equipe da ${C.nome} deseja um ano lindo para você. Preparamos um presente: ${C.presenteAniv||"10% de desconto no seu próximo procedimento este mês"}.`)
     : kind==="retorno" ? (p.tutor ? `Oi, ${nm}! Já faz ${Math.max(7,Math.round((TODAY-p.ult.data)/864e5))} dias do último ${p.ult.proc.toLowerCase()}${doPet(p)}. Quer que eu reserve um horário essa semana?${C.recursos.taxi?" Se precisar, a gente busca de táxi dog.":""}` : SEG==="estetica" ? `Oi, ${nm}! Tudo bem? Já está chegando a hora do retorno do seu ${p.ult.proc} (feito em ${fmtD(p.ult.data)}). Quer que eu reserve um horário para você esta semana?` : `Fala, ${nm}! Já faz ${Math.round((TODAY-p.ult.data)/864e5)} dias do seu último ${p.ult.proc.toLowerCase()} aqui na ${C.nome}. Bora deixar na régua? Tenho horário essa semana.`)
     : kind.startsWith("ac-deb") ? (()=>{ const r=FIN.receber[Number(kind.slice(6))]||{}; const d=r.venc?dd(r.venc):0;
         return d<0 ? `Oi, ${nm}! Tudo bem? Aqui é da ${C.nome}. Passando para lembrar do pagamento do seu ${String(r.desc||"").split(" · ")[0]} (${String(r.desc||"parcela").split(" · ").pop()}), no valor de ${brl(r.valor||0)}, que venceu em ${fmtD(r.venc)}. Se já pagou, pode desconsiderar e me mandar o comprovante. 💛 Se preferir, te passo a chave Pix por aqui: ${C.pix||"pix@clinica.com.br"}.`
@@ -1120,8 +1129,200 @@ function waModal(kind,pid){
     : kind==="ac-aniv" ? `Feliz aniversário, ${nm}! 🎉 Toda a equipe da ${C.nome} deseja um ano lindo. Seu presente: ${C.presenteAniv||"10% no próximo procedimento este mês"}.`
     : kind==="vacina" ? `Oi, ${nm}! Passando para lembrar que a carteirinha d${p.sx} ${p.nome} tem vacina vencendo. Quer agendar a aplicação aqui na ${C.nome}? Dá para aproveitar e fazer o banho no mesmo dia.`
     : `Oi, ${nm}! Aqui é da ${C.nome}.`;
-  modal(`<div class="mod-h"><div><h3>Mensagem para ${esc(nm)}</h3><div class="muted" style="margin-top:4px">${esc(p.tel)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble" contenteditable="true">${esc(txt)}</div></div><div class="muted" style="font-size:12px;margin-top:8px">Dá para editar o texto antes de enviar.</div></div><div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-sent="${esc(kind)}|${esc(pid)}">${ic("wa")}Enviar no WhatsApp</button></div>`);
 }
+function waModal(kind,pid){
+  const p=pacById(pid); const nm=quem(p); const txt=waTxt(kind,pid);
+  modal(`<div class="mod-h"><div><h3>Mensagem para ${esc(nm)}</h3><div class="muted" style="margin-top:4px">${esc(p.tel)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble" contenteditable="true">${esc(txt)}</div></div><div class="muted" style="font-size:12px;margin-top:8px">Dá para editar o texto antes de enviar.</div></div><div class="mod-f">${C.recursos.copiarMsg?btnsMsg(kind,pid):`<button class="btn" data-close>Cancelar</button><button class="btn p" data-sent="${esc(kind)}|${esc(pid)}">${ic("wa")}Enviar no WhatsApp</button>`}</div>`);
+}
+
+/* ---------- COPIAR MENSAGEM (C.recursos.copiarMsg) ----------
+   No computador a recepção copia e cola no WhatsApp Web que já está aberto; no celular, abre direto. */
+const CELULAR = (()=>{ try{ return matchMedia("(pointer:coarse)").matches; }catch(e){ return false; } })();
+async function copiar(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }catch(e){}
+  const a=document.createElement("textarea"); a.value=txt; a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(e){} a.remove(); return ok;
+}
+// pacientes de demonstração têm telefone fictício: o WhatsApp abre sem número. Quem foi cadastrada aqui abre na conversa certa.
+const waAbrir = (p,txt) => window.open(p&&p.novo ? waLink(p.tel,txt) : "https://wa.me/?text="+encodeURIComponent(txt), "_blank", "noopener");
+const btnsMsg = (kind,pid) => { const cp=`<button class="btn ${CELULAR?"":"p"}" data-xcopy="${esc(kind)}|${esc(pid)}">${ic("copy")}Copiar mensagem</button>`, wa=`<button class="btn wa" data-sent="${esc(kind)}|${esc(pid)}">${ic("wa")}Enviar pelo WhatsApp</button>`; return CELULAR?wa+cp:cp+wa; };
+function falado(kind,pid){
+  if(kind.startsWith("ac-")){ acFeitos[pid+"|"+kind.slice(3)]=true; acSalvar(); return " · marcado como falado"; }
+  if(kind.startsWith("promo-")){ const pr=PROMO.find(x=>x.id===kind.slice(6)); if(pr){ pr.env[pid]=iso(TODAY); promoSalvar(); return " · marcada como enviada"; } }
+  return "";
+}
+async function copiarMsg(kind,pid){
+  const aberto=$("#scrim.on .bubble"); const txt=(aberto?aberto.innerText:waTxt(kind,pid)).trim();
+  if(!await copiar(txt)){ toast("Não consegui copiar. Selecione o texto e copie."); return; }
+  const m=falado(kind,pid); if(kind!=="conf") closeModal(); toast(`Mensagem para ${quem(pacById(pid))} copiada${m}`); if(m) render();
+}
+
+/* ---------- ETIQUETAS E CADASTRO DE PACIENTE (C.recursos.etiquetas) ---------- */
+const TGK="kria-etq-"+C.slug;
+const TG=(()=>{ try{ return JSON.parse(localStorage.getItem(TGK))||{}; }catch(e){ return {}; } })();
+TG.cat=TG.cat||[]; TG.pac=TG.pac||{}; TG.novos=TG.novos||[];
+const tgSalvar=()=>{ try{ localStorage.setItem(TGK,JSON.stringify(TG)); }catch(e){} };
+const ETQ0=C.etiquetas||[];
+const etqTodas=()=>[...ETQ0.map(x=>x.n),...TG.cat];
+// sem edição manual, a etiqueta vem dos procedimentos que a paciente já fez
+const etqDe=p=>TG.pac[p.id]||ETQ0.filter(x=>(x.procs||[]).some(n=>p.hist.some(h=>h.proc===n))).map(x=>x.n);
+const etqCont=n=>PAC.filter(p=>etqDe(p).includes(n)).length;
+const etqTags=(p,max=9)=>{ const L=etqDe(p); return L.slice(0,max).map(n=>`<span class="etq">${esc(n)}</span>`).join("")+(L.length>max?`<span class="etq">+${L.length-max}</span>`:""); };
+const pacNova=o=>{ const [a,m,d]=(o.nasc||"1990-01-01").split("-").map(Number); return {id:o.id, novo:true, semNasc:!o.nasc, nome:o.nome, tel:o.tel, nasc:new Date(a,m-1,d), origem:o.origem, alergia:o.alergia||"", desde:new Date(o.desde+"T12:00"), hist:[], ult:{proc:"Ainda sem atendimento",data:TODAY,prof:PROF[0].nome,valor:0}, volta:null, pacote:null, fotos:0, termos:0, cor:C.avatarCores[0], ticket:0}; };
+if(C.recursos.etiquetas) TG.novos.forEach(o=>PAC.push(pacNova(o)));
+const etqPicker=sel=>`<div class="chips" id="etqP">${etqTodas().map(n=>`<button type="button" class="chip ${sel.includes(n)?"on":""}" data-xetq="${esc(n)}" aria-pressed="${sel.includes(n)}">${esc(n)}</button>`).join("")}</div>
+  <div class="etq-nova"><input id="etqN" maxlength="28" placeholder="Criar outra etiqueta"><button type="button" class="btn s" data-xact="etqAdd">${ic("plus",2)}Adicionar</button></div>`;
+const etqMarcadas=()=>[...document.querySelectorAll("#etqP .chip.on")].map(b=>b.dataset.xetq);
+function etqAdd(){
+  const el=$("#etqN"), n=(el.value||"").trim().replace(/\s+/g," "); if(!n){ el.focus(); return; }
+  const ja=etqTodas().find(x=>x.toLowerCase()===n.toLowerCase()); const sel=etqMarcadas();
+  if(!ja){ TG.cat.push(n); tgSalvar(); } const nome=ja||n; if(!sel.includes(nome)) sel.push(nome);
+  el.closest(".etq-box").innerHTML=etqPicker(sel); $("#etqN").focus();
+}
+function pacModal(){
+  const T=C.termoPaciente;
+  modal(`<div class="mod-h"><h3>Nov${T.genero} ${esc(T.singular.toLowerCase())}</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+  <div class="mod-b"><div class="fld"><label for="npN">Nome completo</label><input id="npN" autocomplete="off"></div>
+   <div class="g2x"><div class="fld"><label for="npT">WhatsApp</label><input id="npT" inputmode="tel" placeholder="(85) 90000-0000" autocomplete="off"></div>
+   <div class="fld"><label for="npA">Aniversário</label><input id="npA" type="date" max="${iso(TODAY)}"></div>
+   <div class="fld"><label for="npO">Como chegou</label><select id="npO">${["Instagram","Anúncio","Google","Indicação","WhatsApp"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+   <div class="fld"><label for="npL">Alergias</label><input id="npL" placeholder="Nenhuma"></div></div>
+   <div class="etq-t">Etiquetas</div><div class="etq-s">Marque o que ela faz ou tem interesse em fazer. É por aqui que as promoções chegam às pessoas certas.</div>
+   <div class="etq-box">${etqPicker([])}</div></div>
+  <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-xact="pacSalvar">Cadastrar</button></div>`);
+  $("#npN").focus();
+}
+function pacSalvar(){
+  const nome=$("#npN").value.trim().replace(/\s+/g," "); let tel=$("#npT").value.replace(/\D/g,""); if(tel.length>11&&tel.startsWith("55")) tel=tel.slice(2);
+  if(nome.length<3){ toast("Informe o nome"); $("#npN").focus(); return; }
+  if(tel.length<10||tel.length>11){ toast("Informe o WhatsApp com DDD"); $("#npT").focus(); return; }
+  if(PAC.some(p=>p.novo&&p.tel.replace(/\D/g,"")===tel)){ toast("Já existe um cadastro com esse WhatsApp"); return; }
+  const o={id:"pn"+Date.now(), nome, tel:`(${tel.slice(0,2)}) ${tel.slice(2,-4)}-${tel.slice(-4)}`, nasc:$("#npA").value, origem:$("#npO").value, alergia:$("#npL").value.trim(), desde:iso(TODAY)};
+  TG.novos.push(o); TG.pac[o.id]=etqMarcadas(); tgSalvar(); PAC.push(pacNova(o));
+  closeModal(); S.voltar=S.view; S.pac=o.id; S.pacTab="resumo"; S.view="paciente"; render(); window.scrollTo(0,0); toast(`${first(nome)} foi cadastrada`);
+}
+function etqModal(pid){
+  const p=pacById(pid);
+  modal(`<div class="mod-h"><div><h3>Etiquetas</h3><div class="muted" style="margin-top:4px">${esc(p.nome)}</div></div><button class="x" data-close aria-label="Fechar">×</button></div><div class="mod-b"><div class="etq-box">${etqPicker(etqDe(p))}</div></div>
+  <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-xact="etqSalvar" data-id="${p.id}">Salvar</button></div>`);
+}
+
+/* ---------- PROMOÇÕES (C.recursos.promocoes) ---------- */
+const brlC=n=>n%1?brl(n):brl0(n);
+const domingoN=(a,m,n)=>{ const d=new Date(a,m,1); return new Date(a,m,1+(7-d.getDay())%7+(n-1)*7); };
+const pascoa=Y=>{ const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=b>>2,e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114; return new Date(Y,Math.floor(x/31)-1,x%31+1); };
+const TEMAS=[
+  {k:"anonovo", n:"Ano Novo", e:"✨", d:Y=>new Date(Y,0,1), ini:0, fim:14, t:"Ano novo começando, e a gente quer você se sentindo linda."},
+  {k:"carnaval", n:"Carnaval", e:"🎉", d:Y=>addD(pascoa(Y),-47), ini:-21, t:"O Carnaval está chegando, e dá tempo de se cuidar antes da folia."},
+  {k:"mulher", n:"Dia da Mulher", e:"🌷", d:Y=>new Date(Y,2,8), ini:-7, fim:7, t:"No mês da mulher, o presente é para você."},
+  {k:"maes", n:"Dia das Mães", e:"💐", d:Y=>domingoN(Y,4,2), ini:-14, t:"O Dia das Mães está chegando. Para se presentear ou presentear a sua mãe."},
+  {k:"namorados", n:"Dia dos Namorados", e:"❤️", d:Y=>new Date(Y,5,12), ini:-12, t:"O Dia dos Namorados está chegando, e preparamos um mimo especial."},
+  {k:"pais", n:"Dia dos Pais", e:"👔", d:Y=>domingoN(Y,7,2), ini:-12, t:"O Dia dos Pais está chegando. Que tal presentear quem cuida de você?"},
+  {k:"cliente", n:"Dia do Cliente", e:"🎁", d:Y=>new Date(Y,8,15), ini:-3, fim:3, t:"É semana do cliente, e o presente é nosso para você."},
+  {k:"rosa", n:"Outubro Rosa", e:"🎀", d:Y=>new Date(Y,9,1), ini:0, fim:30, t:"Outubro Rosa é mês de se cuidar por inteiro."},
+  {k:"black", n:"Black Friday", e:"🖤", d:Y=>addD(new Date(Y,10,1),(11-new Date(Y,10,1).getDay())%7+22), ini:-4, fim:1, t:"A nossa Black Friday começou."},
+  {k:"natal", n:"Natal", e:"🎄", d:Y=>new Date(Y,11,25), ini:-20, fim:-1, t:"O Natal está chegando, e separamos um presente para você."},
+];
+const TEMA0={k:"livre", n:"Outra data", e:"💛", t:"Preparamos uma condição especial para você."};
+const temaDe=k=>TEMAS.find(x=>x.k===k)||TEMA0;
+const temaPer=t=>{ if(!t.d) return [TODAY,addD(TODAY,15)]; let d=t.d(TODAY.getFullYear()); if(addD(d,t.fim||0)<TODAY) d=t.d(TODAY.getFullYear()+1); const i=addD(d,t.ini||0); return [i<TODAY?TODAY:i, addD(d,t.fim||0), d]; };
+const PMK="kria-promo-"+C.slug;
+const PROMO=(()=>{ try{ const x=JSON.parse(localStorage.getItem(PMK)); if(Array.isArray(x)) return x; }catch(e){}
+  if(!C.recursos.promocoes) return [];
+  const e=C.promoExemplo; if(!e) return []; return [Object.assign({id:"ex", tema:"livre", ini:iso(TODAY), fim:iso(addD(TODAY,20)), pub:"etq", etqs:[], fora:[], env:{}, exemplo:true}, e)]; })();
+const promoSalvar=()=>{ try{ localStorage.setItem(PMK,JSON.stringify(PROMO)); }catch(e){} };
+const pData=s=>new Date(s+"T12:00");
+const promoSit=x=>iso(TODAY)>x.fim?"enc":iso(TODAY)<x.ini?"prog":"ativa";
+const PSIT={ativa:["ok","Ativa"],prog:["pr","Programada"],enc:["","Encerrada"]};
+const pubBase=x=>x.pub==="todas"?PAC:x.pub==="aniv"?PAC.filter(p=>!p.semNasc&&p.nasc.getMonth()===TODAY.getMonth()):PAC.filter(p=>etqDe(p).some(n=>x.etqs.includes(n)));
+const pubDe=x=>pubBase(x).filter(p=>!x.fora.includes(p.id));
+const pubTxt=x=>x.pub==="todas"?"Todas as pacientes":x.pub==="aniv"?"Aniversariantes do mês":x.etqs.join(", ")||"Nenhuma etiqueta";
+const promoTxt=x=>{ const t=temaDe(x.tema), o=[x.desc, x.por?(x.de?`de ${brlC(x.de)} por ${brlC(x.por)}`:`por ${brlC(x.por)}`):""].filter(Boolean).join(", ");
+  return `Oi, {nome}! ${t.e} ${t.t}\n\n*${x.nome||"Nome da promoção"}*${o?`\n${o}`:""}${x.fim?`\nVálida até ${fmtD(pData(x.fim))}.`:""}\n\nQuer que eu reserve o seu horário?`; };
+function vPromo(){
+  if(S.promo){ const x=PROMO.find(y=>y.id===S.promo); if(x) return vPromoEnvio(x); S.promo=null; }
+  const datas=TEMAS.map(t=>({t,p:temaPer(t)})).sort((a,b)=>a.p[2]-b.p[2]).slice(0,5);
+  const ord={ativa:0,prog:1,enc:2}; const L=PROMO.slice().sort((a,b)=>ord[promoSit(a)]-ord[promoSit(b)]||a.fim.localeCompare(b.fim));
+  return top("Promoções","Crie a campanha, escolha quem recebe e envie uma a uma pelo WhatsApp",`<button class="btn p" data-xnova="livre">${ic("plus",2)}Nova promoção</button>`)+`
+  <div class="card" style="margin-bottom:18px"><div class="ch"><h3>Próximas datas</h3></div><div class="cb pm-datas">${datas.map(({t,p})=>{ const n=dd(p[2]); return `<button class="pm-data" data-xnova="${t.k}"><b>${esc(t.n)}</b><span>${fmtD(p[2])} · ${n<=0?"é agora":n===1?"amanhã":`em ${n} dias`}</span><em>Criar promoção</em></button>`; }).join("")}</div></div>
+  <div class="card"><div class="ch"><h3>Suas promoções</h3></div><div class="cb">${L.map(x=>{ const s=promoSit(x), P=pubDe(x), e=P.filter(p=>x.env[p.id]).length; return `<div class="pm-li"><div class="gr"><div class="pm-t">${esc(x.nome)} <span class="tag ${PSIT[s][0]}">${PSIT[s][1]}</span>${x.exemplo?`<span class="tag">Exemplo</span>`:""}</div>
+      <div class="pm-s">${[x.desc, x.por?(x.de?`de ${brlC(x.de)} por ${brlC(x.por)}`:brlC(x.por)):"", `${fmtD(pData(x.ini))} a ${fmtD(pData(x.fim))}`].filter(Boolean).map(esc).join(" · ")}</div><div class="pm-s">Para: ${esc(pubTxt(x))}</div></div>
+      <div class="pm-pr"><span>${e} de ${P.length} enviadas</span><div class="prog"><span style="width:${P.length?e/P.length*100:0}%"></span></div></div>
+      <div class="pm-ac"><button class="btn s" data-xedit="${x.id}">Editar</button><button class="btn s p" data-xenviar="${x.id}">${s==="enc"?"Ver envios":"Enviar"}</button></div></div>`; }).join("")||`<div class="empty">Nenhuma promoção ainda. Escolha uma data acima ou crie a sua.</div>`}</div></div>`;
+}
+function vPromoEnvio(x){
+  const P=pubDe(x), falta=P.filter(p=>!x.env[p.id]), env=P.filter(p=>x.env[p.id]), f=S.pmTab||"falta", L=f==="env"?env:falta, enc=promoSit(x)==="enc";
+  return `<button class="btn g s" data-xact="pmVoltar" style="margin:-6px 0 12px -10px">${ic("left")}Promoções</button>`+top(esc(x.nome),`${esc(pubTxt(x))} · válida até ${fmtD(pData(x.fim))}`,`<button class="btn" data-xedit="${x.id}">Editar</button>`)+`
+  <div class="pm-env"><div class="card"><div class="ch"><h3>Mensagem</h3></div><div class="cb"><div class="bubble pm-b">${esc(x.msg)}</div><p class="muted" style="font-size:12.5px;margin:10px 0 0">{nome} vira o primeiro nome de cada paciente. Para mudar só a de uma pessoa, clique em Personalizar.</p></div></div>
+  <div class="card"><div class="ch"><div class="chips">${[["falta","Falta enviar",falta.length],["env","Enviadas",env.length]].map(([k,l,n])=>`<button class="chip ${f===k?"on":""}" data-xpmtab="${k}">${l}<span class="ac-n">${n}</span></button>`).join("")}</div></div>
+   <div class="cb">${enc?`<div class="empty">Esta promoção terminou em ${fmtD(pData(x.fim))}. Para voltar a enviar, edite a data final.</div>`:""}${L.map(p=>`<div class="pm-p"><span class="click" data-pac="${p.id}" style="cursor:pointer">${avatar(p,"sm")}</span><div class="gr"><div class="pm-t">${esc(p.nome)}</div><div class="etqs">${etqTags(p,3)}</div></div>
+     <div class="pm-ac">${f==="env"?`<span class="muted" style="font-size:12.5px">${fmtD(pData(x.env[p.id]))}</span><button class="btn xs" data-xdesf="${p.id}">Desfazer</button>`:enc?"":`<button class="btn xs g" data-wa="promo-${x.id}|${p.id}">Personalizar</button>${CELULAR?"":`<button class="btn xs" data-xcopy="promo-${x.id}|${p.id}">${ic("copy")}Copiar</button>`}<button class="btn xs wa" data-xwa="promo-${x.id}|${p.id}">${ic("wa")}WhatsApp</button>`}</div></div>`).join("")||(enc?"":`<div class="empty">${f==="env"?"Nenhuma enviada ainda.":P.length?"Tudo enviado.":"Ninguém neste grupo. Edite a promoção e escolha outras etiquetas."}</div>`)}</div></div></div>`;
+}
+let PD=null;
+function promoModal(id,tema){
+  const x=id?PROMO.find(y=>y.id===id):null;
+  if(x) PD=JSON.parse(JSON.stringify(x)); else { const t=temaDe(tema), p=temaPer(t); PD={id:null, tema:t.k, nome:t.d?`Especial ${t.n}`:"", desc:"", de:0, por:0, ini:iso(p[0]), fim:iso(p[1]), pub:"todas", etqs:[], fora:[], env:{}}; if(S.etq&&S.view==="pacientes"){ PD.pub="etq"; PD.etqs=[S.etq]; } PD.msg=promoTxt(PD); }
+  PD.auto = PD.msg===promoTxt(PD);
+  const v=n=>n?String(n).replace(".",","):"";
+  modal(`<div class="mod-h"><h3>${x?"Editar promoção":"Nova promoção"}</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+  <div class="mod-b"><div class="g2x"><div class="fld"><label for="pmTema">Data</label><select id="pmTema">${[...TEMAS,TEMA0].map(t=>`<option value="${t.k}" ${t.k===PD.tema?"selected":""}>${esc(t.n)}</option>`).join("")}</select></div>
+    <div class="fld"><label for="pmNome">Nome da promoção</label><input id="pmNome" value="${esc(PD.nome)}" placeholder="Ex.: Dia de spa para a mãe"></div>
+    <div class="fld full"><label for="pmDesc">O que está incluído</label><input id="pmDesc" value="${esc(PD.desc)}" placeholder="Ex.: Limpeza de pele + massagem"></div>
+    <div class="fld"><label for="pmDe">Preço normal (R$)</label><input id="pmDe" inputmode="decimal" value="${v(PD.de)}" placeholder="Opcional"></div>
+    <div class="fld"><label for="pmPor">Preço na promoção (R$)</label><input id="pmPor" inputmode="decimal" value="${v(PD.por)}" placeholder="Opcional"></div>
+    <div class="fld"><label for="pmIni">Começa em</label><input id="pmIni" type="date" value="${PD.ini}"></div>
+    <div class="fld"><label for="pmFim">Termina em</label><input id="pmFim" type="date" value="${PD.fim}"></div></div>
+   <div class="etq-t">Quem recebe</div><div id="pmPub"></div>
+   <div class="fld" style="margin-top:16px"><label for="pmMsg">Mensagem</label><textarea id="pmMsg" rows="8">${esc(PD.msg)}</textarea><span class="muted" style="font-size:12px">{nome} vira o primeiro nome de cada paciente.</span></div></div>
+  <div class="mod-f">${x?`<button class="btn" data-xact="pmExcluir" style="margin-right:auto;color:var(--bd)">Excluir</button>`:""}<button class="btn" data-xact="pmSalvar">Salvar</button><button class="btn p" data-xact="pmSalvarEnviar">Salvar e enviar</button></div>`,true);
+  pubRender();
+}
+function pubRender(){
+  const el=$("#pmPub"); if(!el) return; const sc=$("#pmL")?.scrollTop||0; const B=pubBase(PD).slice().sort((a,b)=>a.nome.localeCompare(b.nome)), n=pubDe(PD).length;
+  el.innerHTML=`<div class="chips">${[["todas",`Todas (${PAC.length})`],["etq","Por etiqueta"],["aniv","Aniversariantes do mês"]].map(([k,l])=>`<button type="button" class="chip ${PD.pub===k?"on":""}" data-xpub="${k}">${l}</button>`).join("")}</div>
+   ${PD.pub==="etq"?`<div class="chips pm-etq">${etqTodas().map(t=>`<button type="button" class="chip ${PD.etqs.includes(t)?"on":""}" data-xpetq="${esc(t)}">${esc(t)}<span class="ac-n">${etqCont(t)}</span></button>`).join("")}</div>`:""}
+   <div class="pm-sel"><b>${n===1?"1 paciente vai receber":`${n} pacientes vão receber`}</b>${B.length?`<button type="button" class="lk" data-xact="pmTodas">${n===B.length?"Desmarcar todas":"Marcar todas"}</button>`:""}</div>
+   ${B.length?`<div class="pm-l" id="pmL">${B.map(p=>`<label><input type="checkbox" data-xfora="${p.id}" ${PD.fora.includes(p.id)?"":"checked"}><span>${esc(p.nome)}</span></label>`).join("")}</div>`:`<div class="muted" style="font-size:13px">${PD.pub==="etq"&&!PD.etqs.length?"Escolha uma ou mais etiquetas.":"Ninguém neste grupo ainda."}</div>`}`;
+  const l=$("#pmL"); if(l) l.scrollTop=sc;
+}
+const numBR=s=>{ const t=String(s).replace(/[^\d.,]/g,""); return Number(t.includes(",")?t.replace(/\./g,"").replace(",","."):t.replace(/\.(?=\d{3}\b)/g,""))||0; };
+function pmLer(){ PD.nome=$("#pmNome").value.trim(); PD.desc=$("#pmDesc").value.trim(); PD.de=numBR($("#pmDe").value); PD.por=numBR($("#pmPor").value); PD.ini=$("#pmIni").value; PD.fim=$("#pmFim").value; if(PD.auto) $("#pmMsg").value=promoTxt(PD); PD.msg=$("#pmMsg").value; }
+function pmSalvar(enviar){
+  pmLer();
+  if(!PD.nome){ toast("Dê um nome para a promoção"); $("#pmNome").focus(); return; }
+  if(!PD.ini||!PD.fim||PD.fim<PD.ini){ toast("Confira as datas de início e fim"); return; }
+  if(!PD.msg.trim()){ toast("Escreva a mensagem"); $("#pmMsg").focus(); return; }
+  if(!pubDe(PD).length){ toast("Escolha quem vai receber"); return; }
+  const novo=!PD.id; if(novo) PD.id="pm"+Date.now(); delete PD.auto; const i=PROMO.findIndex(y=>y.id===PD.id); if(i<0) PROMO.push(PD); else { delete PD.exemplo; PROMO[i]=PD; }
+  promoSalvar(); closeModal(); if(enviar){ S.promo=PD.id; S.pmTab="falta"; } S.view="promo"; render(); window.scrollTo(0,0); toast(novo?"Promoção criada":"Promoção salva");
+}
+document.addEventListener("click", e=>{
+  const t=e.target.closest("[data-xcopy],[data-xwa],[data-xetq],[data-xedetq],[data-xfetq],[data-xnova],[data-xedit],[data-xenviar],[data-xpmtab],[data-xdesf],[data-xpub],[data-xpetq],[data-xact]"); if(!t) return; const d=t.dataset;
+  if(d.xcopy){ const [k,id]=d.xcopy.split("|"); copiarMsg(k,id); return; }
+  if(d.xwa){ const [k,id]=d.xwa.split("|"); const aberto=$("#scrim.on .bubble"); waAbrir(pacById(id),(aberto?aberto.innerText:waTxt(k,id)).trim()); const m=falado(k,id); toast("WhatsApp aberto com a mensagem"+m); if(m) render(); return; }
+  if(d.xetq){ t.classList.toggle("on"); t.setAttribute("aria-pressed",t.classList.contains("on")); return; }
+  if(d.xedetq){ etqModal(d.xedetq); return; }
+  if(d.xfetq!==undefined){ S.etq=S.etq===d.xfetq?"":d.xfetq; render(); return; }
+  if(d.xnova){ promoModal(null,d.xnova); return; }
+  if(d.xedit){ promoModal(d.xedit); return; }
+  if(d.xenviar){ S.promo=d.xenviar; S.pmTab="falta"; render(); window.scrollTo(0,0); return; }
+  if(d.xpmtab){ S.pmTab=d.xpmtab; render(); return; }
+  if(d.xdesf){ const x=PROMO.find(y=>y.id===S.promo); delete x.env[d.xdesf]; promoSalvar(); render(); return; }
+  if(d.xpub){ PD.pub=d.xpub; PD.fora=[]; pubRender(); return; }
+  if(d.xpetq){ const i=PD.etqs.indexOf(d.xpetq); if(i<0) PD.etqs.push(d.xpetq); else PD.etqs.splice(i,1); pubRender(); return; }
+  const a=d.xact;
+  if(a==="etqAdd") etqAdd();
+  if(a==="pacSalvar") pacSalvar();
+  if(a==="etqSalvar"){ TG.pac[d.id]=etqMarcadas(); tgSalvar(); closeModal(); render(); toast("Etiquetas salvas"); }
+  if(a==="pmVoltar"){ S.promo=null; render(); window.scrollTo(0,0); }
+  if(a==="pmTodas"){ const B=pubBase(PD); PD.fora=pubDe(PD).length===B.length?B.map(p=>p.id):[]; pubRender(); }
+  if(a==="pmSalvar") pmSalvar(false);
+  if(a==="pmSalvarEnviar") pmSalvar(true);
+  if(a==="pmExcluir"){ if(t.dataset.ok){ const i=PROMO.findIndex(y=>y.id===PD.id); PROMO.splice(i,1); promoSalvar(); S.promo=null; closeModal(); render(); toast("Promoção excluída"); } else { t.dataset.ok="1"; t.textContent="Confirmar exclusão"; } }
+});
+document.addEventListener("change", e=>{ const f=e.target.dataset&&e.target.dataset.xfora; if(f){ if(e.target.checked) PD.fora=PD.fora.filter(x=>x!==f); else PD.fora.push(f); pubRender(); return; }
+  if(e.target.id==="pmTema"){ const t=temaDe(e.target.value), p=temaPer(t), ant=temaDe(PD.tema); PD.tema=t.k; $("#pmIni").value=iso(p[0]); $("#pmFim").value=iso(p[1]); const n=$("#pmNome"); if(!n.value.trim()||n.value===`Especial ${ant.n}`) n.value=t.d?`Especial ${t.n}`:""; pmLer(); } });
+document.addEventListener("input", e=>{ const id=e.target.id; if(id==="pmMsg"){ PD.auto=false; return; } if(["pmNome","pmDesc","pmDe","pmPor","pmIni","pmFim"].includes(id)) pmLer(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Enter"&&e.target.id==="etqN"){ e.preventDefault(); etqAdd(); } });
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e=>{
@@ -1136,7 +1337,7 @@ document.addEventListener("click", e=>{
   if(d.prem){ const [t,i]=d.prem.split("|"); const x=preDraft()[t][Number(i)]; if(x._novo||!x._orig) preDraft()[t].splice(Number(i),1); else x.off=!x.off; render(); return; }
   if(d.padd){ const D=preDraft(); if(d.padd==="serv") D.serv.push({nome:"", cat:C.categorias[0].k, preco:"", dur:30, retorno:"", _novo:true}); else D.loja.push({nome:"", desc:"", preco:"", est:0, _novo:true}); render(); requestAnimationFrame(()=>{ const ins=document.querySelectorAll(`[data-pe^="${d.padd}|"][data-pe$="|nome"]`); ins[ins.length-1]?.focus(); }); return; }
   if(d.pe) return;
-  if(d.v){ closeModal(); if(d.v!=="paciente") S.voltar=S.view; S.view=d.v; if(d.v!=="online") S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); return; }
+  if(d.v){ closeModal(); S.promo=null; if(d.v!=="paciente") S.voltar=S.view; S.view=d.v; if(d.v!=="online") S.book={svc:null,dia:0,hora:null,ok:false}; render(); window.scrollTo(0,0); return; }
   if(d.ap){ apModal(d.ap); return; }
   if(d.pac){ closeModal(); S.voltar=S.view; S.pac=d.pac; S.pacTab="resumo"; S.view="paciente"; render(); window.scrollTo(0,0); return; }
   if(d.dia!==undefined){ const n=Number(d.dia); S.dia = n===0? new Date(TODAY) : addD(S.dia,n); render(); return; }
@@ -1144,6 +1345,7 @@ document.addEventListener("click", e=>{
   if(d.ptab){ S.pacTab=d.ptab; render(); return; }
   if(d.wa){ const [k,id]=d.wa.split("|"); waModal(k,id); return; }
   if(d.toast){ toast(d.toast); return; }
+  if(d.sent!==undefined && C.recursos.copiarMsg){ const [k,id]=d.sent.split("|"); waAbrir(pacById(id),($("#scrim .bubble")?.innerText||"").trim()); const m=falado(k,id); if(k!=="conf") closeModal(); toast("WhatsApp aberto com a mensagem"+m); if(m) render(); return; }
   if(d.sent!==undefined){ const txt=($("#scrim .bubble")?.innerText||"").trim(); const [k,id]=String(d.sent).split("|");
     if(ACOMP && txt){ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener"); }
     if(k&&k.startsWith("ac-")){ acFeitos[id+"|"+k.slice(3)]=true; acSalvar(); }
@@ -1155,7 +1357,7 @@ document.addEventListener("click", e=>{
   if(d.acpago){ if(acFeitos[d.acpago]==="pago") delete acFeitos[d.acpago]; else acFeitos[d.acpago]="pago"; acSalvar(); toast(acFeitos[d.acpago]?"Pagamento registrado":"Desfeito"); render(); return; }
   if(d.acok){ if(acFeitos[d.acok]) delete acFeitos[d.acok]; else acFeitos[d.acok]=true; acSalvar(); render(); return; }
   if(d.actTab){ S.acTab=d.actTab; render(); return; }
-  if(d.confirm){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.confirm); a.status="confirmado"; closeModal(); toast("Confirmação enviada e horário confirmado"); render(); return; }
+  if(d.confirm){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.confirm); a.status="confirmado"; closeModal(); toast(C.recursos.copiarMsg?"Horário confirmado":"Confirmação enviada e horário confirmado"); render(); return; }
   if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; closeModal(); S.voltar=S.view; S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
   if(d.msg!==undefined){ const m=C.mensagens[Number(d.msg)]; modal(`<div class="mod-h"><div><h3>${esc(m.t)}</h3><div class="muted" style="margin-top:4px">${esc(m.q)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble">${esc(m.txt.replace("{nome}",C.nomeExemplo||"Mariana").replace("{clinica}",C.nome).replace("{pet}","Thor"))}</div></div></div><div class="mod-f"><button class="btn" data-close>Fechar</button></div>`); return; }
   if(d.book){ const [k,v]=d.book.split("|"); const b=S.book;
@@ -1167,7 +1369,7 @@ document.addEventListener("click", e=>{
   if(a==="preSalvar") preSalvar();
   if(a==="preReset"){ try{ localStorage.removeItem(PREK); sessionStorage.setItem("kria-v-"+C.slug,"precos"); sessionStorage.setItem("kria-toast-"+C.slug,"Preços originais restaurados"); }catch(e){} location.reload(); }
   if(a==="novo") novoModal();
-  if(a==="novaPac") toast("Cadastro aberto · o link da anamnese vai junto pelo WhatsApp");
+  if(a==="novaPac") C.recursos.etiquetas ? pacModal() : toast("Cadastro aberto · o link da anamnese vai junto pelo WhatsApp");
   if(a==="salvarAg"){ const pid=$("#nPac").value, pn=$("#nProc").value, pr=$("#nProf").value, dia=$("#nDia").value, [hh,mm]=$("#nHora").value.split(":").map(Number);
     const dd=new Date(dia+"T12:00"); const list=diaAgenda(dd); const p=procByNome(pn); const ini=hh*60+mm;
     list.push({id:"n"+Date.now(), dia, ini, fim:ini+p.dur, prof:pr, proc:pn, pac:pid, sala:C.salas?C.salas[0]:"", valor:precoDe(p,pacById(pid)), origem:"Recepção", status:"aguardando"}); list.sort((x,y)=>x.ini-y.ini);
