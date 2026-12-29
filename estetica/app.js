@@ -325,6 +325,37 @@ const FIN = (function(){
 
 /* estoque */
 const EST = C.estoque.map(e=>({...e, validade:addD(TODAY,e.vence)}));
+/* Correções de estoque feitas na tela (protótipo: ficam salvas neste navegador). */
+const ESK="kria-estq-"+C.slug;
+const ESTED = (()=>{ try{ return JSON.parse(localStorage.getItem(ESK)||"{}"); }catch(e){ return {}; } })();
+ESTED.itens=ESTED.itens||{}; ESTED.log=ESTED.log||[];
+EST.forEach((e,i)=>{ e._i=i; const o=ESTED.itens[i]; if(!o) return; ["qtd","min","lote","custo"].forEach(k=>{ if(o[k]!=null) e[k]=o[k]; }); if(o.validade){ e.validade=new Date(o.validade+"T12:00:00"); e.vence=Math.round((e.validade-TODAY)/864e5); } });
+const estSalvar=()=>{ try{ localStorage.setItem(ESK, JSON.stringify(ESTED)); }catch(e){} };
+const isoD = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function estModal(i){
+  const e=EST[i]; const gest=S.role==="gestor";
+  modal(`<div class="mod-h"><div><h3>Editar produto</h3><div class="muted" style="margin-top:4px">${esc(e.item)}${e.cat?` · ${esc(e.cat)}`:""}</div></div><button class="x" data-close>×</button></div>
+  <div class="mod-b"><div class="est-ed">
+    <div class="f full"><label>Quantidade em estoque</label><div class="est-step"><button class="btn" data-estq="-1" type="button">−</button><input id="eQ" inputmode="numeric" value="${e.qtd}"><span class="muted">${esc(e.unid)}</span><button class="btn" data-estq="1" type="button">+</button></div><span class="muted" style="font-size:12px">Era ${e.qtd} ${esc(e.unid)} antes desta correção.</span></div>
+    <div class="f"><label>Estoque mínimo</label><input id="eM" inputmode="numeric" value="${e.min}"></div>
+    <div class="f"><label>Lote</label><input id="eL" value="${esc(e.lote||"")}"></div>
+    <div class="f"><label>Validade</label><input id="eV" type="date" value="${isoD(e.validade)}"></div>
+    ${gest?`<div class="f"><label>Custo por ${esc(e.unid)} (R$)</label><input id="eC" inputmode="decimal" value="${String(e.custo).replace(".",",")}"></div>`:""}
+    <div class="f full"><label>Motivo da correção</label><select id="eR"><option>Contagem lançada errada</option><option>Uso não lançado no prontuário</option><option>Perda, quebra ou vencimento</option><option>Entrada não registrada</option><option>Outro</option></select></div>
+  </div><div class="muted" style="font-size:12px;margin-top:10px">Toda correção fica registrada com quem fez, quando e o motivo.</div></div>
+  <div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-estsave="${i}">Salvar correção</button></div>`);
+}
+function estSalvarModal(i){
+  const e=EST[i]; const n=v=>Number(String(v||"").replace(/\./g,"").replace(",","."));
+  const q=Math.max(0,Math.round(n($("#eQ").value))), m=Math.max(0,Math.round(n($("#eM").value))), l=$("#eL").value.trim(), v=$("#eV").value, c=$("#eC")?n($("#eC").value):e.custo;
+  if(!Number.isFinite(q)||!Number.isFinite(m)) return toast("Confira os números");
+  const mud=[]; if(q!==e.qtd) mud.push(`quantidade ${e.qtd} → ${q}`); if(m!==e.min) mud.push(`mínimo ${e.min} → ${m}`); if(l!==(e.lote||"")) mud.push(`lote ${e.lote||"—"} → ${l||"—"}`); if(v && v!==isoD(e.validade)) mud.push(`validade ${fmtD(e.validade)} → ${fmtD(new Date(v+"T12:00:00"))}`); if(Number.isFinite(c)&&c!==e.custo) mud.push(`custo ${brl(e.custo)} → ${brl(c)}`);
+  if(!mud.length){ closeModal(); return toast("Nada mudou"); }
+  e.qtd=q; e.min=m; e.lote=l; if(v){ e.validade=new Date(v+"T12:00:00"); e.vence=Math.round((e.validade-TODAY)/864e5); } if(Number.isFinite(c)) e.custo=c;
+  ESTED.itens[i]={qtd:q,min:m,lote:l,validade:isoD(e.validade),custo:e.custo};
+  ESTED.log.unshift({quando:new Date().toISOString(), quem:S.role==="gestor"?C.equipe[0].nome:"Recepção", item:e.item, mud:mud.join(" · "), motivo:$("#eR").value}); ESTED.log=ESTED.log.slice(0,30);
+  estSalvar(); closeModal(); toast("Estoque corrigido"); render();
+}
 const estSit = e => e.qtd<=e.min ? "bd" : (e.vence<=45 ? "wn" : "ok");
 
 /* leads */
@@ -839,9 +870,11 @@ function vEstoque(){
   const crit=EST.filter(e=>estSit(e)==="bd").length, ven=EST.filter(e=>e.vence<=45).length;
   return top("Estoque", TX.estSub, `<button class="btn p" data-toast="Entrada de nota aberta">${ic("plus",2)}Entrada de produto</button>`) + `
   <div class="g4"><div class="card kpi"><div class="l">Itens</div><div class="v num">${EST.length}</div><div class="d">${EST.reduce((a,e)=>a+e.qtd,0)} unidades</div></div><div class="card kpi"><div class="l">Valor em estoque</div><div class="v num">${brl0(EST.reduce((a,e)=>a+e.qtd*e.custo,0))}</div><div class="d">pelo preço de compra</div></div><div class="card kpi"><div class="l">Abaixo do mínimo</div><div class="v num" style="color:${crit?"var(--bd)":"inherit"}">${crit}</div><div class="d">repor esta semana</div></div><div class="card kpi"><div class="l">Vencendo em 45 dias</div><div class="v num" style="color:${ven?"var(--wn)":"inherit"}">${ven}</div><div class="d">usar primeiro</div></div></div>
-  <div class="card tw"><table class="tbl"><thead><tr><th>Produto</th><th class="hm">Lote</th><th>Validade</th><th class="r">Quantidade</th><th class="hm r">Custo</th></tr></thead><tbody>
-  ${EST.slice().sort((a,b)=>({bd:0,wn:1,ok:2}[estSit(a)]-{bd:0,wn:1,ok:2}[estSit(b)])).map(e=>`<tr style="cursor:default"><td><div style="font-weight:600">${esc(e.item)}</div><div class="muted" style="font-size:12px">${esc(e.cat||"")}</div></td><td class="hm num">${esc(e.lote)}</td><td><span class="tag ${e.vence<=45?"wn":""}">${fmtDL(e.validade)}</span></td><td class="r"><span class="tag ${e.qtd<=e.min?"bd":"ok"}">${e.qtd} ${esc(e.unid)}</span><div class="muted" style="font-size:11px;margin-top:3px">mínimo ${e.min}</div></td><td class="hm r num">${brl(e.custo)}</td></tr>`).join("")}
-  </tbody></table></div>`;
+  <div class="card tw"><table class="tbl"><thead><tr><th>Produto</th><th class="hm">Lote</th><th>Validade</th><th class="r">Quantidade</th><th class="hm r">Custo</th><th class="r"></th></tr></thead><tbody>
+  ${EST.slice().sort((a,b)=>({bd:0,wn:1,ok:2}[estSit(a)]-{bd:0,wn:1,ok:2}[estSit(b)])).map(e=>`<tr data-ested="${e._i}" style="cursor:pointer" title="Toque para corrigir"><td><div style="font-weight:600">${esc(e.item)}</div><div class="muted" style="font-size:12px">${esc(e.cat||"")}</div></td><td class="hm num">${esc(e.lote)}</td><td><span class="tag ${e.vence<=45?"wn":""}">${fmtDL(e.validade)}</span></td><td class="r"><span class="tag ${e.qtd<=e.min?"bd":"ok"}">${e.qtd} ${esc(e.unid)}</span><div class="muted" style="font-size:11px;margin-top:3px">mínimo ${e.min}</div></td><td class="hm r num">${brl(e.custo)}</td><td class="r"><button class="btn xs" data-ested="${e._i}">${ic("doc")}<span class="hm">Editar</span></button></td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="muted" style="font-size:12.5px;margin:10px 2px 0">Lançou algo errado? Toque no produto para corrigir quantidade, mínimo, lote ou validade.</div>
+  ${ESTED.log.length?`<div class="card" style="margin-top:16px"><div class="ch"><h3>Correções recentes</h3><span class="muted" style="font-size:12.5px">${ESTED.log.length} registro${ESTED.log.length>1?"s":""}</span></div><div class="cb">${ESTED.log.slice(0,8).map(x=>`<div class="li"><div class="gr"><div class="t">${esc(x.item)}</div><div class="s">${esc(x.mud)} · ${esc(x.motivo)}</div></div><div style="text-align:right;font-size:12px" class="muted">${esc(x.quem)}<br>${esc(fmtD(new Date(x.quando)))} ${new Date(x.quando).toTimeString().slice(0,5)}</div></div>`).join("")}</div></div>`:""}`;
 }
 
 /* ---------- LOJA (produtos para revenda) ---------- */
@@ -1086,7 +1119,7 @@ function waModal(kind,pid){
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e=>{
-  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-acpago],[data-act-tab]");
+  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-acpago],[data-act-tab],[data-ested],[data-estsave],[data-estq]");
   if(!t) return;
   const d=t.dataset;
   if(d.close!==undefined){ closeModal(); return; }
@@ -1109,6 +1142,9 @@ document.addEventListener("click", e=>{
     if(ACOMP && txt){ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener"); }
     if(k&&k.startsWith("ac-")){ acFeitos[id+"|"+k.slice(3)]=true; acSalvar(); }
     closeModal(); toast(ACOMP?"WhatsApp aberto com a mensagem · marcado como falado":"Mensagem enviada pelo WhatsApp"); render(); return; }
+  if(d.ested!==undefined){ estModal(Number(d.ested)); return; }
+  if(d.estsave!==undefined){ estSalvarModal(Number(d.estsave)); return; }
+  if(d.estq){ const el=$("#eQ"); el.value=Math.max(0,(Number(el.value)||0)+Number(d.estq)); return; }
   if(d.acpago){ if(acFeitos[d.acpago]==="pago") delete acFeitos[d.acpago]; else acFeitos[d.acpago]="pago"; acSalvar(); toast(acFeitos[d.acpago]?"Pagamento registrado":"Desfeito"); render(); return; }
   if(d.acok){ if(acFeitos[d.acok]) delete acFeitos[d.acok]; else acFeitos[d.acok]=true; acSalvar(); render(); return; }
   if(d.actTab){ S.acTab=d.actTab; render(); return; }

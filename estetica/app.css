@@ -600,3 +600,10 @@ select.pp-in{cursor:pointer;min-width:120px}
 .prevf .pf-leg{display:flex;gap:16px;margin-top:8px;font-size:12px;color:var(--muted)}
 .prevf .pf-leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .prevf .pf-leg i.a{background:var(--primary)}.prevf .pf-leg i.b{background:color-mix(in srgb,var(--accent) 55%,transparent)}
+.est-ed{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.est-ed .f{display:flex;flex-direction:column;gap:5px}.est-ed .f.full{grid-column:1/-1}
+.est-ed label{font-size:12px;font-weight:600;color:var(--ink2)}
+.est-ed input,.est-ed select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}
+.est-step{display:flex;align-items:center;gap:8px}.est-step input{width:90px;text-align:center;font-size:18px;font-weight:600}
+.est-step .btn{width:40px;justify-content:center;font-size:18px}
+@media (max-width:760px){.est-ed{grid-template-columns:1fr}}
