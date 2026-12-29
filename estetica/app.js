@@ -168,6 +168,94 @@ const PAC = [];
   if(PETSEG) PAC.forEach(x=>{ x.ticket=Math.round(x.hist.reduce((a,h)=>a+h.valor,0)); });
 })();
 const pacById = id => PAC.find(p=>p.id===id);
+/* ---------- Acompanhamento de pacientes (C.recursos.acompanhamento) ----------
+   Junta numa fila só: pós-procedimento (1, 7 e 15 dias), retornos pela duração de cada procedimento,
+   quem sumiu e aniversários. Cada item tem prazo, prioridade e mensagem pronta para o WhatsApp. */
+const ACOMP = !!(C.recursos && C.recursos.acompanhamento);
+if(ACOMP){ (function semearRecentes(){
+  // garante pacientes com procedimento recente para o painel de pós ficar realista na demonstração
+  const r=rng(C.slug+"acomp"); const dias=[1,1,2,7,7,8,15,15,0,3]; const pagos=PROC.filter(p=>p.preco>0);
+  PAC.slice(0,dias.length).forEach((x,k)=>{ const pr=pick(pagos,r); const d=addD(TODAY,-dias[k]); if(d>=TODAY) return;
+    x.hist.push({data:d, proc:pr.nome, prof:(pr.prof&&pr.prof.length?pr.prof[0]:PROF[0].nome), valor:pr.preco}); x.ult=x.hist[x.hist.length-1];
+    x.volta = pr.retorno ? addD(d,pr.retorno) : null; x.ticket=Math.round(x.hist.reduce((a,h)=>a+h.valor,0)); });
+  // retornos: procedimentos com duração (ex.: toxina ~6 meses) feitos há quase todo o ciclo
+  const comRet=PROC.filter(p=>p.retorno>=90).sort((a,b)=>a.retorno-b.retorno);
+  [-26,-18,-9,-4,0,6,15].forEach((off,k)=>{ const x=PAC[dias.length+k]; if(!x) return; const pr=comRet[k%Math.min(2,comRet.length)]||comRet[0]; if(!pr) return;
+    const d=addD(TODAY, off-pr.retorno); x.hist=x.hist.filter(h=>h.data<d); x.hist.push({data:d, proc:pr.nome, prof:PROF[0].nome, valor:pr.preco}); x.ult=x.hist[x.hist.length-1]; x.volta=addD(d,pr.retorno); x.ticket=Math.round(x.hist.reduce((a,h)=>a+h.valor,0)); });
+})(); }
+const ACK="kria-acomp-"+C.slug;
+const acFeitos = (()=>{ try{ const o=JSON.parse(localStorage.getItem(ACK)||"{}"); return o.dia===TODAY.toDateString()?o.k:{}; }catch(e){ return {}; } })();
+const acSalvar = () => { try{ localStorage.setItem(ACK, JSON.stringify({dia:TODAY.toDateString(), k:acFeitos})); }catch(e){} };
+const dd = d => Math.round((d-TODAY)/864e5);
+const fmtDY = d => fmtD(d)+(d.getFullYear()!==TODAY.getFullYear()?"/"+String(d.getFullYear()).slice(2):"");
+function acItens(){
+  if(!ACOMP) return [];
+  const out=[];
+  PAC.forEach(p=>{
+    const u=p.ult, pu=procByNome(u.proc)||{}; const desde=-dd(u.data);
+    // pós-procedimento: 1, 7 e 15 dias
+    [[1,"pos1","Pós de 24h"],[7,"pos7","Pós de 7 dias"],[15,"pos15","Pós de 15 dias"]].forEach(([n,k,l])=>{
+      if(pu.preco>0 && desde>=n && desde<=n+2) out.push({p, k, tipo:"pos", titulo:l, motivo:`${u.proc} em ${fmtDY(u.data)}`, prazo:n-desde, urg: desde>n });
+    });
+    // retorno pela duração do procedimento
+    const volta = pu.retorno ? addD(u.data, pu.retorno) : null;
+    if(volta){ const d=dd(volta); if(d<=30 && d>=-75){ const ciclo=Math.min(1,Math.max(0,desde/pu.retorno));
+      const dur = pu.retorno>=45 ? (Math.round(pu.retorno/30)===12?"1 ano":Math.round(pu.retorno/30)+" meses") : pu.retorno+" dias";
+      out.push({p, k:"ret", tipo:"ret", titulo: d<0?"Retorno vencido":"Retorno chegando", motivo:`${u.proc} em ${fmtDY(u.data)} · efeito dura ~${dur}`, prazo:d, urg:d<=7, ciclo}); } }
+    // sumidas: sem vir há mais de 6 meses e sem retorno pela frente
+    if(desde>180 && !(volta && volta>TODAY)) out.push({p, k:"sum", tipo:"sum", titulo:"Sumida", motivo:`Última visita há ${Math.round(desde/30)} meses · ${u.proc}`, prazo:-(desde-180), urg:false});
+    // aniversário nos próximos 7 dias
+    const an=new Date(TODAY.getFullYear(), p.nasc.getMonth(), p.nasc.getDate()); const da=dd(an);
+    if(da>=0 && da<=7) out.push({p, k:"aniv", tipo:"aniv", titulo: da===0?"Aniversário hoje":"Aniversário", motivo:`${pad(p.nasc.getDate())} de ${MES[p.nasc.getMonth()]}`, prazo:da, urg:da===0});
+  });
+  out.forEach(x=>{ x.id=x.p.id+"|"+x.k; x.feito=!!acFeitos[x.id]; x.score=(x.urg?1000:0)+(x.tipo==="pos"?300:x.tipo==="ret"?200:x.tipo==="aniv"?150:50)-Math.abs(x.prazo); });
+  return out.sort((a,b)=>(a.feito-b.feito)||(b.score-a.score));
+}
+const AC_TAG = x => x.feito ? `<span class="tag ok">Falado hoje</span>` : x.tipo==="ret" ? (x.prazo<0?`<span class="tag bd">Venceu há ${-x.prazo} dias</span>`:x.prazo<=7?`<span class="tag wn">${x.prazo===0?"Vence hoje":`Vence em ${x.prazo} dias`}</span>`:`<span class="tag pr">Em ${x.prazo} dias</span>`)
+  : x.tipo==="pos" ? (x.urg?`<span class="tag bd">Atrasado ${-x.prazo}d</span>`:`<span class="tag wn">Hoje</span>`)
+  : x.tipo==="aniv" ? `<span class="tag ${x.prazo===0?"wn":"pr"}">${x.prazo===0?"Hoje":`Em ${x.prazo} dias`}</span>` : `<span class="tag">Reativar</span>`;
+const AC_ICO = {pos:"proc", ret:"agenda", sum:"pacientes", aniv:"gift"};
+function acLinha(x, compacto){
+  const p=x.p;
+  return `<div class="ac-li ${x.feito?"ac-ok":""} ${x.urg&&!x.feito?"ac-urg":""}">
+    <span class="click" data-pac="${p.id}" style="cursor:pointer">${avatar(p,"sm")}</span>
+    <div class="gr"><div class="t"><span class="click" data-pac="${p.id}" style="cursor:pointer">${esc(p.nome)}</span> <span class="ac-k ac-${x.tipo}">${ic(AC_ICO[x.tipo])}${esc(x.titulo)}</span></div>
+      <div class="s">${esc(x.motivo)}</div>
+      ${x.tipo==="ret"&&!compacto?`<div class="ac-ciclo" title="Quanto do efeito já passou"><span style="width:${Math.round(x.ciclo*100)}%"></span></div>`:""}</div>
+    <div class="ac-act">${AC_TAG(x)}<button class="btn xs wa" data-wa="ac-${x.k}|${p.id}" title="Abrir o WhatsApp com a mensagem pronta">${ic("wa")}<span class="hm">WhatsApp</span></button>${compacto?"":`<button class="btn xs" data-acok="${x.id}" title="${x.feito?"Desfazer":"Marcar como falado"}">${x.feito?"Desfazer":"✓ Falei"}</button>`}</div>
+  </div>`;
+}
+function acResumo(){
+  const L=acItens(); const ab=L.filter(x=>!x.feito);
+  return {L, urg:ab.filter(x=>x.urg).length, pos:ab.filter(x=>x.tipo==="pos").length, ret:ab.filter(x=>x.tipo==="ret").length, sum:ab.filter(x=>x.tipo==="sum").length, aniv:ab.filter(x=>x.tipo==="aniv").length, feitos:L.filter(x=>x.feito).length, hoje:ab.filter(x=>x.urg||x.tipo==="pos"||(x.tipo==="ret"&&x.prazo<=7)||(x.tipo==="aniv"&&x.prazo===0)).length};
+}
+function vAcomp(){
+  const R=acResumo(); const f=S.acTab||"hoje";
+  const filt={hoje:x=>!x.feito&&(x.urg||x.tipo==="pos"||(x.tipo==="ret"&&x.prazo<=7)||(x.tipo==="aniv"&&x.prazo===0)), urg:x=>x.urg&&!x.feito, pos:x=>x.tipo==="pos", ret:x=>x.tipo==="ret", sum:x=>x.tipo==="sum", aniv:x=>x.tipo==="aniv", feitos:x=>x.feito};
+  const list=R.L.filter(filt[f]);
+  const chips=[["hoje","Para falar hoje",R.hoje],["urg","Urgentes",R.urg],["pos","Pós-procedimento",R.pos],["ret","Retornos",R.ret],["sum","Sumidas",R.sum],["aniv","Aniversários",R.aniv],["feitos","Falados hoje",R.feitos]];
+  return top("Acompanhamento", `Quem precisa de uma mensagem hoje: pós-procedimento, retornos e reativação · ${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]}`, `<button class="btn" data-v="rel">${ic("rel")}Mensagens automáticas</button>`) + `
+  <div class="g4">
+    <div class="card kpi hl"><div class="l">Para falar hoje</div><div class="v num">${R.hoje}</div><div class="d"><b>${R.feitos}</b> já falados hoje</div></div>
+    <div class="card kpi"><div class="l">Urgentes</div><div class="v num" style="color:${R.urg?"var(--bd)":"inherit"}">${R.urg}</div><div class="d">retorno vencendo ou pós atrasado</div></div>
+    <div class="card kpi"><div class="l">Pós-procedimento</div><div class="v num">${R.pos}</div><div class="d">check-in de 24h, 7 e 15 dias</div></div>
+    <div class="card kpi"><div class="l">Retornos em 30 dias</div><div class="v num">${R.ret}</div><div class="d">pela duração de cada procedimento</div></div>
+  </div>
+  <div class="chips" style="margin:6px 0 14px">${chips.map(([k,l,n])=>`<button class="chip ${f===k?"on":""}" data-act-tab="${k}">${l}<span class="ac-n">${n}</span></button>`).join("")}</div>
+  <div class="card"><div class="cb ac-list">${list.map(x=>acLinha(x)).join("") || `<div class="empty">Nada por aqui. ${f==="hoje"?"Todas as pacientes de hoje já foram atendidas.":""}</div>`}</div></div>
+  <div class="card" style="margin-top:18px"><div class="ch"><h3>Como o sistema decide quem chamar</h3></div><div class="cb ac-regras">
+    <div><b>Pós-procedimento</b><span>Mensagem de cuidado 24 horas, 7 e 15 dias depois de cada procedimento.</span></div>
+    <div><b>Retorno</b><span>Cada procedimento tem a sua duração (toxina ~6 meses, preenchimento ~1 ano). O lembrete começa 30 dias antes e fica urgente na última semana.</span></div>
+    <div><b>Sumidas</b><span>Quem não vem há mais de 6 meses e não tem retorno marcado.</span></div>
+    <div><b>Aniversário</b><span>Parabéns com um mimo da clínica na semana do aniversário.</span></div>
+  </div></div>`;
+}
+function acCard(){
+  const R=acResumo(); const tops=R.L.filter(x=>!x.feito&&(x.urg||x.tipo==="pos")).slice(0,5);
+  return `<div class="card ac-home" style="margin-bottom:18px"><div class="ch"><h3>Acompanhamento das pacientes</h3><button class="lk" data-v="acomp">Abrir painel completo</button></div>
+    <div class="ac-mini"><div><b class="num">${R.hoje}</b><span>para falar hoje</span></div><div><b class="num" style="color:${R.urg?"var(--bd)":"inherit"}">${R.urg}</b><span>urgentes</span></div><div><b class="num">${R.pos}</b><span>pós-procedimento</span></div><div><b class="num">${R.ret}</b><span>retornos em 30 dias</span></div></div>
+    <div class="cb ac-list">${tops.map(x=>acLinha(x,true)).join("")||`<div class="empty">Ninguém urgente hoje.</div>`}</div></div>`;
+}
 const ini = n => n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const avatar = (p,cls="") => `<span class="av ${cls} ${p.tutor?"pet":""}" style="background:${p.cor}">${esc(ini(p.nome))}</span>`;
 const quem = p => first(p.tutor||p.nome);
@@ -240,9 +328,9 @@ const LEADS = (function(){ const r=rng(C.slug+"leads"); const cols={novo:[],aval
 /* ---------- estado ---------- */
 const S = { logged:false, view:"hoje", dia:new Date(TODAY), agView:"dia", q:"", filtro:"todas", pac:null, pacTab:"resumo", book:{svc:null, dia:0, hora:null, ok:false}, finTab:"visao" };
 /* ---------- perfis: gestor, recepção, profissional e cliente (pet: gestor, recepção e tutor) ---------- */
-const ROLES = PETSEG ? ["gestor","recepcao","cliente"] : ["gestor","recepcao","prof","cliente"];
+const ROLES = C.papeis || (PETSEG ? ["gestor","recepcao","cliente"] : ["gestor","recepcao","prof","cliente"]);
 const PROFL = SEG==="barbearia" ? "Barbeiro" : "Profissional";
-const ROLE_L = {gestor:"Gestor", recepcao:"Recepção", prof:PROFL, cliente:PETSEG?"Tutor":(SEG==="estetica"?"Paciente":"Cliente")};
+const ROLE_L = Object.assign({gestor:"Gestor", recepcao:"Recepção", prof:PROFL, cliente:PETSEG?"Tutor":(SEG==="estetica"?"Paciente":"Cliente")}, C.papelNomes||{});
 const ROLE_S = {gestor:"Visão completa: agenda, financeiro, equipe, comissões, preços e produtos.", recepcao:"Agenda do dia, confirmações, chegadas, cadastro e vendas no balcão.", prof:"Sua agenda do dia, seus "+C.termoPaciente.plural.toLowerCase()+" e quanto você já produziu no mês.", cliente:PETSEG?"Os horários do seu pet, o banho ao vivo, a carteirinha de vacinas e o plano.":"Seus horários, seu "+TX.pacote.toLowerCase()+", seu histórico e novos agendamentos."};
 S.role=null; S.profNome=null; S.loginRole="gestor"; S.preTab="serv"; S.preDraft=null;
 const SSK="kria-est-"+C.slug;
@@ -251,9 +339,9 @@ const HROLE={"#gestor":"gestor","#recepcao":"recepcao","#profissional":"prof","#
 const hashRole=()=>{ const r=HROLE[location.hash]; if(r && ROLES.includes(r)){ S.loginRole=r; if(S.logged && S.role!==r){ S.logged=false; } } };
 hashRole();
 const meProf = () => PROF.find(e=>e.nome===S.profNome) || PROF[0];
-const ROLE_HOME = {gestor:"hoje", recepcao:"hoje", prof:"minha", cliente:"portal"};
+const ROLE_HOME = {gestor:"hoje", recepcao:ACOMP?"acomp":"hoje", prof:"minha", cliente:"portal"};
 function navFor(){
-  if(S.role==="recepcao") return NAV.filter(n=>["hoje","agenda","pacientes","caixa","loja","estoque","rel"].includes(n[0]));
+  if(S.role==="recepcao") return NAV.filter(n=>["acomp","hoje","agenda","pacientes","caixa","loja","estoque","rel"].includes(n[0])).sort((a,b)=>(a[0]==="acomp"?-1:0)-(b[0]==="acomp"?-1:0));
   if(S.role==="prof") return [["minha","Minha agenda","agenda"],["pacientes","Meus "+C.termoPaciente.plural.toLowerCase(),PETSEG?"pata":"pacientes"],["producao","Minha produção","fin"]];
   return NAV.concat([["precos","Preços e produtos","doc"]], C.recursos.gestao?[["mais","Mais","grid"]]:[]);
 }
@@ -296,8 +384,9 @@ const BODY_ZONES = [
 /* ---------- render principal ---------- */
 const NAV = [["hoje","Hoje","hoje"],["agenda","Agenda","agenda"],["pacientes",C.termoPaciente.plural,PETSEG?"pata":"pacientes"],["proc",TX.procPl,C.iconeServ||(SEG==="estetica"?"proc":"tesoura")],["fin","Financeiro","fin"],["estoque","Estoque","estoque"],["rel","Relacionamento","rel"]];
 if(C.recursos.loja) NAV.splice(6,0,["loja","Loja","loja"]);
+if(ACOMP) NAV.splice(1,0,["acomp","Acompanhamento","rel"]);
 if(C.recursos.gestao){ const fi=NAV.findIndex(n=>n[0]==="fin"); NAV.splice(fi+1,0,["caixa","Caixa do dia","cash"],["clube",C.clubeNome||"Assinaturas","star"],["ind","Indicadores","chart"]); }
-const MNAV = C.recursos.gestao ? ["hoje","agenda","pacientes","fin","mais"] : ["hoje","agenda","pacientes","fin","rel"];
+const MNAV = C.recursos.gestao ? ["hoje","agenda","pacientes","fin","mais"] : ACOMP ? ["hoje","acomp","agenda","pacientes","fin"] : ["hoje","agenda","pacientes","fin","rel"];
 
 const PUB=()=>location.hash.startsWith("#agendar");
 function render(){
@@ -311,7 +400,7 @@ function render(){
   const alertas = EST.filter(e=>estSit(e)!=="ok").length;
   const pend = diaAgenda(TODAY).filter(a=>a.status==="aguardando").length;
   const bd = k => k==="estoque"&&alertas ? `<span class="bd">${alertas}</span>` : k==="agenda"&&pend ? `<span class="bd">${pend}</span>` : "";
-  const me = S.role==="prof" ? meProf() : S.role==="recepcao" ? {nome:"Recepção", funcao:C.loginDemo} : {nome:C.equipe[0].nome, funcao:"Gestor · "+C.equipe[0].funcao};
+  const me = S.role==="prof" ? meProf() : S.role==="recepcao" ? {nome:"Recepção", funcao:C.loginDemo} : {nome:C.equipe[0].nome, funcao:ROLE_L.gestor+" · "+C.equipe[0].funcao};
   $("#side").innerHTML = `<div class="logo">${C.logo(C.lateral!=="clara")}</div>
     <div class="pp-role">Perfil: <b>${esc(ROLE_L[S.role])}</b><button data-act="sair">Trocar</button></div>
     ${NV.filter(n=>n[0]!=="mais").map(([k,l,i])=>`<button class="nav ${S.view===k||(k==="pacientes"&&S.view==="paciente")?"on":""}" data-v="${k}">${ic(i)}${esc(l)}${bd(k)}</button>`).join("")}
@@ -320,7 +409,7 @@ function render(){
     <div class="side-kria">Protótipo por <b>Kria</b></div><div class="side-foot"><span class="av" style="background:color-mix(in srgb,var(--side-ink) 18%,transparent);color:var(--side-ink)">${esc(ini(me.nome))}</span><div class="who">${esc(me.nome)}<small>${esc(me.funcao)}</small></div><button class="btn g s" data-act="sair" title="Sair / trocar perfil" style="margin-left:auto;color:inherit;padding:6px">${ic("out")}</button></div>`;
   const MN = S.role==="gestor" ? MNAV.map(k=>NV.find(x=>x[0]===k)).filter(Boolean) : NV.slice(0,5);
   $("#mbar").innerHTML = MN.map(n=>{ const k=n[0]; return `<button class="nav ${S.view===k||(k==="pacientes"&&S.view==="paciente")?"on":""}" data-v="${k}">${ic(n[2])}${esc(n[1])}</button>`; }).join("");
-  const V = {hoje:vHoje, agenda:vAgenda, pacientes:vPacientes, paciente:vPaciente, proc:vProc, fin:vFin, estoque:vEstoque, rel:vRel, loja:vLoja, caixa:vCaixa, clube:vClube, ind:vInd, mais:vMais, minha:vMinha, producao:vProducao, precos:vPrecos};
+  const V = {acomp:vAcomp, hoje:vHoje, agenda:vAgenda, pacientes:vPacientes, paciente:vPaciente, proc:vProc, fin:vFin, estoque:vEstoque, rel:vRel, loja:vLoja, caixa:vCaixa, clube:vClube, ind:vInd, mais:vMais, minha:vMinha, producao:vProducao, precos:vPrecos};
   const mtop = `<div class="mtop"><div style="max-width:55%">${C.logo(false,true)}</div><div style="display:flex;gap:6px;align-items:center"><span class="tag pr">${esc(ROLE_L[S.role])}</span>${S.role==="gestor"?`<button class="btn s" data-v="precos" title="Preços e produtos">${ic("doc")}</button>`:""}<button class="btn s" data-act="sair" title="Trocar perfil">${ic("out")}</button></div></div>`;
   $("#main").innerHTML = mtop + (V[S.view]||vHoje)();
   if(S.view==="agenda") requestAnimationFrame(scrollAgenda);
@@ -340,7 +429,7 @@ function vHoje(){
   const est = EST.filter(e=>estSit(e)!=="ok").slice(0,4);
   const prox = ag.filter(a=>a.status!=="atendido"&&a.status!=="faltou").slice(0,8);
   const me=first(C.equipe[0].nome.replace(/^(Dra?\.)\s*/,"$1 "));
-  return top(S.role==="recepcao"?`${saud}, recepção`:`${saud}, ${esc(C.saudacao||me)}`, `${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]} · ${ag.length} ${PETSEG?"pets na agenda":"atendimentos na agenda"}`, novoBtn) + `
+  return top(S.role==="recepcao"?`${saud}, recepção`:`${saud}, ${esc(C.saudacao||me)}`, `${cap(DOW[TODAY.getDay()])}, ${TODAY.getDate()} de ${MES[TODAY.getMonth()]} · ${ag.length} ${PETSEG?"pets na agenda":"atendimentos na agenda"}`, novoBtn) + (ACOMP && S.role==="gestor" ? acCard() : "") + `
   <div class="g4">
     <div class="card kpi hl"><div class="l">Faturado hoje</div><div class="v num">${brl0(fat)}</div><div class="d">previsto até o fim do dia <b>${brl0(prev)}</b></div></div>
     <div class="card kpi"><div class="l">Atendimentos</div><div class="v num">${ag.length}</div><div class="d">${C.recursos.taxi?`<b>${ag.filter(a=>a.taxi).length}</b> com táxi dog · `:`<b>${conf}</b> confirmados · `}${ag.filter(a=>a.status==="aguardando").length} aguardando</div></div>
@@ -963,14 +1052,20 @@ function waModal(kind,pid){
   const p=pacById(pid); const nm=quem(p);
   const txt = kind==="aniv" ? (p.tutor ? `Oi, ${nm}! Hoje é aniversário d${p.sx} ${p.nome} e a gente não podia deixar passar. Tem um presente esperando aqui: ${C.presenteAniv||"um petisco e 10% no próximo banho"}.` : `Feliz aniversário, ${nm}! Toda a equipe da ${C.nome} deseja um ano lindo para você. Preparamos um presente: ${C.presenteAniv||"10% de desconto no seu próximo procedimento este mês"}.`)
     : kind==="retorno" ? (p.tutor ? `Oi, ${nm}! Já faz ${Math.max(7,Math.round((TODAY-p.ult.data)/864e5))} dias do último ${p.ult.proc.toLowerCase()}${doPet(p)}. Quer que eu reserve um horário essa semana?${C.recursos.taxi?" Se precisar, a gente busca de táxi dog.":""}` : SEG==="estetica" ? `Oi, ${nm}! Tudo bem? Já está chegando a hora do retorno do seu ${p.ult.proc} (feito em ${fmtD(p.ult.data)}). Quer que eu reserve um horário para você esta semana?` : `Fala, ${nm}! Já faz ${Math.round((TODAY-p.ult.data)/864e5)} dias do seu último ${p.ult.proc.toLowerCase()} aqui na ${C.nome}. Bora deixar na régua? Tenho horário essa semana.`)
+    : kind==="ac-pos1" ? `Oi, ${nm}! Aqui é da ${C.nome}. Passando para saber como você está depois do ${p.ult.proc}. Algum inchaço ou desconforto? Qualquer coisa, me chama por aqui. 💛`
+    : kind==="ac-pos7" ? `Oi, ${nm}! Já faz uma semana do seu ${p.ult.proc}. Como está se sentindo com o resultado? Se puder, me manda uma foto para a gente acompanhar a evolução.`
+    : kind==="ac-pos15" ? `Oi, ${nm}! 15 dias do seu ${p.ult.proc}: é quando o resultado aparece de verdade. Está gostando? Se quiser, já deixo o seu próximo horário reservado.`
+    : kind==="ac-ret" ? `Oi, ${nm}! Tudo bem? Seu ${p.ult.proc} foi em ${fmtD(p.ult.data)} e o efeito costuma durar até ${fmtD(addD(p.ult.data,(procByNome(p.ult.proc)||{}).retorno||180))}. Quer que eu reserve um horário para manter o resultado? Tenho vaga esta semana.`
+    : kind==="ac-sum" ? `Oi, ${nm}! Que saudade de você aqui na ${C.nome}. Separei um horário de avaliação de cortesia para você esta semana. Posso reservar?`
+    : kind==="ac-aniv" ? `Feliz aniversário, ${nm}! 🎉 Toda a equipe da ${C.nome} deseja um ano lindo. Seu presente: ${C.presenteAniv||"10% no próximo procedimento este mês"}.`
     : kind==="vacina" ? `Oi, ${nm}! Passando para lembrar que a carteirinha d${p.sx} ${p.nome} tem vacina vencendo. Quer agendar a aplicação aqui na ${C.nome}? Dá para aproveitar e fazer o banho no mesmo dia.`
     : `Oi, ${nm}! Aqui é da ${C.nome}.`;
-  modal(`<div class="mod-h"><div><h3>Mensagem para ${esc(nm)}</h3><div class="muted" style="margin-top:4px">${esc(p.tel)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble" contenteditable="true">${esc(txt)}</div></div><div class="muted" style="font-size:12px;margin-top:8px">Dá para editar o texto antes de enviar.</div></div><div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-sent>${ic("wa")}Enviar no WhatsApp</button></div>`);
+  modal(`<div class="mod-h"><div><h3>Mensagem para ${esc(nm)}</h3><div class="muted" style="margin-top:4px">${esc(p.tel)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble" contenteditable="true">${esc(txt)}</div></div><div class="muted" style="font-size:12px;margin-top:8px">Dá para editar o texto antes de enviar.</div></div><div class="mod-f"><button class="btn" data-close>Cancelar</button><button class="btn p" data-sent="${esc(kind)}|${esc(pid)}">${ic("wa")}Enviar no WhatsApp</button></div>`);
 }
 
 /* ---------- eventos ---------- */
 document.addEventListener("click", e=>{
-  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd]");
+  const t=e.target.closest("[data-v],[data-act],[data-ap],[data-pac],[data-dia],[data-f],[data-ptab],[data-wa],[data-toast],[data-close],[data-confirm],[data-start],[data-sent],[data-msg],[data-book],[data-role],[data-fin],[data-cli],[data-ptab2],[data-pe],[data-prem],[data-padd],[data-acok],[data-act-tab]");
   if(!t) return;
   const d=t.dataset;
   if(d.close!==undefined){ closeModal(); return; }
@@ -989,7 +1084,12 @@ document.addEventListener("click", e=>{
   if(d.ptab){ S.pacTab=d.ptab; render(); return; }
   if(d.wa){ const [k,id]=d.wa.split("|"); waModal(k,id); return; }
   if(d.toast){ toast(d.toast); return; }
-  if(d.sent!==undefined){ closeModal(); toast("Mensagem enviada pelo WhatsApp"); return; }
+  if(d.sent!==undefined){ const txt=($("#scrim .bubble")?.innerText||"").trim(); const [k,id]=String(d.sent).split("|");
+    if(ACOMP && txt){ window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener"); }
+    if(k&&k.startsWith("ac-")){ acFeitos[id+"|"+k.slice(3)]=true; acSalvar(); }
+    closeModal(); toast(ACOMP?"WhatsApp aberto com a mensagem · marcado como falado":"Mensagem enviada pelo WhatsApp"); render(); return; }
+  if(d.acok){ if(acFeitos[d.acok]) delete acFeitos[d.acok]; else acFeitos[d.acok]=true; acSalvar(); render(); return; }
+  if(d.actTab){ S.acTab=d.actTab; render(); return; }
   if(d.confirm){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.confirm); a.status="confirmado"; closeModal(); toast("Confirmação enviada e horário confirmado"); render(); return; }
   if(d.start){ const a=Object.values(AGENDA).flat().find(x=>x.id===d.start); a.status="atendimento"; closeModal(); S.voltar=S.view; S.pac=a.pac; S.pacTab= (C.recursos.mapaFacial && procByNome(a.proc).area==="face" && procByNome(a.proc).cat==="inj") ? "mapa" : (C.recursos.mapaCorporal && procByNome(a.proc).area==="corpo") ? "medidas" : "prontuario"; S.view="paciente"; render(); toast(PETSEG?"Pet recebido · o tutor foi avisado":SEG==="estetica"?"Atendimento iniciado":"Comanda aberta"); return; }
   if(d.msg!==undefined){ const m=C.mensagens[Number(d.msg)]; modal(`<div class="mod-h"><div><h3>${esc(m.t)}</h3><div class="muted" style="margin-top:4px">${esc(m.q)}</div></div><button class="x" data-close>×</button></div><div class="mod-b"><div class="msg"><div class="bubble">${esc(m.txt.replace("{nome}",C.nomeExemplo||"Mariana").replace("{clinica}",C.nome).replace("{pet}","Thor"))}</div></div></div><div class="mod-f"><button class="btn" data-close>Fechar</button></div>`); return; }

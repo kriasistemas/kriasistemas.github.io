@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0B1B30">
 <title>Carfix Mecânico Automotivo · Gestão</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../estetica/app.css?v=6">
+<link rel="stylesheet" href="../estetica/app.css?v=7">
 <link rel="icon" href="logo.jpg">
 </head>
 <body>
@@ -419,7 +419,7 @@ window.CLINICA = {
 };
 window.CLINICA.logo = function(d,cp,ce){ const c=d?'#FFFFFF':'#17181C', s=d?'#105090':'#2960AA', z=cp?34:(ce?88:46); return `<div style="display:flex;align-items:center;gap:${cp?10:12}px;${ce?'flex-direction:column;text-align:center;gap:14px;':''}color:${c}"><img src="logo.jpg" alt="" style="width:${z}px;height:${z}px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(127,127,127,.28)"><div style="min-width:0"><div style="font-family:var(--f-disp);font-weight:600;font-size:${cp?15:(ce?26:13)}px;line-height:1.05;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Carfix Mecânico Automotivo</div>${cp?'':`<div style="font-size:${ce?11:8.5}px;letter-spacing:.3em;margin-top:6px;color:${s};font-weight:600">OFICINA MECÂNICA · FORTALEZA (R. JÚLIA SALES</div>`}</div></div>`; };
 </script>
-<script src="../estetica/app.js?v=6"></script>
+<script src="../estetica/app.js?v=7"></script>
 <script>/* oficina: troca a silhueta das fotos por um carro */(function(){var S='<svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 48v-9c0-3 2-5 5-6l14-4 12-12c2-2 5-3 8-3h26c3 0 6 1 8 3l12 12 10 3c3 1 5 4 5 7v9"/><path d="M40 29h42M58 17v12"/><circle cx="30" cy="50" r="9"/><circle cx="92" cy="50" r="9"/><path d="M39 50h44M8 48h12M101 50h11"/></svg>';function f(){document.querySelectorAll(".ph .img").forEach(function(e){if(!e.dataset.carro){e.dataset.carro=1;e.innerHTML=S;}});}new MutationObserver(f).observe(document.getElementById("root"),{childList:true,subtree:true});f();})();</script>
 </body>
 </html>
