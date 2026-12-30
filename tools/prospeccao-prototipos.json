@@ -99,6 +99,11 @@
   "empresa": "Casa do Amigão Pet Shop",
   "modelo": "pet-ville"
  },
+ "casaelizeu": {
+  "slug": "casa-elizeu",
+  "empresa": "Casa Elizeu",
+  "modelo": "pet-ville"
+ },
  "casarory_belezaintegrativa": {
   "slug": "casa-rory-beleza-integrativa",
   "empresa": "Casa Rory Beleza Integrativa",
@@ -183,6 +188,11 @@
   "slug": "debora-lima-banho-e-tosa",
   "empresa": "Débora Lima Banho e Tosa",
   "modelo": "pet-ville"
+ },
+ "dentistaguaiuba": {
+  "slug": "dentista-guaiuba",
+  "empresa": "Dentista Guaiúba",
+  "modelo": "vivianne-braga"
  },
  "doggatopetstoremc": {
   "slug": "doggato",
@@ -269,6 +279,16 @@
   "empresa": "Facelift Clinic",
   "modelo": "vivianne-braga"
  },
+ "flordemelpetshop": {
+  "slug": "flor-de-mel",
+  "empresa": "Flor de Mel Petshop",
+  "modelo": "pet-ville"
+ },
+ "gelederosa": {
+  "slug": "gele-de-rosa",
+  "empresa": "Gelé de Rosa Barbearia",
+  "modelo": "divina-barbearia"
+ },
  "gioaldeota": {
   "slug": "gio-estetica",
   "empresa": "GIO Estética Avançada",
@@ -354,6 +374,11 @@
   "empresa": "Academia MegaTeam Funcional",
   "modelo": "modelo-academia"
  },
+ "mr_estetica._": {
+  "slug": "mr-estetica",
+  "empresa": "MR Estética",
+  "modelo": "vivianne-braga"
+ },
  "odontosaude_bemestar": {
   "slug": "odonto-saude",
   "empresa": "Odonto Saúde & Bem Estar",
@@ -363,6 +388,11 @@
   "slug": "auto-center-marcao",
   "empresa": "Auto Center Marcão",
   "modelo": "modelo-oficina"
+ },
+ "paraibanopopularclinica": {
+  "slug": "paraibano-pet",
+  "empresa": "Clínica Popular O Paraibano",
+  "modelo": "pet-ville"
  },
  "parapatas.fortal": {
   "slug": "parapatas",
@@ -458,6 +488,11 @@
   "slug": "top-sorriso",
   "empresa": "Top Sorriso Clínica Odontológica",
   "modelo": "vivianne-braga"
+ },
+ "vandnews": {
+  "slug": "vand-news",
+  "empresa": "Vand News Beleza & Cia",
+  "modelo": "paizinha-studio"
  },
  "vgesteticaoficial": {
   "slug": "vg-estetica",

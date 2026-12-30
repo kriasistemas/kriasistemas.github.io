@@ -867,6 +867,55 @@
    "segmento": "Clínica de estética",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/dany-nonato/"
+  },
+  {
+   "slug": "gele-de-rosa",
+   "nome": "Gelé de Rosa Barbearia",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/gele-de-rosa/"
+  },
+  {
+   "slug": "flor-de-mel",
+   "nome": "Flor de Mel Petshop",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/flor-de-mel/"
+  },
+  {
+   "slug": "paraibano-pet",
+   "nome": "Clínica Popular O Paraibano",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/paraibano-pet/"
+  },
+  {
+   "slug": "mr-estetica",
+   "nome": "MR Estética",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/mr-estetica/"
+  },
+  {
+   "slug": "vand-news",
+   "nome": "Vand News Beleza & Cia",
+   "segmento": "Salão de beleza",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/vand-news/"
+  },
+  {
+   "slug": "dentista-guaiuba",
+   "nome": "Dentista Guaiúba",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/dentista-guaiuba/"
+  },
+  {
+   "slug": "casa-elizeu",
+   "nome": "Casa Elizeu",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/casa-elizeu/"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T21:34:29-03:00",
+ "atualizado": "2026-12-29T21:35:21-03:00",
  "fonte": "Planilha Kria — Prospecção (Muse)",
  "leads": [
   {
@@ -6005,6 +6005,1010 @@
     "gancho": "Vi que o Salão Sempre Linda em Cascavel marca as clientes pelo WhatsApp.",
     "canal": "whatsapp",
     "em": "2026-12-28"
+   }
+  },
+  {
+   "empresa": "Wolf Barbearia",
+   "segmento": "Barbearia",
+   "instagram": "@barber.wolfbarbearia",
+   "link": "https://www.instagram.com/barber.wolfbarbearia/",
+   "cidade": "São Gonçalo do Amarante, CE (R. Maj. Adelino, 229)",
+   "sinal": "Busca web 29/12 (rodada 1): barbearia local, seg a sáb 9h-12h e 14h-19h, dom de manhã; bio não verificada (perfil não retornou na leitura do Instagram em 29/12) — confirmar handle/link da bio antes de enviar",
+   "whatsapp": "(85) 99451-4202",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Wolf Barbearia! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos clientes, das comissões e do financeiro da barbearia em São Gonçalo do Amarante? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada em 29/12/2026 (rodada 1)",
+   "id": "barber.wolfbarbearia",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Barbearia local com WhatsApp público e horários fixos, mas bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "comissão dos barbeiros",
+     "horários de pico lotados"
+    ],
+    "gancho": "Vi que a Wolf atende de segunda a sábado e ainda abre domingo de manhã.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Gelé de Rosa Barbearia",
+   "segmento": "Barbearia",
+   "instagram": "@gelederosa",
+   "link": "https://www.instagram.com/gelederosa/",
+   "cidade": "São Gonçalo do Amarante, CE (R. Major Adelino, 14 - Centro)",
+   "seguidores": "415",
+   "sinal": "Bio verificada 29/12 (rodada 1): só WhatsApp na bio (wa.me), sem sistema de agendamento visível; atendimento todos os dias 7h-21h, +25 anos de barbearia",
+   "whatsapp": "(85) 98189-0993",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Gelé de Rosa! Sou o Robson, da Kria, aqui de Fortaleza. Com a barbearia aberta todos os dias em São Gonçalo, como fica hoje o controle da agenda, dos clientes, das comissões e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1zzVhsQuNtsw0ae3oIG3MDZJUnN1C0BvI",
+   "cores": "#C0B174 · #55452A · fundo #000000 · texto #C0B174",
+   "logoCapturada": "sim — 29/12/2026",
+   "id": "gelederosa",
+   "prototipo": "https://kriasistemas.github.io/gele-de-rosa/",
+   "ia": {
+    "score": 82,
+    "prioridade": "alta",
+    "motivo": "Barbearia que atende todos os dias só pelo WhatsApp da bio, sem sistema visível, e com protótipo pronto.",
+    "dores": [
+     "agenda cheia de 7h às 21h pelo WhatsApp",
+     "comissão dos barbeiros na mão",
+     "clientes sem lembrete de retorno"
+    ],
+    "gancho": "Vi que a Gelé de Rosa atende todos os dias e marca tudo pelo WhatsApp da bio.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Flor de Mel Petshop",
+   "segmento": "Pet shop/banho e tosa",
+   "instagram": "@flordemelpetshop",
+   "link": "https://www.instagram.com/flordemelpetshop/",
+   "cidade": "São Gonçalo do Amarante, CE (Rua Filomena Martins, 761)",
+   "seguidores": "2172",
+   "sinal": "Bio verificada 29/12 (rodada 1): só WhatsApp na bio (wa.me), sem sistema de agendamento visível; banho e tosa com hora marcada, rações/brinquedos/acessórios",
+   "whatsapp": "(85) 98111-1917",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Flor de Mel! Sou o Robson, da Kria, aqui de Fortaleza. Com banho e tosa com hora marcada e loja em São Gonçalo, como fica hoje o controle da agenda, dos clientes, do estoque e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/15V7GE07D_Sxr5jdkbpGXtU_jBXgBUlzr",
+   "cores": "#DCBC56 · #AE2017 · fundo #F4E36F · texto #AA522B",
+   "logoCapturada": "sim — 29/12/2026 (versão de Natal na foto de perfil)",
+   "id": "flordemelpetshop",
+   "prototipo": "https://kriasistemas.github.io/flor-de-mel/",
+   "ia": {
+    "score": 80,
+    "prioridade": "alta",
+    "motivo": "Banho e tosa com hora marcada só pelo WhatsApp, sem sistema visível, e protótipo pronto.",
+    "dores": [
+     "horários de banho e tosa pelo WhatsApp",
+     "histórico dos pets espalhado",
+     "vendas de ração sem controle"
+    ],
+    "gancho": "Vi que o banho e tosa da Flor de Mel é com hora marcada pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Clínica Popular O Paraibano",
+   "segmento": "Clínica veterinária/pet shop",
+   "instagram": "@paraibanopopularclinica",
+   "link": "https://www.instagram.com/paraibanopopularclinica/",
+   "cidade": "São Gonçalo do Amarante, CE (Rua Filomena Martins, 454 - Centro)",
+   "seguidores": "1453",
+   "sinal": "Bio verificada 29/12 (rodada 1): só WhatsApp na bio (wa.me), sem sistema de agendamento visível; clínica veterinária + pet shop, seg a sáb 7h-12h e 14h-18h",
+   "whatsapp": "(85) 98149-1342",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Paraibano Pet! Sou o Robson, da Kria, aqui de Fortaleza. Com clínica e pet shop em São Gonçalo, como vocês controlam hoje a agenda, os clientes, o estoque e o financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/11808Wtd_G8ybKbVH_d5wk7wwqPb8C_xk",
+   "cores": "#F6F724 · #3E5437 · fundo #F6F724 · texto #FFFFFF",
+   "logoCapturada": "sim — 29/12/2026",
+   "id": "paraibanopopularclinica",
+   "prototipo": "https://kriasistemas.github.io/paraibano-pet/",
+   "ia": {
+    "score": 80,
+    "prioridade": "alta",
+    "motivo": "Clínica veterinária e pet shop com agenda só pelo WhatsApp da bio e protótipo pronto.",
+    "dores": [
+     "consultas marcadas no WhatsApp",
+     "prontuário dos pets no papel",
+     "caixa da loja e da clínica misturados"
+    ],
+    "gancho": "Vi que as consultas da clínica são marcadas pelo WhatsApp da bio.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Studio Daylla Costa",
+   "segmento": "Salão de beleza",
+   "instagram": "@dayllacosta",
+   "link": "https://www.instagram.com/dayllacosta/",
+   "cidade": "São Gonçalo do Amarante, CE (R. Irmã Zulmira Fontenele)",
+   "sinal": "Busca web 29/12 (rodada 1): salão local (alisamento, mechas, loiro); bio não verificada (perfil não retornou na leitura do Instagram em 29/12) — confirmar handle/link da bio antes de enviar",
+   "whatsapp": "(85) 99295-0311",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Studio Daylla Costa! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, as clientes, os pacotes e o financeiro do studio em São Gonçalo do Amarante? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada em 29/12/2026 (rodada 1)",
+   "id": "dayllacosta",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Salão de química (mechas, loiro) com WhatsApp público; bio não verificada.",
+    "dores": [
+     "serviços longos ocupando a agenda",
+     "clientes de retoque sem lembrete",
+     "sinal de reserva"
+    ],
+    "gancho": "Vi que o Studio Daylla Costa trabalha com mechas e loiro.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Studio Geh",
+   "segmento": "Salão de beleza/maquiagem",
+   "instagram": "@gelianemakeup",
+   "link": "https://www.instagram.com/gelianemakeup/",
+   "cidade": "São Gonçalo do Amarante, CE (Francisco Antonio da Rocha Moreira)",
+   "sinal": "Busca web 29/12 (rodada 1): salão/maquiagem local; bio não verificada (limite de leituras do Instagram da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99140-2923",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Studio Geh! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro aí em São Gonçalo do Amarante? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, sem compromisso?",
+   "logoCapturada": "pendente — bio não verificada em 29/12/2026 (rodada 1)",
+   "id": "gelianemakeup",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Salão/maquiagem com WhatsApp público; bio não verificada e poucos dados.",
+    "dores": [
+     "agenda de maquiagem em datas de pico",
+     "sinal de reserva",
+     "clientes sem retorno"
+    ],
+    "gancho": "Vi que o Studio Geh atende salão e maquiagem em São Gonçalo.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Casa Elizeu",
+   "segmento": "Pet shop/delivery",
+   "instagram": "@casaelizeu",
+   "link": "https://www.instagram.com/casaelizeu/",
+   "cidade": "Maranguape, CE (Rua José Fernandes Vieira, 91)",
+   "seguidores": "2660",
+   "sinal": "Bio verificada 29/12 (rodada 2): Linktree 'Fale conosco' na bio, sem sistema de agendamento visível — conferir destino do Linktree antes de enviar; rações/acessórios/medicamentos com entrega em casa",
+   "whatsapp": "(85) 98875-3268",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Casa Elizeu! Sou o Robson, da Kria, aqui de Fortaleza. Com loja e entrega em Maranguape, como fica hoje o controle dos clientes, do estoque, dos pedidos e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/10z5H1-Wea7KQ5hMiAbQjQWlPGVMVcYUh",
+   "cores": "#F0D411 · #5E3718 · fundo #5E3718 · texto #F0D411",
+   "logoCapturada": "sim — 29/12/2026",
+   "id": "casaelizeu",
+   "prototipo": "https://kriasistemas.github.io/casa-elizeu/",
+   "ia": {
+    "score": 62,
+    "prioridade": "média",
+    "motivo": "Pet shop com entrega, protótipo pronto e Linktree sem agendamento; foco mais em venda que em agenda.",
+    "dores": [
+     "pedidos de entrega pelo WhatsApp",
+     "estoque de ração e remédios",
+     "clientes recorrentes sem lembrete"
+    ],
+    "gancho": "Vi que a Casa Elizeu faz entrega de ração e recebe pedidos pelo Linktree.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "MR Estética",
+   "segmento": "Clínica de estética",
+   "instagram": "@mr_estetica._",
+   "link": "https://www.instagram.com/mr_estetica._/",
+   "cidade": "Maracanaú, CE (bio) / Maranguape, CE (R. Chicó Anísio, 244 — endereço web)",
+   "seguidores": "5341",
+   "sinal": "Bio verificada 29/12 (rodada 2): só WhatsApp na bio (wa.me), sem sistema de agendamento visível; estética corporal e lash design",
+   "whatsapp": "(85) 98610-9493",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe MR Estética! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, as clientes, os pacotes e o financeiro da clínica? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só, no celular.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1t_ORccEj2DOSp2JlI_xHiSOsMRS6hlHJ",
+   "cores": "#DEC2B6 · #2A2522 · fundo #0B090A · texto #DEC2B6",
+   "logoCapturada": "sim — 29/12/2026",
+   "id": "mr_estetica._",
+   "prototipo": "https://kriasistemas.github.io/mr-estetica/",
+   "ia": {
+    "score": 81,
+    "prioridade": "alta",
+    "motivo": "Estética corporal e lash só com WhatsApp na bio, sem agendamento online, e protótipo pronto.",
+    "dores": [
+     "pacotes de sessões no caderno",
+     "faltas sem aviso",
+     "agenda de lash e corporal no WhatsApp"
+    ],
+    "gancho": "Vi que a agenda da MR Estética roda pelo WhatsApp da bio.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Vand News Beleza & Cia",
+   "segmento": "Salão de beleza",
+   "instagram": "@vandnews",
+   "link": "https://www.instagram.com/vandnews/",
+   "cidade": "Maranguape, CE (R. Cel. Afro Campos, 533)",
+   "seguidores": "4305",
+   "sinal": "Bio verificada 29/12 (rodada 2): link de agendamentos via WhatsApp (bit.ly), sem sistema de agendamento visível; loiros, makeup, esmalteria e barbearia, ter a sáb 9h-18h",
+   "whatsapp": "(85) 98693-1860",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Vand News! Sou o Robson, da Kria, aqui de Fortaleza. Com salão, esmalteria e barbearia em Maranguape, como fica hoje o controle da agenda, das clientes, das comissões e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1wf0qFThJGyVJ1sBpuEfgCap1kiJxGSLI",
+   "cores": "#785C37 · #1A1A1A · fundo #FFFFFF · texto #1A1A1A",
+   "logoCapturada": "sim — 29/12/2026",
+   "id": "vandnews",
+   "prototipo": "https://kriasistemas.github.io/vand-news/",
+   "ia": {
+    "score": 83,
+    "prioridade": "alta",
+    "motivo": "Salão com vários serviços (loiros, makeup, esmalteria, barbearia) e agenda por link de WhatsApp; protótipo pronto.",
+    "dores": [
+     "várias profissionais numa agenda só de WhatsApp",
+     "comissão por serviço",
+     "clientes sumidas sem retorno"
+    ],
+    "gancho": "Vi que o agendamento do Vand News é por um link que cai no WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "BK Barbershop",
+   "segmento": "Barbearia/micropigmentação",
+   "instagram": "@barbershop.bk__",
+   "link": "https://www.instagram.com/barbershop.bk__/",
+   "cidade": "Maranguape, CE (Av. Dr. Argeu Braga Herbster, 765)",
+   "seguidores": "4246",
+   "sinal": "Bio verificada 29/12 (rodada 2): sem link de agendamento na bio; barbeira e micropigmentadora em Maranguape",
+   "whatsapp": "(85) 98960-7375",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe BK Barbershop! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos clientes, das comissões e do financeiro aí em Maranguape? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só, no celular.",
+   "logoCapturada": "pendente — foto de perfil é pessoa, logo de post a capturar (29/12/2026 rodada 2)",
+   "id": "barbershop.bk__",
+   "ia": {
+    "score": 72,
+    "prioridade": "alta",
+    "motivo": "Barbeira e micropigmentadora sem link de agendamento na bio e com WhatsApp público.",
+    "dores": [
+     "agenda de corte e micropigmentação no WhatsApp",
+     "sinal das sessões de micro",
+     "retorno dos clientes"
+    ],
+    "gancho": "Vi que a BK Barbershop não tem link de agendamento na bio.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Maranna Nobrega Sobrancelhas",
+   "segmento": "Salão de beleza/sobrancelhas",
+   "instagram": "@marannanobregasobrancelhas",
+   "link": "https://www.instagram.com/marannanobregasobrancelhas/",
+   "cidade": "Maranguape, CE (R. Maj. Agostinho, 314)",
+   "sinal": "Busca web 29/12 (rodada 2): studio de sobrancelhas local, ter a sáb 9h-18h; bio não verificada (limite de leituras do Instagram da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 98683-9190",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Maranna Nobrega! Sou o Robson, da Kria, aqui de Fortaleza. Como você controla hoje a agenda, as clientes, os pacotes e o financeiro do studio em Maranguape? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada em 29/12/2026 (rodada 2)",
+   "id": "marannanobregasobrancelhas",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Studio de sobrancelhas com horário fixo e WhatsApp público; bio não verificada.",
+    "dores": [
+     "retorno de manutenção esquecido",
+     "agenda pelo WhatsApp",
+     "faltas sem aviso"
+    ],
+    "gancho": "Vi que o studio de sobrancelhas da Maranna atende de terça a sábado.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Lívia Cavalcante Odontologia",
+   "segmento": "Clínica odontológica",
+   "instagram": "@draliviacavalcante",
+   "link": "https://www.instagram.com/draliviacavalcante/",
+   "cidade": "Pacatuba, CE (R. Pres. Getúlio Vargas, 96)",
+   "sinal": "Busca web 29/12 (rodada 2): clínica odontológica local, seg a sex 8h-16h30 e sáb de manhã; bio não verificada (limite de leituras do Instagram da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 3345-1780",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Lívia Cavalcante Odontologia! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes e o financeiro da clínica em Pacatuba? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada em 29/12/2026 (rodada 2)",
+   "id": "draliviacavalcante",
+   "ia": {
+    "score": 50,
+    "prioridade": "média",
+    "motivo": "Clínica odontológica com telefone fixo público; bio não verificada.",
+    "dores": [
+     "agenda por telefone",
+     "retornos esquecidos",
+     "tratamentos parcelados"
+    ],
+    "gancho": "Vi que a clínica atende de segunda a sábado em Pacatuba.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "OdontoBia | Clínica Odontológica",
+   "segmento": "Clínica odontológica",
+   "instagram": "@odontobia.clinica",
+   "link": "https://www.instagram.com/odontobia.clinica/",
+   "cidade": "Itaitinga, CE (Av. Cel. Virgílio Távora, 471)",
+   "seguidores": "1761",
+   "sinal": "Bio verificada 29/12 (rodada 3): só WhatsApp na bio (wa.me), sem sistema de agendamento visível; clínica geral, ortodontia, estética e prótese",
+   "whatsapp": "(85) 98662-3600",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe OdontoBia! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Itaitinga? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só, no celular.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1uj8irxB5tlvy0r9BkVP5IqeQA-6fxsfQ",
+   "cores": "#92BAFF · #30B0F0 · fundo #FFFFFF · texto #606060",
+   "logoCapturada": "pendente — foto de perfil é aviso de recesso, logo de post a capturar (29/12/2026 rodada 3)",
+   "id": "odontobia.clinica",
+   "ia": {
+    "score": 74,
+    "prioridade": "alta",
+    "motivo": "Clínica com várias especialidades e agenda só pelo WhatsApp da bio.",
+    "dores": [
+     "agenda de várias especialidades",
+     "orçamentos e parcelas no papel",
+     "retorno de ortodontia"
+    ],
+    "gancho": "Vi que a OdontoBia marca tudo pelo WhatsApp da bio.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Dentista Guaiúba",
+   "segmento": "Clínica odontológica",
+   "instagram": "@dentistaguaiuba",
+   "link": "https://www.instagram.com/dentistaguaiuba/",
+   "cidade": "Guaiúba, CE (Rua Antônio Accioly, 136, sala 16)",
+   "seguidores": "1734",
+   "sinal": "Bio verificada 29/12 (rodada 3): só WhatsApp na bio (wa.me), sem sistema de agendamento visível; odontologia especializada",
+   "whatsapp": "(85) 99713-3913",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Dentista Guaiúba! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes e o financeiro da clínica em Guaiúba? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1kGI3sDb-QTOKUrgtA5eqKAwcJoSac0Gv",
+   "cores": "#303030 · #A0A0A0 · fundo #FFFFFF · texto #303030",
+   "logoCapturada": "sim — 29/12/2026",
+   "id": "dentistaguaiuba",
+   "prototipo": "https://kriasistemas.github.io/dentista-guaiuba/",
+   "ia": {
+    "score": 76,
+    "prioridade": "alta",
+    "motivo": "Consultório odontológico só com WhatsApp na bio, sem sistema visível, e protótipo pronto.",
+    "dores": [
+     "agenda de consultas no WhatsApp",
+     "retornos e manutenções esquecidos",
+     "tratamentos parcelados sem controle"
+    ],
+    "gancho": "Vi que as consultas da Dentista Guaiúba são marcadas pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Barbearia Studio TS",
+   "segmento": "Barbearia",
+   "instagram": "@studio.tonnysilva",
+   "link": "https://www.instagram.com/studio.tonnysilva/",
+   "cidade": "Itaitinga, CE (R. Aurélio Bentes Teixeira, 318)",
+   "sinal": "Busca web 29/12 (rodada 3): barbearia local, ter a sáb 8h-19h e dom de manhã; bio não verificada (perfil não retornou na leitura do Instagram em 29/12) — confirmar handle/link da bio antes de enviar",
+   "whatsapp": "(85) 99420-7206",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Studio TS! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos clientes, das comissões e do financeiro da barbearia em Itaitinga? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada em 29/12/2026 (rodada 3)",
+   "id": "studio.tonnysilva",
+   "ia": {
+    "score": 54,
+    "prioridade": "média",
+    "motivo": "Barbearia com horário estendido e WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "comissão dos barbeiros",
+     "clientes fiéis sem plano"
+    ],
+    "gancho": "Vi que a barbearia abre de terça a domingo em Itaitinga.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Áfio Vet Clínica Veterinária Popular e Pet Shop",
+   "segmento": "Clínica veterinária/pet shop",
+   "instagram": "@afio.vet",
+   "link": "https://www.instagram.com/afio.vet/",
+   "cidade": "Fortaleza, CE (R. Joaquim dos Anjos, 930)",
+   "sinal": "Busca web 29/12 (rodada 3): clínica veterinária popular + pet shop, seg a sáb manhã e tarde; bio não verificada (429 do Instagram na rodada 3) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 98579-8668",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Áfio Vet! Sou o Robson, da Kria, aqui de Fortaleza. Com clínica e pet shop, como vocês controlam hoje a agenda, os clientes, o estoque e o financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "afio.vet",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Clínica veterinária popular com pet shop e WhatsApp público; bio não verificada.",
+    "dores": [
+     "consultas e vacinas pelo WhatsApp",
+     "prontuário dos pets",
+     "caixa da clínica e da loja"
+    ],
+    "gancho": "Vi que a Áfio Vet junta clínica popular e pet shop.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "JK Beleza Estética",
+   "segmento": "Salão de beleza/estética/barbearia",
+   "instagram": "@jk_belezaestetica",
+   "link": "https://www.instagram.com/jk_belezaestetica/",
+   "cidade": "Fortaleza, CE — Jangurussu (Av. C, 160)",
+   "sinal": "Busca web 29/12 (rodada 3): salão/estética/barbearia no Jangurussu, seg a sáb; bio não verificada (429 do Instagram na rodada 3) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 98664-8628",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe JK Beleza Estética! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, das comissões e do financeiro aí no Jangurussu? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "jk_belezaestetica",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Salão, estética e barbearia no mesmo lugar, com WhatsApp público; bio não verificada.",
+    "dores": [
+     "várias agendas num só WhatsApp",
+     "comissão por profissional",
+     "pacotes de estética"
+    ],
+    "gancho": "Vi que a JK junta salão, estética e barbearia no Jangurussu.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Aki Pets",
+   "segmento": "Pet shop",
+   "instagram": "@aki_pets",
+   "link": "https://www.instagram.com/aki_pets/",
+   "cidade": "Fortaleza, CE (R. Chico França, 637)",
+   "sinal": "Busca web 29/12 (rodada 3): pet shop local, seg a sáb; bio não verificada (429 do Instagram na rodada 3) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99932-6712",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Aki Pets! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos clientes, do estoque, dos pedidos e do financeiro da loja? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só, no celular.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "aki_pets",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Pet shop local com WhatsApp público; bio não verificada e poucos dados.",
+    "dores": [
+     "banho e tosa pelo WhatsApp",
+     "estoque",
+     "clientes recorrentes"
+    ],
+    "gancho": "Vi que a Aki Pets atende de segunda a sábado.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Barbearia PS Design & Stilo",
+   "segmento": "Barbearia",
+   "instagram": "@barbearia._ps",
+   "link": "https://www.instagram.com/barbearia._ps/",
+   "cidade": "Horizonte, CE (R. Justino Batista, 118)",
+   "sinal": "Busca web 29/12 (rodada 4): barbearia local, seg a sáb 8h-18h30; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99420-4861",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Barbearia PS! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos clientes, das comissões e do financeiro da barbearia em Horizonte? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "barbearia._ps",
+   "ia": {
+    "score": 54,
+    "prioridade": "média",
+    "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "comissão",
+     "horário de pico"
+    ],
+    "gancho": "Vi que a PS Design & Stilo atende de segunda a sábado em Horizonte.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Barbearia Fernandes",
+   "segmento": "Barbearia",
+   "instagram": "@barbeiro_neto17",
+   "link": "https://www.instagram.com/barbeiro_neto17/",
+   "cidade": "Horizonte, CE (Rua olho d'água, 194)",
+   "sinal": "Busca web 29/12 (rodada 4): barbearia local, ter a sáb manhã e tarde e dom de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99247-5631",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Barbearia Fernandes! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos clientes, das comissões e do financeiro aí em Horizonte? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "barbeiro_neto17",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "controle do caixa",
+     "clientes sem retorno"
+    ],
+    "gancho": "Vi que a Barbearia Fernandes abre até domingo de manhã.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "GS Rações",
+   "segmento": "Pet shop/rações",
+   "instagram": "@gsracaoes",
+   "link": "https://www.instagram.com/gsracaoes/",
+   "cidade": "Horizonte, CE (Rua Horácio Inácio de Sousa, 43)",
+   "sinal": "Busca web 29/12 (rodada 4): pet shop local, seg a sáb 6h-19h e dom de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99408-6329",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe GS Rações! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos clientes, do estoque, dos pedidos e do financeiro da loja em Horizonte? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "gsracaoes",
+   "ia": {
+    "score": 40,
+    "prioridade": "baixa",
+    "motivo": "Loja de rações com WhatsApp público; foco em venda, sem sinal de agenda; bio não verificada.",
+    "dores": [
+     "estoque de ração",
+     "vendas fiado",
+     "pedidos pelo WhatsApp"
+    ],
+    "gancho": "Vi que a GS Rações abre de domingo a domingo em Horizonte.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "JOTTAA Rações",
+   "segmento": "Pet shop/rações",
+   "instagram": "@jottaaracoes",
+   "link": "https://www.instagram.com/jottaaracoes/",
+   "cidade": "Horizonte, CE (R. Luiz Inácio de Sousa, 1130)",
+   "sinal": "Busca web 29/12 (rodada 4): rações e acessórios para pássaros, cães e gatos, seg a sáb e dom de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99435-7427",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe JOTTAA Rações! Sou o Robson, da Kria, aqui de Fortaleza. Com rações e acessórios em Horizonte, como vocês controlam hoje os clientes, o estoque, os pedidos e o financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "jottaaracoes",
+   "ia": {
+    "score": 38,
+    "prioridade": "baixa",
+    "motivo": "Loja de rações e acessórios, pouca necessidade de agenda; bio não verificada.",
+    "dores": [
+     "estoque variado",
+     "vendas fiado",
+     "pedidos pelo WhatsApp"
+    ],
+    "gancho": "Vi que a JOTTAA atende pássaros, cães e gatos em Horizonte.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Academia Impact Fitness",
+   "segmento": "Academia",
+   "instagram": "@academia.impactfitness",
+   "link": "https://www.instagram.com/academia.impactfitness/",
+   "cidade": "Horizonte, CE (R. Euclídes de Souza, 246)",
+   "sinal": "Busca web 29/12 (rodada 4): academia local, seg a sex 6h-21h30 e sáb de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 98941-7054",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Impact Fitness! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos alunos, das mensalidades, dos planos e do financeiro da academia em Horizonte? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "academia.impactfitness",
+   "ia": {
+    "score": 50,
+    "prioridade": "média",
+    "motivo": "Academia com horário amplo e WhatsApp público; bio não verificada.",
+    "dores": [
+     "mensalidades atrasadas",
+     "controle de alunos ativos",
+     "renovação de planos"
+    ],
+    "gancho": "Vi que a Impact Fitness abre das 6h às 21h30.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Academia Sensei Antônio",
+   "segmento": "Academia/artes marciais",
+   "instagram": "@academiasensei",
+   "link": "https://www.instagram.com/academiasensei/",
+   "cidade": "Horizonte, CE (R. Otacílio Viana de Lima, 492)",
+   "sinal": "Busca web 29/12 (rodada 4): musculação e artes marciais, seg a sex 5h20-21h e sáb de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99291-4866",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Academia Sensei Antônio! Sou o Robson, da Kria, aqui de Fortaleza. Com musculação e artes marciais em Horizonte, como fica hoje o controle dos alunos, das mensalidades e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "academiasensei",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Musculação e artes marciais com WhatsApp público; bio não verificada.",
+    "dores": [
+     "mensalidades por modalidade",
+     "turmas e horários",
+     "alunos inativos"
+    ],
+    "gancho": "Vi que a Sensei junta musculação e artes marciais em Horizonte.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Rações RBL Produtos Agropecuários",
+   "segmento": "Pet shop/rações",
+   "instagram": "@rbl.racoes",
+   "link": "https://www.instagram.com/rbl.racoes/",
+   "cidade": "Pacajus, CE (Rua Luiz Cláudio, 290-410)",
+   "sinal": "Busca web 29/12 (rodada 5): pet shop/rações local, seg a sex 7h-18h, sáb 7h-13h e dom de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99139-3962",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Rações RBL! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos clientes, do estoque, dos pedidos e do financeiro da loja em Pacajus? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "rbl.racoes",
+   "ia": {
+    "score": 36,
+    "prioridade": "baixa",
+    "motivo": "Loja agropecuária e de rações, perfil de varejo sem agenda; bio não verificada.",
+    "dores": [
+     "estoque",
+     "vendas a prazo",
+     "pedidos"
+    ],
+    "gancho": "Vi que a RBL abre todos os dias em Pacajus.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Camurça Petshop",
+   "segmento": "Pet shop",
+   "instagram": "@camurca_petshop",
+   "link": "https://www.instagram.com/camurca_petshop/",
+   "cidade": "Pacajus, CE (R. Sebastião Pedro)",
+   "sinal": "Busca web 29/12 (rodada 5): pet shop local; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99180-5965",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Camurça Petshop! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os clientes, o estoque, os pedidos e o financeiro aí em Pacajus? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "camurca_petshop",
+   "ia": {
+    "score": 46,
+    "prioridade": "média",
+    "motivo": "Pet shop local com WhatsApp público, mas poucos dados; bio não verificada.",
+    "dores": [
+     "banho e tosa pelo WhatsApp",
+     "estoque",
+     "clientes recorrentes"
+    ],
+    "gancho": "Vi que a Camurça Petshop atende em Pacajus.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Espaço Maria Bonita",
+   "segmento": "Salão de beleza/spa",
+   "instagram": "@luana_espacomariabonita",
+   "link": "https://www.instagram.com/luana_espacomariabonita/",
+   "cidade": "Pacajus, CE (Rua Luiz Cláudio, 370)",
+   "sinal": "Busca web 29/12 (rodada 5): salão/spa local, seg a sex 8h-18h, sáb 7h-19h e dom de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99173-5789",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Espaço Maria Bonita! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do espaço em Pacajus? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "luana_espacomariabonita",
+   "ia": {
+    "score": 56,
+    "prioridade": "média",
+    "motivo": "Salão/spa com horário amplo e WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de vários serviços",
+     "pacotes de spa",
+     "comissão"
+    ],
+    "gancho": "Vi que o Espaço Maria Bonita abre até domingo de manhã.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Espaço Depil Aninha",
+   "segmento": "Salão de beleza/depilação",
+   "instagram": "@espacodepil_aninha",
+   "link": "https://www.instagram.com/espacodepil_aninha/",
+   "cidade": "Pacajus, CE (Trecho Gregorio Barbosa, 50)",
+   "sinal": "Busca web 29/12 (rodada 5): depilação, design de sobrancelhas, manicure/pedicure e limpeza de pele; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99180-2941",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Espaço Depil Aninha! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, as clientes, os pacotes e o financeiro aí em Pacajus? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "espacodepil_aninha",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Depilação, sobrancelha, manicure e limpeza de pele com WhatsApp público; bio não verificada.",
+    "dores": [
+     "retorno de depilação esquecido",
+     "agenda de vários serviços",
+     "pacotes"
+    ],
+    "gancho": "Vi que o Espaço Depil Aninha faz depilação, sobrancelha e limpeza de pele.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Studio Geovana Falcão",
+   "segmento": "Salão de beleza/sobrancelhas",
+   "instagram": "@studiogeovanafalcao",
+   "link": "https://www.instagram.com/studiogeovanafalcao/",
+   "cidade": "Pacajus, CE (R. Francisco José de Queiroz, 73)",
+   "sinal": "Busca web 29/12 (rodada 5): studio de sobrancelhas local, seg a sáb 8h-17h; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99411-6414",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Studio Geovana Falcão! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do studio em Pacajus? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "studiogeovanafalcao",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Studio de sobrancelhas com horário fixo e WhatsApp público; bio não verificada.",
+    "dores": [
+     "retorno de manutenção",
+     "agenda pelo WhatsApp",
+     "faltas"
+    ],
+    "gancho": "Vi que o Studio Geovana Falcão atende de segunda a sábado.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Salão de Beleza Fik + Bella",
+   "segmento": "Salão de beleza",
+   "instagram": "@fikmaisbella",
+   "link": "https://www.instagram.com/fikmaisbella/",
+   "cidade": "Pacajus, CE (R. Francisco Jardilino)",
+   "sinal": "Busca web 29/12 (rodada 5): salão local — cabelo, manicure/pedicure, depilação e sobrancelhas, seg a sáb; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99285-1210",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Fik + Bella! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, as clientes, as comissões e o financeiro do salão em Pacajus? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "fikmaisbella",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Salão com cabelo, unhas, depilação e sobrancelha e WhatsApp público; bio não verificada.",
+    "dores": [
+     "várias profissionais na mesma agenda",
+     "comissão",
+     "clientes sem retorno"
+    ],
+    "gancho": "Vi que o Fik + Bella faz cabelo, unhas e sobrancelha em Pacajus.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "SV Rações PetShop",
+   "segmento": "Pet shop/rações",
+   "instagram": "@svracoespetshop",
+   "link": "https://www.instagram.com/svracoespetshop/",
+   "cidade": "Fortaleza, CE (R. Chastinet Guimarães, 271)",
+   "sinal": "Busca web 29/12 (rodada 6): pet shop com rações, medicamentos, consultas e vacinas, seg a sáb 8h-20h; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 3217-2603",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe SV Rações! Sou o Robson, da Kria, aqui de Fortaleza. Com rações, medicamentos, consultas e vacinas, como fica hoje o controle dos clientes, do estoque, da agenda e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "svracoespetshop",
+   "ia": {
+    "score": 50,
+    "prioridade": "média",
+    "motivo": "Pet shop com consultas e vacinas, telefone fixo público; bio não verificada.",
+    "dores": [
+     "consultas e vacinas por telefone",
+     "carteira de vacina dos pets",
+     "estoque"
+    ],
+    "gancho": "Vi que a SV Rações faz consultas e vacinas além da loja.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Pet Rações - Parque Dom Pedro",
+   "segmento": "Pet shop/rações",
+   "instagram": "@pet_racoess",
+   "link": "https://www.instagram.com/pet_racoess/",
+   "cidade": "Itaitinga, CE (Av. I, 237)",
+   "sinal": "Busca web 29/12 (rodada 6): pet shop local, seg a sex 8h-19h30 e sáb 8h-15h; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 98771-3870",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Pet Rações! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os clientes, o estoque, os pedidos e o financeiro da loja em Itaitinga? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "pet_racoess",
+   "ia": {
+    "score": 40,
+    "prioridade": "baixa",
+    "motivo": "Pet shop/rações com WhatsApp público, foco em venda; bio não verificada.",
+    "dores": [
+     "estoque",
+     "pedidos pelo WhatsApp",
+     "clientes recorrentes"
+    ],
+    "gancho": "Vi que a Pet Rações atende o Parque Dom Pedro.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Consultório Odontológico Dra. Maria Eva",
+   "segmento": "Odontologia",
+   "instagram": "@dramariaeva",
+   "link": "https://www.instagram.com/dramariaeva/",
+   "cidade": "Pindoretama, CE (Rua Aprígio Epifânio, 178)",
+   "sinal": "Busca web 29/12 (rodada 6): consultório odontológico local, seg a sex 8h-17h e sáb 8h-14h; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 98545-1912",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Dra. Maria Eva! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos pacientes, dos tratamentos e do financeiro do consultório em Pindoretama? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "dramariaeva",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Consultório odontológico com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "retornos esquecidos",
+     "tratamentos parcelados"
+    ],
+    "gancho": "Vi que o consultório da Dra. Maria Eva atende também aos sábados.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Pet São José",
+   "segmento": "Pet shop/rações",
+   "instagram": "@petsaojose",
+   "link": "https://www.instagram.com/petsaojose/",
+   "cidade": "Cascavel, CE (R. Prof. José Antônio de Queiroz, 2144)",
+   "sinal": "Busca web 29/12 (rodada 6): pet shop local, seg a sex 7h30-17h30 e sáb 7h-18h; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99749-6096",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Pet São José! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os clientes, o estoque, os pedidos e o financeiro da loja em Cascavel? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "petsaojose",
+   "ia": {
+    "score": 42,
+    "prioridade": "baixa",
+    "motivo": "Pet shop/rações com WhatsApp público, foco em venda; bio não verificada.",
+    "dores": [
+     "estoque",
+     "pedidos",
+     "clientes recorrentes"
+    ],
+    "gancho": "Vi que o Pet São José atende de segunda a sábado em Cascavel.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Clínica Dra Carissa Colaço",
+   "segmento": "Odontologia/harmonização facial",
+   "instagram": "@carissacolaco",
+   "link": "https://www.instagram.com/carissacolaco/",
+   "cidade": "Cascavel, CE (R. Bia Coelho, 2032)",
+   "sinal": "Busca web 29/12 (rodada 6): harmonização facial e odontologia estética, seg a sex manhã/tarde e sáb de manhã; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99232-4749",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Dra Carissa Colaço! Sou o Robson, da Kria, aqui de Fortaleza. Com harmonização facial e odontologia estética em Cascavel, como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "carissacolaco",
+   "ia": {
+    "score": 56,
+    "prioridade": "média",
+    "motivo": "Harmonização facial e odontologia estética com WhatsApp público; bio não verificada.",
+    "dores": [
+     "pacotes e retornos de harmonização",
+     "agenda pelo WhatsApp",
+     "pagamentos parcelados"
+    ],
+    "gancho": "Vi que a clínica junta harmonização facial e odontologia estética.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
+   }
+  },
+  {
+   "empresa": "Barbearia do Gueto",
+   "segmento": "Barbearia",
+   "instagram": "@barbearia_do_gueto_",
+   "link": "https://www.instagram.com/barbearia_do_gueto_/",
+   "cidade": "Pindoretama, CE (Av. Vale Albino)",
+   "sinal": "Busca web 29/12 (rodada 6): barbearia local, ter a sex 9h-19h e sáb 9h-17h; bio não verificada (429 do Instagram na rodada 3 de hoje) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99915-6424",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Barbearia do Gueto! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos clientes, das comissões e do financeiro aí em Pindoretama? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 29/12/2026 (rodada 3); bio não verificada",
+   "id": "barbearia_do_gueto_",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "comissão",
+     "clientes sem retorno"
+    ],
+    "gancho": "Vi que a Barbearia do Gueto atende de terça a sábado.",
+    "canal": "whatsapp",
+    "em": "2026-12-29"
    }
   }
  ]

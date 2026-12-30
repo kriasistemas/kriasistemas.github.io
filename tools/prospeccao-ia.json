@@ -2806,5 +2806,473 @@
   "gancho": "Vi que o Salão Sempre Linda em Cascavel marca as clientes pelo WhatsApp.",
   "canal": "whatsapp",
   "em": "2026-12-28"
+ },
+ "gelederosa": {
+  "score": 82,
+  "prioridade": "alta",
+  "motivo": "Barbearia que atende todos os dias só pelo WhatsApp da bio, sem sistema visível, e com protótipo pronto.",
+  "dores": [
+   "agenda cheia de 7h às 21h pelo WhatsApp",
+   "comissão dos barbeiros na mão",
+   "clientes sem lembrete de retorno"
+  ],
+  "gancho": "Vi que a Gelé de Rosa atende todos os dias e marca tudo pelo WhatsApp da bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "flordemelpetshop": {
+  "score": 80,
+  "prioridade": "alta",
+  "motivo": "Banho e tosa com hora marcada só pelo WhatsApp, sem sistema visível, e protótipo pronto.",
+  "dores": [
+   "horários de banho e tosa pelo WhatsApp",
+   "histórico dos pets espalhado",
+   "vendas de ração sem controle"
+  ],
+  "gancho": "Vi que o banho e tosa da Flor de Mel é com hora marcada pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "paraibanopopularclinica": {
+  "score": 80,
+  "prioridade": "alta",
+  "motivo": "Clínica veterinária e pet shop com agenda só pelo WhatsApp da bio e protótipo pronto.",
+  "dores": [
+   "consultas marcadas no WhatsApp",
+   "prontuário dos pets no papel",
+   "caixa da loja e da clínica misturados"
+  ],
+  "gancho": "Vi que as consultas da clínica são marcadas pelo WhatsApp da bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "mr_estetica._": {
+  "score": 81,
+  "prioridade": "alta",
+  "motivo": "Estética corporal e lash só com WhatsApp na bio, sem agendamento online, e protótipo pronto.",
+  "dores": [
+   "pacotes de sessões no caderno",
+   "faltas sem aviso",
+   "agenda de lash e corporal no WhatsApp"
+  ],
+  "gancho": "Vi que a agenda da MR Estética roda pelo WhatsApp da bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "vandnews": {
+  "score": 83,
+  "prioridade": "alta",
+  "motivo": "Salão com vários serviços (loiros, makeup, esmalteria, barbearia) e agenda por link de WhatsApp; protótipo pronto.",
+  "dores": [
+   "várias profissionais numa agenda só de WhatsApp",
+   "comissão por serviço",
+   "clientes sumidas sem retorno"
+  ],
+  "gancho": "Vi que o agendamento do Vand News é por um link que cai no WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "dentistaguaiuba": {
+  "score": 76,
+  "prioridade": "alta",
+  "motivo": "Consultório odontológico só com WhatsApp na bio, sem sistema visível, e protótipo pronto.",
+  "dores": [
+   "agenda de consultas no WhatsApp",
+   "retornos e manutenções esquecidos",
+   "tratamentos parcelados sem controle"
+  ],
+  "gancho": "Vi que as consultas da Dentista Guaiúba são marcadas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "casaelizeu": {
+  "score": 62,
+  "prioridade": "média",
+  "motivo": "Pet shop com entrega, protótipo pronto e Linktree sem agendamento; foco mais em venda que em agenda.",
+  "dores": [
+   "pedidos de entrega pelo WhatsApp",
+   "estoque de ração e remédios",
+   "clientes recorrentes sem lembrete"
+  ],
+  "gancho": "Vi que a Casa Elizeu faz entrega de ração e recebe pedidos pelo Linktree.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "barbershop.bk__": {
+  "score": 72,
+  "prioridade": "alta",
+  "motivo": "Barbeira e micropigmentadora sem link de agendamento na bio e com WhatsApp público.",
+  "dores": [
+   "agenda de corte e micropigmentação no WhatsApp",
+   "sinal das sessões de micro",
+   "retorno dos clientes"
+  ],
+  "gancho": "Vi que a BK Barbershop não tem link de agendamento na bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "odontobia.clinica": {
+  "score": 74,
+  "prioridade": "alta",
+  "motivo": "Clínica com várias especialidades e agenda só pelo WhatsApp da bio.",
+  "dores": [
+   "agenda de várias especialidades",
+   "orçamentos e parcelas no papel",
+   "retorno de ortodontia"
+  ],
+  "gancho": "Vi que a OdontoBia marca tudo pelo WhatsApp da bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "barber.wolfbarbearia": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público e horários fixos, mas bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "horários de pico lotados"
+  ],
+  "gancho": "Vi que a Wolf atende de segunda a sábado e ainda abre domingo de manhã.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "dayllacosta": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Salão de química (mechas, loiro) com WhatsApp público; bio não verificada.",
+  "dores": [
+   "serviços longos ocupando a agenda",
+   "clientes de retoque sem lembrete",
+   "sinal de reserva"
+  ],
+  "gancho": "Vi que o Studio Daylla Costa trabalha com mechas e loiro.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "gelianemakeup": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Salão/maquiagem com WhatsApp público; bio não verificada e poucos dados.",
+  "dores": [
+   "agenda de maquiagem em datas de pico",
+   "sinal de reserva",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que o Studio Geh atende salão e maquiagem em São Gonçalo.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "marannanobregasobrancelhas": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Studio de sobrancelhas com horário fixo e WhatsApp público; bio não verificada.",
+  "dores": [
+   "retorno de manutenção esquecido",
+   "agenda pelo WhatsApp",
+   "faltas sem aviso"
+  ],
+  "gancho": "Vi que o studio de sobrancelhas da Maranna atende de terça a sábado.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "draliviacavalcante": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica com telefone fixo público; bio não verificada.",
+  "dores": [
+   "agenda por telefone",
+   "retornos esquecidos",
+   "tratamentos parcelados"
+  ],
+  "gancho": "Vi que a clínica atende de segunda a sábado em Pacatuba.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "studio.tonnysilva": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Barbearia com horário estendido e WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "clientes fiéis sem plano"
+  ],
+  "gancho": "Vi que a barbearia abre de terça a domingo em Itaitinga.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "afio.vet": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Clínica veterinária popular com pet shop e WhatsApp público; bio não verificada.",
+  "dores": [
+   "consultas e vacinas pelo WhatsApp",
+   "prontuário dos pets",
+   "caixa da clínica e da loja"
+  ],
+  "gancho": "Vi que a Áfio Vet junta clínica popular e pet shop.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "jk_belezaestetica": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Salão, estética e barbearia no mesmo lugar, com WhatsApp público; bio não verificada.",
+  "dores": [
+   "várias agendas num só WhatsApp",
+   "comissão por profissional",
+   "pacotes de estética"
+  ],
+  "gancho": "Vi que a JK junta salão, estética e barbearia no Jangurussu.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "aki_pets": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Pet shop local com WhatsApp público; bio não verificada e poucos dados.",
+  "dores": [
+   "banho e tosa pelo WhatsApp",
+   "estoque",
+   "clientes recorrentes"
+  ],
+  "gancho": "Vi que a Aki Pets atende de segunda a sábado.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "barbearia._ps": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão",
+   "horário de pico"
+  ],
+  "gancho": "Vi que a PS Design & Stilo atende de segunda a sábado em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "barbeiro_neto17": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "controle do caixa",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que a Barbearia Fernandes abre até domingo de manhã.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "gsracaoes": {
+  "score": 40,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações com WhatsApp público; foco em venda, sem sinal de agenda; bio não verificada.",
+  "dores": [
+   "estoque de ração",
+   "vendas fiado",
+   "pedidos pelo WhatsApp"
+  ],
+  "gancho": "Vi que a GS Rações abre de domingo a domingo em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "jottaaracoes": {
+  "score": 38,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações e acessórios, pouca necessidade de agenda; bio não verificada.",
+  "dores": [
+   "estoque variado",
+   "vendas fiado",
+   "pedidos pelo WhatsApp"
+  ],
+  "gancho": "Vi que a JOTTAA atende pássaros, cães e gatos em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "academia.impactfitness": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Academia com horário amplo e WhatsApp público; bio não verificada.",
+  "dores": [
+   "mensalidades atrasadas",
+   "controle de alunos ativos",
+   "renovação de planos"
+  ],
+  "gancho": "Vi que a Impact Fitness abre das 6h às 21h30.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "academiasensei": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Musculação e artes marciais com WhatsApp público; bio não verificada.",
+  "dores": [
+   "mensalidades por modalidade",
+   "turmas e horários",
+   "alunos inativos"
+  ],
+  "gancho": "Vi que a Sensei junta musculação e artes marciais em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "rbl.racoes": {
+  "score": 36,
+  "prioridade": "baixa",
+  "motivo": "Loja agropecuária e de rações, perfil de varejo sem agenda; bio não verificada.",
+  "dores": [
+   "estoque",
+   "vendas a prazo",
+   "pedidos"
+  ],
+  "gancho": "Vi que a RBL abre todos os dias em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "camurca_petshop": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Pet shop local com WhatsApp público, mas poucos dados; bio não verificada.",
+  "dores": [
+   "banho e tosa pelo WhatsApp",
+   "estoque",
+   "clientes recorrentes"
+  ],
+  "gancho": "Vi que a Camurça Petshop atende em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "luana_espacomariabonita": {
+  "score": 56,
+  "prioridade": "média",
+  "motivo": "Salão/spa com horário amplo e WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de vários serviços",
+   "pacotes de spa",
+   "comissão"
+  ],
+  "gancho": "Vi que o Espaço Maria Bonita abre até domingo de manhã.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "espacodepil_aninha": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Depilação, sobrancelha, manicure e limpeza de pele com WhatsApp público; bio não verificada.",
+  "dores": [
+   "retorno de depilação esquecido",
+   "agenda de vários serviços",
+   "pacotes"
+  ],
+  "gancho": "Vi que o Espaço Depil Aninha faz depilação, sobrancelha e limpeza de pele.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "studiogeovanafalcao": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Studio de sobrancelhas com horário fixo e WhatsApp público; bio não verificada.",
+  "dores": [
+   "retorno de manutenção",
+   "agenda pelo WhatsApp",
+   "faltas"
+  ],
+  "gancho": "Vi que o Studio Geovana Falcão atende de segunda a sábado.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "fikmaisbella": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Salão com cabelo, unhas, depilação e sobrancelha e WhatsApp público; bio não verificada.",
+  "dores": [
+   "várias profissionais na mesma agenda",
+   "comissão",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que o Fik + Bella faz cabelo, unhas e sobrancelha em Pacajus.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "svracoespetshop": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Pet shop com consultas e vacinas, telefone fixo público; bio não verificada.",
+  "dores": [
+   "consultas e vacinas por telefone",
+   "carteira de vacina dos pets",
+   "estoque"
+  ],
+  "gancho": "Vi que a SV Rações faz consultas e vacinas além da loja.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "pet_racoess": {
+  "score": 40,
+  "prioridade": "baixa",
+  "motivo": "Pet shop/rações com WhatsApp público, foco em venda; bio não verificada.",
+  "dores": [
+   "estoque",
+   "pedidos pelo WhatsApp",
+   "clientes recorrentes"
+  ],
+  "gancho": "Vi que a Pet Rações atende o Parque Dom Pedro.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "dramariaeva": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Consultório odontológico com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos esquecidos",
+   "tratamentos parcelados"
+  ],
+  "gancho": "Vi que o consultório da Dra. Maria Eva atende também aos sábados.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "petsaojose": {
+  "score": 42,
+  "prioridade": "baixa",
+  "motivo": "Pet shop/rações com WhatsApp público, foco em venda; bio não verificada.",
+  "dores": [
+   "estoque",
+   "pedidos",
+   "clientes recorrentes"
+  ],
+  "gancho": "Vi que o Pet São José atende de segunda a sábado em Cascavel.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "carissacolaco": {
+  "score": 56,
+  "prioridade": "média",
+  "motivo": "Harmonização facial e odontologia estética com WhatsApp público; bio não verificada.",
+  "dores": [
+   "pacotes e retornos de harmonização",
+   "agenda pelo WhatsApp",
+   "pagamentos parcelados"
+  ],
+  "gancho": "Vi que a clínica junta harmonização facial e odontologia estética.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
+ },
+ "barbearia_do_gueto_": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que a Barbearia do Gueto atende de terça a sábado.",
+  "canal": "whatsapp",
+  "em": "2026-12-29"
  }
 }
