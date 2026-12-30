@@ -304,14 +304,14 @@ const phoneUI=(g,w,h)=>{g.fillStyle='#0b1429';rr(g,0,0,w,h,56);g.fillStyle='#000
   bars.forEach((m,i)=>m.scale.y=m.v*(.4*sm(3.86,4.1,s)+.6*sm(4.95+i*.06,5.3+i*.06,s))*(1+Math.sin(t*1.8+i)*.02)+.02);
   R.render(S,C);if(first){first=false;$('sk').firstElementChild.style.visibility='hidden'}};
 }
-const relay=()=>{layout();if(!R)cable()};
+const relay=()=>{layout();if(R)cable()};
 const ro=new ResizeObserver(relay);ro.observe(cena);relay();document.fonts&&document.fonts.ready.then(()=>{relay();window.kfont&&kfont()});
 const cab2=$('cab2'),T1=document.querySelector('.a1 .txt'),T2=document.querySelector('.a2 .txt'),T3=document.querySelector('.a3 .txt');let cur=-1;
 const show=(e,o)=>{e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'};
 const loop=n=>{const H=$('palco').clientHeight,goal=cl(-cena.getBoundingClientRect().top/(H*TELA),0,FIM);
  if(R){cur=cur<0||calm||Math.abs(goal-cur)<.0004?goal:cur+(goal-cur)*.13;const v=sm(.75,1.9,cur)+sm(3.6,4.75,cur);trilho.style.transform=`translate3d(0,${-v*H}px,0)`;
   show(T1,1-sm(.6,1.05,cur));show(T2,sm(1.55,1.95,cur)*(1-sm(3.45,3.8,cur)));show(T3,sm(4.4,4.8,cur));show($('topo'),1-sm(.85,1.1,cur)*(1-sm(2.35,2.6,cur))-sm(3.6,3.8,cur)*(1-sm(4.7,4.95,cur)));draw(n,cur,v)}
- $('cabo').style.visibility=scrollY>=cab[0]-1||!R?'visible':'hidden';cab2.setAttribute('stroke-dashoffset',1-cl((scrollY-cab[0])/(cab[1]-cab[0])));requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ $('cabo').style.visibility=R&&scrollY>=cab[0]-1?'visible':'hidden';cab2.setAttribute('stroke-dashoffset',1-cl((scrollY-cab[0])/(cab[1]-cab[0])));requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
 </script>
 </body>
