@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kria Sistemas</title>
+<meta name="description" content="Sistemas, aplicativos e sites sob medida, com a marca da sua empresa. Solicite seu protótipo.">
+<meta property="og:title" content="Kria · Sistemas sob medida">
+<meta property="og:description" content="Sistemas, aplicativos e sites com a marca da sua empresa. Solicite seu protótipo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kriasistemas.github.io/site/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213D'/%3E%3Cpath d='M25 18v28' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M41 18 25.500 32.500l17 13' stroke='%238FE3AE' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1120;--navy:#14213D;--line:#24324f;--mint:#8FE3AE;--soft:#A9B7D0;--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:#fff;font:17px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.04;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.8vw,80px)}h2{font-size:clamp(36px,5vw,68px)}
+p{margin:0;color:var(--soft);text-wrap:pretty}a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 26px;border-radius:99px;font-weight:600;text-decoration:none;background:var(--mint);color:#0A1120;transition:background .2s,transform .2s}
+.btn:hover{background:#fff}.btn:active{transform:scale(.98)}
+.btn svg{width:18px}
+:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="k" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#14213D"/><path d="M25 18v28" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M41 18 25.500 32.500l17 13" stroke="#8FE3AE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="25" cy="32.500" r="3.800" fill="#8FE3AE"/></symbol><symbol id="s" viewBox="0 0 18 18"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<style>
+#story{height:760vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;background:radial-gradient(circle at 50% 30%,#1b2d4f 0,#101a30 34%,var(--bg) 66%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#still{position:absolute;left:50%;top:29%;width:min(60vw,36svh);transform:translate(-50%,-50%)}
+#stage>header{position:absolute;z-index:3;inset:0 0 auto;padding:20px var(--g);display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;font:700 28px/1 Helvetica,Arial,"Liberation Sans",sans-serif;letter-spacing:-.035em;text-decoration:none;color:#fff}
+.logo svg{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px #2c3d61}
+#stage nav{display:flex;gap:30px;align-items:center;font-size:15px}
+#stage nav a{text-decoration:none;padding:11px 0;color:#d6deed}
+#stage nav a:last-child{padding:10px 18px;border:1px solid #3a4b70;border-radius:99px;color:#fff}
+.say{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:max(34px,5svh);display:grid;gap:16px;justify-items:start;opacity:0;visibility:hidden}
+.say:first-of-type{opacity:1;visibility:visible}
+.say p{max-width:33em}.say .btn{margin-top:6px}
+#prog{position:absolute;z-index:3;right:14px;top:50%;height:120px;width:2px;margin-top:-60px;background:#2b3a5a}
+#prog i{display:block;width:100%;height:100%;background:var(--mint);transform-origin:top;transform:scaleY(0)}
+@media(max-width:899px){#stage nav a:not(:last-child){display:none}}
+@media(min-width:900px){
+ #stage{background:radial-gradient(circle at 72% 50%,#1b2d4f 0,#101a30 32%,var(--bg) 62%)}
+ .say{right:auto;width:min(46vw,660px);bottom:auto;top:50%;translate:0 -50%;gap:24px}
+ .say p{font-size:20px}#still{left:72%;top:50%;width:min(36vw,64svh)}#prog{right:28px}
+}
+</style>
+<section id="story" aria-label="Apresentação">
+ <div id="stage">
+  <header><a class="logo" href="#story"><svg aria-hidden="true"><use href="#k"/></svg>kria</a>
+   <nav><a href="#painel">O sistema</a><a href="#telas">Segmentos</a><a href="#como">Como funciona</a><a href="#contato">Falar com a Kria</a></nav></header>
+  <svg id="still" viewBox="14 12 40 40" aria-hidden="true"><path d="M25 18v28" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M41 18 25.500 32.500l17 13" stroke="#8FE3AE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  <div class="say"><h1>Sistemas sob medida para a sua empresa</h1><p>Sistemas, aplicativos e sites com a sua marca, desenvolvidos em torno do jeito que você trabalha.</p><a class="btn" data-wa href="#contato">Solicite seu protótipo<svg aria-hidden="true" height="18"><use href="#s"/></svg></a></div>
+  <div class="say"><h2>Informação solta custa caro</h2><p>Horários no caderno, valores na planilha e clientes perdidos no meio das conversas do WhatsApp.</p></div>
+  <div class="say"><h2>Uma agenda que se organiza</h2><p>O cliente escolhe o horário, a equipe vê na hora e dois atendimentos não caem no mesmo lugar.</p></div>
+  <div class="say"><h2>O financeiro em tempo real</h2><p>Entradas, saídas, comissões e mensalidades reunidas em um só painel.</p></div>
+  <div class="say"><h2>A operação na palma da mão</h2><p>Funciona no celular e no computador, e cada pessoa da equipe entra com o próprio acesso.</p></div>
+  <div id="prog" aria-hidden="true"><i></i></div>
+ </div>
+</section>
+
+<style>
+#painel{padding:clamp(80px,10vw,150px) var(--g) clamp(60px,8vw,110px);perspective:1400px}
+#painel>div:first-child{display:grid;gap:18px;max-width:820px;margin-bottom:clamp(36px,5vw,70px)}
+#win{max-width:1240px;margin:auto;border:1px solid #30415f;border-radius:20px;background:#0f1930;overflow:hidden;display:grid;transform-origin:50% 0;will-change:transform;box-shadow:0 50px 100px -30px #000}
+#win aside{display:none}
+#win main{padding:clamp(18px,2.4vw,34px);display:grid;gap:clamp(16px,2vw,28px)}
+#win h3{font-size:24px;letter-spacing:-.025em}
+.kp{display:grid;grid-template-columns:1.25fr 1.2fr 1fr;border-block:1px solid var(--line)}
+.kp div{padding:16px 10px 16px 0;font-size:13px;color:var(--soft)}
+.kp div+div{padding-left:12px;border-left:1px solid var(--line)}
+.kp b{display:block;font-weight:500;font-size:clamp(19px,3.2vw,40px);letter-spacing:-.04em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+#area{width:100%;height:clamp(150px,20vw,250px);display:block}
+#area .l{stroke-dasharray:1;stroke-dashoffset:var(--d,0)}
+.ag{list-style:none;margin:0;padding:0;font-size:15px}
+.ag li{display:grid;grid-template-columns:58px 1fr auto;gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.ag span{color:var(--soft);font-variant-numeric:tabular-nums}.ag .ok{color:var(--mint)}
+@media(min-width:900px){
+ #win{grid-template-columns:210px 1fr}
+ #win aside{display:flex;flex-direction:column;gap:4px;padding:26px 16px;background:#0c1428;border-right:1px solid var(--line);font-size:15px;color:var(--soft)}
+ #win aside .logo{margin:0 8px 24px}#win aside span{padding:11px 14px;border-radius:10px}#win aside .on{background:#1b2b4d;color:#fff}
+ .duo{display:grid;grid-template-columns:1.5fr 1fr;gap:36px}
+}
+.nota{font-size:14px;margin-top:22px;text-align:center}
+</style>
+<section id="painel">
+ <div class="up"><h2>Toda a empresa em uma tela</h2><p>Você abre o sistema e já sabe o que entrou, quem vem hoje e o que falta resolver.</p></div>
+ <div id="win"><aside><div class="logo"><svg aria-hidden="true"><use href="#k"/></svg>kria</div><span class="on">Visão geral</span><span>Agenda</span><span>Clientes</span><span>Financeiro</span><span>Equipe</span><span>Relatórios</span></aside>
+  <main><h3>Visão geral</h3>
+   <div class="kp"><div><b>R$ 32.480</b>Entrou no mês</div><div><b>146</b>Atendimentos</div><div><b>18</b>Clientes novos</div></div>
+   <div class="duo"><svg id="area" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Gráfico de exemplo com faturamento em alta"><defs><linearGradient id="gr" x2="0" y2="1"><stop stop-color="#8FE3AE" stop-opacity=".35"/><stop offset="1" stop-color="#8FE3AE" stop-opacity="0"/></linearGradient></defs><path d="M0 55H600M0 110H600M0 165H600" stroke="#24324f" vector-effect="non-scaling-stroke"/><path d="M0 180C60 170 80 130 140 138S230 165 290 118 380 100 430 84 530 40 600 24V220H0Z" fill="url(#gr)"/><path class="l" pathLength="1" d="M0 180C60 170 80 130 140 138S230 165 290 118 380 100 430 84 530 40 600 24" fill="none" stroke="#8FE3AE" stroke-width="3"/></svg>
+   <ul class="ag"><li><span>09:00</span>Avaliação<span class="ok">Confirmado</span></li><li><span>10:30</span>Retorno<span class="ok">Confirmado</span></li><li><span>11:15</span>Primeira visita<span>A confirmar</span></li><li><span>14:00</span>Reunião<span class="ok">Confirmado</span></li></ul></div>
+  </main></div>
+ <p class="nota">Tela ilustrativa, com dados de exemplo.</p>
+</section>
+
+<style>
+#telas{padding-block:clamp(60px,8vw,110px)}
+#telas>div:first-child{padding-inline:var(--g);display:grid;gap:18px;max-width:900px}
+#rail{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:44px var(--g) 10px}
+#rail::-webkit-scrollbar{display:none}
+.tela{flex:none;width:min(80vw,330px);height:430px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(#17274a,#0e1830 60%);padding:24px;display:flex;flex-direction:column}
+.tela h3{font-size:25px;letter-spacing:-.03em}.tela>p{font-size:15px;margin-top:6px}
+.viz{margin-top:auto;height:270px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;color:var(--soft)}
+.viz b{color:#fff;font-weight:500}.viz i{display:block;font-style:normal}
+.tl{display:grid;grid-template-columns:44px 1fr;gap:7px 8px;align-items:center}
+.tl i{height:42px;border-radius:9px;border:1px dashed #33456b;padding:9px 12px}
+.tl .m{background:var(--mint);border:0;color:#0A1120;font-weight:500}.tl .w{background:#22355e;border:0;color:#fff}
+.pg{padding:11px 0}.pg div{display:flex;justify-content:space-between;margin-bottom:8px}
+.pg i{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--mint) var(--v),#2a3a5c var(--v))}
+.st{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #263657}.st b{flex:1}
+.st::before{content:"";width:9px;height:9px;border-radius:9px;background:var(--mint)}.st.o::before{background:#4a5d86}
+.cb{display:flex;align-items:end;gap:8px;height:170px;margin-top:18px}.cb i{flex:1;border-radius:5px;background:#2b3f6b}.cb i:last-child{background:var(--mint)}
+.big{font-size:40px;letter-spacing:-.04em;line-height:1.1}
+</style>
+<section id="telas">
+ <div class="up"><h2>Do seu segmento, do seu jeito</h2><p>Cada sistema nasce com as funções que aquele negócio usa todos os dias.</p></div>
+ <div id="rail" tabindex="0" aria-label="Exemplos por segmento"></div>
+ <p class="nota">Exemplos ilustrativos.</p>
+</section>
+
+<style>
+#como{padding:clamp(80px,10vw,150px) var(--g)}
+#como ol{list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0;position:relative}
+#como ol::before,#fio{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+#fio{background:var(--mint);transform-origin:top}
+#como li{display:grid;gap:10px 40px;padding:clamp(26px,4vw,54px) 0 clamp(26px,4vw,54px) clamp(24px,5vw,80px)}
+#como h3{font-size:clamp(28px,4vw,52px)}
+@media(min-width:800px){#como li{grid-template-columns:1.1fr 1fr;align-items:center}#como li p{font-size:19px}}
+#contato{position:relative;overflow:hidden;background:var(--navy);padding:clamp(90px,12vw,180px) var(--g)}
+#contato>div{position:relative;display:grid;gap:24px;justify-items:start;max-width:740px}
+#contato>svg{position:absolute;height:130%;right:-4%;top:-15%}
+#contato strong{color:#fff;font-weight:500}
+@media(max-width:799px){#contato>svg{right:-62%;opacity:.45}}
+footer{padding:32px var(--g);display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;font-size:15px;color:var(--soft)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .up{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ @keyframes up{from{opacity:.1;transform:translateY(60px)}}
+}}
+</style>
+<section id="como">
+ <h2 class="up">Você vê funcionando antes de decidir</h2>
+ <ol><div id="fio" aria-hidden="true"></div>
+  <li class="up"><h3>Conversa</h3><p>Você conta como a empresa funciona hoje e o que mais toma o seu tempo.</p></li>
+  <li class="up"><h3>Protótipo</h3><p>Você recebe um modelo com a sua marca, para abrir no celular, clicar e pedir ajustes.</p></li>
+  <li class="up"><h3>Sistema no ar</h3><p>Com o protótipo aprovado, a Kria desenvolve, publica e segue ajustando com você.</p></li>
+ </ol>
+</section>
+<section id="contato">
+ <svg viewBox="16 10 34 44" aria-hidden="true" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M25 18v28" stroke="#22345c"/><path d="M41 18 25.500 32.500l17 13" stroke="#2c5b5a"/></svg>
+ <div class="up"><h2>Vamos criar o seu sistema</h2><p>Conte qual é o seu negócio. O primeiro passo é um protótipo com a sua marca.</p><a class="btn" data-wa href="#contato">Solicite seu protótipo<svg aria-hidden="true" height="18"><use href="#s"/></svg></a><p>WhatsApp <strong>(85) 98801-9605</strong></p></div>
+</section>
+<footer><span class="logo"><svg aria-hidden="true"><use href="#k"/></svg>kria</span><span>Sistemas sob medida</span><span>Fortaleza, Ceará</span></footer>
+
+<script>
+{
+const wa='https://wa.me/5585988019605?text='+encodeURIComponent('Olá! Vi o site da Kria e quero solicitar um protótipo para a minha empresa.');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa;a.target='_blank';a.rel='noopener'});
+const pg=l=>l.map(([a,b,v])=>`<div class="pg"><div><b>${a}</b>${b}</div><i style="--v:${v}%"></i></div>`).join('');
+const st=l=>l.map(([a,b,o])=>`<div class="st${o?' o':''}"><b>${a}</b>${b}</div>`).join('');
+const cb=(n,t,l)=>`<b class="big">${n}</b>${t}<div class="cb">${l.map(v=>`<i style="height:${v}%"></i>`).join('')}</div>`;
+const T=[
+ ['Barbearias e salões','Agenda por profissional e comissão calculada','<div class="tl">09:00<i class="m">Corte e barba</i>10:00<i class="w">Corte</i>11:00<i>Livre</i>12:00<i class="w">Barba</i>13:00<i class="m">Corte infantil</i></div>'],
+ ['Clínicas e estúdios','Pacotes, sessões e retorno de cada cliente',pg([['Limpeza de pele','3 de 5',60],['Drenagem','6 de 10',60],['Pilates','9 de 12',75],['Massagem','2 de 8',25]])],
+ ['Creches e hotéis pet','Presença, rotina e recados para o tutor',st([['Entrada registrada','08:10'],['Alimentação','12:00'],['Vacinas em dia','Ok'],['Banho','16:00',1],['Saída','18:00',1]])],
+ ['Agências de turismo','Cotações, roteiros e pagamentos',cb('R$ 48.200','Vendas do mês',[28,42,36,58,74,100])],
+ ['Móveis projetados','Do orçamento à montagem, etapa por etapa',st([['Orçamento','Aprovado'],['Medição','Feita'],['Corte','Em produção'],['Montagem','Agendada',1],['Entrega','A definir',1]])],
+ ['Distribuidoras','Pedidos, estoque e rota de entrega',cb('340 un.','Entregas de hoje',[62,48,80,56,88,100])]];
+const card=(t,h)=>`<article class="tela"${h?' aria-hidden="true"':''}><h3>${t[0]}</h3><p>${t[1]}</p><div class="viz">${t[2]}</div></article>`;
+const rail=document.getElementById('rail'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i),cl=v=>Math.min(1,Math.max(0,v));
+rail.innerHTML=T.map(t=>card(t)).join('')+(calm?'':T.map(t=>card(t,1)).join(''));
+if(!calm){
+ let pos=0,hold=0,seen=false,last=0;const pause=()=>hold=performance.now()+2500;
+ ['pointerdown','touchmove','wheel','keydown'].forEach(e=>rail.addEventListener(e,pause,{passive:true}));
+ const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(rail);
+ const go=n=>{const dt=Math.min(50,n-last);last=n;
+  if(seen){const half=rail.children[T.length].offsetLeft-rail.children[0].offsetLeft;
+   if(n>hold){pos+=dt*.035;if(pos>=half)pos-=half;rail.scrollLeft=pos}else pos=rail.scrollLeft%half}
+  requestAnimationFrame(go)};requestAnimationFrame(go);
+ // painel deita e levanta, gráfico se desenha, fio verde avança
+ const box=$('area').closest('main').parentElement,lin=document.querySelector('#area .l'),ol=document.querySelector('#como ol');
+ const roll=()=>{const h=innerHeight,p=cl((h-$('painel').getBoundingClientRect().top-h*.35)/(h*.75));
+  box.style.transform=`rotateX(${(1-p)*32}deg) scale(${.9+p*.1})`;
+  lin.style.setProperty('--d',1-cl((h-lin.getBoundingClientRect().top)/(h*.55)));
+  const r=ol.getBoundingClientRect();$('fio').style.transform=`scaleY(${cl((h*.62-r.top)/r.height)})`};
+ addEventListener('scroll',roll,{passive:true});addEventListener('resize',roll);roll();
+}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const stage=document.getElementById('stage'),story=document.getElementById('story'),says=[...document.querySelectorAll('.say')],bar=document.querySelector('#prog i');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t,PI=Math.PI,GA=2.399963;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const N=17000;
+
+/* ---- formas: ponto = [x,y,z, nx,ny,nz, verde(0-1), brilho, tamanho, iluminado] ---- */
+const tube=(o,a,b,r,n,g,br=1,sz=1,skip)=>{ // cápsula: superfície uniforme
+ const d=b.map((v,i)=>v-a[i]),L=Math.hypot(...d),u=d.map(v=>v/L),ref=Math.abs(u[2])<.9?[0,0,1]:[1,0,0];
+ const c=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];let e=c(u,ref);const l=Math.hypot(...e);e=e.map(v=>v/l);const f=c(u,e);
+ for(let i=0;i<n;i++){const s=-r+(i+.5)/n*(L+2*r),k=s<0?s:s>L?s-L:0,R=Math.sqrt(Math.max(0,r*r-k*k)),t=i*GA;
+  const m=[0,1,2].map(j=>(e[j]*Math.cos(t)+f[j]*Math.sin(t))*R+u[j]*k),q=[0,1,2].map(j=>a[j]+u[j]*(s-k)+m[j]);
+  if(skip&&skip(q))continue;o.push([...q,m[0]/r,m[1]/r,m[2]/r,g,br,sz,1])}};
+const fill=(o,x,y,w,h,z,n,g,br=1,sz=1)=>{const c=Math.max(1,Math.round(Math.sqrt(n*w/h))),r=Math.max(1,Math.round(n/c));for(let i=0;i<c;i++)for(let j=0;j<r;j++)o.push([x+(i+.5)/c*w-w/2,y+(j+.5)/r*h-h/2,z,0,0,1,g,br,sz,0])};
+const edge=(o,x,y,w,h,z,rad,n,g,br=1,sz=1)=>{const a=w-2*rad,b=h-2*rad,q=PI*rad/2,P=2*(a+b)+4*q;for(let i=0;i<n;i++){let s=i/n*P,k=0;const L=[a,q,b,q,a,q,b,q];while(s>L[k]){s-=L[k];k++}
+ const c=[[1,1],[1,1],[1,-1],[1,-1],[-1,-1],[-1,-1],[-1,1],[-1,1]][k];let X,Y;
+ if(k%2){const t=PI/2-(k>>1)*PI/2-s/rad;X=c[0]*a/2+Math.cos(t)*rad;Y=c[1]*b/2+Math.sin(t)*rad}else if(k==0){X=-a/2+s;Y=h/2}else if(k==2){X=w/2;Y=b/2-s}else if(k==4){X=a/2-s;Y=-h/2}else{X=-w/2;Y=-b/2+s}
+ o.push([x+X,y+Y,z,0,0,1,g,br,sz,0])}};
+const letraK=()=>{const o=[],f=(x,y)=>[(x-33)/3.4,(32-y)/3.4,0],r=.88,A=f(41,18),C=f(25.5,32.5),D=f(42.5,45.5),E=f(25,32.5),nr=1.12;
+ const dist=(p,a,b)=>{const d=b.map((v,i)=>v-a[i]),t=clamp(d.reduce((s,v,i)=>s+v*(p[i]-a[i]),0)/d.reduce((s,v)=>s+v*v,0));return Math.hypot(...p.map((v,i)=>v-a[i]-d[i]*t))};
+ const no=p=>Math.hypot(p[0]-E[0],p[1]-E[1],p[2])<nr-.01,top=f(25,18),bot=f(25,46);
+ tube(o,top,bot,r,6200,0,1,1,no);
+ tube(o,A,C,r,5000,1,1,1,p=>no(p)||dist(p,top,bot)<r||dist(p,C,D)<r-.01);tube(o,C,D,r,5000,1,1,1,p=>no(p)||dist(p,top,bot)<r||dist(p,A,C)<r-.01);
+ tube(o,E,[E[0],E[1]+.001,0],nr,1900,1);return o};
+const nuvem=()=>Array.from({length:N},(_,i)=>{const a=rnd()*6.283,r=1+Math.pow(rnd(),.6)*4.6,arm=Math.sin(a*2+r*.9)*.5;return[Math.cos(a+arm)*r,(rnd()+rnd()+rnd()-1.5)*3.4+Math.sin(a*3+r)*.9,Math.sin(a+arm)*r*.8,0,0,1,i%5?0:1,.25+rnd()*.75,.5+rnd()*1,0]});
+const agenda=()=>{const o=[],on=[1,4,8,9,12,17,22,23,26,30,33],p=1.43,w=1.24;for(let i=0;i<35;i++){const c=i%7,r=i/7|0,x=(c-3)*p,y=2.5-r*p,k=on.includes(i);
+  if(k){for(const z of[.42,.3])edge(o,x,y,w,w,z,.2,170,1);fill(o,x,y,w-.12,w-.12,.42,520,1,.95)}else{edge(o,x,y,w,w,0,.2,190,0,.85,.9);fill(o,x-.28,y+.32,.36,.1,0,16,0,.7)}}
+ for(let c=0;c<7;c++)fill(o,(c-3)*p,4,.7,.1,0,60,0,1);edge(o,0,.1,10.9,9.1,-.25,.5,1300,0,.45,.8);return o};
+const grafico=()=>{const o=[],H=[1.6,2.3,1.9,3,3.7,3.3,4.8,5.6,7.2],b=-4;H.forEach((h,i)=>{const x=(i-4)*1.14;for(const z of[.35,-.35])edge(o,x,b+h/2,.72,h,z,.1,260,0,z>0?.9:.35,.9);fill(o,x,b+h/2,.6,h-.1,.35,110*h/2,0,.3,.8)});
+ const q=H.map((h,i)=>[(i-4)*1.14,b+h+.95,.35]);for(let i=0;i<8;i++)tube(o,q[i],q[i+1],.075,620,1,1.1);q.forEach(p=>tube(o,p,[p[0],p[1]+.001,p[2]],.2,150,1,1.1));
+ for(let k=0;k<5;k++)fill(o,0,b+k*2,10.6,.02,-.9,240,0,.35,.8);return o};
+const celular=()=>{const o=[],w=5,h=10;for(const z of[.28,.14,0,-.14,-.28])edge(o,0,0,w,h,z,.75,900,0,z==.28?1:.5,z==.28?1.15:.8);
+ fill(o,0,4.45,1.1,.14,.28,90,0,.9);fill(o,-1.05,3.55,1.9,.24,.28,230,0,1);fill(o,-.55,3.1,2.9,.1,.28,120,0,.5);
+ edge(o,0,1.35,4.1,2.6,.28,.25,520,0,.55,.9);const y=[.5,.9,.7,1.2,1.05,1.6,2.1];for(let i=0;i<6;i++)tube(o,[(i-3)*.6,y[i]+.0,.28],[(i-2)*.6,y[i+1],.28],.05,260,1,1.1);
+ for(let i=0;i<3;i++){const Y=-.65-i*.95;edge(o,-1.65,Y,.6,.6,.28,.16,130,1,1);fill(o,.05,Y+.13,2,.12,.28,150,0,.95);fill(o,-.25,Y-.16,1.4,.08,.28,80,0,.45);fill(o,1.75,Y,.4,.12,.28,45,1,1)}
+ fill(o,0,-3.95,4.1,.75,.42,1500,1,1);return o};
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){}
+let draw=()=>{},fit=()=>{};
+if(renderer){
+ stage.prepend(renderer.domElement);renderer.domElement.setAttribute('aria-hidden','true');
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,100);cam.position.z=30;
+ const world=new THREE.Group(),spin=new THREE.Group();world.add(spin);scene.add(world);
+ const at=l=>{for(let i=l.length-1;i>0;i--){const j=rnd()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}
+  const p=new Float32Array(N*3),n=new Float32Array(N*3),c=new Float32Array(N*4);for(let i=0;i<N;i++){const q=l[i%l.length];p.set(q.slice(0,3),i*3);n.set(q.slice(3,6),i*3);c.set(q.slice(6,10),i*4)}
+  return[new THREE.BufferAttribute(p,3),new THREE.BufferAttribute(n,3),new THREE.BufferAttribute(c,4)]};
+ const S=[letraK(),nuvem(),agenda(),grafico(),celular()].map(at);
+ const g=new THREE.BufferGeometry(),R=new Float32Array(N*4).map(()=>rnd());g.setAttribute('rd',new THREE.BufferAttribute(R,4));g.setAttribute('position',S[0][0]);
+ const U={T:{value:0},time:{value:0},px:{value:1},ch:{value:0},m:{value:new THREE.Vector2(9,9)},ms:{value:0},asp:{value:1}};
+ const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:`
+  attribute vec3 pA,pB,nA,nB;attribute vec4 cA,cB,rd;uniform float T,time,px,ch,ms,asp;uniform vec2 m;varying vec3 vc;
+  void main(){float t=clamp(T*1.7-rd.x*.7,0.,1.);t=t*t*(3.-2.*t);float s=sin(t*3.14159);
+   vec3 p=mix(pA,pB,t)+(rd.yzw-.5)*vec3(7.,5.,7.)*s;
+   p+=ch*.35*vec3(sin(time*.6+rd.y*40.),cos(time*.5+rd.z*40.),sin(time*.4+rd.w*40.));
+   vec4 c=mix(cA,cB,t);vec3 n=normalize(normalMatrix*mix(nA,nB,t)+1e-4);
+   float li=.16+1.05*max(dot(n,normalize(vec3(-.45,.6,.75))),0.)+.35*pow(1.-abs(n.z),3.);
+   float b=c.y*mix(1.,li,c.w*(1.-s));b*=.98+.12*sin(time*1.6+rd.z*60.);
+   vec4 v=modelViewMatrix*vec4(p,1.);b*=clamp(1.+(v.z+30.)*.05,.35,1.3);
+   gl_Position=projectionMatrix*v;vec2 d=gl_Position.xy/gl_Position.w-m;d.x*=asp;float l=length(d);
+   float k=ms*smoothstep(.34,0.,l);d=normalize(d+1e-5)*k*.16;d.x/=asp;gl_Position.xy+=d*gl_Position.w;
+   vc=mix(vec3(.10,.17,.31),mix(vec3(1.),vec3(.56,.9,.69),c.x),clamp(b,0.,1.))+k*vec3(.1,.35,.2);
+   gl_PointSize=max(1.,px*c.z*(1.+k*.6)/-v.z);}`,
+  fragmentShader:`varying vec3 vc;void main(){if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(vc,1.);}`});
+ // sobre fundo escuro, o brilho baixo vira azul-noite e não preto
+ mat.fragmentShader=mat.fragmentShader.replace('vec4(vc,1.)','vec4(max(vc,vec3(.09,.15,.27)),1.)');
+ const pts=new THREE.Points(g,mat);pts.frustumCulled=false;spin.add(pts);
+ // poeira de fundo
+ const dg=new THREE.BufferGeometry(),dp=new Float32Array(500*3).map((_,i)=>(rnd()-.5)*[46,34,24][i%3]);dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+ const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0x5d76a8,size:.07}));dust.position.z=-6;scene.add(dust);
+ const YAW=[-.5,.2,-.42,-.5,-.55],PIT=[.1,.38,.2,.2,.1];let seg=-1,ry=0,rx=0,ty=0,tx=0,down=null,ms=0,mt=0;
+ const move=e=>{const r=stage.getBoundingClientRect();U.m.value.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);mt=1};
+ stage.addEventListener('pointerdown',e=>{down={x:e.clientX,ty};move(e)});
+ for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{down=null;if(e.pointerType!='mouse')mt=0});
+ stage.addEventListener('pointerleave',()=>mt=0);
+ stage.addEventListener('pointermove',e=>{move(e);if(e.pointerType=='mouse'&&!down){ty=(e.clientX/innerWidth-.5)*.8;tx=(e.clientY/innerHeight-.5)*.45}else if(down)ty=down.ty+(e.clientX-down.x)*.011});
+ fit=()=>{const w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio,2);renderer.setPixelRatio(d);renderer.setSize(w,h,false);cam.aspect=U.asp.value=w/h;cam.updateProjectionMatrix();
+  const vh=60*Math.tan(PI/12),vw=vh*w/h,wide=w>=900,s=Math.min((wide?.43:.8)*vw,(wide?.7:.44)*vh)/10.4;
+  world.scale.setScalar(s);world.position.set(wide?vw*.22:0,wide?0:vh*.19,0);U.px.value=.088*s*h*d/(2*Math.tan(PI/12))};
+ let first=true;
+ draw=(p,now)=>{const a=Math.min(3,Math.floor(p)),t0=calm?0:now/1000,f=ease(p-a);
+  if(a!=seg){seg=a;['pA','nA','cA'].forEach((k,i)=>g.setAttribute(k,S[a][i]));['pB','nB','cB'].forEach((k,i)=>g.setAttribute(k,S[a+1][i]))}
+  ry+=(ty-ry)*.07;rx+=(tx-rx)*.07;ms+=(mt-ms)*.09;
+  U.T.value=p-a;U.time.value=t0;U.ch.value=clamp(1-Math.abs(p-1));U.ms.value=calm?0:ms;
+  spin.rotation.y=mix(YAW[a],YAW[a+1],f)+ry+Math.sin(t0*.5)*.2+U.ch.value*t0*.0;
+  spin.rotation.x=mix(PIT[a],PIT[a+1],f)+rx;spin.position.y=Math.sin(t0*.8)*.1;dust.rotation.y=t0*.012+p*.12;
+  renderer.render(scene,cam);if(first){first=false;document.getElementById('still').remove()}};
+}
+let cur=0,vis=true;
+const io3=new IntersectionObserver(e=>vis=e[0].isIntersecting);io3.observe(stage);
+const ro3=new ResizeObserver(()=>fit());ro3.observe(stage);fit();
+const frame=now=>{
+ if(vis){
+  const s=clamp(-story.getBoundingClientRect().top/(story.offsetHeight-stage.clientHeight)),x=s*4.6,k=Math.min(4,Math.floor(x));
+  const goal=Math.min(4,k+clamp((x-k-.28)/.62));
+  cur=calm?Math.round(goal):Math.abs(goal-cur)<.0005?goal:cur+(goal-cur)*.12;
+  says.forEach((e,i)=>{const d=cur-i,o=clamp(1-Math.abs(d)*2.6);e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=`translateY(${-d*80}px)`});
+  bar.style.transform=`scaleY(${s})`;draw(cur,now);
+ }
+ requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
