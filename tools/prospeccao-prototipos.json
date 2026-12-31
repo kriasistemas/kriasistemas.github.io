@@ -34,6 +34,11 @@
   "empresa": "Amanda Reis Estética",
   "modelo": "vivianne-braga"
  },
+ "aquiracoes": {
+  "slug": "aqui-racoes",
+  "empresa": "Aqui Rações",
+  "modelo": "pet-ville"
+ },
  "autocentersaofrancisco": {
   "slug": "auto-center-sao-francisco",
   "empresa": "Auto Center São Francisco",
@@ -329,6 +334,11 @@
   "empresa": "Barbearia João Barbeiro",
   "modelo": "divina-barbearia"
  },
+ "kailamatias_space": {
+  "slug": "kaila-matias",
+  "empresa": "Espaço Kaila Matias",
+  "modelo": "paizinha-studio"
+ },
  "karlabessadermatofuncional": {
   "slug": "karla-bessa",
   "empresa": "Karla Bessa",
@@ -379,6 +389,11 @@
   "empresa": "MR Estética",
   "modelo": "vivianne-braga"
  },
+ "odontomedicaquiraz": {
+  "slug": "odontomedic",
+  "empresa": "Clínica Odontomedic Aquiraz",
+  "modelo": "vivianne-braga"
+ },
  "odontosaude_bemestar": {
   "slug": "odonto-saude",
   "empresa": "Odonto Saúde & Bem Estar",
@@ -423,6 +438,16 @@
   "slug": "portellas-barbearia",
   "empresa": "Portella's Barbearia",
   "modelo": "divina-barbearia"
+ },
+ "quatropataspett": {
+  "slug": "quatro-patas",
+  "empresa": "Quatro Patas Pacatuba",
+  "modelo": "pet-ville"
+ },
+ "ravipetshopoficial": {
+  "slug": "ravi-pet",
+  "empresa": "Ravi Petshop",
+  "modelo": "pet-ville"
  },
  "reserva_petcenter": {
   "slug": "pet-center-oliveira",

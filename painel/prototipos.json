@@ -916,6 +916,41 @@
    "segmento": "Pet shop",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/casa-elizeu/"
+  },
+  {
+   "slug": "quatro-patas",
+   "nome": "Quatro Patas Pacatuba",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/quatro-patas/"
+  },
+  {
+   "slug": "ravi-pet",
+   "nome": "Ravi Petshop",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/ravi-pet/"
+  },
+  {
+   "slug": "aqui-racoes",
+   "nome": "Aqui Rações",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/aqui-racoes/"
+  },
+  {
+   "slug": "kaila-matias",
+   "nome": "Espaço Kaila Matias",
+   "segmento": "Salão de beleza",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/kaila-matias/"
+  },
+  {
+   "slug": "odontomedic",
+   "nome": "Clínica Odontomedic Aquiraz",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/odontomedic/"
   }
  ]
 }

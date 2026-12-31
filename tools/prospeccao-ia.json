@@ -3274,5 +3274,473 @@
   "gancho": "Vi que a Barbearia do Gueto atende de terça a sábado.",
   "canal": "whatsapp",
   "em": "2026-12-29"
+ },
+ "aquiracoes": {
+  "score": 60,
+  "prioridade": "média",
+  "motivo": "Pet shop e rações em Aquiraz, sem link na bio nem sistema visível, com WhatsApp público e protótipo pronto; parte forte da loja é venda de ração.",
+  "dores": [
+   "vendas e estoque de ração no caderno",
+   "banho e tosa pelo WhatsApp",
+   "clientes sem lembrete de recompra"
+  ],
+  "gancho": "Vi que o pedido de ração e o atendimento da Aqui Rações rodam pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "sousalonoficial": {
+  "score": 72,
+  "prioridade": "alta",
+  "motivo": "Salão no Porto das Dunas com agendamento só pelo WhatsApp da bio e sem sistema visível.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "horários vagos sem aviso",
+   "controle de pacotes"
+  ],
+  "gancho": "Vi que o agendamento do Söu Salon é todo pelo WhatsApp da bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "vitoriaoliveiraestetica": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Esteticista com bom público (2,7 mil), mas já usa Linktree de agendamentos; precisa conferir o destino.",
+  "dores": [
+   "agenda dispersa entre links",
+   "controle de pacotes",
+   "confirmação de horários"
+  ],
+  "gancho": "Vi que os agendamentos da Vitória passam por um Linktree na bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "kailamatias_space": {
+  "score": 76,
+  "prioridade": "alta",
+  "motivo": "Espaço de unhas com 2,9 mil seguidores, sem link na bio nem sistema, WhatsApp público e protótipo pronto.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "manutenção de gel sem lembrete",
+   "comissão das manicures"
+  ],
+  "gancho": "Vi que a agenda do Espaço Kaila Matias roda pelo WhatsApp, de segunda a sábado até as 21h.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "odontomedicaquiraz": {
+  "score": 74,
+  "prioridade": "alta",
+  "motivo": "Clínica odontológica e de harmonização com 12,8 mil seguidores, só WhatsApp na bio e protótipo pronto; porte maior pode ter sistema interno.",
+  "dores": [
+   "agenda de vários procedimentos",
+   "retornos de tratamento",
+   "financeiro de planos e parcelas"
+  ],
+  "gancho": "Vi que a Odontomedic marca tudo pelo WhatsApp da bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "clinicahc_reserv": {
+  "score": 66,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica em Aquiraz com marcação só pelo WhatsApp; ainda sem modelo de protótipo para odontologia.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a marcação de consulta da Clínica HC é só pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "tatianesilvadesigner": {
+  "score": 70,
+  "prioridade": "alta",
+  "motivo": "Studio de sobrancelhas e micropigmentação em Pacatuba, sem link na bio nem sistema, com WhatsApp público.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retoques de micropigmentação sem lembrete",
+   "controle de pacotes"
+  ],
+  "gancho": "Vi que o Studio Tatiane Silva atende pelo WhatsApp, sem link de agendamento.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "jkpets_": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Pet shop local com WhatsApp público, mas bio não verificada.",
+  "dores": [
+   "banho e tosa pelo WhatsApp",
+   "pacotes de banho",
+   "lembrete de vacina"
+  ],
+  "gancho": "Vi que a JK PETs atende pelo WhatsApp em Pacatuba.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "clinica.ultrassom": {
+  "score": 42,
+  "prioridade": "baixa",
+  "motivo": "Clínica de imagem fora dos segmentos de agenda que atendemos melhor; bio não verificada.",
+  "dores": [
+   "agenda de exames",
+   "fila de laudos",
+   "convênios"
+  ],
+  "gancho": "Vi que a Clínica de Ultrassonografia marca exames pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "studio_do_corte_barbearia": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio e nome atual não verificados.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que a Studio do Corte atende pelo WhatsApp em Pacatuba.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "karinny.sobrancelhas": {
+  "score": 45,
+  "prioridade": "média",
+  "motivo": "Sobrancelhas com WhatsApp público, mas @ e bio não confirmados.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retoques sem lembrete",
+   "controle de pacotes"
+  ],
+  "gancho": "Vi que a Karinny marca os atendimentos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "petdagi.oficial": {
+  "score": 54,
+  "prioridade": "média",
+  "motivo": "Clínica veterinária e pet shop com WhatsApp público; bio não verificada.",
+  "dores": [
+   "consultas e banho na mesma agenda",
+   "prontuário do pet",
+   "lembrete de vacina"
+  ],
+  "gancho": "Vi que a Pet da Gi junta clínica e pet shop no atendimento.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "elizangelasousar": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Salão local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "controle de pacotes",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que o Stúdio Elizangela Sousa atende pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "carolinabezerra.odonto": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local; @ é da profissional e bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a Inove Odontologia marca consultas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "agromariajose": {
+  "score": 38,
+  "prioridade": "baixa",
+  "motivo": "Casa de ração com venda de produtos; pouca necessidade de agenda e bio não verificada.",
+  "dores": [
+   "estoque de ração",
+   "vendas fiado",
+   "lembrete de recompra"
+  ],
+  "gancho": "Vi que a Agro Maria José atende pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "dra.leticiaalmeida": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Clínica de estética local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes de procedimentos",
+   "retornos sem lembrete"
+  ],
+  "gancho": "Vi que a clínica da Dra. Leticia marca pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "barbearia_paulista_ce": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que a Barbearia Paulista atende pelo WhatsApp em Aracoiaba.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "barbearia_oescolhido": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio e endereço não verificados.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que a Barbearia O Escolhido marca horário pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "lucca.barber.shop": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que a Lucca Barber Shop atende pelo WhatsApp em Redenção.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "clinica_dr.everardo_barreira": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada e sem modelo de protótipo.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a clínica do Dr. Everardo marca consultas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "draivynacavalcante": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local; @ é da profissional e bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a clínica da Dra. Ivyna marca pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "mends.barbearia": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Barbearia com venda de produtos e WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "estoque de produtos"
+  ],
+  "gancho": "Vi que a Mends Barbearia atende pelo WhatsApp em Barreira.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "espacoluanacoelho": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Espaço de beleza local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "controle de pacotes",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que o Espaço Luana Coelho marca horários pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "sourosangelalimabr": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Beleza e cursos de sobrancelha; WhatsApp público, mas bio não verificada e foco dividido com cursos.",
+  "dores": [
+   "agenda de atendimentos e turmas",
+   "controle de alunas",
+   "retoques sem lembrete"
+  ],
+  "gancho": "Vi que a Rosângela Lima atende e dá cursos de sobrancelha em Baturité.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "sgstudiobeauty_": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Studio de beleza local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "controle de pacotes",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que o SG Studio Beauty atende pelo WhatsApp em Beberibe.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "odontoclin.pacoti": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a Odontoclin marca consultas pelo WhatsApp em Pacoti.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "angelicanogueirabeauty": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Espaço de sobrancelhas em sala comercial, com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retoques sem lembrete",
+   "controle de pacotes"
+  ],
+  "gancho": "Vi que o Espaço Angelica Nogueira atende pelo WhatsApp em Beberibe.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "glowpetshop__": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Pet shop local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "banho e tosa pelo WhatsApp",
+   "pacotes de banho",
+   "lembrete de vacina"
+  ],
+  "gancho": "Vi que a Glow Pet Shop atende pelo WhatsApp em Beberibe.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "dr.vinicius_dra.ivna": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica com dois dentistas e telefone fixo público; bio não verificada.",
+  "dores": [
+   "agenda de dois dentistas",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a clínica do Dr. Vinícius e da Dra. Ivna atende com dois dentistas.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "barbearia_3jotasecia": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que a Barbearia 3Jotas atende pelo WhatsApp em Beberibe.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "arnaldopereiraodontologia": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a clínica do Dr. Arnaldo marca consultas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "sorrirmaisaratuba": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "financeiro de parcelas"
+  ],
+  "gancho": "Vi que a Sorrir Mais marca consultas pelo WhatsApp em Aratuba.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "studiocrisbezerra": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Salão local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "controle de pacotes",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que o Studio Cris Bezerra atende pelo WhatsApp em Guaramiranga.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "studio.adriellericardo": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Studio de sobrancelhas; telefone é da designer e precisa conferir, bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retoques sem lembrete",
+   "controle de pacotes"
+  ],
+  "gancho": "Vi que o Studio Adrielle Ricardo atende pelo WhatsApp em Guaramiranga.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "studio_adrielymafra": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Salão local em área rural com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "controle de pacotes",
+   "clientes sem retorno"
+  ],
+  "gancho": "Vi que o Studio Adriely Mafra marca horários pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
+ },
+ "_petracoes": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Pet shop local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "banho e tosa pelo WhatsApp",
+   "estoque de ração",
+   "lembrete de vacina"
+  ],
+  "gancho": "Vi que a Pet Rações atende pelo WhatsApp em Horizonte.",
+  "canal": "whatsapp",
+  "em": "2026-12-30"
  }
 }
