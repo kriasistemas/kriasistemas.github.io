@@ -3742,5 +3742,473 @@
   "gancho": "Vi que a Pet Rações atende pelo WhatsApp em Horizonte.",
   "canal": "whatsapp",
   "em": "2026-12-30"
+ },
+ "clinicaodontomelo": {
+  "score": 72,
+  "prioridade": "alta",
+  "motivo": "Odonto com dois dentistas, agenda só pelo WhatsApp da bio e sem sistema visível.",
+  "dores": [
+   "agenda de dois dentistas no WhatsApp",
+   "retornos e manutenções esquecidos",
+   "financeiro de tratamentos parcelados"
+  ],
+  "gancho": "Vi que a agenda da OdontoMelo roda pelo WhatsApp da bio.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "clinicaodontoconceito": {
+  "score": 62,
+  "prioridade": "média",
+  "motivo": "Odonto com harmonização, WhatsApp público e protótipo pronto; link contate.me na bio pode ser agendamento.",
+  "dores": [
+   "pacotes de harmonização",
+   "retornos de ortodontia",
+   "controle de implantes parcelados"
+  ],
+  "gancho": "Montei uma prévia do sistema com a marca da Odonto Conceito.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "petshop_planetaanimal": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Pet shop com banho, tosa e veterinário e WhatsApp público; bio não verificada.",
+  "dores": [
+   "banho e tosa marcados pelo WhatsApp",
+   "lembrete de vacina e vermífugo",
+   "prontuário veterinário"
+  ],
+  "gancho": "Vi que a Planeta Animal faz banho, tosa e vacinação em Itapipoca.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "adriellylimabeautylounge": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Salão especializado em loiros com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de procedimentos longos",
+   "retorno de manutenção do loiro",
+   "comissão das profissionais"
+  ],
+  "gancho": "Vi que o Adrielly Lima Beauty Lounge é especialista em loiros.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "perfil_estetic_center": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Salão com head spa e terapia capilar, WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de vários serviços",
+   "pacotes de terapia capilar",
+   "comissão da equipe"
+  ],
+  "gancho": "Vi que a Perfil Stetic Center tem head spa e terapia capilar.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "odontocenteritapipoca": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica com WhatsApp público, mas sem dados da bio.",
+  "dores": [
+   "agenda de consultas no WhatsApp",
+   "retornos de pacientes",
+   "financeiro de tratamentos"
+  ],
+  "gancho": "Vi que a Odonto Center atende na Inocêncio Braga.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "oficial_tiago_oliveira_barber": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Barbearia antiga, segmento com agenda, mas sem WhatsApp público e bio não verificada.",
+  "dores": [
+   "horários marcados por mensagem",
+   "clientes fiéis sem histórico",
+   "caixa do dia"
+  ],
+  "gancho": "Vi que a barbearia tem 18 anos de estrada em Itapipoca.",
+  "canal": "instagram",
+  "em": "2026-12-31"
+ },
+ "academia.strongfit": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Academia com consultoria e avaliação, WhatsApp público; bio não verificada.",
+  "dores": [
+   "mensalidades em atraso",
+   "avaliações físicas sem histórico",
+   "treinos no papel"
+  ],
+  "gancho": "Vi que a Strongfit faz consultoria e avaliação com os alunos.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "c7fitness_": {
+  "score": 45,
+  "prioridade": "média",
+  "motivo": "Academia com horário amplo e WhatsApp público; bio não verificada.",
+  "dores": [
+   "cobrança de mensalidade",
+   "controle de matrículas",
+   "frequência dos alunos"
+  ],
+  "gancho": "Vi que a C7 abre das 5h às 22h.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "mirandaclinicaintegrativa": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Pilates e estética na mesma clínica, WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de aulas e procedimentos",
+   "pacotes de pilates",
+   "retorno de toxina e bioestimulador"
+  ],
+  "gancho": "Vi que a Miranda junta pilates e procedimentos estéticos.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "dedic_saude": {
+  "score": 44,
+  "prioridade": "baixa",
+  "motivo": "Clínica médica com horário marcado e homecare; fora do foco de estética e bio não verificada.",
+  "dores": [
+   "agenda de consultas e homecare",
+   "confirmação de horários",
+   "financeiro dos atendimentos"
+  ],
+  "gancho": "Vi que a Dedic Saúde atende com hora marcada e em casa.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "bichochicatacadao": {
+  "score": 42,
+  "prioridade": "baixa",
+  "motivo": "Pet shop voltado a artigos e atacado, pouco sinal de agenda de serviços.",
+  "dores": [
+   "estoque de produtos",
+   "vendas no balcão e WhatsApp",
+   "clientes recorrentes"
+  ],
+  "gancho": "Vi que a Bicho Chic atende de segunda a sábado em Itapipoca.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "meudentistaaracati": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Odonto local com implantes e prótese, WhatsApp público; bio não verificada.",
+  "dores": [
+   "tratamentos longos parcelados",
+   "agenda de retornos",
+   "confirmação de consultas"
+  ],
+  "gancho": "Vi que a Meu Dentista trabalha com implantes e prótese em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "sorriamaisaracati": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Odonto com foco em ortodontia (manutenção mensal), WhatsApp público; bio não verificada.",
+  "dores": [
+   "manutenção mensal de aparelho",
+   "mensalidades de ortodontia",
+   "faltas de pacientes"
+  ],
+  "gancho": "Vi que a Sorria + é focada em ortodontia em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "clinicasorrisoaracati": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de consultas",
+   "retornos de pacientes",
+   "financeiro de tratamentos"
+  ],
+  "gancho": "Vi que a Clínica Sorriso faz tratamento completo em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "petlife_aracati": {
+  "score": 45,
+  "prioridade": "média",
+  "motivo": "Pet shop local com WhatsApp público; sem detalhe de serviços nem bio.",
+  "dores": [
+   "banho e tosa pelo WhatsApp",
+   "histórico de cada pet",
+   "lembretes de retorno"
+  ],
+  "gancho": "Vi que a Pet Life atende na Francisco Saboia.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "shelvabeauty": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Salão local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda das profissionais",
+   "clientes sem histórico",
+   "comissão"
+  ],
+  "gancho": "Vi o trabalho do Shelva Rafaella Beauty em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "marde.noronha_sobrancelha": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Espaço de sobrancelhas com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de retoques",
+   "retorno de manutenção",
+   "pacotes de design"
+  ],
+  "gancho": "Vi que o Espaço Mardê Noronha é focado em sobrancelhas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "academiakairoapedregal": {
+  "score": 44,
+  "prioridade": "baixa",
+  "motivo": "Academia de bairro com WhatsApp público; bio não verificada.",
+  "dores": [
+   "cobrança de mensalidade",
+   "matrículas",
+   "frequência"
+  ],
+  "gancho": "Vi que a Kairos atende no Pedregal.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "clinicadefisioterapiaepilates": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Fisioterapia e pilates, segmento com agenda fixa, WhatsApp público; bio não verificada.",
+  "dores": [
+   "grade de aulas de pilates",
+   "pacotes e mensalidades",
+   "evolução de cada paciente"
+  ],
+  "gancho": "Vi que a Clínica Letícia Lima junta fisioterapia e pilates.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "clinicadrakilviacaminha": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Fisioterapia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "sessões em pacote",
+   "agenda de pacientes",
+   "evolução dos tratamentos"
+  ],
+  "gancho": "Vi que a Dra. Kilvia Caminha atende fisioterapia em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "vivasaudeestetica": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Clínica de saúde e estética com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de procedimentos",
+   "pacotes estéticos",
+   "retornos"
+  ],
+  "gancho": "Vi que a Viva Saúde e Estética atende em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "clinicadra_fatimaporto": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Clínica de estética local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de procedimentos",
+   "pacotes",
+   "retorno das pacientes"
+  ],
+  "gancho": "Vi que a Dra. Fátima Porto faz tratamentos estéticos em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "clinicaestimulonato": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Clínica multiprofissional de terapias (várias agendas), WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de vários terapeutas",
+   "sessões recorrentes",
+   "repasse aos profissionais"
+  ],
+  "gancho": "Vi que a Estímulo Nato reúne várias terapias em Aracati.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "odontomaisrussas": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de consultas",
+   "retornos",
+   "financeiro de tratamentos"
+  ],
+  "gancho": "Vi que a Odontomais atende em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "meupetrussas": {
+  "score": 52,
+  "prioridade": "média",
+  "motivo": "Pet shop com clínica veterinária, WhatsApp público; bio não verificada.",
+  "dores": [
+   "banho e tosa e consultas na mesma agenda",
+   "prontuário dos pets",
+   "lembrete de vacinas"
+  ],
+  "gancho": "Vi que a Meu Pet junta pet shop e clínica veterinária em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "rncentrodasracoes": {
+  "score": 40,
+  "prioridade": "baixa",
+  "motivo": "Loja de rações com tele-entrega, pouco sinal de agenda de serviços.",
+  "dores": [
+   "pedidos de entrega pelo WhatsApp",
+   "estoque de ração",
+   "clientes recorrentes"
+  ],
+  "gancho": "Vi que a RN Centro das Rações faz tele-entrega em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "aveseracoes": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Pet shop com banho e tosa e WhatsApp público; bio não verificada.",
+  "dores": [
+   "banho e tosa pelo WhatsApp",
+   "estoque de ração",
+   "histórico dos pets"
+  ],
+  "gancho": "Vi que a Aves & Rações faz banho e tosa em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "maximumfitnessoficial": {
+  "score": 44,
+  "prioridade": "baixa",
+  "motivo": "Academia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "mensalidades",
+   "matrículas",
+   "frequência dos alunos"
+  ],
+  "gancho": "Vi que a Maximum Fitness atende em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "max_cabeleireiro_": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Salão local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda dos cabeleireiros",
+   "comissão",
+   "clientes sem histórico"
+  ],
+  "gancho": "Vi que o Max Cabeleireiro's atende em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "ts_studiodepilatesefisio": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Studio de pilates e fisioterapia, segmento com agenda fixa, WhatsApp público; bio não verificada.",
+  "dores": [
+   "grade de aulas",
+   "mensalidades e pacotes",
+   "reposição de faltas"
+  ],
+  "gancho": "Vi que o TS Studio junta pilates e fisioterapia em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "stheticlinic": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Clínica de estética e saúde com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de procedimentos",
+   "pacotes",
+   "retornos"
+  ],
+  "gancho": "Vi que a Stheticlinic atende estética em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "dr.luizvictorpinheiro": {
+  "score": 44,
+  "prioridade": "baixa",
+  "motivo": "Fisioterapeuta com perfil pessoal, provável profissional único; bio não verificada.",
+  "dores": [
+   "sessões em pacote",
+   "agenda pessoal",
+   "evolução dos pacientes"
+  ],
+  "gancho": "Vi que o Dr. Luiz Victor atende fisioterapia em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "anaericads": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Studio de cílios e sobrancelhas com WhatsApp público; bio não verificada.",
+  "dores": [
+   "manutenção de cílios",
+   "agenda de retoques",
+   "pacotes"
+  ],
+  "gancho": "Vi que o Studio Ana Erica faz cílios e sobrancelhas em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "marislimamakeup": {
+  "score": 42,
+  "prioridade": "baixa",
+  "motivo": "Ateliê de maquiagem, agenda mais por eventos; bio não verificada.",
+  "dores": [
+   "agenda de noivas e eventos",
+   "sinal de reserva",
+   "orçamentos"
+  ],
+  "gancho": "Vi o ateliê de maquiagem da Mariana Lima em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
+ },
+ "cs.espacoestetica": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Espaço de estética com contato por WhatsApp; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes estéticos",
+   "retornos"
+  ],
+  "gancho": "Vi que o Espaço Estética atende em Russas.",
+  "canal": "whatsapp",
+  "em": "2026-12-31"
  }
 }

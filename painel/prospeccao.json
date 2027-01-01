@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T21:35:51-03:00",
+ "atualizado": "2026-12-31T21:35:04-03:00",
  "fonte": "Planilha Kria — Prospecção (Muse)",
  "leads": [
   {
@@ -8007,6 +8007,997 @@
     "gancho": "Vi que a Pet Rações atende pelo WhatsApp em Horizonte.",
     "canal": "whatsapp",
     "em": "2026-12-30"
+   }
+  },
+  {
+   "empresa": "Clínica OdontoMelo",
+   "segmento": "Odontologia especializada",
+   "instagram": "@clinicaodontomelo",
+   "link": "https://www.instagram.com/clinicaodontomelo/",
+   "cidade": "Itapipoca, CE (Av. Duque de Caxias, 948)",
+   "seguidores": "4640",
+   "sinal": "Bio verificada 31/12 (rodada 1): só WhatsApp na bio (wa.me), sem sistema de agendamento visível; Dr. Pedro Victor Melo e Dra. Bruna Vasconcelos",
+   "whatsapp": "(88) 99699-2574",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe OdontoMelo! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos pacientes, dos tratamentos e do financeiro da clínica em Itapipoca? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — foto de perfil é pessoa (casal), logo de post pendente (31/12/2026 rodada 1)",
+   "id": "clinicaodontomelo",
+   "ia": {
+    "score": 72,
+    "prioridade": "alta",
+    "motivo": "Odonto com dois dentistas, agenda só pelo WhatsApp da bio e sem sistema visível.",
+    "dores": [
+     "agenda de dois dentistas no WhatsApp",
+     "retornos e manutenções esquecidos",
+     "financeiro de tratamentos parcelados"
+    ],
+    "gancho": "Vi que a agenda da OdontoMelo roda pelo WhatsApp da bio.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Odonto Conceito",
+   "segmento": "Odontologia/harmonização",
+   "instagram": "@clinicaodontoconceito",
+   "link": "https://www.instagram.com/clinicaodontoconceito/",
+   "cidade": "Itapipoca, CE (R. Eubia Barroso, 2861 - Lj 02)",
+   "seguidores": "538",
+   "sinal": "Bio verificada 31/12 (rodada 1): link contate.me de agendamento na bio, sem sistema visível — conferir destino antes de enviar; harmonização, ortodontia e implantes, seg–sex 8–18h, sáb 8–12h",
+   "whatsapp": "(88) 99709-7019",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Odonto Conceito! Sou o Robson, da Kria, aqui de Fortaleza. Com harmonização, ortodontia e implantes em Itapipoca, como fica hoje o controle da agenda, dos pacientes e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1NFVcFdsr051Kb5sA--Dca4A7cRHEMf64",
+   "cores": "#A79884 · #77695C · fundo #5C4F47 · texto #A79884",
+   "logoCapturada": "sim — 31/12/2026",
+   "id": "clinicaodontoconceito",
+   "prototipo": "https://kriasistemas.github.io/odonto-conceito/",
+   "ia": {
+    "score": 62,
+    "prioridade": "média",
+    "motivo": "Odonto com harmonização, WhatsApp público e protótipo pronto; link contate.me na bio pode ser agendamento.",
+    "dores": [
+     "pacotes de harmonização",
+     "retornos de ortodontia",
+     "controle de implantes parcelados"
+    ],
+    "gancho": "Montei uma prévia do sistema com a marca da Odonto Conceito.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Pet Shop Planeta Animal",
+   "segmento": "Pet shop/banho e tosa/veterinário",
+   "instagram": "@petshop_planetaanimal",
+   "link": "https://www.instagram.com/petshop_planetaanimal/",
+   "cidade": "Itapipoca, CE (Rua Antônio José de Oliveira Guimarães, 1597)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; banho e tosa, atendimento veterinário, vacinação e vermifugação — conferir bio antes de enviar",
+   "whatsapp": "(88) 99613-9313",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Planeta Animal! Sou o Robson, da Kria, aqui de Fortaleza. Com banho e tosa e atendimento veterinário em Itapipoca, como fica hoje o controle da agenda, dos clientes/pacotes, do estoque e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1)",
+   "id": "petshop_planetaanimal",
+   "prototipo": "https://kriasistemas.github.io/planeta-animal/",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Pet shop com banho, tosa e veterinário e WhatsApp público; bio não verificada.",
+    "dores": [
+     "banho e tosa marcados pelo WhatsApp",
+     "lembrete de vacina e vermífugo",
+     "prontuário veterinário"
+    ],
+    "gancho": "Vi que a Planeta Animal faz banho, tosa e vacinação em Itapipoca.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Adrielly Lima Beauty Lounge",
+   "segmento": "Salão de beleza",
+   "instagram": "@adriellylimabeautylounge",
+   "link": "https://www.instagram.com/adriellylimabeautylounge/",
+   "cidade": "Itapipoca, CE (R. João Cordeiro, 484)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; salão especializado em loiros/blond — conferir bio antes de enviar",
+   "whatsapp": "(88) 99710-9854",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Adrielly Lima Beauty Lounge! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, as clientes, os pacotes e o financeiro do salão em Itapipoca? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1)",
+   "id": "adriellylimabeautylounge",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Salão especializado em loiros com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de procedimentos longos",
+     "retorno de manutenção do loiro",
+     "comissão das profissionais"
+    ],
+    "gancho": "Vi que o Adrielly Lima Beauty Lounge é especialista em loiros.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Perfil Stetic Center",
+   "segmento": "Salão de beleza/head spa",
+   "instagram": "@perfil_estetic_center",
+   "link": "https://www.instagram.com/perfil_estetic_center/",
+   "cidade": "Itapipoca, CE (R. Dom Aureliano Matos, 453)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; loiros, alisamentos, head spa e terapia capilar — conferir bio antes de enviar",
+   "whatsapp": "(88) 3631-1701",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Perfil Stetic Center! Sou o Robson, da Kria, aqui de Fortaleza. Com loiros, alisamentos e head spa em Itapipoca, como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1)",
+   "id": "perfil_estetic_center",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Salão com head spa e terapia capilar, WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de vários serviços",
+     "pacotes de terapia capilar",
+     "comissão da equipe"
+    ],
+    "gancho": "Vi que a Perfil Stetic Center tem head spa e terapia capilar.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Odonto Center",
+   "segmento": "Odontologia",
+   "instagram": "@odontocenteritapipoca",
+   "link": "https://www.instagram.com/odontocenteritapipoca/",
+   "cidade": "Itapipoca, CE (R. Inocêncio Braga, 413)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; clínica odontológica — conferir bio antes de enviar",
+   "whatsapp": "(88) 3631-1318",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Odonto Center! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Itapipoca? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1)",
+   "id": "odontocenteritapipoca",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Clínica odontológica com WhatsApp público, mas sem dados da bio.",
+    "dores": [
+     "agenda de consultas no WhatsApp",
+     "retornos de pacientes",
+     "financeiro de tratamentos"
+    ],
+    "gancho": "Vi que a Odonto Center atende na Inocêncio Braga.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "ST Clinic Odontologia e Estética",
+   "segmento": "Odontologia/estética",
+   "instagram": "@stclinicodonto",
+   "link": "https://www.instagram.com/stclinicodonto/",
+   "cidade": "Itapipoca, CE (Av. José do Patrocínio, 1163) e Natal, RN",
+   "seguidores": "3899",
+   "sinal": "Bio verificada 31/12 (rodada 1): agendamento só via WhatsApp, mas perfil indica duas praças (Natal-RN e Itapipoca-CE) — multiunidade, fora do critério",
+   "whatsapp": "(88) 98154-3769",
+   "prioridade": "excluir",
+   "statusPlanilha": "excluído",
+   "logoCapturada": "não capturada — excluída (multiunidade) em 31/12/2026",
+   "id": "stclinicodonto"
+  },
+  {
+   "empresa": "Barbearia Tiago Alves",
+   "segmento": "Barbearia",
+   "instagram": "@oficial_tiago_oliveira_barber",
+   "link": "https://www.instagram.com/oficial_tiago_oliveira_barber/",
+   "cidade": "Itapipoca, CE (R. Eubia Barroso, 2091)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; corte masculino, há 18 anos no mercado (descrição web) — conferir bio antes de enviar",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Tiago! Sou o Robson, da Kria, aqui de Fortaleza. Com a barbearia em Itapipoca, como fica hoje o controle da agenda, dos clientes, dos pacotes e das comissões? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1); bio não verificada",
+   "id": "oficial_tiago_oliveira_barber",
+   "ia": {
+    "score": 46,
+    "prioridade": "média",
+    "motivo": "Barbearia antiga, segmento com agenda, mas sem WhatsApp público e bio não verificada.",
+    "dores": [
+     "horários marcados por mensagem",
+     "clientes fiéis sem histórico",
+     "caixa do dia"
+    ],
+    "gancho": "Vi que a barbearia tem 18 anos de estrada em Itapipoca.",
+    "canal": "instagram",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Academia Strongfit",
+   "segmento": "Academia",
+   "instagram": "@academia.strongfit",
+   "link": "https://www.instagram.com/academia.strongfit/",
+   "cidade": "Itapipoca, CE (R. Ten. José Vicente, 319)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; musculação com consultoria, acompanhamento nutricional e avaliação — conferir bio antes de enviar",
+   "whatsapp": "(88) 99447-3331",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Strongfit! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os alunos, os planos/mensalidades e o financeiro da academia em Itapipoca? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1); bio não verificada",
+   "id": "academia.strongfit",
+   "ia": {
+    "score": 46,
+    "prioridade": "média",
+    "motivo": "Academia com consultoria e avaliação, WhatsApp público; bio não verificada.",
+    "dores": [
+     "mensalidades em atraso",
+     "avaliações físicas sem histórico",
+     "treinos no papel"
+    ],
+    "gancho": "Vi que a Strongfit faz consultoria e avaliação com os alunos.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "C7 Academia",
+   "segmento": "Academia",
+   "instagram": "@c7fitness_",
+   "link": "https://www.instagram.com/c7fitness_/",
+   "cidade": "Itapipoca, CE (R. Caio Prado, 330)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; academia local, horário amplo na semana (5h–22h) — conferir bio antes de enviar",
+   "whatsapp": "(85) 99995-7203",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe C7! Sou o Robson, da Kria, aqui de Fortaleza. Com a academia em Itapipoca, como fica hoje o controle dos alunos, dos planos e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1); bio não verificada",
+   "id": "c7fitness_",
+   "ia": {
+    "score": 45,
+    "prioridade": "média",
+    "motivo": "Academia com horário amplo e WhatsApp público; bio não verificada.",
+    "dores": [
+     "cobrança de mensalidade",
+     "controle de matrículas",
+     "frequência dos alunos"
+    ],
+    "gancho": "Vi que a C7 abre das 5h às 22h.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Miranda Clínica Integrativa",
+   "segmento": "Pilates/clínica integrativa",
+   "instagram": "@mirandaclinicaintegrativa",
+   "link": "https://www.instagram.com/mirandaclinicaintegrativa/",
+   "cidade": "Itapipoca, CE (Av. José do Patrocínio, 1225)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; pilates e procedimentos estéticos (toxina, bioestimulador, preenchimento) — conferir bio antes de enviar",
+   "whatsapp": "(88) 98232-4475",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Miranda! Sou o Robson, da Kria, aqui de Fortaleza. Com pilates e procedimentos na clínica em Itapipoca, como fica hoje o controle da agenda, das clientes/pacotes e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1); bio não verificada",
+   "id": "mirandaclinicaintegrativa",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Pilates e estética na mesma clínica, WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de aulas e procedimentos",
+     "pacotes de pilates",
+     "retorno de toxina e bioestimulador"
+    ],
+    "gancho": "Vi que a Miranda junta pilates e procedimentos estéticos.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Dedic Saúde",
+   "segmento": "Clínica médica",
+   "instagram": "@dedic_saude",
+   "link": "https://www.instagram.com/dedic_saude/",
+   "cidade": "Itapipoca, CE (R. José Airton Teixeira, 239)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; atendimento com horário marcado e homecare (descrição web) — conferir bio antes de enviar",
+   "whatsapp": "(88) 98181-9988",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Dedic Saúde! Sou o Robson, da Kria, aqui de Fortaleza. Com atendimento com horário marcado e homecare em Itapipoca, como fica hoje o controle da agenda, dos pacientes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1); bio não verificada",
+   "id": "dedic_saude",
+   "ia": {
+    "score": 44,
+    "prioridade": "baixa",
+    "motivo": "Clínica médica com horário marcado e homecare; fora do foco de estética e bio não verificada.",
+    "dores": [
+     "agenda de consultas e homecare",
+     "confirmação de horários",
+     "financeiro dos atendimentos"
+    ],
+    "gancho": "Vi que a Dedic Saúde atende com hora marcada e em casa.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Bicho Chic Super Pet",
+   "segmento": "Pet shop",
+   "instagram": "@bichochicatacadao",
+   "link": "https://www.instagram.com/bichochicatacadao/",
+   "cidade": "Itapipoca, CE (R. Eubia Barroso, 3385)",
+   "sinal": "Bio não verificada (429 do Instagram na rodada 1 de 31/12): descoberta web; pet shop/artigos pet, seg–sáb 8–19h — conferir bio antes de enviar",
+   "whatsapp": "(88) 99724-3904",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Bicho Chic! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos clientes, do estoque, dos pedidos e do financeiro da loja em Itapipoca? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — 429 do Instagram em 31/12/2026 (rodada 1); bio não verificada",
+   "id": "bichochicatacadao",
+   "ia": {
+    "score": 42,
+    "prioridade": "baixa",
+    "motivo": "Pet shop voltado a artigos e atacado, pouco sinal de agenda de serviços.",
+    "dores": [
+     "estoque de produtos",
+     "vendas no balcão e WhatsApp",
+     "clientes recorrentes"
+    ],
+    "gancho": "Vi que a Bicho Chic atende de segunda a sábado em Itapipoca.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Meu Dentista Aracati",
+   "segmento": "Odontologia",
+   "instagram": "@meudentistaaracati",
+   "link": "https://www.instagram.com/meudentistaaracati/",
+   "cidade": "Aracati, CE (R. Cel. Alexandrino, 812)",
+   "sinal": "Busca web 31/12 (rodada 3): clínica odontológica local, implantes e prótese; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99304-2547",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Meu Dentista! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Aracati? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "meudentistaaracati",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Odonto local com implantes e prótese, WhatsApp público; bio não verificada.",
+    "dores": [
+     "tratamentos longos parcelados",
+     "agenda de retornos",
+     "confirmação de consultas"
+    ],
+    "gancho": "Vi que a Meu Dentista trabalha com implantes e prótese em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Odontológica Sorria +",
+   "segmento": "Odontologia",
+   "instagram": "@sorriamaisaracati",
+   "link": "https://www.instagram.com/sorriamaisaracati/",
+   "cidade": "Aracati, CE (R. Cel. Alexandrino, 1179)",
+   "sinal": "Busca web 31/12 (rodada 3): clínica odontológica local com foco em ortodontia; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99982-8638",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Sorria +! Sou o Robson, da Kria, aqui de Fortaleza. Com foco em ortodontia em Aracati, como fica hoje o controle da agenda, dos pacientes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "sorriamaisaracati",
+   "ia": {
+    "score": 50,
+    "prioridade": "média",
+    "motivo": "Odonto com foco em ortodontia (manutenção mensal), WhatsApp público; bio não verificada.",
+    "dores": [
+     "manutenção mensal de aparelho",
+     "mensalidades de ortodontia",
+     "faltas de pacientes"
+    ],
+    "gancho": "Vi que a Sorria + é focada em ortodontia em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Dentária Sorriso",
+   "segmento": "Odontologia",
+   "instagram": "@clinicasorrisoaracati",
+   "link": "https://www.instagram.com/clinicasorrisoaracati/",
+   "cidade": "Aracati, CE (R. Tab. João Paulo, 100)",
+   "sinal": "Busca web 31/12 (rodada 3): clínica odontológica local, tratamento completo; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 3421-3024",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica Sorriso! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Aracati? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "clinicasorrisoaracati",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de consultas",
+     "retornos de pacientes",
+     "financeiro de tratamentos"
+    ],
+    "gancho": "Vi que a Clínica Sorriso faz tratamento completo em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Pet Life",
+   "segmento": "Pet shop",
+   "instagram": "@petlife_aracati",
+   "link": "https://www.instagram.com/petlife_aracati/",
+   "cidade": "Aracati, CE (R. Francisco Saboia)",
+   "sinal": "Busca web 31/12 (rodada 3): pet shop local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99952-2535",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Pet Life! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos clientes, do estoque, dos pedidos e do financeiro da loja em Aracati? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "petlife_aracati",
+   "ia": {
+    "score": 45,
+    "prioridade": "média",
+    "motivo": "Pet shop local com WhatsApp público; sem detalhe de serviços nem bio.",
+    "dores": [
+     "banho e tosa pelo WhatsApp",
+     "histórico de cada pet",
+     "lembretes de retorno"
+    ],
+    "gancho": "Vi que a Pet Life atende na Francisco Saboia.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Shelva Rafaella Beauty",
+   "segmento": "Salão de beleza",
+   "instagram": "@shelvabeauty",
+   "link": "https://www.instagram.com/shelvabeauty/",
+   "cidade": "Aracati, CE (R. Hilton Gondim Bandeira, 618)",
+   "sinal": "Busca web 31/12 (rodada 3): salão de beleza local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99721-4411",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Shelva! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do salão em Aracati? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "shelvabeauty",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Salão local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda das profissionais",
+     "clientes sem histórico",
+     "comissão"
+    ],
+    "gancho": "Vi o trabalho do Shelva Rafaella Beauty em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Espaço Mardê Noronha",
+   "segmento": "Salão de beleza/sobrancelhas",
+   "instagram": "@marde.noronha_sobrancelha",
+   "link": "https://www.instagram.com/marde.noronha_sobrancelha/",
+   "cidade": "Aracati, CE (Tv. Rad. Carlos Kramer)",
+   "sinal": "Busca web 31/12 (rodada 3): espaço de beleza/sobrancelhas local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99950-0555",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Mardê! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da sua agenda, das clientes, dos pacotes e do financeiro do espaço em Aracati? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "marde.noronha_sobrancelha",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Espaço de sobrancelhas com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de retoques",
+     "retorno de manutenção",
+     "pacotes de design"
+    ],
+    "gancho": "Vi que o Espaço Mardê Noronha é focado em sobrancelhas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Academia Kairos Pedregal",
+   "segmento": "Academia",
+   "instagram": "@academiakairoapedregal",
+   "link": "https://www.instagram.com/academiakairoapedregal/",
+   "cidade": "Aracati, CE (R. Bonito, 256)",
+   "sinal": "Busca web 31/12 (rodada 4): academia local no Pedregal; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99715-0690",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Kairos Pedregal! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os alunos, os planos/mensalidades e o financeiro da academia em Aracati? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "academiakairoapedregal",
+   "ia": {
+    "score": 44,
+    "prioridade": "baixa",
+    "motivo": "Academia de bairro com WhatsApp público; bio não verificada.",
+    "dores": [
+     "cobrança de mensalidade",
+     "matrículas",
+     "frequência"
+    ],
+    "gancho": "Vi que a Kairos atende no Pedregal.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Letícia Lima",
+   "segmento": "Pilates/fisioterapia",
+   "instagram": "@clinicadefisioterapiaepilates",
+   "link": "https://www.instagram.com/clinicadefisioterapiaepilates/",
+   "cidade": "Aracati, CE (R. Beni Carvalho, 1570)",
+   "sinal": "Busca web 31/12 (rodada 4): clínica de fisioterapia e pilates local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99915-8052",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Letícia Lima! Sou o Robson, da Kria, aqui de Fortaleza. Com fisioterapia e pilates em Aracati, como fica hoje o controle da agenda, dos pacientes/pacotes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "clinicadefisioterapiaepilates",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Fisioterapia e pilates, segmento com agenda fixa, WhatsApp público; bio não verificada.",
+    "dores": [
+     "grade de aulas de pilates",
+     "pacotes e mensalidades",
+     "evolução de cada paciente"
+    ],
+    "gancho": "Vi que a Clínica Letícia Lima junta fisioterapia e pilates.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Dra. Kilvia Caminha",
+   "segmento": "Fisioterapia",
+   "instagram": "@clinicadrakilviacaminha",
+   "link": "https://www.instagram.com/clinicadrakilviacaminha/",
+   "cidade": "Aracati, CE (R. Santos Dumont, 237)",
+   "sinal": "Busca web 31/12 (rodada 4): clínica de fisioterapia local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99967-9333",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Dra. Kilvia! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os pacotes de sessões e o financeiro da clínica em Aracati? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "clinicadrakilviacaminha",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Fisioterapia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "sessões em pacote",
+     "agenda de pacientes",
+     "evolução dos tratamentos"
+    ],
+    "gancho": "Vi que a Dra. Kilvia Caminha atende fisioterapia em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Viva Saúde e Estética",
+   "segmento": "Clínica de estética/saúde",
+   "instagram": "@vivasaudeestetica",
+   "link": "https://www.instagram.com/vivasaudeestetica/",
+   "cidade": "Aracati, CE (R. José de Alencar, 1232)",
+   "sinal": "Busca web 31/12 (rodada 4): clínica local de saúde/estética; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99603-1825",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Viva Saúde! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes/pacotes e do financeiro da clínica em Aracati? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "vivasaudeestetica",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Clínica de saúde e estética com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de procedimentos",
+     "pacotes estéticos",
+     "retornos"
+    ],
+    "gancho": "Vi que a Viva Saúde e Estética atende em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Dra. Fátima Porto",
+   "segmento": "Clínica de estética",
+   "instagram": "@clinicadra_fatimaporto",
+   "link": "https://www.instagram.com/clinicadra_fatimaporto/",
+   "cidade": "Aracati, CE (R. Cel. Pompeu, 973)",
+   "sinal": "Busca web 31/12 (rodada 4): clínica local, tratamentos estéticos; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99612-2759",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Dra. Fátima Porto! Sou o Robson, da Kria, aqui de Fortaleza. Com os tratamentos estéticos em Aracati, como fica hoje o controle da agenda, das clientes/pacotes e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "clinicadra_fatimaporto",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Clínica de estética local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de procedimentos",
+     "pacotes",
+     "retorno das pacientes"
+    ],
+    "gancho": "Vi que a Dra. Fátima Porto faz tratamentos estéticos em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Estímulo Nato",
+   "segmento": "Clínica multiprofissional/terapias",
+   "instagram": "@clinicaestimulonato",
+   "link": "https://www.instagram.com/clinicaestimulonato/",
+   "cidade": "Aracati, CE (Av. Cel. Alexanzito, 571)",
+   "sinal": "Busca web 31/12 (rodada 4): clínica multiprofissional local de terapias; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99847-0876",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Estímulo Nato! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda das terapias, os pacientes e o financeiro da clínica em Aracati? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "clinicaestimulonato",
+   "ia": {
+    "score": 50,
+    "prioridade": "média",
+    "motivo": "Clínica multiprofissional de terapias (várias agendas), WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de vários terapeutas",
+     "sessões recorrentes",
+     "repasse aos profissionais"
+    ],
+    "gancho": "Vi que a Estímulo Nato reúne várias terapias em Aracati.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Odontomais",
+   "segmento": "Odontologia",
+   "instagram": "@odontomaisrussas",
+   "link": "https://www.instagram.com/odontomaisrussas/",
+   "cidade": "Russas, CE (Av. Cel. Antônio Cordeiro, 155)",
+   "sinal": "Busca web 31/12 (rodada 5): clínica odontológica local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99809-0044",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Odontomais! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Russas? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "odontomaisrussas",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de consultas",
+     "retornos",
+     "financeiro de tratamentos"
+    ],
+    "gancho": "Vi que a Odontomais atende em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Meu Pet Petshop e Clínica Veterinária",
+   "segmento": "Pet shop/clínica veterinária",
+   "instagram": "@meupetrussas",
+   "link": "https://www.instagram.com/meupetrussas/",
+   "cidade": "Russas, CE (Av. Irmã Maria da Graça, 1013)",
+   "sinal": "Busca web 31/12 (rodada 5): pet shop e clínica veterinária local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99684-0616",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Meu Pet! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos clientes, da agenda, do estoque e do financeiro da loja/clínica em Russas? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "meupetrussas",
+   "ia": {
+    "score": 52,
+    "prioridade": "média",
+    "motivo": "Pet shop com clínica veterinária, WhatsApp público; bio não verificada.",
+    "dores": [
+     "banho e tosa e consultas na mesma agenda",
+     "prontuário dos pets",
+     "lembrete de vacinas"
+    ],
+    "gancho": "Vi que a Meu Pet junta pet shop e clínica veterinária em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "RN Centro das Rações",
+   "segmento": "Pet shop/rações",
+   "instagram": "@rncentrodasracoes",
+   "link": "https://www.instagram.com/rncentrodasracoes/",
+   "cidade": "Russas, CE (Tv. Bruno Epaminondas, 322)",
+   "sinal": "Busca web 31/12 (rodada 5): loja de rações/pet local com tele-entrega; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99983-5604",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe RN Centro das Rações! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle dos clientes, do estoque, dos pedidos e do financeiro da loja em Russas? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "rncentrodasracoes",
+   "ia": {
+    "score": 40,
+    "prioridade": "baixa",
+    "motivo": "Loja de rações com tele-entrega, pouco sinal de agenda de serviços.",
+    "dores": [
+     "pedidos de entrega pelo WhatsApp",
+     "estoque de ração",
+     "clientes recorrentes"
+    ],
+    "gancho": "Vi que a RN Centro das Rações faz tele-entrega em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Aves & Rações",
+   "segmento": "Pet shop/rações",
+   "instagram": "@aveseracoes",
+   "link": "https://www.instagram.com/aveseracoes/",
+   "cidade": "Russas, CE (Tv. Gondin, 41)",
+   "sinal": "Busca web 31/12 (rodada 5): pet shop local, banho e tosa; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 3411-3014",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, equipe Aves & Rações! Sou o Robson, da Kria, aqui de Fortaleza. Com banho e tosa e a loja em Russas, como fica hoje o controle da agenda, dos clientes, do estoque e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "aveseracoes",
+   "ia": {
+    "score": 46,
+    "prioridade": "média",
+    "motivo": "Pet shop com banho e tosa e WhatsApp público; bio não verificada.",
+    "dores": [
+     "banho e tosa pelo WhatsApp",
+     "estoque de ração",
+     "histórico dos pets"
+    ],
+    "gancho": "Vi que a Aves & Rações faz banho e tosa em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Academia Maximum Fitness",
+   "segmento": "Academia",
+   "instagram": "@maximumfitnessoficial",
+   "link": "https://www.instagram.com/maximumfitnessoficial/",
+   "cidade": "Russas, CE (R. João Maciel Pereira, 1666)",
+   "sinal": "Busca web 31/12 (rodada 5): academia local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 9828-6068",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Maximum Fitness! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os alunos, os planos/mensalidades e o financeiro da academia em Russas? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "maximumfitnessoficial",
+   "ia": {
+    "score": 44,
+    "prioridade": "baixa",
+    "motivo": "Academia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "mensalidades",
+     "matrículas",
+     "frequência dos alunos"
+    ],
+    "gancho": "Vi que a Maximum Fitness atende em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Max Cabeleireiro's",
+   "segmento": "Salão de beleza",
+   "instagram": "@max_cabeleireiro_",
+   "link": "https://www.instagram.com/max_cabeleireiro_/",
+   "cidade": "Russas, CE (R. Cônego Agostinho, 1940)",
+   "sinal": "Busca web 31/12 (rodada 5): salão de beleza local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99727-2752",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Max! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, dos clientes, dos pacotes e do financeiro do salão em Russas? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "max_cabeleireiro_",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Salão local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda dos cabeleireiros",
+     "comissão",
+     "clientes sem histórico"
+    ],
+    "gancho": "Vi que o Max Cabeleireiro's atende em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "TS Studio de Pilates e Fisioterapia",
+   "segmento": "Pilates/fisioterapia",
+   "instagram": "@ts_studiodepilatesefisio",
+   "link": "https://www.instagram.com/ts_studiodepilatesefisio/",
+   "cidade": "Russas, CE (Av. Joaquim de Sousa Barreto)",
+   "sinal": "Busca web 31/12 (rodada 6): studio local de pilates e fisioterapia; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99675-9731",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe TS Studio! Sou o Robson, da Kria, aqui de Fortaleza. Com pilates e fisioterapia em Russas, como fica hoje o controle da agenda, dos alunos/pacotes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "ts_studiodepilatesefisio",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Studio de pilates e fisioterapia, segmento com agenda fixa, WhatsApp público; bio não verificada.",
+    "dores": [
+     "grade de aulas",
+     "mensalidades e pacotes",
+     "reposição de faltas"
+    ],
+    "gancho": "Vi que o TS Studio junta pilates e fisioterapia em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Stheticlinic",
+   "segmento": "Clínica de estética/saúde",
+   "instagram": "@stheticlinic",
+   "link": "https://www.instagram.com/stheticlinic/",
+   "cidade": "Russas, CE (R. José Felipe Santiago de Lima, 1501)",
+   "sinal": "Busca web 31/12 (rodada 6): clínica local de estética/saúde; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 3411-2398",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Stheticlinic! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes/pacotes e do financeiro da clínica em Russas? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "stheticlinic",
+   "ia": {
+    "score": 50,
+    "prioridade": "média",
+    "motivo": "Clínica de estética e saúde com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de procedimentos",
+     "pacotes",
+     "retornos"
+    ],
+    "gancho": "Vi que a Stheticlinic atende estética em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Dr. Luiz Victor Pinheiro",
+   "segmento": "Fisioterapia",
+   "instagram": "@dr.luizvictorpinheiro",
+   "link": "https://www.instagram.com/dr.luizvictorpinheiro/",
+   "cidade": "Russas, CE (R. Joaquim Ramalho, Perdigão, 491)",
+   "sinal": "Busca web 31/12 (rodada 6): fisioterapia local; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99729-5436",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Dr. Luiz Victor! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da sua agenda, dos pacientes, dos pacotes de sessões e do financeiro em Russas? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "dr.luizvictorpinheiro",
+   "ia": {
+    "score": 44,
+    "prioridade": "baixa",
+    "motivo": "Fisioterapeuta com perfil pessoal, provável profissional único; bio não verificada.",
+    "dores": [
+     "sessões em pacote",
+     "agenda pessoal",
+     "evolução dos pacientes"
+    ],
+    "gancho": "Vi que o Dr. Luiz Victor atende fisioterapia em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Studio Ana Erica Cílios e Sobrancelhas",
+   "segmento": "Salão de beleza/cílios e sobrancelhas",
+   "instagram": "@anaericads",
+   "link": "https://www.instagram.com/anaericads/",
+   "cidade": "Russas, CE (R. Inácio Evangelista da Assunção, 665)",
+   "sinal": "Busca web 31/12 (rodada 6): studio local de cílios e sobrancelhas; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 2145-1121",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Ana Erica! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do studio em Russas? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "anaericads",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Studio de cílios e sobrancelhas com WhatsApp público; bio não verificada.",
+    "dores": [
+     "manutenção de cílios",
+     "agenda de retoques",
+     "pacotes"
+    ],
+    "gancho": "Vi que o Studio Ana Erica faz cílios e sobrancelhas em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Ateliê Mariana Lima Makeup",
+   "segmento": "Salão de beleza/maquiagem",
+   "instagram": "@marislimamakeup",
+   "link": "https://www.instagram.com/marislimamakeup/",
+   "cidade": "Russas, CE (R. Valdivino Santiago, 6)",
+   "sinal": "Busca web 31/12 (rodada 6): ateliê local de maquiagem/beleza; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99720-8150",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Mariana! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do ateliê em Russas? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "marislimamakeup",
+   "ia": {
+    "score": 42,
+    "prioridade": "baixa",
+    "motivo": "Ateliê de maquiagem, agenda mais por eventos; bio não verificada.",
+    "dores": [
+     "agenda de noivas e eventos",
+     "sinal de reserva",
+     "orçamentos"
+    ],
+    "gancho": "Vi o ateliê de maquiagem da Mariana Lima em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Espaço Estética",
+   "segmento": "Clínica de estética",
+   "instagram": "@cs.espacoestetica",
+   "link": "https://www.instagram.com/cs.espacoestetica/",
+   "cidade": "Russas, CE (Trav. Joaquim Nogueira, 369)",
+   "sinal": "Busca web 31/12 (rodada 6): espaço local de estética, contato via Instagram/WhatsApp no site; bio não verificada (429 do Instagram na rodada 1) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99690-7773",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Espaço Estética! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes/pacotes e do financeiro em Russas? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 do Instagram em 31/12/2026 rodada 1)",
+   "id": "cs.espacoestetica",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Espaço de estética com contato por WhatsApp; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "pacotes estéticos",
+     "retornos"
+    ],
+    "gancho": "Vi que o Espaço Estética atende em Russas.",
+    "canal": "whatsapp",
+    "em": "2026-12-31"
    }
   }
  ]
