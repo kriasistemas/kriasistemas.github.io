@@ -4210,5 +4210,473 @@
   "gancho": "Vi que o Espaço Estética atende em Russas.",
   "canal": "whatsapp",
   "em": "2026-12-31"
+ },
+ "andrezacferreira_": {
+  "score": 72,
+  "prioridade": "alta",
+  "motivo": "Clínica odontológica com agenda só pelo WhatsApp na bio e sem sistema visível; falta logo para o protótipo.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de endodontia",
+   "faltas de pacientes"
+  ],
+  "gancho": "Vi que os agendamentos da clínica da Dra. Andreza saem pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "clinicajanainaqueiroz": {
+  "score": 55,
+  "prioridade": "média",
+  "motivo": "Odontologia com ortodontia e implantes, perfil grande e site na bio ainda a conferir.",
+  "dores": [
+   "manutenções mensais de ortodontia",
+   "retornos de implante",
+   "controle financeiro de tratamentos"
+  ],
+  "gancho": "Vi que a clínica atende ortodontia e implantes em Quixadá.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "barbearia_2irmaos02": {
+  "score": 62,
+  "prioridade": "média",
+  "motivo": "Barbearia com WhatsApp público e protótipo pronto; site na bio precisa ser conferido.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "comissão dos barbeiros",
+   "clientes que somem"
+  ],
+  "gancho": "Montei uma prévia de sistema com a marca da Barbearia Dois Irmãos.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "mundoapetshop": {
+  "score": 80,
+  "prioridade": "alta",
+  "motivo": "Pet shop com banho, tosa e veterinário, pedidos pelo WhatsApp, sem sistema visível e protótipo pronto.",
+  "dores": [
+   "agenda de banho e tosa pelo WhatsApp",
+   "histórico de cada pet",
+   "avisos de retorno e vacina"
+  ],
+  "gancho": "Vi que os agendamentos do Mundo Animal chegam pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "clinicanutrirqxa": {
+  "score": 58,
+  "prioridade": "média",
+  "motivo": "Clínica de saúde com consultas, exames e locação de salas; protótipo pronto, mas o link da bio ainda precisa ser conferido.",
+  "dores": [
+   "agenda de vários profissionais",
+   "controle da locação de salas",
+   "financeiro por profissional"
+  ],
+  "gancho": "Vi que a Clínica Nutrir também aluga salas para outros profissionais.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "casadaboiada": {
+  "score": 42,
+  "prioridade": "baixa",
+  "motivo": "Pet shop e farmácia veterinária com telefone fixo; bio não verificada e foco maior em venda de produtos.",
+  "dores": [
+   "controle de estoque de rações",
+   "clientes recorrentes",
+   "agenda de serviços"
+  ],
+  "gancho": "Vi que a Casa da Boiada atende pets e farmácia veterinária em Quixadá.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "barbearia_dosreis_": {
+  "score": 78,
+  "prioridade": "alta",
+  "motivo": "Barbearia com agendamento só pelo WhatsApp, sem sistema e com protótipo pronto.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "horários vagos",
+   "fidelização de clientes"
+  ],
+  "gancho": "Vi que a agenda da Barbearia dos Reis roda pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "espaco.karenfreire": {
+  "score": 70,
+  "prioridade": "alta",
+  "motivo": "Salão de alisamentos com horário reservado só pelo WhatsApp; falta logo para o protótipo.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retorno de manutenção de alisamento",
+   "faltas em horário reservado"
+  ],
+  "gancho": "Vi que no Espaço Karen Freire o horário é reservado pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "layarakewylly_oficial": {
+  "score": 66,
+  "prioridade": "média",
+  "motivo": "Mega hair com perfil grande e agenda só pelo WhatsApp; falta logo e o perfil pode ter volume alto de atendimento.",
+  "dores": [
+   "agenda de aplicações longas",
+   "manutenções de mega hair",
+   "sinal e pagamentos"
+  ],
+  "gancho": "Vi que as aplicações de mega hair são marcadas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "consultorioprolab": {
+  "score": 60,
+  "prioridade": "média",
+  "motivo": "Consultório odontológico pequeno com agenda só pelo WhatsApp; ainda sem modelo de protótipo para odontologia pura.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "etapas de prótese",
+   "retornos de canal"
+  ],
+  "gancho": "Vi que o Prolab marca clareamento e prótese pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "saolucas.clinic": {
+  "score": 76,
+  "prioridade": "alta",
+  "motivo": "Clínica com várias especialidades e agenda só pelo WhatsApp, sem sistema e com protótipo pronto.",
+  "dores": [
+   "agenda de várias especialidades",
+   "exames de CNH em fila",
+   "repasse por profissional"
+  ],
+  "gancho": "Vi que a São Lucas agenda oftalmo, odonto e psicologia pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "corpoemforma_ccf": {
+  "score": 46,
+  "prioridade": "média",
+  "motivo": "Academia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "mensalidades em atraso",
+   "controle de matrículas",
+   "evasão de alunos"
+  ],
+  "gancho": "Vi que a Corpo em Forma atende na Rua Tabelião Enéas.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "barbeariacolumbiaofc": {
+  "score": 82,
+  "prioridade": "alta",
+  "motivo": "Barbearia com três barbeiros, só WhatsApp na bio, sem sistema e com protótipo pronto.",
+  "dores": [
+   "agenda de três barbeiros no WhatsApp",
+   "comissão por barbeiro",
+   "horários vagos"
+  ],
+  "gancho": "Vi que a Colúmbia tem três barbeiros e a agenda roda pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "clinicaexcellencecaninde": {
+  "score": 63,
+  "prioridade": "média",
+  "motivo": "Clínica de estética com vários procedimentos e protótipo pronto; link da bio precisa ser conferido.",
+  "dores": [
+   "pacotes de depilação a laser",
+   "sessões de microagulhamento",
+   "retornos de preenchimento"
+  ],
+  "gancho": "Montei uma prévia com a marca da Clínica Excellence para controlar pacotes de laser.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "mayracoelho_beauty_studio": {
+  "score": 68,
+  "prioridade": "média",
+  "motivo": "Studio de cílios e sobrancelhas com agenda pelo WhatsApp e sem sistema; falta logo para o protótipo.",
+  "dores": [
+   "manutenção de cílios a cada 15 dias",
+   "agenda pelo WhatsApp",
+   "faltas"
+  ],
+  "gancho": "Vi que as manutenções de cílios do studio são marcadas pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "clinicamodelo2": {
+  "score": 77,
+  "prioridade": "alta",
+  "motivo": "Clínica odontológica com agenda só pelo WhatsApp, sem sistema e com protótipo pronto.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos de tratamento",
+   "faltas de pacientes"
+  ],
+  "gancho": "Vi que a Clínica Modelo agenda pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "clinica_renovaa": {
+  "score": 79,
+  "prioridade": "alta",
+  "motivo": "Clínica de desenvolvimento infantil com equipe, só WhatsApp na bio e protótipo pronto.",
+  "dores": [
+   "sessões semanais de terapia",
+   "agenda de vários terapeutas",
+   "evolução de cada criança"
+  ],
+  "gancho": "Vi que a Renova tem equipe de desenvolvimento infantil e atende pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "studiomayarasampaio": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Salão local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retorno de progressiva",
+   "controle de serviços"
+  ],
+  "gancho": "Vi que o Studio Mayara Sampaio faz progressiva e mechas em Canindé.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "piratasbarbearia_pb": {
+  "score": 72,
+  "prioridade": "alta",
+  "motivo": "Barbearia pequena com WhatsApp na bio, sem sistema e com protótipo pronto.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "horários vagos",
+   "fidelização"
+  ],
+  "gancho": "Montei uma prévia de agenda com a marca da Piratas Barbearia.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "odontoorpam": {
+  "score": 77,
+  "prioridade": "alta",
+  "motivo": "Clínica de odontologia e nutrição com agenda só pelo WhatsApp e protótipo pronto.",
+  "dores": [
+   "agenda de dentistas e nutricionista",
+   "retornos",
+   "faltas"
+  ],
+  "gancho": "Vi que a Orpam agenda dentista e nutricionista pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "afrentclinicaintegrada": {
+  "score": 78,
+  "prioridade": "alta",
+  "motivo": "Clínica odontológica com várias especialidades, agenda só pelo WhatsApp e protótipo pronto.",
+  "dores": [
+   "manutenções de ortodontia",
+   "etapas de prótese e canal",
+   "agenda de vários dentistas"
+  ],
+  "gancho": "Vi que a Afrent marca ortodontia e canal pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "rubankleber": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "horários vagos",
+   "comissão"
+  ],
+  "gancho": "Vi que a Ruban Du Corte atende na José Veloso Jucá.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "clinimaximus": {
+  "score": 40,
+  "prioridade": "baixa",
+  "motivo": "Clínica médica com laboratório, estrutura maior e bio não verificada.",
+  "dores": [
+   "agenda de exames",
+   "resultados para pacientes",
+   "repasse médico"
+  ],
+  "gancho": "Vi que a Maximus reúne clínica e laboratório em Canindé.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "studio_crisfreitas": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Studio de sobrancelhas e micropigmentação com WhatsApp público; bio não verificada.",
+  "dores": [
+   "retoque de micropigmentação",
+   "agenda pelo WhatsApp",
+   "pacotes"
+  ],
+  "gancho": "Vi que o Studio Cris Freitas faz micropigmentação em Baturité.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "erivelton_barbershop": {
+  "score": 70,
+  "prioridade": "alta",
+  "motivo": "Barbearia com agenda só pelo WhatsApp e sem sistema; falta logo para o protótipo.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "horários vagos",
+   "fidelização"
+  ],
+  "gancho": "Vi que a agenda da Erivelton BarberShop roda pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "odontovalelimoeiro": {
+  "score": 78,
+  "prioridade": "alta",
+  "motivo": "Clínica odontológica com implante, lentes e prótese, agenda só pelo WhatsApp e protótipo pronto.",
+  "dores": [
+   "etapas de implante e prótese",
+   "orçamentos de lentes",
+   "retornos"
+  ],
+  "gancho": "Vi que a OdontoVale agenda implante e lentes pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "medeirosodontologia.ln": {
+  "score": 56,
+  "prioridade": "média",
+  "motivo": "Odontologia com site próprio na bio (pode ter agendamento) e protótipo pronto.",
+  "dores": [
+   "retornos de pacientes",
+   "agenda",
+   "financeiro de tratamentos"
+  ],
+  "gancho": "Montei uma prévia com a marca da Medeiros Odontologia.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "imperiodospetslimoeiro": {
+  "score": 57,
+  "prioridade": "média",
+  "motivo": "Pet shop focado em rações e acessórios; Linktree a conferir e protótipo pronto.",
+  "dores": [
+   "estoque de rações",
+   "clientes recorrentes",
+   "agenda de banho e tosa"
+  ],
+  "gancho": "Vi que o Império dos Pets completou 6 anos em Limoeiro.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "pet_mania1": {
+  "score": 79,
+  "prioridade": "alta",
+  "motivo": "Pet shop com atendimento veterinário, só WhatsApp na bio, sem sistema e com protótipo pronto.",
+  "dores": [
+   "agenda de banho, tosa e consultas",
+   "histórico de cada pet",
+   "entregas"
+  ],
+  "gancho": "Vi que o Pet Mania recebe agendamentos e pedidos pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "dr.michayllon_cirurgia_e_laser": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Clínica de estética com cirurgia e laser; bio não verificada.",
+  "dores": [
+   "sessões de laser",
+   "pós-operatório",
+   "orçamentos"
+  ],
+  "gancho": "Vi que a clínica do Dr. Michayllon trabalha com laser em Limoeiro.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "barbeariaartsblack_": {
+  "score": 80,
+  "prioridade": "alta",
+  "motivo": "Barbearia com perfil forte, dois barbeiros, agenda só pelo WhatsApp e protótipo pronto.",
+  "dores": [
+   "agenda de dois barbeiros no WhatsApp",
+   "comissão",
+   "horários vagos"
+  ],
+  "gancho": "Vi que a agenda da Art's Black roda pelo WhatsApp.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "barbearia_edgarrabelo": {
+  "score": 48,
+  "prioridade": "média",
+  "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "horários vagos",
+   "fidelização"
+  ],
+  "gancho": "Vi que a Barbearia Edgar Rabelo atende em Morada Nova.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "odontoclinic_": {
+  "score": 50,
+  "prioridade": "média",
+  "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "retornos",
+   "faltas"
+  ],
+  "gancho": "Vi que a Odonto Clinic atende em Morada Nova.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "viveresaudemn": {
+  "score": 42,
+  "prioridade": "baixa",
+  "motivo": "Clínica de saúde local; bio não verificada e segmento pouco definido.",
+  "dores": [
+   "agenda de profissionais",
+   "retornos",
+   "financeiro"
+  ],
+  "gancho": "Vi que a Vivere Saúde atende em Morada Nova.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "novapet_": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Pet shop local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda de banho e tosa",
+   "histórico do pet",
+   "clientes recorrentes"
+  ],
+  "gancho": "Vi que a Nova Pet atende em Morada Nova.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
+ },
+ "renatasousastudiobeauty": {
+  "score": 47,
+  "prioridade": "média",
+  "motivo": "Salão de beleza local com WhatsApp público; bio não verificada.",
+  "dores": [
+   "agenda pelo WhatsApp",
+   "pacotes",
+   "faltas"
+  ],
+  "gancho": "Vi que o Renata Sousa Studio Beauty atende em Morada Nova.",
+  "canal": "whatsapp",
+  "em": "2027-01-01"
  }
 }

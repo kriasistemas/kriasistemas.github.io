@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-31T21:35:04-03:00",
+ "atualizado": "2027-01-01T21:36:42-03:00",
  "fonte": "Planilha Kria — Prospecção (Muse)",
  "leads": [
   {
@@ -8998,6 +8998,1055 @@
     "gancho": "Vi que o Espaço Estética atende em Russas.",
     "canal": "whatsapp",
     "em": "2026-12-31"
+   }
+  },
+  {
+   "empresa": "Clínica Odontológica Dra. Andreza Ferreira",
+   "segmento": "Odontologia/endodontia",
+   "instagram": "@andrezacferreira_",
+   "link": "https://www.instagram.com/andrezacferreira_/",
+   "cidade": "Quixadá, CE (Rua Tenente Cravo, 355)",
+   "seguidores": "2519",
+   "sinal": "Bio verificada 01/01/2027 (rodada 1): só WhatsApp na bio (wa.me), sem sistema de agendamento visível",
+   "whatsapp": "(88) 98175-7072",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Oi, Dra. Andreza! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da sua agenda, dos pacientes, dos tratamentos e do financeiro em Quixadá? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — foto de perfil é pessoa; logo de post pendente (01/01/2027 rodada 1)",
+   "id": "andrezacferreira_",
+   "ia": {
+    "score": 72,
+    "prioridade": "alta",
+    "motivo": "Clínica odontológica com agenda só pelo WhatsApp na bio e sem sistema visível; falta logo para o protótipo.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "retornos de endodontia",
+     "faltas de pacientes"
+    ],
+    "gancho": "Vi que os agendamentos da clínica da Dra. Andreza saem pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Janaína Queiroz",
+   "segmento": "Odontologia/ortodontia e implantes",
+   "instagram": "@clinicajanainaqueiroz",
+   "link": "https://www.instagram.com/clinicajanainaqueiroz/",
+   "cidade": "Quixadá, CE (Rua José de Queiroz Pessoa, 1821)",
+   "seguidores": "13289",
+   "sinal": "Bio verificada 01/01/2027 (rodada 1): link de site na bio, sem sistema visível — conferir destino antes de enviar",
+   "whatsapp": "(88) 99643-4754",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica Janaína Queiroz! Sou o Robson, da Kria, aqui de Fortaleza. Com ortodontia e implantes em Quixadá, como fica hoje o controle da agenda, dos pacientes e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — foto de perfil é pessoa; logo de post pendente (01/01/2027 rodada 1)",
+   "id": "clinicajanainaqueiroz",
+   "ia": {
+    "score": 55,
+    "prioridade": "média",
+    "motivo": "Odontologia com ortodontia e implantes, perfil grande e site na bio ainda a conferir.",
+    "dores": [
+     "manutenções mensais de ortodontia",
+     "retornos de implante",
+     "controle financeiro de tratamentos"
+    ],
+    "gancho": "Vi que a clínica atende ortodontia e implantes em Quixadá.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Barbearia Dois Irmãos",
+   "segmento": "Barbearia",
+   "instagram": "@barbearia_2irmaos02",
+   "link": "https://www.instagram.com/barbearia_2irmaos02/",
+   "cidade": "Quixadá, CE (R. Rodrigues Júnior, 430)",
+   "seguidores": "3413",
+   "sinal": "Bio verificada 01/01/2027 (rodada 1): link de site próprio na bio, sem sistema de agendamento visível — conferir destino antes de enviar",
+   "whatsapp": "(88) 99810-8527",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Barbearia Dois Irmãos! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Quixadá? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1LKffCZiIfu-ukSiOL9m4xdgaqL97lf0M",
+   "cores": "#83623C · #E0D0AC · fundo #010101 · texto #FFFFFF (versão natalina; aproximação por extração local)",
+   "logoCapturada": "sim — 01/01/2027 (rodada 1)",
+   "id": "barbearia_2irmaos02",
+   "prototipo": "https://kriasistemas.github.io/barbearia-dois-irmaos/",
+   "ia": {
+    "score": 62,
+    "prioridade": "média",
+    "motivo": "Barbearia com WhatsApp público e protótipo pronto; site na bio precisa ser conferido.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "comissão dos barbeiros",
+     "clientes que somem"
+    ],
+    "gancho": "Montei uma prévia de sistema com a marca da Barbearia Dois Irmãos.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Pet Shop Mundo Animal",
+   "segmento": "Pet shop/banho e tosa/veterinário",
+   "instagram": "@mundoapetshop",
+   "link": "https://www.instagram.com/mundoapetshop/",
+   "cidade": "Quixadá, CE (Rua Epitácio Pessoa, 862)",
+   "seguidores": "8866",
+   "sinal": "Bio verificada 01/01/2027 (rodada 1): pedidos/agendamento pelo WhatsApp (Linktree), sem sistema visível — conferir destino antes de enviar",
+   "whatsapp": "(88) 99853-9494",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Mundo Animal! Sou o Robson, da Kria, aqui de Fortaleza. Com banho e tosa, veterinário, rações e acessórios em Quixadá, como fica hoje o controle da agenda, dos clientes/pacotes, do estoque e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1rfOxOgCH4KfKOYiob-hCtod4C60fRKJR",
+   "cores": "#013299 · #FFFFFF · fundo #013299 · texto #FFFFFF (aproximação por extração local)",
+   "logoCapturada": "sim — 01/01/2027 (rodada 1)",
+   "id": "mundoapetshop",
+   "prototipo": "https://kriasistemas.github.io/mundo-animal-pet/",
+   "ia": {
+    "score": 80,
+    "prioridade": "alta",
+    "motivo": "Pet shop com banho, tosa e veterinário, pedidos pelo WhatsApp, sem sistema visível e protótipo pronto.",
+    "dores": [
+     "agenda de banho e tosa pelo WhatsApp",
+     "histórico de cada pet",
+     "avisos de retorno e vacina"
+    ],
+    "gancho": "Vi que os agendamentos do Mundo Animal chegam pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Nutrir",
+   "segmento": "Clínica de saúde/performance",
+   "instagram": "@clinicanutrirqxa",
+   "link": "https://www.instagram.com/clinicanutrirqxa/",
+   "cidade": "Quixadá, CE (R. Dr. Eudásio Barroso, 1612)",
+   "seguidores": "3267",
+   "sinal": "Bio verificada 01/01/2027 (rodada 1): link de contato/site na bio, sem sistema visível — conferir destino antes de enviar; consultas, exames, procedimentos e locação de salas",
+   "whatsapp": "(88) 99915-9046",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica Nutrir! Sou o Robson, da Kria, aqui de Fortaleza. Com consultas, exames, procedimentos e locação de salas em Quixadá, como fica hoje o controle da agenda, dos pacientes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1_eUny1TikDb5WaUK5SXS87KskT1wG_Vb",
+   "cores": "#FFFFFF · fundo #CB0704 · texto #FFFFFF (versão natalina; aproximação por extração local)",
+   "logoCapturada": "sim — 01/01/2027 (rodada 1)",
+   "id": "clinicanutrirqxa",
+   "prototipo": "https://kriasistemas.github.io/clinica-nutrir/",
+   "ia": {
+    "score": 58,
+    "prioridade": "média",
+    "motivo": "Clínica de saúde com consultas, exames e locação de salas; protótipo pronto, mas o link da bio ainda precisa ser conferido.",
+    "dores": [
+     "agenda de vários profissionais",
+     "controle da locação de salas",
+     "financeiro por profissional"
+    ],
+    "gancho": "Vi que a Clínica Nutrir também aluga salas para outros profissionais.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Casa da Boiada",
+   "segmento": "Pet shop/farmácia veterinária/rações",
+   "instagram": "@casadaboiada",
+   "link": "https://www.instagram.com/casadaboiada/",
+   "cidade": "Quixadá, CE (Rua Tabelião Enéas, 469)",
+   "sinal": "Busca web 01/01/2027 (rodada 1): pet shop e farmácia veterinária local; bio não verificada (limite de 6 leituras da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 3412-0186",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Casa da Boiada! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os clientes, o estoque de rações/produtos veterinários e o financeiro em Quixadá? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (limite de 6 leituras em 01/01/2027 rodada 1)",
+   "id": "casadaboiada",
+   "ia": {
+    "score": 42,
+    "prioridade": "baixa",
+    "motivo": "Pet shop e farmácia veterinária com telefone fixo; bio não verificada e foco maior em venda de produtos.",
+    "dores": [
+     "controle de estoque de rações",
+     "clientes recorrentes",
+     "agenda de serviços"
+    ],
+    "gancho": "Vi que a Casa da Boiada atende pets e farmácia veterinária em Quixadá.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Barbearia dos Reis",
+   "segmento": "Barbearia",
+   "instagram": "@barbearia_dosreis_",
+   "link": "https://www.instagram.com/barbearia_dosreis_/",
+   "cidade": "Quixadá, CE (Av. Estados Unidos, 1445)",
+   "seguidores": "1013",
+   "sinal": "Bio verificada 01/01/2027 (rodada 2): agendamento só pelo WhatsApp na bio, sem sistema visível",
+   "whatsapp": "(88) 99330-8530",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Barbearia dos Reis! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Quixadá? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1on6-fOSHwY63laOoCuTg-Mq0mmUbn9-l",
+   "cores": "#C4AD75 · #7C6F53 · fundo #000000 · texto #C4AD75",
+   "logoCapturada": "sim — 01/01/2027 (rodada 2)",
+   "id": "barbearia_dosreis_",
+   "prototipo": "https://kriasistemas.github.io/barbearia-dos-reis/",
+   "ia": {
+    "score": 78,
+    "prioridade": "alta",
+    "motivo": "Barbearia com agendamento só pelo WhatsApp, sem sistema e com protótipo pronto.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "horários vagos",
+     "fidelização de clientes"
+    ],
+    "gancho": "Vi que a agenda da Barbearia dos Reis roda pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Espaço de Beleza Karen Freire",
+   "segmento": "Salão de beleza/alisamentos",
+   "instagram": "@espaco.karenfreire",
+   "link": "https://www.instagram.com/espaco.karenfreire/",
+   "cidade": "Quixadá, CE (Rua Benjamim Constant, 661)",
+   "seguidores": "2010",
+   "sinal": "Bio verificada 01/01/2027 (rodada 2): agendamento só pelo WhatsApp na bio, sem sistema visível; especialista em alisamentos, horário reservado",
+   "whatsapp": "(88) 99792-6691",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Karen! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da sua agenda, das clientes, dos pacotes e do financeiro do espaço em Quixadá? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — foto de perfil é pessoa; logo de post pendente (01/01/2027 rodada 2)",
+   "id": "espaco.karenfreire",
+   "ia": {
+    "score": 70,
+    "prioridade": "alta",
+    "motivo": "Salão de alisamentos com horário reservado só pelo WhatsApp; falta logo para o protótipo.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "retorno de manutenção de alisamento",
+     "faltas em horário reservado"
+    ],
+    "gancho": "Vi que no Espaço Karen Freire o horário é reservado pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Espaço do Mega Hair Layara Kewylly",
+   "segmento": "Salão de beleza/mega hair",
+   "instagram": "@layarakewylly_oficial",
+   "link": "https://www.instagram.com/layarakewylly_oficial/",
+   "cidade": "Quixadá, CE (R. Rosa Tavares)",
+   "seguidores": "17732",
+   "sinal": "Bio verificada 01/01/2027 (rodada 2): só WhatsApp na bio, sem sistema de agendamento visível",
+   "whatsapp": "(88) 99632-6936",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Layara! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do espaço de mega hair em Quixadá? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — foto de perfil é pessoa; logo de post pendente (01/01/2027 rodada 2)",
+   "id": "layarakewylly_oficial",
+   "ia": {
+    "score": 66,
+    "prioridade": "média",
+    "motivo": "Mega hair com perfil grande e agenda só pelo WhatsApp; falta logo e o perfil pode ter volume alto de atendimento.",
+    "dores": [
+     "agenda de aplicações longas",
+     "manutenções de mega hair",
+     "sinal e pagamentos"
+    ],
+    "gancho": "Vi que as aplicações de mega hair são marcadas pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Consultório Odontológico Prolab",
+   "segmento": "Odontologia/prótese dentária",
+   "instagram": "@consultorioprolab",
+   "link": "https://www.instagram.com/consultorioprolab/",
+   "cidade": "Quixadá, CE",
+   "seguidores": "143",
+   "sinal": "Bio verificada 01/01/2027 (rodada 2): agendamento só pelo WhatsApp na bio, sem sistema visível; clareamento, prótese, canal e facetas",
+   "whatsapp": "(88) 99605-3024",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Prolab! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro do consultório em Quixadá? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1WAVDrKBNmae82SJjeZmZd3NP81usdahy",
+   "cores": "#3FC2D6 · #115069 · fundo #032843 · texto #FFFFFF",
+   "logoCapturada": "sim — 01/01/2027 (rodada 2)",
+   "id": "consultorioprolab",
+   "ia": {
+    "score": 60,
+    "prioridade": "média",
+    "motivo": "Consultório odontológico pequeno com agenda só pelo WhatsApp; ainda sem modelo de protótipo para odontologia pura.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "etapas de prótese",
+     "retornos de canal"
+    ],
+    "gancho": "Vi que o Prolab marca clareamento e prótese pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica São Lucas",
+   "segmento": "Clínica médica/odontologia/psicologia",
+   "instagram": "@saolucas.clinic",
+   "link": "https://www.instagram.com/saolucas.clinic/",
+   "cidade": "Quixadá, CE (R. Basílio Pinto, 407)",
+   "seguidores": "520",
+   "sinal": "Bio verificada 01/01/2027 (rodada 2): agendamento só pelo WhatsApp na bio, sem sistema visível; oftalmologia, odontologia, psicologia e exames de CNH",
+   "whatsapp": "(88) 99243-1452",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica São Lucas! Sou o Robson, da Kria, aqui de Fortaleza. Com oftalmologia, odontologia, psicologia e exames de CNH em Quixadá, como fica hoje o controle da agenda, dos pacientes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1PJ-DjD9hmmpxC6aeiSyzGTfMfZz9RK6u",
+   "cores": "#99815C · #DDCFB9 · fundo #EFE8DC · texto #99815C",
+   "logoCapturada": "sim — 01/01/2027 (rodada 2)",
+   "id": "saolucas.clinic",
+   "prototipo": "https://kriasistemas.github.io/clinica-sao-lucas/",
+   "ia": {
+    "score": 76,
+    "prioridade": "alta",
+    "motivo": "Clínica com várias especialidades e agenda só pelo WhatsApp, sem sistema e com protótipo pronto.",
+    "dores": [
+     "agenda de várias especialidades",
+     "exames de CNH em fila",
+     "repasse por profissional"
+    ],
+    "gancho": "Vi que a São Lucas agenda oftalmo, odonto e psicologia pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Academia Corpo em Forma",
+   "segmento": "Academia",
+   "instagram": "@corpoemforma_ccf",
+   "link": "https://www.instagram.com/corpoemforma_ccf/",
+   "cidade": "Quixadá, CE (Rua Tabelião Enéas, 60)",
+   "sinal": "Busca web 01/01/2027 (rodada 2): academia local; bio não verificada (limite de 6 leituras da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99725-8872",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Corpo em Forma! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os alunos, os planos/mensalidades, as avaliações e o financeiro da academia em Quixadá? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (limite de 6 leituras em 01/01/2027 rodada 2)",
+   "id": "corpoemforma_ccf",
+   "ia": {
+    "score": 46,
+    "prioridade": "média",
+    "motivo": "Academia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "mensalidades em atraso",
+     "controle de matrículas",
+     "evasão de alunos"
+    ],
+    "gancho": "Vi que a Corpo em Forma atende na Rua Tabelião Enéas.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Barbearia Colúmbia",
+   "segmento": "Barbearia",
+   "instagram": "@barbeariacolumbiaofc",
+   "link": "https://www.instagram.com/barbeariacolumbiaofc/",
+   "cidade": "Canindé, CE (Av. José Veloso Jucá, 2436)",
+   "seguidores": "898",
+   "sinal": "Bio verificada 01/01/2027 (rodada 3): só WhatsApp e localização na bio, sem sistema de agendamento visível; três barbeiros citados na bio",
+   "whatsapp": "(85) 99866-8061",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Barbearia Colúmbia! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Canindé? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/19qrh4LS6Xlnu2BvczGaAtcFl1Cts6gdp",
+   "cores": "#73624D · #782C24 · fundo #FEFEFE · texto #070202",
+   "logoCapturada": "sim — 01/01/2027 (rodada 3)",
+   "id": "barbeariacolumbiaofc",
+   "prototipo": "https://kriasistemas.github.io/barbearia-columbia/",
+   "ia": {
+    "score": 82,
+    "prioridade": "alta",
+    "motivo": "Barbearia com três barbeiros, só WhatsApp na bio, sem sistema e com protótipo pronto.",
+    "dores": [
+     "agenda de três barbeiros no WhatsApp",
+     "comissão por barbeiro",
+     "horários vagos"
+    ],
+    "gancho": "Vi que a Colúmbia tem três barbeiros e a agenda roda pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Excellence",
+   "segmento": "Clínica de estética",
+   "instagram": "@clinicaexcellencecaninde",
+   "link": "https://www.instagram.com/clinicaexcellencecaninde/",
+   "cidade": "Canindé, CE (Rua Joaquim Magalhães, 651, Centro)",
+   "seguidores": "6738",
+   "sinal": "Bio verificada 01/01/2027 (rodada 3): link de contato (tr.ee) na bio, sem sistema visível — conferir destino antes de enviar; depilação a laser, peeling, microagulhamento e preenchimento",
+   "whatsapp": "(85) 99966-6559",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica Excellence! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das pacientes, dos pacotes de procedimentos e do financeiro em Canindé? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/18Pup1EAQ7RUG4v7c571AXj7rBWyRQUqq",
+   "cores": "#67BE59 · #116057 · fundo #2A7B5A · texto #FFFFFF",
+   "logoCapturada": "sim — 01/01/2027 (rodada 3)",
+   "id": "clinicaexcellencecaninde",
+   "prototipo": "https://kriasistemas.github.io/clinica-excellence/",
+   "ia": {
+    "score": 63,
+    "prioridade": "média",
+    "motivo": "Clínica de estética com vários procedimentos e protótipo pronto; link da bio precisa ser conferido.",
+    "dores": [
+     "pacotes de depilação a laser",
+     "sessões de microagulhamento",
+     "retornos de preenchimento"
+    ],
+    "gancho": "Montei uma prévia com a marca da Clínica Excellence para controlar pacotes de laser.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Mayra Coelho Beauty Studio",
+   "segmento": "Salão de beleza/cílios e sobrancelhas",
+   "instagram": "@mayracoelho_beauty_studio",
+   "link": "https://www.instagram.com/mayracoelho_beauty_studio/",
+   "cidade": "Canindé, CE (R. Bento Rabêlo, 53)",
+   "seguidores": "2181",
+   "sinal": "Bio verificada 01/01/2027 (rodada 3): sem link de agendamento/sistema na bio, agendamento pelo telefone/WhatsApp público; extensão de cílios e sobrancelhas",
+   "whatsapp": "(85) 98888-4186",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Mayra! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da sua agenda, das clientes, dos pacotes/manutenções e do financeiro do studio em Canindé? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — foto de perfil é pessoa; logo de post pendente (01/01/2027 rodada 3)",
+   "id": "mayracoelho_beauty_studio",
+   "ia": {
+    "score": 68,
+    "prioridade": "média",
+    "motivo": "Studio de cílios e sobrancelhas com agenda pelo WhatsApp e sem sistema; falta logo para o protótipo.",
+    "dores": [
+     "manutenção de cílios a cada 15 dias",
+     "agenda pelo WhatsApp",
+     "faltas"
+    ],
+    "gancho": "Vi que as manutenções de cílios do studio são marcadas pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Modelo",
+   "segmento": "Clínica odontológica",
+   "instagram": "@clinicamodelo2",
+   "link": "https://www.instagram.com/clinicamodelo2/",
+   "cidade": "Canindé, CE (Av. Dr. Aramis Paiva, 153)",
+   "seguidores": "4576",
+   "sinal": "Bio verificada 01/01/2027 (rodada 3): agendamento só pelo WhatsApp na bio, sem sistema visível",
+   "whatsapp": "(85) 99922-8833",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica Modelo! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro em Canindé? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1tF22T-SIdGjcrBsu_ZrcA72fIeivFrRc",
+   "cores": "#348E5A · #AEDEC3 · fundo #348E5A · texto #FFFFFF",
+   "logoCapturada": "sim — 01/01/2027 (rodada 3)",
+   "id": "clinicamodelo2",
+   "prototipo": "https://kriasistemas.github.io/clinica-modelo/",
+   "ia": {
+    "score": 77,
+    "prioridade": "alta",
+    "motivo": "Clínica odontológica com agenda só pelo WhatsApp, sem sistema e com protótipo pronto.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "retornos de tratamento",
+     "faltas de pacientes"
+    ],
+    "gancho": "Vi que a Clínica Modelo agenda pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Renova",
+   "segmento": "Clínica de desenvolvimento infantil/fonoaudiologia",
+   "instagram": "@clinica_renovaa",
+   "link": "https://www.instagram.com/clinica_renovaa/",
+   "cidade": "Canindé, CE (R. Adenisi Cordeiro, 912)",
+   "seguidores": "4770",
+   "sinal": "Bio verificada 01/01/2027 (rodada 3): só WhatsApp na bio (Fale conosco), sem sistema de agendamento visível; equipe de desenvolvimento infantil",
+   "whatsapp": "(85) 99298-1968",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica Renova! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda da equipe, dos pacientes/famílias, das sessões e do financeiro em Canindé? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1bGN4PfI2hh1vOhHH1oOlFViFdqtJpZ9L",
+   "cores": "#9FC5B6 · #8E8E77 · fundo #FEEBEC · texto #2F7F76",
+   "logoCapturada": "sim — 01/01/2027 (rodada 3)",
+   "id": "clinica_renovaa",
+   "prototipo": "https://kriasistemas.github.io/clinica-renova/",
+   "ia": {
+    "score": 79,
+    "prioridade": "alta",
+    "motivo": "Clínica de desenvolvimento infantil com equipe, só WhatsApp na bio e protótipo pronto.",
+    "dores": [
+     "sessões semanais de terapia",
+     "agenda de vários terapeutas",
+     "evolução de cada criança"
+    ],
+    "gancho": "Vi que a Renova tem equipe de desenvolvimento infantil e atende pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Studio Mayara Sampaio",
+   "segmento": "Salão de beleza",
+   "instagram": "@studiomayarasampaio",
+   "link": "https://www.instagram.com/studiomayarasampaio/",
+   "cidade": "Canindé, CE (Rua Professor Francisco Laurismundo Gonzaga Marreiro)",
+   "sinal": "Busca web 01/01/2027 (rodada 3): salão local (progressiva, mechas, botox); bio não verificada (limite de 6 leituras da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99725-2567",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Mayara! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do studio em Canindé? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (limite de 6 leituras em 01/01/2027 rodada 3)",
+   "id": "studiomayarasampaio",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Salão local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "retorno de progressiva",
+     "controle de serviços"
+    ],
+    "gancho": "Vi que o Studio Mayara Sampaio faz progressiva e mechas em Canindé.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Piratas Barbearia",
+   "segmento": "Barbearia",
+   "instagram": "@piratasbarbearia_pb",
+   "link": "https://www.instagram.com/piratasbarbearia_pb/",
+   "cidade": "Canindé, CE (R. Euclídes Barroso, 1039)",
+   "seguidores": "305",
+   "sinal": "Bio verificada 01/01/2027 (rodada 4): WhatsApp na bio, sem link/sistema de agendamento visível",
+   "whatsapp": "(85) 99839-1112",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Piratas Barbearia! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Canindé? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1skAi5ZXhXKYE4aPbw8_bnuM1oAgBmza0",
+   "cores": "#787372 · #C4BFBD · fundo #201E1F · texto #FBF9F7",
+   "logoCapturada": "sim — 01/01/2027 (rodada 4)",
+   "id": "piratasbarbearia_pb",
+   "prototipo": "https://kriasistemas.github.io/piratas-barbearia/",
+   "ia": {
+    "score": 72,
+    "prioridade": "alta",
+    "motivo": "Barbearia pequena com WhatsApp na bio, sem sistema e com protótipo pronto.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "horários vagos",
+     "fidelização"
+    ],
+    "gancho": "Montei uma prévia de agenda com a marca da Piratas Barbearia.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Odonto Orpam",
+   "segmento": "Clínica odontológica",
+   "instagram": "@odontoorpam",
+   "link": "https://www.instagram.com/odontoorpam/",
+   "cidade": "Canindé, CE (Travessa Severiano Martins, 32)",
+   "seguidores": "3417",
+   "sinal": "Bio verificada 01/01/2027 (rodada 4): agendamento só pelo WhatsApp na bio (wa.me), sem sistema visível",
+   "whatsapp": "(85) 99286-6827",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Odonto Orpam! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Canindé? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1GHP8ArYl69xMs1o4qwahLi__kJA_0dI0",
+   "cores": "#FF0707 · #B90405 · fundo #FF0707 · texto #FFFCFA",
+   "logoCapturada": "sim — 01/01/2027 (rodada 4)",
+   "id": "odontoorpam",
+   "prototipo": "https://kriasistemas.github.io/odonto-orpam/",
+   "ia": {
+    "score": 77,
+    "prioridade": "alta",
+    "motivo": "Clínica de odontologia e nutrição com agenda só pelo WhatsApp e protótipo pronto.",
+    "dores": [
+     "agenda de dentistas e nutricionista",
+     "retornos",
+     "faltas"
+    ],
+    "gancho": "Vi que a Orpam agenda dentista e nutricionista pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Afrent Clínica Integrada",
+   "segmento": "Clínica odontológica",
+   "instagram": "@afrentclinicaintegrada",
+   "link": "https://www.instagram.com/afrentclinicaintegrada/",
+   "cidade": "Canindé, CE (Rua Dr. Cordulino Barbosa Cordeiro, 647, Santa Clara)",
+   "seguidores": "1545",
+   "sinal": "Bio verificada 01/01/2027 (rodada 4): agendamento só pelo WhatsApp na bio, sem sistema visível; ortodontia, clínico geral, próteses e canal",
+   "whatsapp": "(85) 99440-0376",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Afrent! Sou o Robson, da Kria, aqui de Fortaleza. Com ortodontia, próteses e canal em Canindé, como fica hoje o controle da agenda, dos pacientes e do financeiro? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1FQTs_PQirgB3Cjz5VbAw9ucWxW-GbEzS",
+   "cores": "#213028 · #87380E · fundo #F8E1C7 · texto #213028",
+   "logoCapturada": "sim — 01/01/2027 (rodada 4)",
+   "id": "afrentclinicaintegrada",
+   "prototipo": "https://kriasistemas.github.io/afrent-clinica/",
+   "ia": {
+    "score": 78,
+    "prioridade": "alta",
+    "motivo": "Clínica odontológica com várias especialidades, agenda só pelo WhatsApp e protótipo pronto.",
+    "dores": [
+     "manutenções de ortodontia",
+     "etapas de prótese e canal",
+     "agenda de vários dentistas"
+    ],
+    "gancho": "Vi que a Afrent marca ortodontia e canal pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Barbearia Ruban Du Corte",
+   "segmento": "Barbearia",
+   "instagram": "@rubankleber",
+   "link": "https://www.instagram.com/rubankleber/",
+   "cidade": "Canindé, CE (R. José Veloso Jucá, 2424)",
+   "sinal": "Busca web 01/01/2027 (rodada 4): barbearia local; bio não verificada (limite de 6 leituras da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 98910-0811",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Ruban Du Corte! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Canindé? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (limite de 6 leituras em 01/01/2027 rodada 4)",
+   "id": "rubankleber",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "horários vagos",
+     "comissão"
+    ],
+    "gancho": "Vi que a Ruban Du Corte atende na José Veloso Jucá.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Maximus",
+   "segmento": "Clínica médica/laboratório",
+   "instagram": "@clinimaximus",
+   "link": "https://www.instagram.com/clinimaximus/",
+   "cidade": "Canindé, CE (Av. Francisco Cordeiro Campos, 455)",
+   "sinal": "Busca web 01/01/2027 (rodada 4): clínica médica e laboratório local; bio não verificada (limite de 6 leituras da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99155-9435",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Clínica Maximus! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda dos especialistas, os pacientes, os exames e o financeiro em Canindé? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (limite de 6 leituras em 01/01/2027 rodada 4)",
+   "id": "clinimaximus",
+   "ia": {
+    "score": 40,
+    "prioridade": "baixa",
+    "motivo": "Clínica médica com laboratório, estrutura maior e bio não verificada.",
+    "dores": [
+     "agenda de exames",
+     "resultados para pacientes",
+     "repasse médico"
+    ],
+    "gancho": "Vi que a Maximus reúne clínica e laboratório em Canindé.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Studio Cris Freitas",
+   "segmento": "Salão de beleza/sobrancelhas",
+   "instagram": "@studio_crisfreitas",
+   "link": "https://www.instagram.com/studio_crisfreitas/",
+   "cidade": "Baturité, CE (Tv. Comerciante Marcal Aguiar, 78)",
+   "sinal": "Busca web 01/01/2027 (rodada 4): studio local de sobrancelhas/micropigmentação; bio não verificada (limite de 6 leituras da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99150-1447",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Cris! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da sua agenda, das clientes, dos pacotes/retornos e do financeiro do studio em Baturité? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (limite de 6 leituras em 01/01/2027 rodada 4)",
+   "id": "studio_crisfreitas",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Studio de sobrancelhas e micropigmentação com WhatsApp público; bio não verificada.",
+    "dores": [
+     "retoque de micropigmentação",
+     "agenda pelo WhatsApp",
+     "pacotes"
+    ],
+    "gancho": "Vi que o Studio Cris Freitas faz micropigmentação em Baturité.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Erivelton BarberShop",
+   "segmento": "Barbearia",
+   "instagram": "@erivelton_barbershop",
+   "link": "https://www.instagram.com/erivelton_barbershop/",
+   "cidade": "Limoeiro do Norte, CE (R. Cel. José Nunes, 414)",
+   "seguidores": "3537",
+   "sinal": "Bio verificada 01/01/2027 (rodada 5): só WhatsApp na bio (wa.me), sem sistema de agendamento visível",
+   "whatsapp": "(88) 98139-8851",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Erivelton BarberShop! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Limoeiro do Norte? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — foto de perfil é pessoa (logo de post pendente)",
+   "id": "erivelton_barbershop",
+   "ia": {
+    "score": 70,
+    "prioridade": "alta",
+    "motivo": "Barbearia com agenda só pelo WhatsApp e sem sistema; falta logo para o protótipo.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "horários vagos",
+     "fidelização"
+    ],
+    "gancho": "Vi que a agenda da Erivelton BarberShop roda pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "OdontoVale Clínica Odontológica",
+   "segmento": "Clínica odontológica",
+   "instagram": "@odontovalelimoeiro",
+   "link": "https://www.instagram.com/odontovalelimoeiro/",
+   "cidade": "Limoeiro do Norte, CE (Av. Dom Aureliano Matos, 2314)",
+   "seguidores": "3315",
+   "sinal": "Bio verificada 01/01/2027 (rodada 5): agendamento só pelo WhatsApp na bio (wa.me), sem sistema visível; implante, lente, faceta, prótese, canal e clareamento",
+   "whatsapp": "(88) 99915-9923",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe OdontoVale! Sou o Robson, da Kria, aqui de Fortaleza. Com implante, facetas, próteses e canal em Limoeiro do Norte, como fica hoje o controle da agenda, dos pacientes e do financeiro? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1N0D4N6scKJs9VIhtgxRbGpzyRiGURBMW",
+   "cores": "#0F3460 · #6B8098 · fundo #0F3460 · texto #FFFFFF",
+   "logoCapturada": "sim — 01/01/2027 (rodada 5)",
+   "id": "odontovalelimoeiro",
+   "prototipo": "https://kriasistemas.github.io/odontovale/",
+   "ia": {
+    "score": 78,
+    "prioridade": "alta",
+    "motivo": "Clínica odontológica com implante, lentes e prótese, agenda só pelo WhatsApp e protótipo pronto.",
+    "dores": [
+     "etapas de implante e prótese",
+     "orçamentos de lentes",
+     "retornos"
+    ],
+    "gancho": "Vi que a OdontoVale agenda implante e lentes pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Medeiros Odontologia",
+   "segmento": "Clínica odontológica",
+   "instagram": "@medeirosodontologia.ln",
+   "link": "https://www.instagram.com/medeirosodontologia.ln/",
+   "cidade": "Limoeiro do Norte, CE (Av. Cel. Francisco Remígio, 455)",
+   "seguidores": "926",
+   "sinal": "Bio verificada 01/01/2027 (rodada 5): link de site na bio (odontologiamedeiros.com.br), sem sistema visível — conferir destino antes de enviar",
+   "whatsapp": "(88) 99676-7050",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Medeiros Odontologia! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Limoeiro do Norte? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1LCC8rqre4j3mvpBtphYhOccqv-KukZ51",
+   "cores": "#B0B090 · #907070 · fundo #F5F0ED · texto #907070",
+   "logoCapturada": "sim — 01/01/2027 (rodada 5)",
+   "id": "medeirosodontologia.ln",
+   "prototipo": "https://kriasistemas.github.io/medeiros-odontologia/",
+   "ia": {
+    "score": 56,
+    "prioridade": "média",
+    "motivo": "Odontologia com site próprio na bio (pode ter agendamento) e protótipo pronto.",
+    "dores": [
+     "retornos de pacientes",
+     "agenda",
+     "financeiro de tratamentos"
+    ],
+    "gancho": "Montei uma prévia com a marca da Medeiros Odontologia.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Império dos Pets",
+   "segmento": "Pet shop/casa de rações",
+   "instagram": "@imperiodospetslimoeiro",
+   "link": "https://www.instagram.com/imperiodospetslimoeiro/",
+   "cidade": "Limoeiro do Norte, CE (Rua Prof. Ricarte, 411, Centro)",
+   "seguidores": "2998",
+   "sinal": "Bio verificada 01/01/2027 (rodada 5): Linktree e WhatsApp na bio, sem sistema visível — conferir destino do Linktree antes de enviar; rações, acessórios e medicamentos",
+   "whatsapp": "(88) 99310-1200",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Império dos Pets! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os clientes, os pedidos pelo WhatsApp, o estoque de rações/medicamentos e o financeiro em Limoeiro do Norte? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "pastaDrive": "https://drive.google.com/drive/folders/1_lAFgXGGK2TqNbU70RDyrMx0AGl9i6U9",
+   "cores": "#08289A · #167CD1 · fundo #08289A · texto #FFFFFF",
+   "logoCapturada": "sim — 01/01/2027 (rodada 5)",
+   "id": "imperiodospetslimoeiro",
+   "prototipo": "https://kriasistemas.github.io/imperio-dos-pets/",
+   "ia": {
+    "score": 57,
+    "prioridade": "média",
+    "motivo": "Pet shop focado em rações e acessórios; Linktree a conferir e protótipo pronto.",
+    "dores": [
+     "estoque de rações",
+     "clientes recorrentes",
+     "agenda de banho e tosa"
+    ],
+    "gancho": "Vi que o Império dos Pets completou 6 anos em Limoeiro.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Pet Mania",
+   "segmento": "Pet shop/atendimento veterinário",
+   "instagram": "@pet_mania1",
+   "link": "https://www.instagram.com/pet_mania1/",
+   "cidade": "Limoeiro do Norte, CE (Av. Cel. Francisco Remígio, 1164)",
+   "seguidores": "4207",
+   "sinal": "Bio verificada 01/01/2027 (rodada 5): só WhatsApp na bio (wa.me), sem sistema visível; pet shop, atendimento veterinário e entregas",
+   "whatsapp": "(88) 99249-9325",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Pet Mania! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os clientes/pets, o atendimento veterinário, as entregas, o estoque e o financeiro em Limoeiro do Norte? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1zqpbE00Erf3OIcao9FpnFgV1LJyjZ2B_",
+   "cores": "#5DE2E7 · #FCE454 · fundo #5DE2E7 · texto #FCE454",
+   "logoCapturada": "sim — 01/01/2027 (rodada 5)",
+   "id": "pet_mania1",
+   "prototipo": "https://kriasistemas.github.io/pet-mania/",
+   "ia": {
+    "score": 79,
+    "prioridade": "alta",
+    "motivo": "Pet shop com atendimento veterinário, só WhatsApp na bio, sem sistema e com protótipo pronto.",
+    "dores": [
+     "agenda de banho, tosa e consultas",
+     "histórico de cada pet",
+     "entregas"
+    ],
+    "gancho": "Vi que o Pet Mania recebe agendamentos e pedidos pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica de Estética Dr. Michayllon Franklin",
+   "segmento": "Clínica de estética/cirurgia e laser",
+   "instagram": "@dr.michayllon_cirurgia_e_laser",
+   "link": "https://www.instagram.com/dr.michayllon_cirurgia_e_laser/",
+   "cidade": "Limoeiro do Norte, CE (R. Camilo Brasiliense, 394)",
+   "sinal": "Busca web 01/01/2027 (rodada 5): clínica de estética local; bio não verificada (limite de 6 leituras da rodada) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99750-9988",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Dr. Michayllon Franklin! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das pacientes, dos pacotes de procedimentos e do financeiro da clínica em Limoeiro do Norte? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (limite de 6 leituras em 01/01/2027 rodada 5)",
+   "id": "dr.michayllon_cirurgia_e_laser",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Clínica de estética com cirurgia e laser; bio não verificada.",
+    "dores": [
+     "sessões de laser",
+     "pós-operatório",
+     "orçamentos"
+    ],
+    "gancho": "Vi que a clínica do Dr. Michayllon trabalha com laser em Limoeiro.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Barbearia Art's Black",
+   "segmento": "Barbearia",
+   "instagram": "@barbeariaartsblack_",
+   "link": "https://www.instagram.com/barbeariaartsblack_/",
+   "cidade": "Morada Nova, CE (Av. Cel. Tibúrcio, 121)",
+   "seguidores": "11583",
+   "sinal": "Bio verificada 01/01/2027 (rodada 6): agendamento só pelo WhatsApp na bio (wa.me), sem sistema visível; dois barbeiros citados na bio",
+   "whatsapp": "(88) 98110-6011",
+   "prioridade": "alta",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Art's Black! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Morada Nova? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "pastaDrive": "https://drive.google.com/drive/folders/1eVI6qRclNKopSvryMX-SjGrU57rMf0C7",
+   "cores": "#E9D8AC · #948D7F · fundo #040404 · texto #E9D8AC",
+   "logoCapturada": "sim — 01/01/2027 (rodada 6)",
+   "id": "barbeariaartsblack_",
+   "prototipo": "https://kriasistemas.github.io/arts-black-barbearia/",
+   "ia": {
+    "score": 80,
+    "prioridade": "alta",
+    "motivo": "Barbearia com perfil forte, dois barbeiros, agenda só pelo WhatsApp e protótipo pronto.",
+    "dores": [
+     "agenda de dois barbeiros no WhatsApp",
+     "comissão",
+     "horários vagos"
+    ],
+    "gancho": "Vi que a agenda da Art's Black roda pelo WhatsApp.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Barbearia Edgar Rabelo",
+   "segmento": "Barbearia",
+   "instagram": "@barbearia_edgarrabelo",
+   "link": "https://www.instagram.com/barbearia_edgarrabelo/",
+   "cidade": "Morada Nova, CE (R. Raul Nogueira, 10)",
+   "sinal": "Busca web 01/01/2027 (rodada 6): barbearia local; bio não verificada (429 no Instagram na rodada 6) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99616-6759",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Edgar Rabelo! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda de cada barbeiro, os clientes/pacotes, as comissões e o financeiro em Morada Nova? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 no Instagram em 01/01/2027 rodada 6)",
+   "id": "barbearia_edgarrabelo",
+   "ia": {
+    "score": 48,
+    "prioridade": "média",
+    "motivo": "Barbearia local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "horários vagos",
+     "fidelização"
+    ],
+    "gancho": "Vi que a Barbearia Edgar Rabelo atende em Morada Nova.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Odonto Clinic Dr. Anderson Lima de Andrade",
+   "segmento": "Clínica odontológica",
+   "instagram": "@odontoclinic_",
+   "link": "https://www.instagram.com/odontoclinic_/",
+   "cidade": "Morada Nova, CE (R. Luís Saturnino Matos, 131)",
+   "sinal": "Busca web 01/01/2027 (rodada 6): clínica odontológica local; bio não verificada (429 no Instagram na rodada 6) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99619-0925",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Odonto Clinic! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda, os pacientes, os tratamentos e o financeiro da clínica em Morada Nova? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 no Instagram em 01/01/2027 rodada 6)",
+   "id": "odontoclinic_",
+   "ia": {
+    "score": 50,
+    "prioridade": "média",
+    "motivo": "Clínica odontológica local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "retornos",
+     "faltas"
+    ],
+    "gancho": "Vi que a Odonto Clinic atende em Morada Nova.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Clínica Vivere Saúde",
+   "segmento": "Clínica médica/saúde",
+   "instagram": "@viveresaudemn",
+   "link": "https://www.instagram.com/viveresaudemn/",
+   "cidade": "Morada Nova, CE (Praça Pastor Pedro Ivo)",
+   "sinal": "Busca web 01/01/2027 (rodada 6): clínica de saúde local; bio não verificada (429 no Instagram na rodada 6) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99221-4438",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Vivere Saúde! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje a agenda dos especialistas, os pacientes e o financeiro da clínica em Morada Nova? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 no Instagram em 01/01/2027 rodada 6)",
+   "id": "viveresaudemn",
+   "ia": {
+    "score": 42,
+    "prioridade": "baixa",
+    "motivo": "Clínica de saúde local; bio não verificada e segmento pouco definido.",
+    "dores": [
+     "agenda de profissionais",
+     "retornos",
+     "financeiro"
+    ],
+    "gancho": "Vi que a Vivere Saúde atende em Morada Nova.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Nova Pet",
+   "segmento": "Pet shop",
+   "instagram": "@novapet_",
+   "link": "https://www.instagram.com/novapet_/",
+   "cidade": "Morada Nova, CE (R. Cel. Manoel Hónorato, 32)",
+   "sinal": "Busca web 01/01/2027 (rodada 6): pet shop local; bio não verificada (429 no Instagram na rodada 6) — confirmar link da bio antes de enviar",
+   "whatsapp": "(88) 99997-1594",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, equipe Nova Pet! Sou o Robson, da Kria, aqui de Fortaleza. Como vocês controlam hoje os clientes/pets, os pedidos pelo WhatsApp, o estoque e o financeiro em Morada Nova? Posso mostrar em janeiro, em 15 minutos, como organizar isso num sistema só, no celular?",
+   "logoCapturada": "pendente — bio não verificada (429 no Instagram em 01/01/2027 rodada 6)",
+   "id": "novapet_",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Pet shop local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda de banho e tosa",
+     "histórico do pet",
+     "clientes recorrentes"
+    ],
+    "gancho": "Vi que a Nova Pet atende em Morada Nova.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
+   }
+  },
+  {
+   "empresa": "Renata Sousa Studio Beauty",
+   "segmento": "Salão de beleza",
+   "instagram": "@renatasousastudiobeauty",
+   "link": "https://www.instagram.com/renatasousastudiobeauty/",
+   "cidade": "Morada Nova, CE (R. Mundico Regino, 162)",
+   "sinal": "Busca web 01/01/2027 (rodada 6): salão de beleza local; bio não verificada (429 no Instagram na rodada 6) — confirmar link da bio antes de enviar",
+   "whatsapp": "(85) 99977-9111",
+   "prioridade": "média",
+   "statusPlanilha": "novo",
+   "mensagem": "Olá, Renata! Sou o Robson, da Kria, aqui de Fortaleza. Como fica hoje o controle da agenda, das clientes, dos pacotes e do financeiro do studio em Morada Nova? Mostro em janeiro, em 15 minutos, um sistema sob medida pra deixar tudo num lugar só.",
+   "logoCapturada": "pendente — bio não verificada (429 no Instagram em 01/01/2027 rodada 6)",
+   "id": "renatasousastudiobeauty",
+   "ia": {
+    "score": 47,
+    "prioridade": "média",
+    "motivo": "Salão de beleza local com WhatsApp público; bio não verificada.",
+    "dores": [
+     "agenda pelo WhatsApp",
+     "pacotes",
+     "faltas"
+    ],
+    "gancho": "Vi que o Renata Sousa Studio Beauty atende em Morada Nova.",
+    "canal": "whatsapp",
+    "em": "2027-01-01"
    }
   }
  ]

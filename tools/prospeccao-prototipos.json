@@ -54,9 +54,19 @@
   "empresa": "Barbearia 23 de Julho",
   "modelo": "divina-barbearia"
  },
+ "barbearia_2irmaos02": {
+  "slug": "barbearia-dois-irmaos",
+  "empresa": "Barbearia Dois Irmãos",
+  "modelo": "divina-barbearia"
+ },
  "barbearia_dosreis_": {
   "slug": "barbearia-dos-reis",
   "empresa": "Barbearia dos Reis",
+  "modelo": "divina-barbearia"
+ },
+ "barbeariaartsblack_": {
+  "slug": "arts-black-barbearia",
+  "empresa": "Barbearia Art's Black",
   "modelo": "divina-barbearia"
  },
  "barbeariabarberlifefortaleza": {
@@ -164,6 +174,11 @@
   "empresa": "Diamonds Clínica Estética",
   "modelo": "vivianne-braga"
  },
+ "clinicaexcellencecaninde": {
+  "slug": "clinica-excellence",
+  "empresa": "Clínica Excellence",
+  "modelo": "vivianne-braga"
+ },
  "clinicahumanafisioo": {
   "slug": "humana-fisio",
   "empresa": "Clínica Humana Fisio",
@@ -197,6 +212,11 @@
  "clinicamodelo2": {
   "slug": "clinica-modelo",
   "empresa": "Clínica Modelo",
+  "modelo": "vivianne-braga"
+ },
+ "clinicanutrirqxa": {
+  "slug": "clinica-nutrir",
+  "empresa": "Clínica Nutrir",
   "modelo": "vivianne-braga"
  },
  "clinicaodontoconceito": {
@@ -349,6 +369,11 @@
   "empresa": "HC Clínica Estética",
   "modelo": "vivianne-braga"
  },
+ "imperiodospetslimoeiro": {
+  "slug": "imperio-dos-pets",
+  "empresa": "Império dos Pets",
+  "modelo": "pet-ville"
+ },
  "irissouza_clinic": {
   "slug": "iris-souza-clinic",
   "empresa": "Iris Souza Clinic",
@@ -409,6 +434,11 @@
   "empresa": "Marco Zero CrossFit",
   "modelo": "modelo-academia"
  },
+ "medeirosodontologia.ln": {
+  "slug": "medeiros-odontologia",
+  "empresa": "Medeiros Odontologia",
+  "modelo": "vivianne-braga"
+ },
  "megateamquintinocunha": {
   "slug": "megateam",
   "empresa": "Academia MegaTeam Funcional",
@@ -457,6 +487,11 @@
  "parapatas.fortal": {
   "slug": "parapatas",
   "empresa": "ParaPatas Clínica Vet e Petshop",
+  "modelo": "pet-ville"
+ },
+ "pet_mania1": {
+  "slug": "pet-mania",
+  "empresa": "Pet Mania",
   "modelo": "pet-ville"
  },
  "petnerdonline": {

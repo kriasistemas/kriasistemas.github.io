@@ -1028,6 +1028,55 @@
    "segmento": "Clínica de estética",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/odontovale/"
+  },
+  {
+   "slug": "pet-mania",
+   "nome": "Pet Mania",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/pet-mania/"
+  },
+  {
+   "slug": "arts-black-barbearia",
+   "nome": "Barbearia Art's Black",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/arts-black-barbearia/"
+  },
+  {
+   "slug": "barbearia-dois-irmaos",
+   "nome": "Barbearia Dois Irmãos",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barbearia-dois-irmaos/"
+  },
+  {
+   "slug": "clinica-nutrir",
+   "nome": "Clínica Nutrir",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-nutrir/"
+  },
+  {
+   "slug": "clinica-excellence",
+   "nome": "Clínica Excellence",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-excellence/"
+  },
+  {
+   "slug": "medeiros-odontologia",
+   "nome": "Medeiros Odontologia",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/medeiros-odontologia/"
+  },
+  {
+   "slug": "imperio-dos-pets",
+   "nome": "Império dos Pets",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/imperio-dos-pets/"
   }
  ]
 }
