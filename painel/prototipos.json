@@ -958,6 +958,76 @@
    "segmento": "Clínica de estética",
    "sistema": "Protótipo da prospecção",
    "url": "https://kriasistemas.github.io/odonto-conceito/"
+  },
+  {
+   "slug": "mundo-animal-pet",
+   "nome": "Pet Shop Mundo Animal",
+   "segmento": "Pet shop",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/mundo-animal-pet/"
+  },
+  {
+   "slug": "barbearia-dos-reis",
+   "nome": "Barbearia dos Reis",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barbearia-dos-reis/"
+  },
+  {
+   "slug": "clinica-sao-lucas",
+   "nome": "Clínica São Lucas",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-sao-lucas/"
+  },
+  {
+   "slug": "barbearia-columbia",
+   "nome": "Barbearia Colúmbia",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/barbearia-columbia/"
+  },
+  {
+   "slug": "clinica-modelo",
+   "nome": "Clínica Modelo",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-modelo/"
+  },
+  {
+   "slug": "clinica-renova",
+   "nome": "Clínica Renova",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/clinica-renova/"
+  },
+  {
+   "slug": "piratas-barbearia",
+   "nome": "Piratas Barbearia",
+   "segmento": "Barbearia",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/piratas-barbearia/"
+  },
+  {
+   "slug": "odonto-orpam",
+   "nome": "Clínica Odonto Orpam",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/odonto-orpam/"
+  },
+  {
+   "slug": "afrent-clinica",
+   "nome": "Afrent Clínica Integrada",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/afrent-clinica/"
+  },
+  {
+   "slug": "odontovale",
+   "nome": "OdontoVale Clínica Odontológica",
+   "segmento": "Clínica de estética",
+   "sistema": "Protótipo da prospecção",
+   "url": "https://kriasistemas.github.io/odontovale/"
   }
  ]
 }

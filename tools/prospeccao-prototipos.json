@@ -9,6 +9,11 @@
   "empresa": "Adória — Salão de Beleza e Estética",
   "modelo": "paizinha-studio"
  },
+ "afrentclinicaintegrada": {
+  "slug": "afrent-clinica",
+  "empresa": "Afrent Clínica Integrada",
+  "modelo": "vivianne-braga"
+ },
  "ajusteeequilibrio": {
   "slug": "ajuste-equilibrio",
   "empresa": "Ajuste & Equilíbrio — Fisioterapia Especializada",
@@ -49,9 +54,19 @@
   "empresa": "Barbearia 23 de Julho",
   "modelo": "divina-barbearia"
  },
+ "barbearia_dosreis_": {
+  "slug": "barbearia-dos-reis",
+  "empresa": "Barbearia dos Reis",
+  "modelo": "divina-barbearia"
+ },
  "barbeariabarberlifefortaleza": {
   "slug": "barber-life-fortaleza",
   "empresa": "Barber Life Fortaleza",
+  "modelo": "divina-barbearia"
+ },
+ "barbeariacolumbiaofc": {
+  "slug": "barbearia-columbia",
+  "empresa": "Barbearia Colúmbia",
   "modelo": "divina-barbearia"
  },
  "barber.home.oficial": {
@@ -124,6 +139,11 @@
   "empresa": "Clínica Odontológica Odonto Risus",
   "modelo": "vivianne-braga"
  },
+ "clinica_renovaa": {
+  "slug": "clinica-renova",
+  "empresa": "Clínica Renova",
+  "modelo": "vivianne-braga"
+ },
  "clinicacariavasconcelos_": {
   "slug": "dra-caria-vasconcelos",
   "empresa": "Dra. Cária Vasconcelos",
@@ -172,6 +192,11 @@
  "clinicamanuarruda": {
   "slug": "clinica-manu-arruda",
   "empresa": "Clínica Manu Arruda",
+  "modelo": "vivianne-braga"
+ },
+ "clinicamodelo2": {
+  "slug": "clinica-modelo",
+  "empresa": "Clínica Modelo",
   "modelo": "vivianne-braga"
  },
  "clinicaodontoconceito": {
@@ -394,14 +419,29 @@
   "empresa": "MR Estética",
   "modelo": "vivianne-braga"
  },
+ "mundoapetshop": {
+  "slug": "mundo-animal-pet",
+  "empresa": "Pet Shop Mundo Animal",
+  "modelo": "pet-ville"
+ },
  "odontomedicaquiraz": {
   "slug": "odontomedic",
   "empresa": "Clínica Odontomedic Aquiraz",
   "modelo": "vivianne-braga"
  },
+ "odontoorpam": {
+  "slug": "odonto-orpam",
+  "empresa": "Clínica Odonto Orpam",
+  "modelo": "vivianne-braga"
+ },
  "odontosaude_bemestar": {
   "slug": "odonto-saude",
   "empresa": "Odonto Saúde & Bem Estar",
+  "modelo": "vivianne-braga"
+ },
+ "odontovalelimoeiro": {
+  "slug": "odontovale",
+  "empresa": "OdontoVale Clínica Odontológica",
   "modelo": "vivianne-braga"
  },
  "oficina.marcaocenter": {
@@ -433,6 +473,11 @@
   "slug": "katia-martins-pilates",
   "empresa": "Studio de Pilates Kátia Martins",
   "modelo": "modelo-pilates"
+ },
+ "piratasbarbearia_pb": {
+  "slug": "piratas-barbearia",
+  "empresa": "Piratas Barbearia",
+  "modelo": "divina-barbearia"
  },
  "planetaanimal.petshop": {
   "slug": "planeta-animal",
@@ -473,6 +518,11 @@
   "slug": "sr-espaco-beleza",
   "empresa": "SR Espaço de Beleza e Estética (Sacha Rabelo)",
   "modelo": "paizinha-studio"
+ },
+ "saolucas.clinic": {
+  "slug": "clinica-sao-lucas",
+  "empresa": "Clínica São Lucas",
+  "modelo": "vivianne-braga"
  },
  "somosgclinic": {
   "slug": "g-clinic",
